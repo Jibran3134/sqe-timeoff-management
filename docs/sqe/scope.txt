@@ -1,0 +1,24 @@
+BASELINED TEST SCOPE
+System: TimeOff.Management, MIT; original SHA and setup baseline in baseline.txt.
+Primary module: leave management. Two related workflows:
+A. An authenticated active employee submits dates/day parts/type/comment. Exactly
+   one pending or policy-auto-approved Leave is persisted; rejection adds no row.
+B. An authorized supervisor uses that same pending Leave and approves/rejects it.
+   The original ID persists, its state/approver changes, and the employee sees it.
+Shared fields: Leave.id/userId/leaveTypeId/approverId/date_start/date_end/
+day_part_start/day_part_end/status. Allowance is derived from active records/policy.
+Supporting actions: login, calendar, history, cancel, revoke, summary and settings
+access checks. No unrelated feature rebuild. UI request history now includes
+terminal records without counting rejected/canceled days against allowance.
+
+All lib/**/*.js, app.js and bin/**/*.js are conservatively included in measured
+coverage. source-inventory.csv lists each file and hash. No instructor approval
+to reduce server business-logic coverage has been supplied. Extensionless bin/wwww
+is startup transport, exercised by Phase 0; its business dependencies remain included.
+All four rules apply at unit/API levels; state/permission, dates, limits and overlap
+are applied throughout relevant cases rather than credited as one isolated example.
+
+Student-owned test location: tests/team/. Upstream t/ earns no assignment marks.
+Prerequisites/limitations: registration, both students' details, deadline, ownership
+acceptance and human review remain pending. Evidence execution is not proof of
+student authorship or readiness to explain the work in viva.

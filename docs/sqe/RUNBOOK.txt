@@ -1,0 +1,85 @@
+SQE AUTOMATION RUNBOOK
+Pinned runtime: Node 24.19.0, npm 11.17.0. Run from the application repository.
+Read completion-report.txt for actual results and unresolved requirements.
+
+  npm ci
+  npm run inventory
+  npm run data:generate
+  npm run test:team
+  npm run test:coverage
+  npm run test:coverage:aggregate
+  npm run test:e2e
+  npm run data:demonstrate
+  npm run test:mutation
+  npm run test:custom-mutants
+
+test:team regenerates and consumes serialized OpenAPI data. test:coverage is
+UNIT-ONLY full-server coverage; aggregate includes API/integration/recovery. Both
+retain the 100% statement/branch threshold and currently fail coverage rather
+than claiming completion. Upstream npm run test:upstream is compatibility only.
+Vitest API/recovery fixtures and Playwright fixtures own temporary SQLite files;
+they never use the interactive demo DB. Tests clear native CommonJS model/Passport
+caches between spec files so a reused worker cannot retain a closed database.
+
+Browser: locally uses installed Chrome; Linux CI installs Playwright Chromium.
+Set PLAYWRIGHT_CHROMIUM_EXECUTABLE if an explicit browser path is required.
+Playwright reports go to playwright-report/, test-results/ and evidence/runs/.
+
+ACCESSIBILITY
+  npm run test:accessibility -- before
+  [apply a documented screen correction]
+  npm run test:accessibility -- after
+Run before and after against the correct source versions; rerunning "before" on
+already-fixed code does not recreate the original baseline. Preserved genuine
+before data is included in the final evidence snapshot. Scripts authenticate,
+run full axe and Lighthouse accessibility/best-practices/SEO on key screens,
+and check that Lighthouse did not silently scan login. An improved modal can
+pass while other screens still contain lower-priority findings.
+
+LOCAL SERVICES (Docker engine required)
+  docker compose -f compose.sqe.yml up -d
+  npm run scan:sonar
+  npm run scan:security
+  docker compose -f compose.sqe.yml stop
+Fresh clones create an isolated Sonar service. Local service credentials are
+generated into ignored .sqe/sonar-auth.json; never commit/copy that file. A token
+from a different server cannot be reused after replacing its data. The original
+execution used owned containers sqe-sonarqube and sqe-zap; do not run another
+compose stack on their occupied ports. Images are digest-pinned.
+ZAP is localhost-only, mode safe, passive enabled; active scan/spider is never
+called. Its API client uses Host: zap across the port mapping. Browser workflow
+traffic is proxied to the synthetic host; cookies are not exported with values.
+
+DEPENDENCY CHECK
+  npm run scan:dependencies
+It runs the pinned OWASP Dependency-Check image against package-lock.json and
+uses ignored .sqe/dependency-check-data. Configure NVD_API_KEY in the local process
+environment if available; never paste it into the report or commit it. Missing/
+rejected database access is a BLOCKED scan, not an empty successful report.
+The npm audit JSON in the security evidence is supplemental and its advisory
+entry counts are not independently verified exploit counts.
+
+PERFORMANCE — ISOLATE THE MACHINE
+Stop scanners/mutation/browser jobs before measuring. Run:
+  npm run test:performance
+The script records four separate k6 OSS runs: 1 VU twice and 5 VUs twice, each
+5s warm-up +60s steady state, fixed seed and think time. It asynchronously starts
+k6 so the application's event loop keeps serving. Each VU has its own session;
+only real authenticated queue responses count as successes. Do not adjust the
+500ms/<1% targets after seeing a failed run. Raw output and per-run metrics remain.
+
+RECORDS / REPORT / PACKAGE
+  node scripts/sqe/equivalence-proofs.cjs
+  python scripts/sqe/finalize-records.py
+  npm run report
+  npm run package:sqe
+Reports/packages are DRAFT/HOLD until mandatory gaps and group identifiers are
+resolved. The ZIP includes .git, licence, source and collected evidence, excluding
+credentials, caches, node_modules and SQLite files. Preserve the exact application
+source SHA/hash manifest; later report commits do not retroactively rewrite a run.
+Do not publish/merge/deploy by bypassing the required gate.
+
+VIVA
+Every member must independently review/rerun and explain their genuine work.
+Do not treat generated docs, AI assistance or another member's commits as proof
+of individual contribution. Follow viva-checklist.txt and preserve all prompts.

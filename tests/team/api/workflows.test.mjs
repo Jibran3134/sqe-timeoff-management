@@ -1,16 +1,13 @@
 import {beforeAll,afterAll,beforeEach,describe,it,expect} from 'vitest';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
-import {parse} from 'yaml';
-import {generate} from '../../../scripts/sqe/generate-api-data.mjs';
 const require=createRequire(import.meta.url);
 const {createHarness}=require('../helpers/harness.cjs');
 let h;
 beforeAll(async()=>{h=await createHarness();});
 afterAll(async()=>{await h?.close();});
 beforeEach(async()=>{await h.reset();});
-const spec=parse(fs.readFileSync(new URL('../../../openapi/leave-management.yaml',import.meta.url),'utf8'));
-const generated=generate(spec);
+const generated=JSON.parse(fs.readFileSync(new URL('../generated/api-cases.json',import.meta.url),'utf8'));
 const bodyCases=generated.cases.filter(c=>c.endpoint==='/calendar/bookleave/'&&c.location==='form');
 
 describe('generated submission partitions and boundaries',()=>{
@@ -39,6 +36,13 @@ describe('cross-workflow approval and rejection',()=>{
     expect(response.html).toContain('New leave request was added');
     const leave=await h.db.Leave.findOne();
     expect(leave.status).toBe(1);
+    expect(leave.userId).toBe(h.users.employee.id);expect(leave.leaveTypeId).toBe(h.type.id);
+    expect(new Date(leave.date_start).toISOString().slice(0,10)).toBe('2026-12-07');
+    expect(new Date(leave.date_end).toISOString().slice(0,10)).toBe('2026-12-07');
+    expect(leave.day_part_start).toBe(1);expect(leave.day_part_end).toBe(1);
+    expect(leave.employee_comment).toBe('Team synthetic request');
+    const comment=await h.db.Comment.findOne({where:{entityId:leave.id,entityType:'LEAVE'}});
+    expect(comment.comment).toBe('Team synthetic request');expect(comment.byUserId).toBe(h.users.employee.id);
     const queue=await h.request(supervisor,'/requests/'); expect(queue.html).toContain(`data-leave-id="${leave.id}"`);
     await h.request(supervisor,`/requests/${action}/`,{request:String(leave.id)});
     await leave.reload(); expect(leave.status).toBe(status); expect(leave.approverId).toBe(h.users.supervisor.id);
@@ -52,9 +56,24 @@ describe('cross-workflow approval and rejection',()=>{
     await h.request(cookie,'/requests/approve/',{request:String(leave.id)});
     await leave.reload(); expect(leave.status).toBe(1); expect(await h.db.Leave.count()).toBe(1);
   });
+  it('API-AUTH unauthorized actor and nonprocessable state are both rejected',async()=>{
+    const leave=await h.leave(3);await h.request(await h.login('outsider'),'/requests/approve/',{request:String(leave.id)});
+    await leave.reload();expect(leave.status).toBe(3);expect(await h.db.Leave.count()).toBe(1);
+  });
   it('API-REPEAT duplicate full-day submission is rejected',async()=>{
     const cookie=await h.login('employee'); await h.book(cookie); await h.book(cookie);
     expect(await h.db.Leave.count()).toBe(1);
+  });
+  it.each([{from_date:'2026-12-08',to_date:'2026-12-07'},{to_date:'2027-01-01'}])('API-DATE invalid relational range %j',async fields=>{
+    const response=await h.book(await h.login('employee'),fields);
+    expect(response.html).toContain('Failed to create');expect(await h.db.Leave.count()).toBe(0);
+  });
+  it('API-OVERLAP complementary half days coexist; a third conflicts',async()=>{
+    const cookie=await h.login('employee');
+    await h.book(cookie,{from_date_part:'2',to_date_part:'2'});
+    await h.book(cookie,{from_date_part:'3',to_date_part:'3'});
+    expect(await h.db.Leave.count()).toBe(2);
+    await h.book(cookie,{from_date_part:'3',to_date_part:'3'});expect(await h.db.Leave.count()).toBe(2);
   });
   it('API-OVERLAP enclosing existing request blocks an inner booking [DEF-003]',async()=>{
     const existing=await h.leave(2,{date_start:'2026-12-07',date_end:'2026-12-11'});

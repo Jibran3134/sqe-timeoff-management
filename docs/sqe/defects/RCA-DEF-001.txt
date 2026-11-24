@@ -1,0 +1,14 @@
+5 WHYS — FORBIDDEN REVOCATION
+1. Why did canceled/rejected requests reopen? Revoke saved state 4.
+2. Why was that write allowed? Route validated actor/record existence, not status.
+3. Why did the model not reject it? It reloaded and assigned next state unconditionally.
+4. Why was this missed? UI hid Revoke on forbidden states; ordinary happy-path
+   navigation did not exercise a direct/stale request against those records.
+5. Why no preventive detection? No explicit state/action matrix regression or
+   required team quality gate accompanied the baseline.
+Root cause: missing domain source-state invariant at the persistence boundary.
+Corrective: approved-only route guard and conditional old-status SQL transition.
+Preventive: every state x action; direct model guards; stale decision and recovery
+assertions; required PR gate. Owner proposed Jibran; human review pending.
+Risk R02, FR11/FR12, BR03, issue #1. Before/after raw tests are separate evidence.
+Fishbone: fishbones.mmd. Do not infer that all ORM race/creation issues are solved.

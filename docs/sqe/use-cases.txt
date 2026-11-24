@@ -1,0 +1,50 @@
+PAIR USE-CASE SPECIFICATION — FOUR USE CASES, FIVE FLOWS EACH
+All records/accounts synthetic. Reset isolated fixture before each flow. Actor
+ownership below is proposed; second-member acceptance/contribution remains pending.
+
+UC01 REQUEST LEAVE (workflow A; proposed Jibran)
+Pre: active logged-in employee, editable company, working date/type/policy.
+Main M: open New absence; fill dates/type/parts/comment; keyboard Tab through close,
+type, start part/date, end part/date, comment, cancel, submit; Enter. Confirmation
+shown and one correctly linked pending Leave saved. Focus assertions are real.
+A1: select non-allowance Sick Leave -> pending row of that type; vacation unaffected.
+A2: employee auto-approval fixture -> same submission ends approved, not pending.
+E1: allowance exhausted -> meaningful rejection and zero rows; correct leave-type
+value using the form -> accepted non-allowance request and confirmation.
+E2: existing overlapping request -> visible overlap error; original row unchanged.
+Post: success one row/correct linkage/status; failure no unwanted row.
+
+UC02 MANAGE OWN REQUEST (supporting workflow A; proposed member 2)
+Pre: logged-in owner and own request visible in history.
+M: cancel pending request -> visible cancellation, same row state 5.
+A1: revoke approved request -> same row state 4, supervisor decision required.
+A2: revoke auto-approved request -> immediate stored rejected/revoked state 3.
+E1: load pending page, another actor decides, then stale Cancel -> error; state 2.
+E2: load approved page, fixture cancels record, then stale Revoke -> error; state 5.
+Post: count and original ID preserved, terminal states do not reopen.
+
+UC03 APPROVE REQUEST (workflow B; proposed Jibran)
+Pre: authorized non-admin supervisor and supervised pending row.
+M: open queue, Approve -> confirmation; same row state 2, approver recorded;
+employee logs in separately and sees Approved on that same record.
+A1: approve pending revocation -> state 3 (approved revocation), employee sees result.
+A2: secondary supervisor reviews details in actual popover and approves selected
+request; another queued request remains pending.
+E1: load queue then target canceled -> stale Approve rejected, state 5 unchanged.
+E2: load queue then session expires -> submit returns login, target remains pending.
+Post: exactly intended row changes; invalid/expired actions do not change state.
+
+UC04 REJECT REQUEST (workflow B; proposed member 2)
+Pre: authorized supervisor and supervised pending row.
+M: Reject -> confirmation, same row state 3; employee sees Rejected in history.
+A1: reject revocation -> approved state 2 remains, employee sees Approved.
+A2: inspect details and reject selected request among multiple pending rows;
+other row unchanged. This is an actual review/navigation path, not just new input.
+E1: target approved after queue load -> stale Reject rejected; state 2 unchanged.
+E2: expired session after queue load -> submit redirects login; state 1 unchanged.
+Post: original identity/count conserved and employee sees the stored decision.
+
+Implementation: tests/team/e2e/workflows.spec.cjs; exact case IDs UCxx-M/A1/A2/E1/E2.
+Four additional SEC-ROLE Playwright tests cover allowed and denied supervisor
+actions across employee/supervisor/secondary/unrelated supervisor. They are not
+miscounted as use-case alternative flows.

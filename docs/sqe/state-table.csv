@@ -1,0 +1,21 @@
+state,action,actor,expected_state,allowed,test
+1,approve,authorized supervisor,2,true,API-STATE 1 approve;UNIT-STATE 1 approve
+1,reject,authorized supervisor,3,true,API-STATE 1 reject;UNIT-STATE 1 reject
+1,cancel,owner,5,true,API-STATE 1 cancel;UNIT-STATE 1 cancel
+1,revoke,owner,1,false,API-STATE 1 revoke;UNIT-STATE 1 revoke
+2,approve,authorized supervisor,2,false,API-STATE 2 approve;UNIT-STATE 2 approve
+2,reject,authorized supervisor,2,false,API-STATE 2 reject;UNIT-STATE 2 reject
+2,cancel,owner,2,false,API-STATE 2 cancel;UNIT-STATE 2 cancel
+2,revoke,owner,4,true,API-STATE 2 revoke;UNIT-STATE 2 revoke
+3,approve,authorized supervisor,3,false,API-STATE 3 approve;UNIT-STATE 3 approve
+3,reject,authorized supervisor,3,false,API-STATE 3 reject;UNIT-STATE 3 reject
+3,cancel,owner,3,false,API-STATE 3 cancel;UNIT-STATE 3 cancel
+3,revoke,owner,3,false,API-STATE 3 revoke;UNIT-STATE 3 revoke
+4,approve,authorized supervisor,3,true,API-STATE 4 approve;UNIT-STATE 4 approve
+4,reject,authorized supervisor,2,true,API-STATE 4 reject;UNIT-STATE 4 reject
+4,cancel,owner,4,false,API-STATE 4 cancel;UNIT-STATE 4 cancel
+4,revoke,owner,4,false,API-STATE 4 revoke;UNIT-STATE 4 revoke
+5,approve,authorized supervisor,5,false,API-STATE 5 approve;UNIT-STATE 5 approve
+5,reject,authorized supervisor,5,false,API-STATE 5 reject;UNIT-STATE 5 reject
+5,cancel,owner,5,false,API-STATE 5 cancel;UNIT-STATE 5 cancel
+5,revoke,owner,5,false,API-STATE 5 revoke;UNIT-STATE 5 revoke

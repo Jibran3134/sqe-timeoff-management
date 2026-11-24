@@ -1,5 +1,7 @@
 PHASE 0 CONTROL RECORD
 Date: 24 November 2026 (Asia/Karachi)
+Historical Phase 0 snapshot. Later implementation configured main protection;
+see completion-report.txt and the current CI evidence for the enforced gate.
 Status: LOCAL PHASE 0 WORK VERIFIED; EXTERNAL ITEMS PENDING.
 Full Phase 0 gate: OPEN until registration and required group details are confirmed.
 

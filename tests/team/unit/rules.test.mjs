@@ -21,6 +21,13 @@ describe('BR02 complete MCC and MC/DC', () => {
 
 describe('BR04 half-day truth table', () => {
   for (const existing of [1,2,3]) for (const incoming of [1,2,3]) {
+    it(`UNIT-MCC-OVERLAP date mismatch existing=${existing} incoming=${incoming}`,()=>{
+      const request=new LeaveRequest(h.form({from_date_part:incoming,to_date_part:incoming}));
+      const day=new LeaveDay({date:'2026-12-08',day_part:existing,leave_type_id:h.type.id,sequelize:h.db.sequelize});
+      expect(request.does_fit_with_leave_day(day)).toBe(false);
+    });
+  }
+  for (const existing of [1,2,3]) for (const incoming of [1,2,3]) {
     it(`UNIT-OVERLAP existing=${existing} incoming=${incoming}`, () => {
       const request = new LeaveRequest(h.form({from_date_part: incoming, to_date_part: incoming}));
       const day = new LeaveDay({date: '2026-12-07', day_part: existing,
@@ -46,6 +53,36 @@ describe('BR04 half-day truth table', () => {
     });
   it('UNIT-REQUEST rejects reversed dates', () => {
     expect(() => new LeaveRequest(h.form({to_date:'2026-12-06'}))).toThrow(/before/);
+  });
+  it('UNIT-REQUEST preserves every submitted field and managed-user index',()=>{
+    const input={leave_type:'17',from_date:'2026-12-07',to_date:'2026-12-09',from_date_part:'2',to_date_part:'3',reason:'Independent roundtrip',user:'0'};
+    expect(new LeaveRequest(input).as_data_object()).toEqual(input);
+    const optional={...input};delete optional.user;
+    expect(new LeaveRequest(optional).as_data_object()).toEqual({...optional,user:undefined});
+  });
+  it.each([['2026-12-07',3,true,false],['2026-12-08',2,false,true],['2026-12-09',2,false,false]])(
+    'UNIT-OVERLAP multi-day endpoint %s', (date,part,start,end)=>{
+      const request=new LeaveRequest(h.form({from_date_part:2,to_date:'2026-12-08',to_date_part:3}));
+      const day=new LeaveDay({date,day_part:part,leave_type_id:h.type.id,sequelize:h.db.sequelize});
+      expect(request.does_fit_with_leave_day(day)).toBe(start||end);
+      expect(request.does_fit_with_leave_day_at_start(day)).toBe(start);
+      expect(request.does_fit_with_leave_day_at_end(day)).toBe(end);
+    });
+  it('UNIT-OVERLAP MC/DC date mismatch with other three predicates true',()=>{
+    const request=new LeaveRequest(h.form({from_date_part:2,to_date_part:2}));
+    const day=new LeaveDay({date:'2026-12-08',day_part:3,leave_type_id:h.type.id,sequelize:h.db.sequelize});
+    expect(request.does_fit_with_leave_day(day)).toBe(false);
+  });
+  it.each(['date','day_part','sequelize','leave_type_id'])('UNIT-DAY missing %s is diagnosed',field=>{
+    const args={date:'2026-12-07',day_part:2,sequelize:h.db.sequelize,leave_type_id:h.type.id};delete args[field];
+    expect(()=>new LeaveDay(args)).toThrow('No mandatory '+field+' was provided');
+  });
+  it.each([1,2,3])('UNIT-DAY public day-part and type identity %s',part=>{
+    const day=new LeaveDay({date:'2026-12-07',day_part:part,leave_type_id:h.type.id,sequelize:h.db.sequelize});
+    expect(day.is_all_day_leave()).toBe(part===1);expect(day.is_morning_leave()).toBe(part===2);
+    expect(day.is_afternoon_leave()).toBe(part===3);expect(day.get_pretty_date()).toBe('2026-12-07');
+    expect(day.get_morning_leave_type_id()).toBe(String(h.type.id));expect(day.get_afternoon_leave_type_id()).toBe(String(h.type.id));
+    day.pretend_to_be_full_day();expect(day.is_all_day_leave()).toBe(true);
   });
 });
 
@@ -73,6 +110,44 @@ describe('BR01 independent allowance arithmetic', () => {
     const call = h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.type,year:moment.utc('2026-01-01')});
     if (remaining < 1) await expect(call).rejects.toThrow(/remaining allowance/);
     else await expect(call).resolves.toBeUndefined();
+  });
+  it.each([0,-1,1])('UNIT-LIMIT leave-type limit %s is respected',async limit=>{
+    await h.reset();await h.sick.update({limit});
+    const leave=h.db.Leave.build({userId:h.users.employee.id,leaveTypeId:h.sick.id,status:1,
+      date_start:'2026-12-07',date_end:'2026-12-08',day_part_start:1,day_part_end:1});
+    const result=h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.sick,year:moment.utc('2026-01-01')});
+    if(limit>0)await expect(result).rejects.toThrow(/maximum allowed/);else await expect(result).resolves.toBeUndefined();
+  });
+  it.each([0.5,1,1.5])('UNIT-LIMIT half-day boundary %s at type cap 1',async days=>{
+    await h.reset();await h.sick.update({limit:1});
+    const form=h.formForDays(days),leave=h.db.Leave.build({userId:h.users.employee.id,leaveTypeId:h.sick.id,status:1,
+      date_start:form.from_date,date_end:form.to_date,day_part_start:Number(form.from_date_part),day_part_end:Number(form.to_date_part)});
+    const result=h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.sick,year:moment.utc('2026-01-01')});
+    if(days>1)await expect(result).rejects.toThrow(/maximum allowed/);else await expect(result).resolves.toBeUndefined();
+  });
+  it('UNIT-ALLOW preserves the requested year when loading existing deductions',async()=>{
+    await h.reset();await h.department.update({allowance:1});
+    await h.leave(2,{date_start:'2027-12-07',date_end:'2027-12-07'});
+    const leave=h.db.Leave.build({userId:h.users.employee.id,leaveTypeId:h.type.id,status:1,
+      date_start:'2027-12-08',date_end:'2027-12-08',day_part_start:1,day_part_end:1});
+    await expect(h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.type,
+      year:moment.utc('2027-01-01')})).rejects.toThrow(/remaining allowance/);
+  });
+  it('UNIT-LIMIT existing non-allowance days consume the leave-type cap',async()=>{
+    await h.reset();await h.sick.update({limit:1});
+    await h.leave(2,{leaveTypeId:h.sick.id});
+    const leave=h.db.Leave.build({userId:h.users.employee.id,leaveTypeId:h.sick.id,status:1,
+      date_start:'2026-12-08',date_end:'2026-12-08',day_part_start:2,day_part_end:2});
+    await expect(h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.sick,
+      year:moment.utc('2026-01-01')})).rejects.toThrow(/by 0.5/);
+  });
+  it('UNIT-LIMIT a prior-year absence must not consume this year type cap',async()=>{
+    await h.reset();await h.sick.update({limit:1});
+    await h.leave(2,{leaveTypeId:h.sick.id,date_start:'2025-12-08',date_end:'2025-12-08'});
+    const leave=h.db.Leave.build({userId:h.users.employee.id,leaveTypeId:h.sick.id,status:1,
+      date_start:'2026-12-07',date_end:'2026-12-07',day_part_start:1,day_part_end:1});
+    await expect(h.users.employee.validate_leave_fits_into_remaining_allowance({leave,leave_type:h.sick,
+      year:moment.utc('2026-01-01')})).resolves.toBeUndefined();
   });
 });
 

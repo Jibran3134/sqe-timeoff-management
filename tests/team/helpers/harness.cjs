@@ -8,7 +8,6 @@ let instance;
 
 async function createHarness() {
   if (instance) return instance;
-  process.chdir(root);
   // The upstream test environment is MySQL. Configure an isolated SQLite database
   // before loading any production module; never point tests at the demo database.
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'sqe-team-'));
@@ -16,14 +15,16 @@ async function createHarness() {
   const env = process.env.NODE_ENV || 'development';
   config[env] = {dialect: 'sqlite', storage: path.join(temp, 'team.sqlite'), logging: false};
   const app = require('../../../app');
+  app.set('views', path.join(root, 'views'));
   const db = app.get('db_model');
   const server = await new Promise((resolve, reject) => {
-    const listener = app.listen(0, '127.0.0.1', () => resolve(listener));
+    const listener = app.listen(0, process.env.SQE_ZAP_PROXY||process.env.SQE_NETWORK_BIND==='1'?'0.0.0.0':'127.0.0.1', () => resolve(listener));
     listener.on('error', reject);
   });
   const base = 'http://127.0.0.1:' + server.address().port;
   const password = 'SQE-Test-2026!';
   const state = {app, db, base, password, temp, server, users: {}, type: null};
+  state.browserBase = process.env.SQE_ZAP_PROXY ? base.replace('127.0.0.1','host.docker.internal') : base;
   state.reset = async () => {
     await db.sequelize.sync({force: true});
     const admin = await db.User.register_new_admin_user({
@@ -97,6 +98,12 @@ async function createHarness() {
     await require('../../../scripts/demo-db.cjs').closeDatabase(db);
     for (const file of fs.readdirSync(temp)) fs.unlinkSync(path.join(temp, file));
     fs.rmdirSync(temp);
+    // Playwright reuses one Node worker across spec files. Native CommonJS
+    // caches otherwise retain a closed Sequelize instance and Passport callbacks.
+    for (const key of Object.keys(require.cache)) {
+      if (key === path.join(root,'app.js') || key.startsWith(path.join(root,'lib') + path.sep) ||
+          key.includes(path.sep+'node_modules'+path.sep+'passport'+path.sep)) delete require.cache[key];
+    }
     instance = undefined;
   };
   instance = state;

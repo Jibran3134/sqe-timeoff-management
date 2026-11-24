@@ -12,6 +12,7 @@ lib/middleware/session_aware_redirect.js,support code conservatively included,35
 lib/middleware/withSession.js,support code conservatively included,47,true,c4175b67792db5e94820cd0d1349d37dec5c72eca3820a431cf10f064c8b90dc
 lib/model/Report.js,business logic and persistence,160,true,a45b168b3a4d031e92e5245c0fd0e98f2dcb14c3a3aed3e5d76d9091d4def37e
 lib/model/audit.js,business logic and persistence,39,true,163899538102982b3da36b4585866d7c6c865438135fbd0fca488896fedaee46
+lib/model/auto_approval.js,business logic and persistence,8,true,524c94c36dcb7390d9cc05a824c2b409bdd0160b28d297f0f044055a0ba83489
 lib/model/calculateCarryOverAllowance.js,business logic and persistence,47,true,682bafcc69355f5213f8353d038a4fccaf3eb72a855b8d601fd07855e6962b20
 lib/model/calendar_month.js,business logic and persistence,335,true,e02ad8919114735d20247a12e88f9125aff568dea999889b3ac13e582929019c
 lib/model/comment.js,business logic and persistence,32,true,7e2a0cd02931fe5e591417e00c756db8d11636e8e737bb36428d264f308f5163
@@ -26,7 +27,7 @@ lib/model/db/department.js,business logic and persistence,262,true,6a0c6ad88ced7
 lib/model/db/department_supervisor.js,business logic and persistence,36,true,0215434c609f9496ad956040714912e011c58c9a34f0e71b7081a27a0f1d325e
 lib/model/db/email_audit.js,business logic and persistence,61,true,bb10cf32c4367f86dd95250be993622dbd9dd7cc532d5930f74e96fd6ccefedb
 lib/model/db/index.js,business logic and persistence,50,true,9195353942e89e55eb9fc561a53d141b185ca05a5095ea1467968095a2d81d46
-lib/model/db/leave.js,business logic and persistence,424,true,690439cfbd11cf46cfea2d59ef827b8f1d2200f9688ad0760ba5b80565f39b3d
+lib/model/db/leave.js,business logic and persistence,437,true,29785829de3785370d4f265b7dcf16e292bc14b79521a4c8f0a6bfce74f40def
 lib/model/db/leave_type.js,business logic and persistence,80,true,8db5e489056de9000cf11afa756ce6b3f065c8b398dce5bd8ad9492b2f3c3dc6
 lib/model/db/schedule.js,business logic and persistence,159,true,6e8a63f225fbd7d800023bbd15f4b1caeb2a004350933cd454bfeccdf4e269ef
 lib/model/db/user.js,business logic and persistence,623,true,a49703d2a3f5d96e7e21da44f6a81df11a35c19cefa869bcff1e86d93b5978b5
@@ -36,7 +37,7 @@ lib/model/leave/index.js,business logic and persistence,145,true,3d2a3fdec3ba96c
 lib/model/leave_collection.js,business logic and persistence,85,true,44e90eff19dcd0f3a494a66f3dadc4fa36dd7d2e574dfab5b2a6bd56cff9e2fc
 lib/model/leave_day.js,business logic and persistence,68,true,3325986a89a34e25a18317e11eb3c24ee0cf5e7831118f72c9f29fa37acdb2a4
 lib/model/leave_request_parameters.js,business logic and persistence,106,true,a18184d4f61a92222faa433e7f9612452ee074c4a3e8ae690df5eb4beff0c9c9
-lib/model/mixin/user/absence_aware.js,business logic and persistence,700,true,f08037953265a818d2527c3b3fd4fdd1f30e3044498cc367253413d39f212872
+lib/model/mixin/user/absence_aware.js,business logic and persistence,694,true,10d2a84ca2fb5296bd4c311bcd04f73593b8481ba4bd5ffb82e0d37b81abfdd1
 lib/model/mixin/user/company_aware.js,business logic and persistence,147,true,bc4a195530391197e1a2d07200174c62e0457ef26b6162f0fbb56b16bd88f29c
 lib/model/team_view.js,business logic and persistence,251,true,0d4b11b72dc03e67ae0b68ce24b6080360e36d9de21a19b4d9e028382aca2fe4
 lib/model/user_allowance.js,business logic and persistence,271,true,0c7dc28ccf3659168c3793b81f4d0638d8c6bf8d4f7cc2a0e047c0ea3bb482c6
@@ -46,18 +47,18 @@ lib/passport/index.js,support code conservatively included,180,true,8f95e961ecdd
 lib/route/api/index.js,HTTP transport including business decisions,47,true,63856fb271b5fbcb3dca77dc2c4ee120590c492f667528b0b52c15e269151bec
 lib/route/audit.js,HTTP transport including business decisions,108,true,68d428f36286e54dee211249440bf643107da9cfef229f2e9f4090c60cef757a
 lib/route/bankHolidays.js,HTTP transport including business decisions,252,true,3a8c61590ee4104ee55f134297705f4c003da8eeda54141c44b51b98b7b32b0a
-lib/route/calendar.js,HTTP transport including business decisions,350,true,b36f75e7c51dbb86802d6d46375bcef4ace86332c289ecdc1c4918a5ca04d7a5
+lib/route/calendar.js,HTTP transport including business decisions,351,true,de80e9678ab7576aa4354dff514b06a981eb6033a3cb31d338155b0a842a93b9
 lib/route/dashboard.js,HTTP transport including business decisions,42,true,cd9c456b1759aadf558ba656fcad362fa7855218c0c924d51bf012fe53bbb7ac
 lib/route/departments.js,HTTP transport including business decisions,490,true,54f8c11424d1248f27e3422861bf7e6ddd1516a74c51d1f94b74742e24f95c0f
 lib/route/feed.js,HTTP transport including business decisions,158,true,ef902adbf4c9560a434e79ee69e5ee5e2045a036dab8006212c11b52f1aa71d5
 lib/route/integration_api.js,HTTP transport including business decisions,131,true,7ae3798b43deedb5654d96209ee801d75671a45232190abc3afae6da5a5f3b8f
 lib/route/login.js,HTTP transport including business decisions,319,true,e79a5cb16466d28c9f3392db813dc065fa3ec3d55c84c7ba4055b8ba87cdc3c2
 lib/route/reports.js,HTTP transport including business decisions,295,true,b410638b1aaf8bcc438b06df216c84faedc96fed79e6bcb32e5e3bd2b754c273
-lib/route/requests.js,HTTP transport including business decisions,288,true,2ad9791a9853409af3122278519f6b181f3ef23ce814fa270236daf507e43b3f
+lib/route/requests.js,HTTP transport including business decisions,292,true,46d2e30a6ac33c0f0e6666261ea7c4fd0c084cbbfbb82a493a840950acb4ea95
 lib/route/settings.js,HTTP transport including business decisions,668,true,d25cb83d48ccd3157f40128b60e3fa0ce44a1eebe1d5e3ea01907ded47b909c2
 lib/route/users/index.js,HTTP transport including business decisions,1070,true,b7f312acdb7da222a0d64111358f7671da8303877c96f0e1bac73bf76a61715f
 lib/route/users/summary.js,HTTP transport including business decisions,85,true,d06d7cbd7ec472849286e7199544383bf67cfc6f82b67c861610a5bbb207ee07
 lib/route/utils/pager.js,HTTP transport including business decisions,57,true,e200e99f3eb2ad2b7a7791ef16aed995af9dcd46ee3dbad27af1bf871baaa51a
-lib/route/validator/leave_request.js,HTTP transport including business decisions,86,true,8321b5445ba00f396dd971aa7020e0e637b53fb35814576673eb4783530178c2
+lib/route/validator/leave_request.js,HTTP transport including business decisions,86,true,54a899bff53f71465d04d3b51e5a2e09ef7491c8b2e6f1533bbde27e18879925
 lib/util/index.js,support code conservatively included,14,true,e1f848011f32776ec89a36700f1fa8d848dd7d3301c2d6c72abce5cb0b4b3e5a
 lib/view/helpers.js,support code conservatively included,165,true,8d45c2f3a0ac5472dc8fa02d95b5746132f61bd70cf12e641a054de6626e5be7

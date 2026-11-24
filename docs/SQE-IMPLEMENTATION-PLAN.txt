@@ -25,7 +25,10 @@ The roadmap may proceed while names and the deadline are missing. Registration,
 coverage interpretation, tool feasibility and hosting permissions are explicit
 checkpoints, not facts we assume have been resolved.
 
-2. CURRENT STATE: COMPLETED VERSUS STILL REQUIRED
+2. INITIAL PLANNING SNAPSHOT: COMPLETED VERSUS STILL REQUIRED
+
+This section records the starting state when the roadmap was prepared. Current
+implementation/evidence/gaps are maintained in docs/sqe/completion-report.txt.
 
 Completed and locally verified:
   - Upstream source and MIT licence available; exact upstream baseline commit:

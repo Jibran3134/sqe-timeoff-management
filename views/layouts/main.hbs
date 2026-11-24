@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans:700,600,400,300"/>
 
-    <title>{{title}}</title>
+    <title>{{#if title}}{{title}}{{else}}TimeOff.Management{{/if}}</title>
 
     <!-- Bootstrap core CSS -->
     <link rel="stylesheet" href="/css/bootstrap.min.css">
@@ -17,15 +17,16 @@
 
     <!-- Custom styles for this template -->
     <link rel='stylesheet' href='/css/style.css' />
+    <link rel="stylesheet" href="/css/sqe-accessibility.css" />
     {{#each custom_css}}
     <link rel="stylesheet" href="{{this}}" />
     {{/each}}
   </head>
 
   <body>
-    <div class="container">
+    <main class="container" id="main-content">
     {{{body}}}
-    </div>
+    </main>
 
     <script src="/js/jquery.min.js"></script>
     <script src="/js/bootstrap.min.js"></script>

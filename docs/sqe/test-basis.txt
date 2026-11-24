@@ -1,0 +1,39 @@
+TEST BASIS AND ASSUMPTIONS
+
+Authoritative assignment: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf, 7 pages.
+Upstream README/source/licence and exact baseline identify actual system behavior.
+requirements.csv/source-inventory.csv give source references. Do not count an
+observed bug as correct merely because the unmodified source currently permits it.
+
+A01 Approved-only revocation: UI offers Revoke for approved leave, not canceled or
+rejected requests. Treat pending/rejected/canceled revocation as forbidden. Defect
+DEF-001 demonstrated the contrary behavior and state/action regressions fixed it.
+A02 Explicit employee selection: absent user field means self; supplied invalid
+managed-list index must reject. Silent fallback is unintended data misattribution.
+Field is an index, not userId. DEF-002 preserves self booking when omitted.
+A03 Any active date/day-part conflict blocks a request, including full enclosure
+and multiple intersecting records. DEF-003 closes the missed containment case.
+A04 Employee must see the supervisor's rejection. Existing Rejected template branch
+corroborates the intended display, but active-only lookup hid it. DEF-004 fixes it.
+A05 No participant study is required; usability tasks/keyboard/correction are
+automated with synthetic accounts, as the brief specifies.
+A06 Calendar query bounds in the draft OpenAPI express intended display inputs;
+the legacy read route may fall back/render instead of reject invalid values.
+Unknown routes and summary lookup errors can return 200. These are documented
+HTTP contract weaknesses; successful status alone is never a write oracle.
+A07 There is no claimed comment-length maximum. EP covers present/empty/omitted;
+length BVA is N/A until an actual enforced bound exists. Policy regeneration uses
+two real database fixture limits (annual and leave-type), not invented constraints.
+A08 Dates/scenario working calendars are fixed, including a synthetic 2026-12-25
+holiday. Fixed year 2026 is explicitly selected; noncurrent-year tests exercise 2027.
+A09 Real source + full server coverage, not copied/reimplemented business logic,
+is measured. Any remaining uncovered code is an open qualification gap; no waiver.
+
+Technical references consulted for implementation:
+https://main.vitest.dev/guide/coverage.html
+https://stryker-mutator.io/docs/stryker-js/vitest-runner/
+https://stryker-mutator.io/docs/stryker-js/configuration/
+https://www.zaproxy.org/docs/api/
+https://www.zaproxy.org/docs/desktop/start/features/api/
+https://www.zaproxy.org/docs/desktop/start/features/modes/
+Installed @sonar/scan README/type definitions (official SonarSource package).

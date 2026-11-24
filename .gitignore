@@ -19,3 +19,5 @@ dist/
 evidence/runs/
 tests/team/generated/
 /evidence-baseline-*.log
+/evidence-postfix-tests.log
+__pycache__/

@@ -1,0 +1,13 @@
+5 WHYS — ENCLOSING OVERLAP MISSED
+1. Why was a duplicate inner absence saved? Overlap query returned zero candidates.
+2. Why zero when dates intersected? Existing endpoints both lay outside the new span.
+3. Why use endpoint membership? Interval intersection was represented incompletely.
+4. Why did tests miss it? Same-day repeated booking exercises equality, not enclosure.
+5. Why no systematic protection? No interval EP/BVA and multiple-candidate matrix
+   was tied to a required team regression gate in the upstream baseline.
+Root cause: incomplete interval predicate plus checking only the first candidate.
+Corrective: proper interval intersection and require all intersecting records to fit.
+Preventive: enclosing/covered/equal/touching/complementary/third-conflict cases and
+persisted state/count assertions; mutation review of overlap predicates.
+Risk R04/R05, FR05, BR04, issue #3. Proposed owner Jibran; human review pending.
+Fishbone: fishbones.mmd. Concurrent new requests remain a separate risk to assess.

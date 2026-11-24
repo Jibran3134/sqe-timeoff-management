@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph DEF001[DEF-001 forbidden revocation]
+    A[Methods: no complete state table] --> E[Terminal leave reopened]
+    B[Code: existence check mistaken for state guard] --> E
+    C[Data: direct or stale request reaches hidden action] --> E
+    D[Controls: no regression/required gate] --> E
+  end
+  subgraph DEF003[DEF-003 missed overlap]
+    F[Methods: endpoint tests omit enclosure partition] --> J[Conflicting inner leave saved]
+    G[Code: start OR end membership] --> J
+    H[Data: enclosing and multiple candidate intervals] --> J
+    I[Controls: no interval matrix regression] --> J
+  end

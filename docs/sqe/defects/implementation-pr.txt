@@ -1,0 +1,16 @@
+Complete the SQE assessment tooling and fix verified leave-management defects
+
+The team baseline independently reproduces four defects: forbidden revocation
+transitions, invalid employee-index fallback, missed enclosing overlaps, and
+invisible rejected decisions. The initial commit intentionally retains the real
+failing tests; subsequent commits implement fixes and retain raw before/after data.
+
+Scope: leave submission and supervisor decisions, plus lifecycle/permission
+support. Team tests are separate from upstream t/. Full server statement/branch
+coverage remains a 100% requirement and the standard mutation target remains 90%.
+Red qualification gates are not bypassed or reported as complete.
+
+Linked issues: #1, #2, #3, #4. Risks: R01–R13. Requirements: FR01–FR12, BR01–BR04.
+Evidence and current completion status are maintained in docs/sqe/ and evidence/.
+Authorship: implementation assisted by Codex; human validation, actual student
+effort and second-member contributions must be recorded honestly in the AI log.

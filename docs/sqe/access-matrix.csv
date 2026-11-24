@@ -1,0 +1,11 @@
+role,action,expected,automated_case,persisted_assertion
+Employee,Submit own valid request,allow,UC01-M;API-FLOW,One pending own row
+Employee,Approve own request via supervisor endpoint,deny,SEC-ROLE employee;API-AUTH,Same row remains pending
+Supervisor,Approve supervised employee,allow,UC03-M;SEC-ROLE supervisor,Same row approved and approver recorded
+Supervisor,Reject supervised employee,allow,UC04-M;API-FLOW reject,Same row rejected and employee sees it
+Secondary supervisor,Approve supervised department request,allow,UC03-A2;SEC-ROLE secondary,Same row approved
+Unrelated supervisor,Approve target employee,deny,SEC-ROLE outsider;API-AUTH,Same row remains pending
+Employee,Company settings,deny,Phase0 setup test,Redirect and no settings write
+Non-admin supervisor,Company settings,deny,Phase0 setup test,Redirect and no settings write
+Administrator,Company settings,allow,Phase0 setup test,Authenticated settings rendered
+Expired session,Decide request,deny,UC03-E2;UC04-E2,Login shown and state unchanged

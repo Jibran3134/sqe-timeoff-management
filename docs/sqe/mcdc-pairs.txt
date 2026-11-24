@@ -1,0 +1,11 @@
+BR02: A=employee policy; B=type policy. A independent: FF/TF; B: FF/FT. All four rows executed.
+BR04: A=same date; B=existing half; C=request half; D=different part.
+A pair: 0111/1111. B pair: 1011/1111. C pair: 1101/1111. D pair: 1110/1111.
+All pair values can be realized using actual date/part fixtures. Full nominal MCC
+has 16 rows; ten are feasible and six violate the real enum's part-equality
+constraints. The CSV documents the six rather than executing contradictory mocks.
+BR03 authorized AND pending: A pair FF/TF is masked; use FT/TT for authorization,
+and TF/TT for pending-state independence. Full four combinations required. Route
+permissions and model state guards are tested together plus direct model cases.
+BR01 scalar boundary and positive limit: below/at/above in half days at annual and
+type caps; limit-disabled and negative-limit cases verify truth/positivity branches.

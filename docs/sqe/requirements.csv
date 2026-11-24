@@ -1,0 +1,13 @@
+id,workflow,requirement,basis,source,risk_ids
+FR01,A,Valid employee request gets confirmation and one row,source,lib/route/calendar.js;lib/model/leave/index.js,R03 R05
+FR02,A,Employee/type/date/day-part/comment linkage is preserved,source plus invalid-index rejection assumption,lib/route/calendar.js;lib/model/leave/index.js,R06
+FR03,A,Invalid fields and reversed/cross-year dates add no row,source plus explicit-selection bounds assumption,lib/route/validator/leave_request.js;lib/model/leave_request_parameters.js,R05 R06
+FR04,A,Allowance equality accepted and overrun rejected,source,lib/model/mixin/user/absence_aware.js,R03
+FR05,A,Active overlapping leave rejected without duplicates,source and interval-intersection interpretation,lib/model/mixin/user/absence_aware.js;lib/model/db/leave.js,R04 R05
+FR06,A,User OR leave-type auto-approval applies,source,lib/model/auto_approval.js,R03
+FR07,B,Only supervised pending requests appear in decision queue,source,lib/model/mixin/user/absence_aware.js;lib/route/requests.js,R01
+FR08,B,Authorized approval changes same pending record to approved,source,lib/route/requests.js;lib/model/db/leave.js,R01 R02
+FR09,B,Authorized rejection changes same pending record to rejected,source,lib/route/requests.js;lib/model/db/leave.js,R01 R02
+FR10,B,Employee and unrelated supervisor cannot decide target record,source,lib/route/requests.js;lib/model/mixin/user/absence_aware.js,R01
+FR11,B,Repeated/stale decisions preserve valid state without new rows,source and atomic state integrity assumption,lib/model/db/leave.js,R02 R04
+FR12,A+B,Employee sees decision and forbidden lifecycle changes preserve state,workflow outcome plus terminal-state assumption,lib/route/requests.js;views/partials/user_requests.hbs;lib/model/db/leave.js,R02 R06 R08

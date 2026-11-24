@@ -1,0 +1,6 @@
+flowchart TD
+  S[1 Entry] --> A[2 Evaluate employee auto approval]
+  A -->|truthy: short circuit| R[4 Return Boolean result]
+  A -->|false: evaluate RHS| B[3 Evaluate type auto approval]
+  B --> R
+  R --> E[5 Exit]

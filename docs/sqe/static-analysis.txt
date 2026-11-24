@@ -1,0 +1,28 @@
+METRIC INTERPRETATION AND MANUAL CFG
+Real Sonar data: evidence/runs/static/metrics.json and quality-gate.json; final
+collected copy is linked from the evidence manifest. Record exact source/LCOV
+provenance: aggregate coverage and unit-only coverage are different measurements.
+
+Complexity describes independent control-flow paths, not observed correctness.
+Cognitive complexity describes nesting/understandability; duplication is repeated
+code density; code smells/maintainability debt are remediation indicators; bugs and
+vulnerabilities are static findings requiring review, not proven runtime attacks.
+Coverage indicates executed source/branches, not assertion strength. Mutation tests
+assertion sensitivity. Ratings derive from the installed Sonar quality model and
+must be interpreted alongside raw findings; a zero smell count is not universal
+proof of maintainability or security. Query pagination limits must be recorded.
+
+MANUAL FUNCTION
+lib/model/auto_approval.js contains one actual production function; DB code delegates
+to it. CFG in static-cfg.mmd: N=5 nodes, E=5 edges, P=1 connected component.
+M=E-N+2P=5-5+2=2. Equivalent decision count: one short-circuit OR + base path =2.
+The right operand yields the return value; its true/false value is not an extra
+control-flow split in this CFG. MCC/MC/DC still covers both Boolean inputs.
+Compare Sonar file complexity/functions in auto-approval-complexity.json: because
+the file contains exactly one function, its complexity can be compared directly.
+If the installed engine reports a different count, explain it using the raw metric;
+do not silently force the manual answer to match or compare full-model complexity.
+
+The gate applies coverage=100 and branch coverage=100 over the project plus zero
+bugs/vulnerabilities and <=3% duplication. Analysis can finish successfully while
+this gate fails. A failing gate is a qualification result, not a scanner outage.

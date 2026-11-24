@@ -73,9 +73,12 @@
     "verify:phase0": "node scripts/sqe/verify-phase0.cjs",
     "data:generate": "node scripts/sqe/generate-api-data.mjs",
     "data:demonstrate": "node scripts/sqe/demonstrate-regeneration.mjs",
+    "pretest:team": "node scripts/sqe/generate-api-data.mjs",
+    "pretest:coverage": "node scripts/sqe/generate-api-data.mjs",
     "inventory": "node scripts/sqe/inventory.mjs",
     "test:team": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test:coverage": "vitest run tests/team/unit --coverage --coverage.reportsDirectory=coverage/unit --outputFile=evidence/runs/unit-results.json",
+    "test:coverage:aggregate": "vitest run --coverage",
     "test:e2e": "playwright test --project=chromium",
     "test:accessibility": "node scripts/sqe/accessibility.mjs",
     "test:mutation": "stryker run stryker.config.mjs",
@@ -83,6 +86,7 @@
     "test:performance": "node scripts/sqe/performance.mjs",
     "scan:sonar": "node scripts/sqe/sonar.mjs",
     "scan:security": "node scripts/sqe/security.mjs",
+    "scan:dependencies": "node scripts/sqe/dependency-check.mjs",
     "report": "node scripts/sqe/report.mjs",
     "package:sqe": "node scripts/sqe/package.mjs"
   }
