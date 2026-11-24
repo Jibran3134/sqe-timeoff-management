@@ -13,5 +13,7 @@ do not mix environments. Standard/custom mutation also passed on Linux 8b42ad5.
 NVD qualification remains unavailable, and the protected PR remains BLOCKED.
 
 This follow-up leaves the earlier 417-file snapshot and its hash manifest intact.
-The final package commit differs from a02aa00 only by preserved evidence files.
+The final package adds preserved evidence and corrects packaging so that an
+archived browser HTML report is retained while live root caches stay excluded.
+Production application logic is unchanged from the qualified reliability build.
 The report identifies its measured build; the ZIP contains current .git history.

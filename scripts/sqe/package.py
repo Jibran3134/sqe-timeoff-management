@@ -14,7 +14,9 @@ with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED, compres
         files.extend(Path(folder)/name for name in names)
     for item in sorted(files):
         relative = item.relative_to(root)
-        if any(part in excluded for part in relative.parts) or item.is_symlink() or not item.is_file():
+        # Exclude live root caches, but retain reports deliberately frozen below
+        # evidence/assessment (including its archived playwright-report folder).
+        if relative.parts[0] in excluded or '__pycache__' in relative.parts or item.is_symlink() or not item.is_file():
             continue
         if item.name.endswith(('.sqlite', '.sqlite-wal', '.sqlite-shm', '.sqlite-journal', '.lock')):
             continue
