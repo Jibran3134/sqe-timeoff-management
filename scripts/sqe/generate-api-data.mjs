@@ -23,6 +23,10 @@ export function generate(spec) {
         add(endpoint,method,location,name,'non-integer','not-a-number',false,'EP');
         add(endpoint,method,location,name,'fractional',1.5,false,'EP');
       }
+      if (schema.type === 'boolean') {
+        for (const value of [false,true]) add(endpoint,method,location,name,'boolean-member',value,true,'EP');
+        add(endpoint,method,location,name,'non-boolean-string','not-a-boolean',false,'EP');
+      }
       if (schema.format === 'date') {
         add(endpoint,method,location,name,'invalid-calendar-date','2026-02-30',false,'EP');
         add(endpoint,method,location,name,'invalid-format','not-a-date',false,'EP');

@@ -1,0 +1,29 @@
+WEEKLY MONITORING — SECOND ACTUAL ENTRY IN THE SAME WEEK
+Week commencing 23 November 2026. Work date 24 November, Asia/Karachi.
+Do not present these two entries as two elapsed weeks of student work.
+
+Progress against roadmap: automation/code/docs for phases 1–7 now implemented;
+qualification is HOLD, not completed. Source baseline and exact tagged builds
+remain preserved. API inventory additionally captured show_full_year query input.
+Actual outcomes: see qualification ledger/summary and raw reports; no estimated
+pass counts replace recorded runs. Standard mutation improved through meaningful
+assertions, not a threshold reduction. Four initial defects plus the load-exposed
+session crash were reported with real before evidence and corrective work.
+
+GQM
+Requirements coverage: traceability.csv counts unique executed test evidence per
+FR; PASS presence is distinct from exhaustive behavior/branch coverage.
+Defect density: use validated unique GitHub defects / measured declared server
+KLOC and name the denominator. Initial four/five findings are not eight separate
+defects merely because multiple tests failed. Incomplete full-server testing makes
+low density inconclusive. Scanner hypotheses are excluded from that numerator.
+Reopen rate: no fabricated lifecycle decisions. Record actual issue retest/close/
+reopen counts from GitHub; use N/A if no accepted retest denominator is available.
+Actual student hours: not supplied; do not compare assistant elapsed minutes with
+the 215.7-hour PERT estimate as though they were student effort.
+
+Control actions: retain 100% unit coverage gate and expose file-level gaps (R11);
+retain blocked PR and service gate (R13); preserve failed load attempts and rerun
+same build/data at the original limits after real fixes (R09/R10); request local
+NVD key/feed rather than fabricate scan data (R07). Group/registration/deadline and
+genuine individual ownership remain open (R12). Human review is still required.
