@@ -1,0 +1,701 @@
+SQE IMPLEMENTATION PLAN — TIMEOFF.MANAGEMENT
+Version: 1.0 | Prepared: 24 November 2026, Asia/Karachi
+Authority: SQE_Final_Project Fall 2026.pdf, all seven pages.
+Group: two members. Main implementer: Jibran. Second member: name to be supplied.
+Submission deadline/section/roll numbers: not supplied; schedule is relative.
+
+1. PURPOSE AND WORKING AGREEMENT
+
+Complete the SQE assignment by evaluating and testing the existing MIS, fixing
+documented defects, and submitting reproducible code, authentic evidence and a
+PDF report. This is not a rebuild of the MIS or an unrestricted feature project.
+
+Jibran performs the main implementation. The second member must still own a real
+area, make their own commits and understand the whole submission: the brief
+requires individual ownership, commits and viva explanations. Proposed minimum
+real ownership: second member owns the API contract/data-generation area, validates
+its tests, maintains its analysis and explains regeneration in the viva. Jibran may
+implement the initial tooling and work across all areas. Record actual authorship
+and assistance honestly; do not attribute Jibran's or AI's work to the teammate.
+Pairs split area 3 of the brief: Jibran leads browser/accessibility/performance;
+the second member reviews and owns security evidence and use-case documentation.
+Both review test management and rehearse the entire viva.
+
+The roadmap may proceed while names and the deadline are missing. Registration,
+coverage interpretation, tool feasibility and hosting permissions are explicit
+checkpoints, not facts we assume have been resolved.
+
+2. CURRENT STATE: COMPLETED VERSUS STILL REQUIRED
+
+Completed and locally verified:
+  - Upstream source and MIT licence available; exact upstream baseline commit:
+    5b1c1be08038e606bdd6ac5337c937847af1aa11.
+  - Source: https://github.com/timeoff-management/timeoff-management-application
+  - Direct sqlite3 5.1.7 dependency replaces the obsolete locked driver;
+    Dart Sass 1.97.3 replaces node-sass. No assessment preload is required.
+  - Node 24.19.0 / npm 11.17.0 recorded, updated lockfile; clean npm ci passed.
+  - npm run db:seed / db:reset provide isolated local demo fixtures in db.sqe.sqlite.
+  - Admin, non-admin supervisor, employee and a pending 2026-12-07 request.
+  - npm run test:setup checks repeat seed/reset, session invalidation, three
+    logins, calendars, settings permissions and supervisor pending-request display.
+  - 61 upstream unit tests pass as compatibility checks. They earn no team marks.
+  - The replacement Sass compiler successfully compiled the existing SCSS.
+
+Not completed:
+  - Setup changes are local and uncommitted; no team remote, issue or PR is created.
+  - Registration, team information and submission deadline are unverified.
+  - No team Vitest/API/Playwright qualification suite, measured team coverage,
+    SonarQube, Stryker, generated API data, final use-case suite, required CI gates,
+    accessibility/security/performance package or final report exists yet.
+  - The assessment observed canceled -> pending revocation. Reproduce against
+    the new direct-dependency baseline before filing/fixing it as final evidence.
+  - The existing audit is historical baseline evidence, not a current audit result.
+
+Setup reference: docs/SQE-SETUP.txt. Preserve earlier assessment evidence separately.
+
+3. FIXED FUNCTIONAL SCOPE AND TEST BASIS
+
+Module: Leave management.
+Workflow A: Employee submits a leave request.
+  Preconditions: active employee, authenticated session, editable company,
+  configured working calendar, leave type and allowance.
+  Action: submit dates, day parts, leave type and optional comment.
+  Expected: exactly one correctly linked pending request, or policy-approved
+  request; visible confirmation. Invalid input must not create a leave record.
+Workflow B: Supervisor reviews and approves/rejects a pending request.
+  Preconditions: authenticated authorized supervisor, supervised employee,
+  persisted pending request from workflow A.
+  Action: list and approve/reject that request.
+  Expected: the SAME record changes to the correct state; approver recorded;
+  employee sees the decision; rejected/unauthorized actions preserve state.
+
+Shared record: Leave. Track id, userId, leaveTypeId, approverId, date_start,
+date_end, day_part_start, day_part_end and status. Read the database after both
+success and rejection; row count alone cannot prove correct state or linkage.
+Allowance is derived from policy and active records, including pending requests;
+do not invent a mutable balance column or assume deduction starts on approval.
+
+Supporting surfaces within the leave lifecycle: login, employee calendar,
+requests list, cancel and revoke. These support permission/state completeness;
+they are not extra unrelated modules. Settings is only a supporting access check.
+No redesign of employee administration, reporting, LDAP or calendar integration.
+These functional exclusions do NOT automatically exclude server business logic
+from the assignment's coverage requirement.
+
+Requirements to baseline, each with source or a justified assumption:
+  FR01 [A] Active employee submits a valid request and sees confirmation.
+  FR02 [A] Submission persists correct employee/type/dates/parts/comment linkage.
+  FR03 [A] Invalid/missing dates, reversed range, cross-year dates, invalid type
+             and day-part values are rejected without an unwanted write.
+  FR04 [A] Allowance overrun is rejected; exactly remaining allowance is accepted.
+  FR05 [A] Conflicting active requests are rejected; no duplicate leave is saved.
+  FR06 [A] Employee/type auto-approval follows the documented OR policy.
+  FR07 [B] Supervisor sees pending requests for authorized supervised employees.
+  FR08 [B] Approval changes the original pending record to approved.
+  FR09 [B] Rejection changes the original pending record to rejected.
+  FR10 [B] Employee/unrelated supervisor cannot decide another employee's request.
+  FR11 [B] Repeated/stale decisions preserve valid state and do not create rows.
+  FR12 [A+B] Employee can read the persisted decision; invalid lifecycle changes
+             are rejected according to the agreed state table.
+If a requirement expresses intended behavior that the source violates, retain
+the expectation as an identified assumption, demonstrate the defect, then fix it.
+
+Four required business rules:
+  BR01 Allowance boundary: deducted days <= applicable remaining allowance;
+       include whole days, half days, leave-type limits and policy interactions.
+  BR02 Auto-approval: employee.auto_approve OR leave_type.auto_approve.
+       Complete MCC table: F,F -> F; F,T -> T; T,F -> T; T,T -> T.
+       MC/DC pairs: FF vs TF for employee; FF vs FT for leave type.
+       Identify additional multi-condition decisions throughout the critical module.
+  BR03 State/authorization: only an authorized actor can perform an allowed
+       transition on the current state, without reopening terminal records.
+  BR04 Overlap: a new request must fit existing active dates/day parts;
+       test full-day, morning/afternoon, multi-day and endpoint interactions.
+
+Initial expected lifecycle (record/justify before treating it as an oracle):
+  creation -> pending (1), or approved (2) when BR02 is true.
+  pending (1) -- approve --> approved (2).
+  pending (1) -- reject --> rejected (3).
+  pending (1) -- employee cancel --> canceled (5).
+  approved (2) -- revoke --> pending revocation (4), or rejected (3) if auto-approved.
+  pending revocation (4) -- approve revocation --> rejected (3).
+  pending revocation (4) -- reject revocation --> approved (2).
+  rejected (3), canceled (5): terminal under the proposed test-basis assumption.
+  The application reuses rejected for approved revocation; do not rename stored
+  values to an invented separate revoked state.
+Construct a state x action x actor matrix. Test every allowed transition and at
+least one forbidden transition from EACH state; add repeated and stale decisions.
+Terminality and any unresolved semantics must be justified, not inferred as truth
+merely because a current implementation behaves that way.
+
+Core source map:
+  lib/route/calendar.js — submission and calendar routes.
+  lib/route/requests.js — review, approve, reject, cancel, revoke routes.
+  lib/route/validator/leave_request.js — incoming leave-field validation.
+  lib/model/leave/index.js — creation orchestration and view permissions.
+  lib/model/db/leave.js — state methods, auto-approval and deducted-day behavior.
+  lib/model/mixin/user/absence_aware.js — overlap, allowance, supervised requests.
+  lib/model/leave_request_parameters.js / leave_day.js / user_allowance.js —
+    inventory their rules and dependencies before finalizing coverage boundaries.
+
+4. NON-NEGOTIABLE EARLY CHECKPOINTS
+
+C1 Registration: check the section sheet, uniqueness and the announcement date;
+   the brief gives five days from announcement, not five days from today.
+C2 Repository: use the existing nested application Git repository as the team
+   project. Create/use a team-owned GitHub fork/remote; preserve upstream as
+   upstream. Do not push to the current upstream origin by accident.
+   Include the baseline ancestor, original licence, local setup commit and team
+   history. Do not flatten the app into the outer workspace's Git repository.
+C3 Coverage: inventory ALL server-side business logic and include unexecuted
+   files in coverage. Target 100% statements AND branches. A tiny leaf function
+   is not a substitute. Document transport/generated/vendor exclusions separately.
+   Obtain instructor clarification before relying on a narrower approved boundary.
+   If no clarification arrives, retain the full requirement and report the gap.
+C4 HTTP API: the selected endpoints are session-authenticated form HTTP routes,
+   not JSON write APIs. Document real encoding, redirects, flash messages and
+   persistence. Confirm any instructor-specific API coverage definition early.
+   Do not build a new JSON facade solely to make the tests easier.
+C5 Tools: prove Vitest coverage of actual CommonJS code, Stryker execution,
+   two custom operator outputs, Sonar scan/gate retrieval and an executable CI
+   environment. Evaluate required Sonar edition/PR support, network reachability,
+   repository branch-rule permissions and available runner resources early.
+   Do not design the entire project around unverified service availability.
+
+5. PLANNED REPOSITORY STRUCTURE
+
+Keep existing upstream t/ unchanged as upstream reference. Add team work here:
+
+  docs/sqe/
+    scope.txt, requirements.csv, business-rules.txt, test-basis.txt
+    source-inventory.csv, test-plan.txt, estimates.csv
+    risk-register.csv, traceability.csv, access-matrix.csv
+    use-cases.txt, state-table.csv, decisions-mcc-mcdc.csv, cfg/
+    weekly/, defects/, findings/, ai-use.csv, prompts/
+    completion-report.txt, final-report-source/
+  tests/team/
+    unit/, api/, e2e/, accessibility/, security/, recovery/
+    fixtures/, helpers/, generated/
+  openapi/leave-management.yaml
+  scripts/sqe/
+    generate-api-data.*, custom-mutants.*, check-gates.*, collect-evidence.*
+  performance/k6/leave-workload.js
+  evidence/{static,coverage,api,e2e,mutation,accessibility,security,performance,ci}/
+  .github/workflows/sqe-quality.yml
+  vitest.config.*, playwright.config.*, stryker.config.*, sonar-project.properties
+
+Create these as needed, not as empty claims of completed deliverables. Use stable
+IDs: FRxx, BRxx, Rxx, UCxx, UNIT/API/E2E/SEC/PERF/REC-xxx, DEF-xxx and MUT-xxx.
+Traceability rows: requirement/rule -> risk -> test IDs -> last result -> evidence
+path -> defect/PR -> owner. Count each executable case once within its test level.
+
+Evidence manifest per run: command, timestamp/timezone, commit SHA, working-tree
+status, tool versions, environment, seed/scenario ID, result and raw output path.
+Do not claim an uncommitted run belongs to a clean SHA. Preserve original reports;
+analysis and screenshots must refer to real executions. Regenerable bulky output
+can be retained as CI artifacts with stable links and copied into the final package.
+Never commit installed dependencies, real credentials or real personal data.
+
+6. IMPLEMENTATION ORDER AND EXIT GATES
+
+PHASE 0 — BASELINE AND PROJECT CONTROL
+  0.1 Confirm C1 and group details; enter registration evidence.
+  0.2 Review the setup diff, preserve baseline SHA, commit the setup changes.
+      User work remains user-authored; do not commit on behalf of the teammate.
+  0.3 Configure team-owned remote and upstream, issue labels and branch policy.
+  0.4 Create plan, initial risk/estimate/AI records and actual-effort log.
+  0.5 Record verified commands/environment; transfer relevant assessment records
+      into clearly labelled baseline evidence without rewriting them.
+  Gate G0: a fresh checkout installs, seeds, starts, resets and passes setup checks;
+      team repository/history and registration status are known.
+
+PHASE 1 — SCOPE, RISKS AND TOOL FEASIBILITY
+  1.1 Finish all 12 requirements, four rules, role/state matrices and source basis.
+  1.2 Inventory every server-side business-rule function, including code outside
+      the two user workflows. Classify every excluded path and explain it.
+  1.3 Run SonarQube baseline; save complexity, duplication, smells, bugs,
+      vulnerabilities, coverage, technical debt and ratings with interpretation.
+      Record tool terminology where the installed version uses different labels.
+  1.4 Draw one real CFG, label nodes/edges/decisions and compute cyclomatic
+      complexity using E-N+2P; compare with Sonar and explain counting differences.
+  1.5 Prove Vitest measures a real CommonJS function and unseen server files;
+      use coverage tooling compatible with this loader and verify with a deliberate
+      uncovered branch. Tests must execute production code, not copied logic.
+  1.6 Prove Stryker can mutate the selected module and run relevant tests; prove
+      the custom operator mechanism and Sonar-to-CI gate integration.
+  1.7 Define isolated per-test/per-worker SQLite fixtures, dedicated HTTP server
+      lifecycle and fixed-date/clock policy. Do not change NODE_ENV=test expecting
+      SQLite: upstream test config currently points to MySQL.
+  Gate G1: basis, risk matrix and inventory reviewed; compatibility spikes work;
+      coverage scope/gaps and required external access are explicitly resolved or
+      recorded as open risks. Re-estimate before expanding implementation.
+
+PHASE 2 — REUSABLE HARNESS, API CONTRACT AND INITIAL PIPELINE
+  2.1 Build team-owned fixtures: empty company, each role, unrelated supervisor,
+      employee in another department/company, ample/exhausted allowance, leave
+      type variations, pending/approved/rejected/revocation/canceled records.
+      Seed transactions/scenarios separately from the interactive demo database.
+  2.2 Add real-cookie login helpers, persisted-record readers, clock control,
+      deterministic IDs or resolved references, teardown and artifact metadata.
+  2.3 Write OpenAPI for actual routes and implement schema validation.
+  2.4 Add small production-code unit and cross-workflow API/browser proof tests.
+  2.5 Establish GitHub Actions checks and artifact capture early. Once the required
+      suite/gates are established, every PR runs Sonar, all team tests and mutation.
+      Do not present scaffold-only checks as the final all-tests gate.
+  Gate G2: clean-checkout harness is reproducible; cookies, isolation and persisted
+      postconditions work; one workflow-A record is consumed by workflow B.
+
+PHASE 3 — WHITE-BOX AND GENERATED API/INTEGRATION TESTS
+  3.1 Implement unit cases across the source inventory, by risk: authorization and
+      lifecycle; allowance/limits; overlap/day parts; date and policy calculations;
+      remaining business logic. Include defensive/error paths and async failures.
+  3.2 Complete MCC for every multi-condition rule/decision in the critical module;
+      identify and link actual MC/DC pairs from those tables. Cover BR01–BR04.
+      Mark genuinely infeasible combinations with evidence and justification.
+  3.3 Implement EP/BVA generator and consume its output in API tests (details below).
+  3.4 Cover decision tables, every allowed lifecycle change, invalid changes from
+      every state, repeated requests, role checks and shared-record readback.
+  3.5 Reproduce the canceled/revoke candidate as failing team tests under the new
+      baseline. File/triage the real issue; preserve pre-fix failure evidence.
+  3.6 Measure full inventory coverage; justify each uncovered line/branch. Do not
+      shrink include patterns, duplicate logic or replace real assertions to inflate it.
+  Gate G3: unit target met or remaining gap explicitly blocks qualification;
+      every specified API input has partitions/boundaries or a justified N/A;
+      all four rules and lifecycle criteria have traceable automated assertions.
+
+PHASE 4 — FOUR USE CASES AND ALL BROWSER FLOWS
+  4.1 Write UC01–UC04 with primary actor, source FRs, preconditions, trigger,
+      main flow, at least two alternatives, at least two exceptions, postconditions.
+  4.2 Automate every flow in Playwright Chromium. Four use cases x at least five
+      flows = at least 20 executable flow cases; increase for extra documented flows.
+  4.3 Assert user-visible messages AND persisted record IDs, fields, counts/state.
+  4.4 Include an employee -> supervisor -> employee chain for approval and rejection.
+  4.5 Add one rejected-value -> explanatory error -> correction -> success flow
+      and one real keyboard Tab/focus/submit flow. No programmatic focus shortcut.
+  Gate G4: all documented flows automated and traceable; reports, traces and
+      failure screenshots saved; no silent skips or cross-test state dependency.
+
+PHASE 5 — MUTATION, DEFECT FIXES AND REAL PR GATES
+  5.1 Run Stryker on the business-rule module with reproducible configuration.
+  5.2 Run two business-rule-specific custom operators (below), not merely renamed
+      standard operators; retain mapping to source locations and emitted patches.
+  5.3 Analyse at least 15 surviving mutants: equivalent / missing test / weak
+      assertion, with rationale and corrective action. Add tests to kill killable ones.
+  5.4 Enforce coverage/mutation/Sonar thresholds. Configure required branch checks
+      and deployment dependency; do not claim YAML alone prevents bypasses.
+  5.5 Make a real defect-fix PR that fails before and passes after. Preserve issue,
+      regression test, failing run, fix commit, passing run, review and merge evidence.
+      Keep the first failing commit available rather than squashing away the proof.
+  5.6 Include a genuinely blocked PR (can be that same PR before correction if the
+      evidence clearly proves blocking). Preserve branch-rule/merge-block evidence;
+      also document a separate blocked PR if needed for unambiguous assessment.
+  Gate G5: custom mutation reproducible, survivor requirement met, no killable
+      survivors ignored, and real required checks prevent a failing PR/deployment.
+
+PHASE 6 — ACCESSIBILITY, SECURITY, PERFORMANCE AND RECOVERY
+  6.1 Run authenticated Lighthouse and full axe scans on every use case's key
+      screen. Record all screen/role/scenario mappings; avoid scanning login by mistake.
+  6.2 Deduplicate shared findings; record element, user impact, source/root cause,
+      severity, risk link and proposed fix. Fix one screen, rerun BOTH tools under
+      the same conditions and preserve before/after reports.
+  6.3 Use Playwright to check at least four allowed/denied access decisions across
+      employee and non-admin supervisor. Include unauthenticated, stale and unrelated
+      supervisor scenarios as extra risk-driven checks.
+  6.4 Run ZAP in passive mode while browser workflows go through its proxy. Save
+      capture/scope/config proving traffic was observed and active attacks disabled.
+      Review at least two controls, such as role enforcement and session attributes,
+      with source/config corroboration. Use only local synthetic records.
+  6.5 Run OWASP Dependency-Check for the JS dependency tree, record exact versions,
+      tool/feed status and relevant findings. npm audit is supplemental; do not
+      silently substitute it for required dependency-analysis evidence. Mark stale
+      feeds/incomplete scans as limitations. Verify reachability before impact claims.
+  6.6 Run the four k6 workloads and controlled recovery test described below.
+  Gate G6: authentic raw reports exist; findings link to risks and defects; before/
+      after comparison, access matrix, four load runs and recovery assertions complete.
+
+PHASE 7 — COMPLETION, PACKAGE AND VIVA
+  7.1 Finish two major-defect RCAs, Pareto, weekly reports, actual/estimate comparison,
+      traceability and residual risk for every registered risk.
+  7.2 Rerun final gates on the exact submission commit; record tested/not tested,
+      deviations, remaining defects and actual vs target release criteria.
+  7.3 Write the PDF with every rubric section, ownership, AI record and evidence links.
+  7.4 Clone into a new directory/machine profile and execute the documented commands.
+      Validate the zip's .git directory, baseline history and evidence integrity.
+  7.5 Both members rerun selected tests and practice spec/rule changes live. Explain
+      expected failed cases, generator output and pipeline gate, then demonstrate.
+  Gate G7: fresh-checkout verification and packaging checklist pass; release/hold
+      recommendation is supported by the measurements, never by a guessed score.
+
+7. API CONTRACT AND DATA-GENERATOR DETAILS
+
+Initial endpoints:
+  POST /login — username and password fields, cookie setup (supporting endpoint).
+  GET  /calendar/ — optional documented year query and authenticated rendering.
+  POST /calendar/bookleave/ — form submission (workflow A).
+  GET  /requests/ — user's records and authorized pending queue (workflow B).
+  POST /requests/approve/ and /requests/reject/ — request form field.
+  POST /requests/cancel/ and /requests/revoke/ — supporting lifecycle actions.
+  GET /calendar/leave-summary/{leaveId}/ only if used by selected screen/tests;
+      record its actual visibility contract and include its inputs when in scope.
+Inventory any additional query/path/header/cookie inputs used by these routes.
+
+Submission inputs: user, leave_type, from_date, to_date, from_date_part,
+to_date_part, reason, redirect_back_to. The user field is a zero-based index into
+the current managed-user list, NOT a user database ID. Missing/out-of-range
+selection behavior must be observed and compared with the agreed intended rule.
+Date format follows company policy. Parts are enum 1=all day, 2=morning, 3=afternoon.
+Current routes generally return redirects and flash messages, including on business
+failure; tests must not treat a final HTTP 200 as proof of acceptance.
+
+Generator contract:
+  - Read the actual OpenAPI schema; do not duplicate constraints in generator code.
+  - Generate required/missing, valid/invalid type/format, enum, bounds and length
+    partitions. For each meaningful limit use below/at/above values; use 0.5-day
+    increments for fractional leave limits and valid date units for date bounds.
+  - Enum/format-only/unbounded inputs still need EP. If no meaningful BVA exists,
+    record N/A with reason rather than inventing a maximum the application lacks.
+  - Encode relational/business constraints as documented spec extensions plus a
+    small resolver, e.g. x-sqe-rules / x-sqe-fixture-reference. Separate structural
+    schema limits from database existence, authorization and cross-field policy.
+  - Resolve fixture IDs/indexes deterministically. Generate valid whole requests,
+    then vary ONE invalid input per EP case so another failure cannot mask it.
+  - Output case ID, source schema pointer, partition/boundary, changed field,
+    value, intended outcome and required fixture. Tests consume those files.
+  - Check determinism, invalid-field isolation and schema-to-case completeness.
+  - Coverage matrix: routes/methods, inputs, valid/invalid classes, boundaries,
+    condition combinations, state/actor decisions, observed response forms,
+    repeated requests and persisted postconditions. Resolve any extra instructor
+    API coverage definition instead of claiming an unspecified metric was met.
+
+Two-constraint regeneration demonstration:
+  Choose two real, defensible domain constraints that are represented in the spec
+  and enforced by the chosen policy/source. Candidate: remaining/type allowance
+  limit and a verified/enforced comment-length limit. Do NOT assume the current
+  validator enforces a comment maximum. If it does not, choose another real rule
+  or implement a documented rule change with regression tests.
+  Save baseline spec + generated data + result. Change both constraints in a
+  controlled exercise, regenerate, show exact EP/BVA diffs and predicted failures.
+  If demonstrating changed accepted behavior, update implementation/policy too;
+  changing only the spec cannot prove the server now enforces the new contract.
+  Preserve the exercise in commits/branch and restore the intended final policy.
+
+8. USE-CASE DESIGN: PAIR REQUIREMENT = FOUR USE CASES
+
+UC01 Submit ordinary full-day leave [FR01–FR06].
+  Main: normal allowance-consuming request -> pending.
+  Alternatives: non-allowance-consuming type; auto-approval policy fixture.
+  Exceptions: allowance overrun; overlap. One exception includes correction/retry.
+UC02 Manage an employee's own request [FR05, FR11–FR12; supporting workflow A].
+  Main: cancel own pending request -> canceled.
+  Alternatives: request revocation of approved leave -> pending revocation;
+    revoke auto-approved leave -> immediate rejected/revoked stored state.
+  Exceptions: attempt to cancel an already-decided request; attempt to revoke
+    a canceled request. Use a real stale browser screen to exercise rejection.
+UC03 Review and approve a request [FR07–FR08, FR10–FR12].
+  Main: authorized supervisor approves an employee's pending request.
+  Alternatives: approve a pending revocation -> rejected/revoked stored state;
+    a secondary department supervisor reviews details and approves a request.
+  Exceptions: stale/canceled request; session expired/unauthorized actor.
+UC04 Review and reject a request [FR07, FR09–FR12].
+  Main: authorized supervisor rejects a pending request.
+  Alternatives: reject a pending revocation -> approved again;
+    inspect details and reject one selected request from a queue of multiple
+    employees' requests, preserving the other pending records.
+  Exceptions: stale/already-decided request; unrelated supervisor/expired session.
+
+Refine these drafts into complete steps and verify their actual UI paths before
+baseline. Half-day, multi-day, non-working-day, reversed-date and cross-year cases
+remain mandatory wherever applicable in the unit/API suites and can add browser
+cases beyond this minimum. Do not count a field-value change without a changed
+flow as an alternative merely to reach the quota.
+If a documented exception has no reachable browser action, document the UI limit,
+use a genuine stale-screen or session-expiry scenario, or revise the use-case
+specification; do not manufacture UI evidence with hidden API calls.
+
+Assign two use cases to each member for ownership and viva even when Jibran
+implements the initial automation. Reuse the two task/keyboard/error-correction
+tests for usability credit where appropriate, without double-counting flow totals.
+
+9. MUTATION AND QUALITY-GATE DESIGN
+
+Initial critical-module candidate: leave creation/allowance/overlap/lifecycle
+business rules. Select actual file/function boundaries after the source inventory;
+mutation of the one OR expression alone does not cover the four required rules.
+
+Custom operator candidates:
+  CM01 Allowance boundary offset: change allowance comparison/tolerance by one
+       half day (0.5), producing a business-specific off-by-half-day fault.
+  CM02 Lifecycle source-state substitution: change an approved-only revocation
+       guard or pending-only decision guard to accept a forbidden source state.
+  Implement CM02 after a guard exists; verify patches target real executable
+  production code. Retain the emission script, source diff and isolated test run.
+  If an installed Stryker extension interface cannot support the operators, use
+  a reviewed external deterministic custom-mutant runner with the same fixtures
+  and test exit-code capture; report standard/custom scores separately.
+  Restore source byte-for-byte and check the working tree after EVERY mutant run.
+  Run mutation jobs in disposable checkouts; never race two jobs editing one tree.
+
+Keep a survivor ledger: ID, source patch, operator, reached tests, observed result,
+category, equivalence proof or missing assertion, added test and rerun result.
+If the first run has fewer than 15 survivors, expand the legitimate business-rule
+mutation scope and retain real initial survivor evidence. Never fabricate survivors
+or count no-coverage/timeout/tool errors as equivalent mutants. If the requirement
+still cannot be satisfied, seek clarification and report the actual limitation.
+
+Provisional gate targets to freeze after feasibility/baseline, before final runs:
+  - Team tests: all required cases pass; skipped required cases are failures.
+  - Business logic: 100% statement AND branch coverage; exclusions defended.
+  - Mutation: >=90% standard score and 100% killed non-equivalent custom mutants;
+    report raw tool score and equivalent analysis separately, not an inflated score.
+    Justify 90% against survivors/risk; a score alone does not excuse killable gaps.
+  - Sonar new-code policy: no new bugs/vulnerabilities, security hotspots reviewed,
+    ratings A where supported, duplication <=3%; report full-project baseline too.
+    Precisely map these to the installed Sonar version, define new-code baseline,
+    and resolve legacy blocking findings transparently before final qualification.
+  - Browser/accessibility/security/performance/recovery checks assert their agreed
+    thresholds; scanner reports alone do not make a pass/fail test.
+  No continue-on-error, shell '|| true', excluded failing tests, reduced include
+  patterns or unreported gate bypass. Deployment (if configured) depends on the
+  same successful required checks. Publishing a site is not an assignment need.
+
+10. INITIAL RISK REGISTER AND TECHNIQUE DEPTH
+
+Score = likelihood (1–5) x impact (1–5). Display a real 5x5 matrix in the report.
+Initial bands: 1–5 low, 6–10 medium, 11–15 high, 16–25 critical.
+These are planning assessments, not measured defect counts.
+
+ID   Risk                                  L I Score  Planned mitigation/evidence
+R01  Unauthorized leave decision           4 5 20     Role matrix, source review,
+                                                       allowed/denied API/UI tests.
+R02  Invalid/terminal state reopened       5 4 20     Full state/action matrix,
+                                                       stale/repeated regression.
+R03  Wrong allowance or limit enforcement  4 5 20     EP, half-day BVA, decision
+                                                       tables, persisted effects.
+R04  Duplicate/partial writes on retries   4 4 16     Duplicate/concurrent requests,
+                                                       fault/recovery tests.
+R05  Date/day-part overlap errors          4 4 16     EP/BVA, calendar fixtures,
+                                                       unit + API + browser chains.
+R06  Misleading HTTP success/contract      3 4 12     Real form spec, flash + DB
+                                                       assertions, generator audit.
+R07  Vulnerable legacy dependencies        4 5 20     Dependency-Check, passive
+                                                       controls, relevant triage.
+R08  Keyboard/error/accessibility barriers 3 3  9     Keyboard tasks, correction,
+                                                       axe/Lighthouse before/after.
+R09  Slow/error-prone multi-user operation 3 3  9     Four comparable k6 runs,
+                                                       explicit p95/failure targets.
+R10  Disclosure through cookies/session    3 4 12     Passive capture, config/source
+                                                       corroboration, access checks.
+R11  Project: coverage/tool incompatibility 4 5 20     Early spikes and full inventory;
+                                                       re-estimate, no silent waiver.
+R12  Project: one-person workload/deadline 5 4 20     Daily effort log, weekly control,
+                                                       genuine teammate ownership.
+R13  Project: unavailable CI/Sonar/access  3 4 12     Early service/runner/branch-rule
+                                                       proof and documented owner.
+
+Critical: exhaustive relevant truth/state tables and boundary classes, negative
+authorization, recovery/concurrency where applicable, mutation and CI enforcement.
+High: all identified classes/boundaries and integration assertions.
+Medium/low: documented representative scenarios plus mandatory rubric checks.
+Mandatory assignment coverage is not reduced because an item has a low risk score.
+Maintain owner, mitigation status, linked tests/defects, residual L/I and rationale.
+Review scores weekly and after major findings; do not lower scores without evidence.
+
+11. PERFORMANCE, RECOVERY AND RELEASE CRITERIA
+
+Operation: authenticated supervisor GET /requests/ against a fixed representative
+fixture, because the queue is used by workflow B. Choose a documented dataset
+size during baseline, e.g. 25 employees and 100 historical/10 pending leaves, then
+freeze it identically for the four measured runs. These are planned fixture sizes.
+
+Use one k6 script with scenario parameters: 1 VU twice and >=5 simultaneous VUs
+twice; use 5 VUs unless an agreed workload requires more. Each run has >=60 seconds
+at the TARGET VU count AFTER warm-up. Exclude warm-up/login/setup from the measured
+operation metrics. Each VU has its own session; verify authenticated queue content,
+not a redirected login page. Use the same build/machine/seed, fixed think time,
+no concurrent scanners, and reset/rest between runs. Record machine specs,
+processes, fixture size, settings, p95 ms, requests/s, unexpected failure percentage
+and raw output for EACH run. Evaluate each run, not just a favorable average.
+Provisional targets: p95 <=500ms; unexpected failures <1% at both workloads.
+These describe a small local interactive queue, not an internet service SLA.
+Confirm representativeness and freeze targets before qualification runs. A changed
+target requires a documented rationale and new comparable runs, not post-hoc passing.
+
+Recovery operation: create a leave request or decide its state. Prefer a controlled
+write-failure test double at the persistence dependency BEFORE commit, then:
+  (1) snapshot relevant rows/IDs/state; (2) inject failure; (3) perform real service/
+  route operation; (4) assert surfaced failure plus persisted unchanged state;
+  (5) restore dependency in finally; (6) retry; (7) assert exactly one correct final
+  record/transition; (8) repeat/read back to check no duplicates.
+Also consider post-save comment/email failure separately: current creation performs
+follow-up work after saving, so a generic error may coexist with a saved request.
+Do not assert rollback after a committed write without actual transaction evidence.
+
+Release criteria (all must pass; record actual vs target):
+RC1 Functional integrity [R01,R02,R03,R04,R05]: 100% of required critical functional
+    cases pass, all FRs traced to passing assertions, and zero open critical/major
+    defects that compromise authorization, allowance or leave-state integrity.
+RC2 White-box assurance [R02,R03,R11]: 100% statement/branch coverage of the declared
+    full server-side business-logic inventory, complete critical-module MCC/MC/DC,
+    >=90% standard mutation and all non-equivalent custom mutants killed.
+RC3 Performance [R09]: each of four steady-state runs meets p95 <=500ms and
+    unexpected failures <1%; recovery leaves no partial/unwanted or duplicate rows.
+RC4 Usability/security [R01,R07,R08,R10]: both automated tasks and keyboard/correction
+    checks pass, no unresolved critical/serious axe issue in the improved screen,
+    required role decisions pass, and no unresolved verified critical/high finding
+    affecting the selected workflows. Distinguish dependency advisory severity
+    from assessed local risk; explain accepted residual risks explicitly.
+Any unmet mandatory rubric activity or release criterion yields HOLD with evidence
+and remediation; a good average metric must not conceal an unmet requirement.
+
+12. TEST MANAGEMENT AND DEFECT LIFECYCLE
+
+Entry: baseline identified; setup reproducible; basis/fixture defined; tools usable.
+Suspend affected suite for an unavailable DB/server, corrupt fixtures, missing
+mandatory tool or unreliable evidence. Continue independent documentation/work.
+Resume after cause fixed, setup smoke passed and last valid result identified.
+Infrastructure errors are not product assertion failures; record both correctly.
+
+Defects: create GitHub Issues with ID/title, commit/environment, steps, expected
+basis, actual result, persisted evidence, FR/BR/risk/test links, severity, priority,
+owner, status and triage decision. Suggested lifecycle: New -> Triaged -> In progress
+-> Fixed in PR -> Retest -> Closed, or Reopened; track Duplicate/Rejected with reason.
+Severity is user impact; priority is scheduling. Keep them separate.
+
+At least two REAL major defects need 5 Whys and a fishbone, linked corrective
+fixes and preventive actions/tests/gates. The canceled/revoke issue is a candidate,
+not two issues. Investigate additional genuine high-risk failures; do not relabel
+minor findings or invent a second major defect to satisfy the rubric. Record and
+raise an unmet evidence requirement if testing reveals fewer qualifying defects.
+Pareto uses consistently categorized validated defects; explain the sample size.
+Every API/accessibility/security/performance finding in the final report needs
+root cause, severity, risk link and proposed/completed correction.
+
+Weekly report: baseline plan vs completed work, estimate vs actual hours, passed/
+failed/blocked cases, open/reopened defects, risk changes and named control actions.
+GQM definitions:
+  Goal: required behavior covered -> requirements coverage = requirements with
+    executed evidence / total requirements; additionally show PASS coverage.
+  Goal: understand defect concentration -> validated unique defects / KLOC of
+    stated source scope; specify LOC method/denominator and do not infer quality
+    from a low density when testing is incomplete.
+  Goal: fix effectiveness -> reopened defects / defects submitted for retest;
+    keep zero-denominator values N/A and show counts alongside percentages.
+  Include coverage/mutation trends as supplementary metrics; explain context.
+
+AI log begins now: record assessment, environment modernization, fixtures and this
+plan as AI-assisted; preserve prompts; record what each member actually checked,
+changed or still needs to validate. No claim that generated output is independently
+verified until the relevant member reviews/reruns it.
+
+13. PROVISIONAL EFFORT AND SINGLE-IMPLEMENTER SCHEDULE
+
+Track person-hours. Three-point PERT estimate E=(O+4M+P)/6; actuals logged daily.
+These are provisional engineering estimates, not measured capacity or guarantees.
+
+Area                             O    M    P      E hours
+Baseline/repository/setup         4    6   10       6.3
+Scope/test management             8   12   18      12.3
+Static analysis/CFG               8   12   20      12.7
+Harness/tool/CI foundation       10   16   28      17.0
+Full business-logic unit suite   24   40   72      42.7
+OpenAPI/generator/API            16   24   40      25.3
+Use cases/Playwright             14   22   36      23.0
+Mutation/defect-fix/CI proof      10   18   32      19.0
+Accessibility                    8   12   20      12.7
+Security                         8   12   22      13.0
+Performance/recovery             8   12   20      12.7
+Final package/viva               12   18   30      19.0
+TOTAL                          130  204  348     215.7
+Planning reserve: 25% of E = 53.9 hours; provisional total about 270 hours.
+The unit-suite estimate is especially uncertain given full-app scope. Re-estimate
+after inventory/coverage spikes; it can exceed the pessimistic estimate. A reserve
+is capacity for risk, not permission to omit coverage or fabricate deliverables.
+
+Six relative weeks is an intensive reference at approximately 45 person-hours/week
+including reserve. At 25 hours/week plan roughly 11 weeks. Count teammate effort
+only when actually performed. Convert to calendar dates after deadline/capacity
+are supplied; compress by avoiding unrelated features and increasing real available
+capacity, not by removing mandatory assignment work.
+
+Week 1: Phases 0–2: baseline, governance, test basis, coverage inventory, Sonar/CFG,
+        compatibility spikes, isolated fixtures, OpenAPI and initial CI.
+Week 2: Phase 3: unit rules, MCC/MC/DC, generator and API/state/permission cases.
+Week 3: finish Phase 3; Phase 4 browser flows, full inventory gaps; first mutation.
+Week 4: Phase 5: survivor analysis, test improvements, real defect fix and blocked
+        PR evidence; start baseline accessibility/security capture before UI fixes.
+Week 5: Phase 6: screen fix and reruns, passive controls/dependency triage, four
+        performance runs and controlled recovery; close justified defects.
+Week 6: final qualification, management analyses, PDF/zip, fresh-checkout trial,
+        evidence audit and both members' viva/live-change rehearsal.
+
+Critical path: scope/inventory -> feasible harness -> production unit/API tests ->
+mutation/coverage qualification -> enforced PR gates -> final run/package.
+Accessibility before/after and failing-before/passing-after PR evidence must be
+captured at the appropriate time; they cannot be reconstructed honestly later.
+Maintain records weekly from week 1, not at report-writing time.
+
+14. RUBRIC-TO-EVIDENCE COMPLETENESS CHECK
+
+Component (marks)                   Minimum evidence/deliverables
+System/scope (5)                    Registration, baseline/licence, two workflows,
+                                   >=8 FRs (>=3/workflow), four rules, roles.
+Static analysis (5)                 Sonar metrics + interpretation and manual CFG.
+Plan/estimates/traceability (7)      Living plan, three-point/actual effort and RTM.
+Risk/exit criteria (5)              >=8 product +2 project risks, 5x5 matrix;
+                                   >=3 measurable exits, >=2 tied to highest risks.
+White-box (16)                      Team Vitest, full business-logic coverage,
+                                   all four rules, full MCC then MC/DC pairs.
+API/integration (10)                Generated EP/3-point BVA, decisions/states,
+                                   repetitions and shared-record readback.
+Data generation (7)                 Accurate spec, working own generator, two
+                                   changed constraints with regeneration proof.
+Use-case specification (3)          Four use cases for pair, >=2 alternatives and
+                                   >=2 exceptions EACH, defined pre/postconditions.
+Use-case automation (6)             Every flow, UI result + persistent postconditions.
+Mutation/CI (8)                     Stryker score, >=2 custom operators, >=15 real
+                                   survivors analysed, killable ones killed,
+                                   gates, fix PR and blocked PR evidence.
+Usability/accessibility (5)         Two tasks, rejection/correction, keyboard,
+                                   authenticated Lighthouse+axe before/after.
+Defensive security (6)              >=4 role decisions, passive ZAP evidence,
+                                   >=2 reviewed controls, dependency analysis.
+Performance/recovery (5)            One script, 1/5+ VUs x2, >=60s steady EACH,
+                                   p95/RPS/failure data, stateful recovery proof.
+Defects/RCA (7)                     GitHub issue lifecycle, two major-defect RCAs
+                                   (5 Whys+fishbone), actions, Pareto, risk links.
+Monitoring/completion (5)           Weekly plan/control/GQM, tested/not tested,
+                                   deviations, open defects, residual risk/decision.
+Viva/live task/AI (20)              Honest area ownership/commits, prompt log,
+                                   individual reruns and spec/business-rule change.
+TOTAL                              120 marks. Viva can reduce any component.
+
+15. FINAL SUBMISSION CHECKLIST
+
+[ ] Public team GitHub link in PDF; original upstream URL/licence/commit preserved.
+[ ] Report covers every rubric row and includes all test-management documents.
+[ ] Actual vs target for each release criterion and release/HOLD decision at end.
+[ ] Findings include root cause, severity, risk and fix; two major-defect RCAs.
+[ ] Real defect fix PR, blocked PR, gate thresholds and CI evidence linked.
+[ ] Exact tool versions, setup/start/seed/reset/run commands verified from scratch.
+[ ] Team tests separate from upstream; source included; raw reports reproducible.
+[ ] Every member's actual ownership, commits, AI-use record and prompts present.
+[ ] Final zip includes .git history and required evidence; no node_modules/real data.
+[ ] Filenames for pair:
+     Project_RollNumber1_RollNumber2_Section.pdf
+     Project_RollNumber1_RollNumber2_Section.zip
+[ ] Extract zip into a clean path; verify Git history and rerun selected tests.
+[ ] Both members can explain risk register, assertions, generator and live changes.
+
+16. NEXT EXECUTION BATCH
+
+1. Review this plan against the PDF; supply deadline, section and member details.
+2. Confirm registration and team-owned GitHub location/access.
+3. Review/commit the verified setup and preserve upstream reference.
+4. Produce test basis, full source inventory, FR/BR/state/access matrices and risks.
+5. Install/prove Vitest coverage, Sonar and Stryker compatibility before building
+   the large suites; freeze the real coverage boundary and revise the estimate.
+6. Build the isolated team harness, then implement BR03 state/authorization and
+   BR01 allowance tests first; retain real pre-fix evidence for the revoke defect.
+
+This file is the agreed implementation roadmap candidate. Planned targets, time
+estimates and artifact names do not constitute evidence that activities were run.

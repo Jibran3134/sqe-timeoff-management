@@ -5,3 +5,7 @@
 *.swm
 node_modules/
 *.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+evidence/phase0/runs/

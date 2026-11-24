@@ -1,0 +1,85 @@
+SQE PROJECT: LOCAL DEVELOPMENT
+
+Scope: Leave requests and supervisor approval/rejection.
+Upstream baseline: 5b1c1be08038e606bdd6ac5337c937847af1aa11 (MIT).
+The baseline remains in this repository's Git history; review local setup changes
+with git diff. No application business-rule defect is fixed by this setup change.
+
+REQUIREMENTS
+
+Node 24.19.0 and npm 11.17.0 (package.json engines, .nvmrc).
+Run all commands below from timeoff-management-application/.
+NODE_ENV must be unset or development for local demo commands.
+
+FIRST INSTALL / START
+
+  npm ci
+  npm run db:seed
+  npm start
+
+Open http://localhost:3000/login . On PowerShell, use $env:PORT='3107' before
+npm start if port 3000 is already occupied. Press Ctrl+C to stop the server.
+Installation needs registry access and SQLite's native prebuilt binary. If the
+platform cannot use that binary, sqlite3's fallback needs native build tooling.
+
+DEMO ACCOUNTS (LOCAL TEST DATA ONLY)
+
+  Administrator: admin@sqe.test
+  Supervisor:    supervisor@sqe.test
+  Employee:      employee@sqe.test
+  Password:      SQE-Demo-2026! (all three)
+
+The supervisor is deliberately not an administrator. The supervisor manages the
+employee's department. Only the administrator can access company settings.
+The company timezone is Asia/Karachi, with the upstream GB policy defaults.
+Fixtures use start date 2026-01-01 and one pending full-day leave on 2026-12-07.
+Use the 2026 calendar when exploring this fixed fixture in later years.
+Email sending is disabled by the checked-in config/app.json.
+The pending record is inserted as fixture data; this does not test submission.
+
+SEED / RESET
+
+  npm run db:seed
+
+Seed preserves existing complete demo accounts and does not duplicate requests.
+It refuses partial demo accounts or an existing unrelated company; use reset
+to obtain the original fixture. If initial registration fails halfway through,
+reset removes that partial fixture.
+
+Stop the application before resetting, then run:
+
+  npm run db:reset
+
+Reset drops and recreates the application model tables in db.sqe.sqlite, then
+seeds the demo data. All local demo edits, leave decisions and sessions are lost.
+The command refuses non-development environments and a changed database path.
+It never targets the prior db.development.sqlite or assessment-runtime database.
+Database files are ignored by Git. Keep assessment logs/database as baseline evidence.
+
+VERIFICATION
+
+  npm run test:setup
+  npm run test:upstream
+
+Setup verification uses a separate temporary SQLite database and an ephemeral
+HTTP port. It checks the reset environment guard, repeatable seed/reset, three
+distinct roles, session logins, calendar pages, settings authorization and the
+supervisor's pending request. It removes its temporary database afterward.
+The upstream unit suite is a compatibility check and earns no student-test credit.
+The team still needs its own Vitest/API/Playwright suites and assignment evidence.
+
+DEPENDENCY CHANGE
+
+sqlite3 is pinned to 5.1.7 directly, replacing the old 4.2.0 locked driver.
+Dart Sass 1.97.3 replaces node-sass; npm run compile-sass rebuilds the stylesheet.
+The app serves checked-in CSS, so compilation is unnecessary for normal startup.
+The network-running npm-force-resolutions preinstall hook was removed. The npm 11
+lockfile now specifies the install tree; npm ci must not rewrite that lockfile.
+The assessment require-hook is not needed by these commands.
+
+KNOWN REMAINING WORK
+
+Reproduce and regression-test the canceled-to-pending-revocation defect from
+Repository-Assessment.txt before fixing it. The legacy dependency audit findings
+have not been resolved by these setup changes. Finalize requirements, HTTP API
+contract, coverage scope, team ownership and the remaining assignment deliverables.

@@ -3,6 +3,16 @@
 
 Web application for managing employee absences.
 
+## SQE project setup
+
+The team project uses leave requests and supervisor approval/rejection. Follow
+[the local setup guide](docs/SQE-SETUP.txt) for pinned dependencies, demo accounts,
+database reset, and setup verification. The upstream instructions below describe
+the original application.
+
+Follow [the SQE implementation plan](docs/SQE-IMPLEMENTATION-PLAN.txt) for the
+phased roadmap, assignment checklist, test strategy, estimates and release gates.
+
 <a href="https://travis-ci.org/timeoff-management/timeoff-management-application"><img align="right" src="https://travis-ci.org/timeoff-management/timeoff-management-application.svg?branch=master" alt="Build status" /></a>
 
 ## Features

@@ -1,7 +1,7 @@
 {
   "development": {
     "dialect": "sqlite",
-    "storage": "./db.development.sqlite",
+    "storage": "./db.sqe.sqlite",
     "logging": false 
   },
   "test": {
