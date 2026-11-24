@@ -1,0 +1,16 @@
+INVALID INITIAL LOAD ATTEMPT — PRESERVED, NOT QUALIFICATION EVIDENCE
+
+Initial assessed source: 69cd6c9bcbb35d481a2a39376067be5f74260462.
+Raw files: evidence/runs/performance-invalid-cookie-harness/ (collected snapshot).
+Symptom: first valid login followed by repeated 303 redirects; observed failure
+rate 100%, low measured latency reflecting redirects instead of the queue.
+Root cause: k6 resets its cookie jar between iterations by default; the script
+logged in only on the first iteration. This is a harness defect, not a product
+capacity defect, and is excluded from workload qualification with this rationale.
+Correction: noCookiesReset=true preserves each VU's own authenticated session;
+assert login redirect '/' and presence of connect.sid before starting the task.
+All four workloads are rerun on one corrected frozen build; targets, fixed data,
+warm-up/steady window and think time remain unchanged. Raw invalid runs were not
+rewritten into passing data. Owned task process/container were explicitly verified
+before stopping; no unrelated process was terminated.
+Reference: https://grafana.com/docs/k6/latest/using-k6/k6-options/reference/
