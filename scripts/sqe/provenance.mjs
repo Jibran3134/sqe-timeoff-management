@@ -6,6 +6,7 @@ import {spawnSync} from 'node:child_process';
 export function provenance(){
   const files=[];
   function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+    if(e.name==='__pycache__')continue;
     const file=path.join(dir,e.name);if(e.isDirectory())walk(file);else files.push(file);
   }}
   for(const dir of ['lib','config','views','tests/team','scripts/sqe'])walk(dir);

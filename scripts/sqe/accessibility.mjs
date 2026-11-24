@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {chromium} from '@playwright/test';
+import {chromium,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import lighthouse from 'lighthouse';
 import {launch} from 'chrome-launcher';
@@ -43,6 +43,9 @@ async function main(){
       await page.setViewportSize({width:1280,height:900});
       await page.goto(h.base+screen.path);await page.locator('[data-target="#book_leave_modal"]').first().click();
       await page.locator('#book_leave_modal').waitFor({state:'visible'});
+      // Bootstrap focuses the modal after its fade finishes. Auditing while it
+      // is translucent reports animation contrast rather than the settled form.
+      await expect(page.locator('#book_leave_modal')).toBeFocused();
       const modal=await new AxeBuilder({page}).analyze();
       fs.writeFileSync(`${directory}/booking-modal-axe.json`,JSON.stringify(modal,null,2));
       summary.push({id:'booking-modal',role:'employee',useCases:['UC01'],

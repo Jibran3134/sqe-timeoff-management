@@ -83,3 +83,23 @@ VIVA
 Every member must independently review/rerun and explain their genuine work.
 Do not treat generated docs, AI assistance or another member's commits as proof
 of individual contribution. Follow viva-checklist.txt and preserve all prompts.
+EVIDENCE AND DRAFT DELIVERABLES (24 NOVEMBER IMPLEMENTATION)
+Local final checks: 245 team tests (including 96 unit tests), 24 browser cases,
+five custom mutants killed with passing control, selected-source standard mutation
+94.98 percent, four qualifying load runs and before-write recovery pass.
+Required full-server unit gate still FAILS: 30.31 percent statements / 15.59
+percent branches. Sonar quality gate fails; NVD Dependency-Check blocked. HOLD.
+
+node scripts/sqe/validate-evidence.mjs validates live local artifact consistency.
+python scripts/sqe/finalize-records.py derives findings and uncovered-file records.
+npm run report generates the PDF/HTML and measured assessment summary under dist/.
+It uses new local reports when present and the preserved assessment snapshot when
+absent. The snapshot is historical evidence; regeneration does not rerun scanners.
+Python 3 and Playwright Chromium/local Chrome are required for report generation.
+python scripts/sqe/collect-evidence.py freezes actual local artifacts ONCE into
+evidence/assessment/2026-11-24 and refuses to overwrite an existing snapshot.
+Commit that snapshot and all source before npm run package:sqe. Packaging includes
+tracked source/evidence and .git; it excludes credentials/cache/live SQLite files.
+ZIP CRC checks and PDF/ZIP SHA256SUMS.txt are produced. Official section/roll-number
+filenames remain pending. Do not merge around the required quality gate.
+

@@ -36,6 +36,18 @@ harness error and real server-crash series remain separate preserved evidence.
 Initial harness/viewport/cache/API-host problems are not fabricated product defects.
 
 MANDATORY OPEN QUALIFICATION ITEMS
+Measured local checkpoint: 245 team tests pass (96 unit tests are a subset),
+24 browser cases pass, 111 deduplicated generated cases and twelve constraint-
+change assertions pass. Selected-source mutation 94.98 percent; custom control
+passes and all five mutants killed. Qualified local load p95 52.7/63.8/266.3/
+139.6ms, all four with zero unexpected failures; before-write recovery passes.
+Exact totals and hashes are in validation-ledger.json and the collected manifest.
+Full-server unit statements 30.31 percent / branches 15.59 percent. Fifty-six
+source files retain statement or branch gaps. Keep required threshold100 enforced.
+Clean clone afc3aa8 passed install/seed-repeat/setup/upstream61/startup/reset/reseed.
+Later source changes affect assessment tooling/UI tests/reporting, not production
+logic. GitHub retests distinguish portable test/tool fixes from product defects.
+
 1. Unit statement/branch coverage remains far below 100% for the full server
    inventory. coverage-gaps.csv lists every uncovered file/line/branch count. No
    instructor scope waiver is assumed and no failing threshold is disabled.

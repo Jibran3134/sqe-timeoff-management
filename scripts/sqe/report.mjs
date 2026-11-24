@@ -4,10 +4,17 @@ import {spawnSync} from 'node:child_process';
 import {chromium} from '@playwright/test';
 import {provenance} from './provenance.mjs';
 const output='dist';fs.mkdirSync(output,{recursive:true});
-const load=(file,fallback=null)=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):fallback;
+const load=(file,fallback=null)=>{
+  const archived=file.replace(/^evidence\/runs\//,'evidence/assessment/2026-11-24/runs/')
+    .replace(/^coverage\/unit\//,'evidence/assessment/2026-11-24/unit-coverage/');
+  const selected=fs.existsSync(file)?file:fs.existsSync(archived)?archived:null;
+  return selected?JSON.parse(fs.readFileSync(selected,'utf8')):fallback;
+};
 const escape=value=>String(value??'not measured').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const table=(headers,rows)=>`<table><thead><tr>${headers.map(h=>`<th>${escape(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(c=>`<td>${escape(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const section=(title,body)=>`<section><h2>${escape(title)}</h2>${body}</section>`;
+const fishbone=(effect,causes)=>`<svg viewBox="0 0 700 210" role="img" aria-label="${escape(effect)}"><g stroke="#173c60" fill="none"><path d="M20 105H520L535 98M520 105L535 112"/><path d="M85 40L155 105M290 40L360 105M85 170L155 105M290 170L360 105"/></g><g font-size="11" fill="#182331">${causes.map((c,i)=>`<text x="${i%2?270:25}" y="${i<2?28:190}">${escape(c)}</text>`).join('')}<text x="540" y="103">${escape(effect)}</text></g></svg>`;
+const cfg=`<svg viewBox="0 0 700 235" role="img" aria-label="Five-node short circuit control flow graph"><g stroke="#173c60" fill="none"><path d="M70 110H150M290 110H480M290 100L350 45H430L480 100M580 110H635"/></g><g stroke="#173c60" fill="#e8eef5"><rect x="5" y="90" width="65" height="40"/><rect x="150" y="90" width="140" height="40"/><rect x="350" y="25" width="80" height="40"/><rect x="480" y="90" width="100" height="40"/><rect x="635" y="90" width="60" height="40"/></g><g font-size="12" text-anchor="middle"><text x="37" y="114">1 Entry</text><text x="220" y="114">2 Evaluate employee</text><text x="390" y="49">3 Type</text><text x="530" y="114">4 Return result</text><text x="665" y="114">5 Exit</text><text x="380" y="130">truthy: short circuit</text><text x="310" y="65">false</text></g></svg>`;
 async function main(){
   const project=load('docs/sqe/project-register.json'),functional=load('evidence/runs/vitest-results.json'),
     unit=load('evidence/runs/unit-results.json'),coverage=load('coverage/unit/coverage-summary.json')?.total,
@@ -27,10 +34,11 @@ async function main(){
     FR07:['API-FLOW','UC03'],FR08:['API-FLOW approve'],FR09:['API-FLOW reject'],FR10:['API-AUTH'],FR11:['API-STATE','UNIT-STATE'],FR12:['API-STATE','API-FLOW']};
   const trace=Object.entries(mappings).map(([id,patterns])=>{
     const linked=tests.filter(t=>patterns.some(p=>t.fullName.includes(p)));
-    return {id,patterns:patterns.join(';'),linkedTests:linked.length,passed:linked.filter(t=>t.status==='passed').length,
+    return {id,patterns:patterns.join(';'),executedTestNames:linked.map(t=>t.fullName),linkedTests:linked.length,passed:linked.filter(t=>t.status==='passed').length,
       failed:linked.filter(t=>t.status==='failed').length,status:linked.length&&linked.every(t=>t.status==='passed')?'PASS evidence present':'GAP'};
   });
   fs.writeFileSync('docs/sqe/traceability.csv','requirement,test_patterns,executed_tests,passed,failed,status\n'+trace.map(r=>[r.id,r.patterns,r.linkedTests,r.passed,r.failed,r.status].join(',')).join('\n')+'\n');
+  fs.writeFileSync('evidence/runs/traceability-input.json',JSON.stringify(trace,null,2));
   const release=[
     ['RC1 functional integrity','All required critical tests pass; no open major integrity defect',`${functional?.numPassedTests}/${functional?.numTotalTests}; issues #1-4 and #6 remain open pending protected PR`, 'HOLD pending triage/merge'],
     ['RC2 unit assurance','100% statements and branches; mutation >=90%',`${coverage?.statements.pct}% statements; ${coverage?.branches.pct}% branches; mutation ${mutationScore?.toFixed(2)}%`,'HOLD: coverage shortfall'],
@@ -53,6 +61,7 @@ async function main(){
     section('Release decision: HOLD',table(['Criterion','Target','Actual','Decision'],release)+`<p>This is an honest technical draft, not a claim that all academic requirements are complete. Unit coverage, remaining security/static triage, completed NVD analysis, an entirely green protected PR, public final repository visibility, group details/registration and individual validation remain open. ZIP includes .git and authentic evidence. Required roll-number/section filenames cannot be finalized until provided.</p>`)
   ];
   // Substantive records are embedded so the PDF is independently reviewable.
+  sections.push(section('Hand CFG and root-cause diagrams','<style>svg{width:100%;height:auto;max-height:240px}</style>'+cfg+'<p>N=5, E=5, P=1; E-N+2P=2. Arcs follow execution left to right. The right operand yields the return value.</p>'+fishbone('Terminal leave reopened',['Method: no full state table','Code: absent state guard','Data: direct or stale request','Control: no regression gate'])+fishbone('Inner overlap saved',['Method: enclosure omitted','Code: endpoint membership','Data: enclosing intervals','Control: no interval matrix'])));
   const prepared=spawnSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['scripts/sqe/prepare-report.py'],{stdio:'inherit',windowsHide:true});
   if(prepared.error||prepared.status!==0)throw prepared.error||new Error('Report record preparation failed');
   const records=load('evidence/runs/report-records.json',{tables:[],texts:[]});

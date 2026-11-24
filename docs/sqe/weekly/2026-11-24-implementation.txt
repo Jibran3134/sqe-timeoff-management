@@ -22,6 +22,22 @@ reopen counts from GitHub; use N/A if no accepted retest denominator is availabl
 Actual student hours: not supplied; do not compare assistant elapsed minutes with
 the 215.7-hour PERT estimate as though they were student effort.
 
+MEASURED CHECKPOINT
+245/245 team tests, including 96/96 unit tests; 24/24 browser cases; 12/12
+requirements have linked passing evidence (presence only). Five unique verified
+defects / 8.367 server KLOC (Sonar ncloc=8367) = 0.598 defects/KLOC. This numerator
+excludes scanner hypotheses and harness errors, and the denominator is the full
+declared server scope. No accepted issue-close/reopen denominator: reopen rate N/A.
+Full-server unit statements 30.31 percent and branches 15.59 percent, target100.
+Selected-source standard mutation 94.98 percent, target90; all five custom mutants
+killed after a passing unmodified control. Qualified local load p95 52.7/63.8/
+266.3/139.6ms with zero unexpected failures; each run 60 measured steady seconds.
+Booking modal after-fix has zero serious/critical axe findings in settled state.
+CI discovered datepicker input synchronization, isolated-copy contract omission,
+Linux container output permission and audit-animation timing issues. These are
+tooling corrections, not extra product defects. Preserve actual failing attempts
+and retests. Sonar gate fails and NVD qualification remains blocked.
+
 Control actions: retain 100% unit coverage gate and expose file-level gaps (R11);
 retain blocked PR and service gate (R13); preserve failed load attempts and rerun
 same build/data at the original limits after real fixes (R09/R10); request local

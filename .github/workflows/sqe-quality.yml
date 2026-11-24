@@ -2,7 +2,7 @@ name: SQE quality
 on:
   pull_request:
   push:
-    branches: [main, sqe/complete-implementation]
+    branches: [main]
 permissions:
   contents: read
 jobs:
