@@ -1,0 +1,65 @@
+name: SQE defect
+description: Record a reproducible observed defect with test-basis and risk links.
+title: "[DEF-xxx] "
+labels: ["type:defect"]
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Commit and environment
+      description: Exact SHA, clean/dirty state, tool/runtime versions and synthetic fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Preconditions and minimal repeatable actions using synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and basis
+      description: Requirement/business-rule ID and source or justified assumption.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and evidence
+      description: UI/HTTP result plus persisted state, raw logs and test ID.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical
+        - Major
+        - Minor
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Proposed priority
+      options:
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+  - type: textarea
+    id: triage
+    attributes:
+      label: Triage, risk and lifecycle
+      description: Risk ID, impact, owner, status, triage decision, and issue/PR links.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Root cause and corrective/preventive actions
+      description: Update after investigation; link regression tests and RCA if major.

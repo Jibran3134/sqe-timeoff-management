@@ -1,0 +1,51 @@
+PHASE 0 CONTROL RECORD
+Date: 24 November 2026 (Asia/Karachi)
+Status: LOCAL PHASE 0 WORK VERIFIED; EXTERNAL ITEMS PENDING.
+Full Phase 0 gate: OPEN until registration and required group details are confirmed.
+
+Requirement basis: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf, sections 1,
+2 (test management), 6 (submission/ownership), and 7 (AI-use disclosure).
+
+0.1 Registration/group details: PENDING USER INPUT.
+    Team size two is confirmed. Jibran is main implementer.
+    No registration sheet, announcement date, section, roll numbers, second
+    member identity or submission deadline has been provided. No registration
+    action is claimed. Deadline is five days from the actual announcement.
+0.2 Baseline/setup commit: DONE.
+    Original baseline: 5b1c1be08038e606bdd6ac5337c937847af1aa11.
+    Annotated preservation tag: sqe-upstream-baseline.
+    Setup commit: e5ab04bec4b4553cdd2db024e1d0f684041f8891.
+    Work branch: sqe/phase-0-baseline.
+    Existing Git author identity was used; AI assistance is disclosed separately.
+0.3 Team remote/issue/branch controls: CONFIGURED; hosted enforcement is later work.
+    Upstream fetch reference is preserved as remote upstream. Its local push URL
+    is deliberately disabled. A private team destination was created at
+    https://github.com/Jibran3134/sqe-timeoff-management and configured as origin.
+    Authenticated owner Jibran3134 has ADMIN permission; Issues are enabled.
+    Defect/PR templates, lifecycle/area labels and branch-policy checklist are
+    provided. History/baseline publication is the final local Phase 0 step.
+    No defect Issues/PRs, required CI checks or deployment gate is claimed created.
+    The repository must become public for final submission after a content review.
+0.4 Plan/risks/estimates/AI/effort records: INITIAL RECORDS CREATED.
+    See test-plan.txt, risk-register.csv, estimates.csv, effort.csv, ai-use.csv,
+    prompts/, weekly/2026-11-24-phase0.txt and project-register.json.
+    Human review/ownership acceptance and student effort are not fabricated.
+0.5 Evidence preservation and reproducibility: DONE LOCALLY.
+    Original brief and selected assessment files are copied byte-for-byte with
+    SHA256 manifest. Historical adapted-runtime findings remain historical.
+    A clean local clone passed installation, seeding, start/login/calendar,
+    reset, Sass and setup/unit compatibility checks without changing source.
+    Full result: ../../evidence/phase0/verification-summary.txt and the raw
+    verified-setup-e5ab04b/manifest.json with commands, timestamps and hashes.
+
+NEXT EXTERNAL INPUTS
+  - Review the chosen private team repository and later public-submission visibility.
+  - Both students' confirmed names/roll numbers, section and actual ownership.
+  - Registration sheet/status/evidence and announcement date.
+  - Submission deadline and realistic weekly capacity.
+
+These missing details do not prevent local setup/documentation progress. They do
+prevent an honest claim that repository registration/hosting/team controls are done.
+
+Review checkpoint: inspect this record, setup guide, implementation plan and raw
+verification evidence. Phase 1 is not marked started by this Phase 0 record.

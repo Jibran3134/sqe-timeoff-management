@@ -1,0 +1,6 @@
+STDOUT
+[0mGET /login [32m200[0m 64.383 ms - 7319[0m
+[0mPOST /login [36m302[0m 60.872 ms - 23[0m
+[0mGET /calendar/ [32m200[0m 104.147 ms - 71871[0m
+
+STDERR

@@ -1,0 +1,35 @@
+AI-USE PROMPT RECORD
+Captured from the user-visible conversation available on 24 November 2026.
+These are exact task messages, not fabricated historical assessment prompts.
+Environment messages, account details, tool internals and chain-of-thought excluded.
+Preserve the original conversation/export as supplemental evidence if available.
+
+USER 1
+lets startcworking on our project
+
+USER 2
+Yes we are commitinh
+
+USER 3
+Now make the complete implementation plan which we will follow to complete our project
+
+ASSISTANT CLARIFICATION
+How many members are in your group, and what is the submission deadline? I’ll use role placeholders and relative weeks until those details are available.
+
+USER ANSWER
+Members are 2, but I will do all the work
+
+USER 4
+Start working from phase 0. Make sure that you follow the project's requirements
+
+PHASE 0 CLARIFICATION REQUEST (NO USER REPLY AT RECORD CREATION)
+Please provide your team GitHub repository URL (or preferred name if it does not exist), both members’ names and roll numbers, your section, the submission deadline, and the registration sheet link/status. Unknown details can stay marked pending while I complete the local Phase 0 work.
+
+SUBSEQUENT ASSISTANT ASSUMPTION (NO USER APPROVAL FABRICATED)
+GitHub CLI is authenticated as `Jibran3134`, and I found no existing SQE/TimeOff repository in the account’s repository list. I’ll use `sqe-timeoff-management` for a private team repository, preserve the upstream history there, and leave public visibility for a later submission step.
+
+LIMITATIONS
+The exact prompt that originally requested the 22 November assessment is not
+available in this conversation segment. It has not been invented or backdated.
+The implementation/setup outputs and automated evidence must be reviewed by the
+students; no human validation or student effort is implied by AI-generated files.

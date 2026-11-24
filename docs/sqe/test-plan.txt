@@ -1,0 +1,78 @@
+INITIAL LIVING TEST PLAN — PHASE 0
+Date/version: 24 November 2026 / 0.1
+Detailed roadmap: ../SQE-IMPLEMENTATION-PLAN.txt.
+Assignment source: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf.
+Status: initial plan, pending member review and Phase 1 test-basis/source inventory.
+
+SCOPE AND BASIS
+MIS module: leave management. Workflow A submits a request; workflow B approves/
+rejects that SAME record. Supporting cancel/revoke cover lifecycle; login/calendar
+support access and visibility. Requirements FR01–FR12 and rules BR01–BR04 are
+drafted in the roadmap; Phase 1 will create source-linked requirements/test basis.
+Functional scope exclusions do not reduce the brief's ALL server-side business-
+logic statement/branch coverage requirement. Inventory/exclusions remain pending.
+
+APPROACH BY RISK
+Critical risks R01–R05/R07: exhaustive applicable decision/state/boundary classes,
+negative permissions, persisted assertions, concurrency/recovery and mutation.
+High/medium risks: all identified EP/BVA plus workflow integration and automated
+usability/security/performance checks. Mandatory rubric checks apply at every tier.
+Upstream tests are compatibility evidence only; new team tests go in tests/team/.
+
+ENVIRONMENT AND DATA
+Node 24.19.0, npm 11.17.0, direct sqlite3 5.1.7, Sass 1.97.3; CommonJS/Express/
+Sequelize baseline. Windows local baseline; exact platform in run manifests.
+Demo: db.sqe.sqlite, three synthetic roles, fixed 2026 dates, Asia/Karachi timezone,
+email sending disabled. Unit/API/browser workers will use isolated scenario DBs;
+test harness design is Phase 1–2, not the interactive demo database.
+Browser tooling, Vitest coverage, Stryker, Sonar, ZAP, OWASP Dependency-Check,
+Lighthouse/axe and k6 compatibility/version capture are future feasibility work.
+
+OWNERS AND SCHEDULE
+Main implementer: Jibran; second member/accepted ownership pending. Proposed pair
+ownership and six-week relative roadmap are in the implementation plan. No actual
+deadline has been supplied. PERT estimate 215.7 person-hours +25% reserve ~=270.
+Actual student effort is recorded only when supplied; assistant elapsed time is
+separate and must not be counted as student person-hours.
+
+ENTRY
+Phase 0: upstream SHA/licence present, local setup repeatable, synthetic data only.
+Later suites: reviewed requirement/rule, isolated fixture and working toolchain.
+Do not classify unavailable infrastructure as a product assertion failure.
+
+SUSPENSION / RESUMPTION
+Suspend the affected suite if server/DB/tool unavailable, data corrupt, isolation
+broken or evidence unreliable. Preserve failure and work on independent tasks.
+Resume after cause fixed, setup smoke passes and last valid result is identified.
+
+EXIT / RELEASE TARGETS (PLANNED, NOT MEASURED YET)
+RC1: 100% required critical functional cases pass; all FRs traced; zero open
+critical/major authorization/allowance/state-integrity defects [R01–R05].
+RC2: 100% statements/branches across full server business-logic inventory;
+complete critical MCC/MC/DC; standard mutation >=90%, all non-equivalent custom
+mutants killed [R02,R03,R11]. Freeze justified gate details after feasibility.
+RC3: each 1/5+ VU workload repeated twice with >=60 seconds steady state meets
+p95 <=500ms and unexpected failures <1%; recovery has no partial/duplicate writes
+[R04,R09]. Freeze dataset/workload/limits before measurement.
+RC4: task/keyboard/correction checks pass; improved screen has no unresolved
+critical/serious axe finding; role checks pass; no unresolved verified high/critical
+workflow security finding [R01,R07,R08,R10]. Residual advisory risk explained.
+Unmet mandatory work/criteria produces HOLD and a documented remediation plan.
+
+TRACEABILITY AND REPORTING
+Phase 1 creates requirements.csv, business-rules.txt, test-basis.txt and traceability.csv.
+Link FR/BR -> risk -> unique executable test -> result/evidence -> defect/PR -> owner.
+Each case counted once within its level. Four use cases for a pair, each main +
+>=2 alternative +>=2 exception flows, all automated (at least 20 flow cases).
+Weekly: planned vs actual, control actions, risk changes, defect density with LOC
+scope, requirements execution/PASS coverage, reopen rate with counts/N/A for zero
+denominators. Start now; do not reconstruct fictional weekly progress at the end.
+
+DEFECT AND EVIDENCE MANAGEMENT
+Use GitHub defect template/triage lifecycle when the team remote exists.
+Two genuine major-defect RCAs require 5 Whys and fishbone, actions and risk links.
+The historical canceled-to-revocation defect remains a candidate until reproduced
+on the direct-dependency baseline. Do not count it as a new verified issue yet.
+Keep raw logs/source SHA/environment/hash manifest. AI log + prompts preserved.
+Completion report states tested/not tested, deviations, open defects, residual risk
+per risk and actual/target release/HOLD recommendation. Final ZIP includes .git.

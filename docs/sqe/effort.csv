@@ -1,0 +1,2 @@
+entry_id,date,actor_type,actor,area,activity,started_at,ended_at,elapsed_minutes,student_person_hours,evidence,notes
+EFF-001,2026-11-24,AI assistant,Codex,Baseline/repository/setup,Phase 0 review and reproducibility controls,2026-11-24T11:10:04+05:00,,,,docs/sqe/phase0-status.txt,Session start is first recorded tool clock; human time not supplied

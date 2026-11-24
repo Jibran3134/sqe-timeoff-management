@@ -42,7 +42,10 @@ Completed and locally verified:
   - The replacement Sass compiler successfully compiled the existing SCSS.
 
 Not completed:
-  - Setup changes are local and uncommitted; no team remote, issue or PR is created.
+  - Phase 0 update: setup is committed and independently verified; see
+    docs/sqe/phase0-status.txt. A private team origin is created. Registration,
+    group details and required CI controls remain pending. The original plan's
+    implementation phases follow.
   - Registration, team information and submission deadline are unverified.
   - No team Vitest/API/Playwright qualification suite, measured team coverage,
     SonarQube, Stryker, generated API data, final use-case suite, required CI gates,

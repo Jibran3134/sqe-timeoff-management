@@ -1,0 +1,22 @@
+STDOUT
+
+> TimeOff.Management@1.0.0 test:setup
+> node scripts/verify-setup.cjs
+
+Seeded SQE Demo Company, three roles, and one pending request (2026-12-07).
+Demo accounts already exist; existing data preserved. Use db:reset for a fresh fixture.
+Seeded SQE Demo Company, three roles, and one pending request (2026-12-07).
+[0mPOST /login [36m302[0m 48.487 ms - 23[0m
+[0mGET /calendar/ [32m200[0m 79.349 ms - 71548[0m
+[0mGET /settings/ [32m200[0m 24.926 ms - 9512[0m
+[0mPOST /login [36m302[0m 26.503 ms - 23[0m
+[0mGET /calendar/ [32m200[0m 114.735 ms - 70435[0m
+[0mGET /settings/ [36m303[0m 39.607 ms - 27[0m
+[0mGET /requests/ [32m200[0m 162.490 ms - 10211[0m
+[0mPOST /login [36m302[0m 54.985 ms - 23[0m
+[0mGET /calendar/ [32m200[0m 308.392 ms - 71871[0m
+[0mGET /settings/ [36m303[0m 44.191 ms - 27[0m
+Seeded SQE Demo Company, three roles, and one pending request (2026-12-07).
+PASS: reset guard, isolated SQLite fixture, repeat seed/reset, session invalidation, distinct roles, all logins, calendars, settings access, supervisor pending request.
+
+STDERR

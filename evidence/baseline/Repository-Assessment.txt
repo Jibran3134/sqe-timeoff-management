@@ -1,0 +1,292 @@
+REPOSITORY FIT ASSESSMENT — 22 November 2026 (Asia/Karachi)
+
+DECISION
+
+This repository is a viable but conditional choice for the SQE assignment. It
+does not match perfectly or run unchanged on the installed Node 24 environment.
+Proceed if you accept a small, documented setup-modernization step and keep the
+tested module tightly scoped. Do not register it on the assumption that its JSON
+integration API implements leave creation/approval, or that upstream tests satisfy
+the assignment. If minimal setup and a conventional JSON write API are priorities,
+select a more recent candidate before committing to this one.
+
+The absence of SonarQube, student tests, mutation, etc. is work assigned to your
+team, not automatically a reason to reject an upstream system. Actual application
+defects also provide suitable assessment material; a defect-free MIS is not a
+selection requirement.
+
+BASIS AND BASELINE
+
+Brief: SQE_Final_Project Fall 2026.pdf, all seven pages inspected.
+Local repository: timeoff-management-application/
+Origin: https://github.com/timeoff-management/timeoff-management-application
+Exact checked-out commit: 5b1c1be08038e606bdd6ac5337c937847af1aa11
+Commit date: 2024-01-30. This is the local checkout date, not a claim that upstream
+has had no later activity.
+License: MIT, verified from LICENSE.
+Stack: Express, Handlebars, Sequelize 3.35.1, SQLite 4.2.0 (locked versions).
+Environment tested: Windows, Node v24.19.0, npm 11.17.0, installed Google Chrome
+157.0.8103.80, Playwright (exact installed version in assessment-runtime lockfile).
+Baseline application source, package.json and package-lock.json were not changed.
+The nested application's git status was clean after assessment.
+
+REQUIREMENT-TO-REPOSITORY COMPARISON
+
+1. Open-source GitHub web MIS: YES. Employee absence records, departments,
+   supervisors, company policy, calendars, reports, and browser forms exist.
+2. Persistent storage: YES. Sequelize-backed SQLite is configured for development.
+   Actual leave records were read back from an isolated on-disk SQLite database.
+3. Two related workflows in one module: YES. Employee request submission and
+   supervisor approval/rejection operate on the same Leave record.
+4. Browser interface: YES, observed in Chrome under the compatibility adapter.
+   Login, calendar, modal submission, request review, and approval work.
+5. HTTP API for selected workflows: QUALIFIED YES. Session-authenticated form POST
+   endpoints exist, accept application/x-www-form-urlencoded bodies, and normally
+   return redirects plus flash messages. They can be documented in OpenAPI and
+   exercised by API clients; OpenAPI does not require JSON request/response bodies.
+   There is no JSON write endpoint for these workflows in the inspected API modules.
+   Confirm the intended interpretation if your instructor expects a dedicated REST
+   or JSON API. The brief itself says HTTP API, not specifically JSON/REST.
+6. Eight requirements, four rules, two roles: YES, defensible candidate scope below.
+7. Repeatable installation, seeding, reset: PARTIAL. README supplies install/start
+   commands but the normal locked installation fails here. No team-owned seed/reset
+   process exists. Assessment scripts provide a feasibility demonstration, not a
+   finished project setup and reset package.
+8. Unit coverage/MCC/MC/DC/Vitest: FEASIBLE WITH EFFORT. CommonJS server logic is
+   testable, but coupled to model/database imports. Existing Mocha tests are not the
+   required team Vitest suite. Full coverage has not been measured.
+9. API EP/BVA/spec/data generator: FEASIBLE, NOT PROVIDED. Specify form fields,
+   cookie authentication, redirects, business errors, IDs, dates, day parts and
+   employee-array-index semantics. Assert persisted state, not just HTTP status.
+10. Playwright use cases: FEASIBLE and demonstrated at smoke-test depth. You still
+    need two use cases per member, each with >=2 alternative and >=2 exception flows,
+    automated postconditions, and the required keyboard/rejected-value correction.
+11. SonarQube, mutation/custom operators, PR quality gates: NOT PRESENT in the
+    required form. .travis.yml uses old Node/Chrome-driver tooling; no GitHub Actions
+    workflow was found. All required gates and PR evidence must be your own work.
+12. Accessibility/security/performance/recovery: FEASIBLE, MOSTLY NOT RUN here.
+    Framework compatibility is plausible, not proof of assignment completion.
+13. Registration: NOT VERIFIED. Shared Google Sheet availability, uniqueness in
+    your section, group size, and announcement-relative deadline are external facts.
+14. Final report, risk register, estimates, traceability, weekly reports, GitHub
+    defects, RCA/Pareto, team ownership and AI-use disclosure: NOT PRESENT as team
+    deliverables; your group must produce them.
+
+RECOMMENDED SCOPE
+
+Module: Leave management.
+Workflow A: Request an absence.
+Start: Active employee logged in; company editable; valid leave type and allowance.
+Action: Submit employee/date/day-part/type/comment fields.
+Expected: Exactly one request saved with pending or policy-driven approved status;
+confirmation shown; invalid requests rejected without changing saved leave state.
+
+Workflow B: Review and decide a request.
+Start: Supervisor logged in; a pending request exists for a supervised employee.
+Action: Approve or reject it.
+Expected: Same record changes state; employee sees decision; unauthorized or repeated
+decisions do not create rows or incorrectly change state.
+
+Shared data: Leave.id, userId, leaveTypeId, date_start/end, status and approverId.
+Allowance is calculated from applicable leave records and policy; do not assume a
+single mutable "balance" column. Pending leave participates in the active-record
+queries, so do not assume allowance is first reserved only upon approval.
+
+Candidate functional requirements (test basis: source plus documented assumptions):
+FR1 [A] Active employee can submit valid leave and see confirmation.
+FR2 [A] Submission persists the selected dates, parts, type and employee.
+FR3 [A] Invalid dates/year span/day-part/type inputs are rejected.
+FR4 [A] Allowance overrun is rejected without saving a leave row.
+FR5 [A] Conflicting overlapping requests are rejected without duplicate rows.
+FR6 [B] Supervisor can list pending requests for employees they supervise.
+FR7 [B] Authorized approval changes that same pending request to approved.
+FR8 [B] Authorized rejection changes that same pending request to rejected.
+FR9 [B] Employee cannot approve a request through the supervisor endpoint.
+FR10 [B] Repeated decisions do not create duplicates or reopen a decided request.
+
+Candidate business rules:
+BR1 Boundary: Requested deducted days must not exceed remaining allowance; equality
+    is accepted. Use fractional boundaries appropriate to half-day requests.
+BR2 Boolean decision: Skip approval iff employee auto-approve OR leave-type
+    auto-approve. All four Boolean combinations are executable; MCC/MC/DC is natural.
+BR3 State/permission: Only an authorized supervisor may approve/reject a pending
+    request (or decide a pending revocation under its distinct transition rules).
+BR4 Overlap: A booking must fit the existing active date/day-part records.
+An additional boundary is the per-leave-type limit, e.g. default Sick Leave limit
+10. The application also rejects a request spanning two calendar years.
+
+Roles: Employee vs department supervisor. The assessment supervisor was also the
+company administrator, so its settings access demonstrates an additional admin
+privilege; it does not prove every ordinary supervisor has admin privileges.
+Use separate non-admin supervisor fixtures if testing that distinction.
+
+Key source locations:
+lib/route/calendar.js — POST /calendar/bookleave/
+lib/route/requests.js — GET /requests/; POST approve/reject/cancel/revoke
+lib/route/validator/leave_request.js — submitted field validation
+lib/model/leave/index.js — createNewLeave orchestration
+lib/model/db/leave.js — states, transitions, auto-approval decision
+lib/model/mixin/user/absence_aware.js — overlap, allowance, supervised requests
+lib/route/integration_api.js — GET-only report/audit integration API
+lib/route/api/index.js — notification JSON endpoint
+
+WHAT WAS ACTUALLY EXECUTED
+
+A. Unchanged baseline installation:
+   npm ci --no-audit --no-fund
+   First attempt failed because this environment configured npm offline and required
+   packages were not cached. This is an environment issue, not an application defect.
+   Retried with registry access and offline=false. Installation failed building
+   locked sqlite3 4.2.0 against Node 24; no matching native binding was available.
+   Log: assessment-install.log. The earlier cache-only failure is in tool history.
+
+B. Unchanged startup and unit-suite attempts:
+   npm start
+   node node_modules/mocha/bin/mocha --recursive t/unit --reporter dot
+   Both failed to load the SQLite driver. Logs: assessment-start.log and
+   assessment-unit-tests.log. These are blocked executions, not failing assertions.
+
+C. Assessment-only compatibility setup:
+   Installed sqlite3 5.1.7 and Playwright into assessment-runtime/.
+   npm ci --ignore-scripts --offline=false --prefer-offline=false --no-audit --no-fund
+   installed the original locked JS packages without native install scripts.
+   assessment-runtime/preload.cjs substitutes the separate SQLite driver at runtime
+   and points development storage at assessment-runtime/assessment.sqlite.
+   This is an adapted runtime, not proof that baseline npm ci succeeded.
+
+   From timeoff-management-application/:
+   node --require ../assessment-runtime/preload.cjs node_modules/mocha/bin/mocha --recursive t/unit --reporter dot
+   Result: 61 passing, 191 ms reported by Mocha. Log: assessment-unit-adapted.log.
+   Upstream tests earn NO marks per the brief; this only supports feasibility.
+
+   PowerShell startup from that directory:
+   $env:PORT='3107'
+   node --require ../assessment-runtime/preload.cjs bin/wwww
+
+   From the workspace root, while that server is running:
+   node assessment-runtime/smoke.cjs
+   Result: 11 checks PASS, 1 check FAIL, plus one cookie observation.
+   It deliberately exits nonzero when an application assertion fails.
+   Uses real Chrome browser interactions, session-aware HTTP requests, direct model
+   queries of persisted state, and one four-combination model decision check.
+   Synthetic accounts/company are created per run; no real email is sent because
+   config send_emails=false. This seed adds fresh data; it is NOT a reset script.
+
+   Passed: employee/supervisor login and calendars; allowance rejection/no write;
+   browser booking/pending row; repeated overlap/no duplicate; employee denied
+   approval; supervisor browser approval; employee sees approved state; repeated
+   approval/no duplicate; unknown type/no write; all auto-approval combinations;
+   employee denied settings while admin allowed.
+   Failed: canceled request incorrectly transitions to pending revoke (details below).
+   Evidence: assessment-runtime/smoke-results.json, assessment-smoke.log,
+   employee-requests.png and supervisor-requests.png in assessment-runtime/.
+   Initial attempts exposed test-harness issues: wrong approval element selector,
+   datepicker fill without keyboard events, then incorrect Date-to-string assertion.
+   These were corrected and rerun; initial/second JSON/log files are retained.
+   They are NOT additional application defects.
+
+D. Syntax:
+   node --check on app.js, lib/**/*.js and migrations/*.js:
+   76 files, zero syntax failures. Evidence: assessment-syntax.txt.
+
+E. Dependency audit:
+   npm audit --package-lock-only --json --offline=false
+   Raw result: assessment-audit.json (encoding normalized to UTF-8; values unchanged).
+   86 affected dependency entries: 14 critical, 49 high, 14 moderate, 9 low.
+   Includes production and development dependencies and transitive/meta findings;
+   this is not a count of 86 independently verified exploitable vulnerabilities.
+   Examples: locked handlebars 4.5.0, sequelize 3.35.1, sqlite3 4.2.0. See raw report
+   for advisory ranges, chains and suggested fixes. No npm audit fix was applied.
+   This is an initial audit, not completion of the brief's whole security assessment
+   or a substitute for the specified dependency-analysis evidence where required.
+
+F. Docker feasibility:
+   Docker CLI exists but the Docker Desktop Linux engine was unavailable. No Docker
+   build was performed. The Dockerfile's floating alpine:latest and npm install do
+   not establish a pinned, reproducible environment.
+
+VERIFIED DEFECT
+
+Title: Canceled leave can be reopened as pending revocation.
+Reproduction: Employee submits valid pending request; cancels it through
+POST /requests/cancel/; persisted status is 5; posts its ID to /requests/revoke/;
+persisted status changes to 4 rather than remaining 5.
+Expected basis: Written state-rule assumption: canceled is terminal; revocation
+applies to approved leave. UI renders the revoke action only for approved requests,
+corroborating that interpretation.
+Likely root cause: revoke route verifies ownership/management permissions but lacks
+an allowed-current-state guard; promise_to_revoke reloads and saves the new state
+without validating the prior state. A source comment implies a status check, but
+the following check only verifies that a leave object was found.
+Provisional severity: Major functional/state-integrity defect; triage with the team.
+Fix direction: Enforce allowed source state at service and persistence boundaries,
+including appropriate concurrency protection; regression-test every disallowed
+transition and repeated request. No fix was made during repository assessment.
+The finding was observed under the adapted SQLite runtime and corroborated by
+source; reproduce on the eventual pinned team baseline before filing final evidence.
+
+OTHER SOURCE/CONFIGURATION OBSERVATIONS
+
+- Hard-coded session signing secret in lib/middleware/withSession.js.
+- Password hashing uses MD5 with shared config secret in lib/model/db/user.js;
+  a slow per-password salted hash is preferable.
+- Local HTTP cookie observed HttpOnly=true, Secure=false, SameSite=Lax in Chrome.
+  Secure=false is expected on this HTTP test setup; browser-reported Lax does not
+  establish that the server explicitly supplied a SameSite attribute.
+- No complete CSRF or authorization audit was performed. Do not present inspection
+  suspicions as verified attacks or claim vulnerability reachability from npm alone.
+- Node Sass is end-of-life; locked node-sass 4.14.1 is legacy build tooling and its
+  documented support matrix does not include Node 24. This is a separate setup risk,
+  not a claim that the observed baseline failure was caused by Sass.
+  Primary sources: https://github.com/sass/node-sass
+  https://sass-lang.com/blog/node-sass-is-end-of-life/
+
+EFFORT AND SCOPE RISKS THAT MATTER MOST
+
+1. Coverage wording: The brief says 100% statement/branch coverage of ALL server-side
+   business logic. Do not silently replace that with one small function. There are
+   31 model JS files / 5,240 lines and 16 route JS files / 4,431 lines (physical line
+   counts, including comments/whitespace; not executable LOC). Establish the allowed
+   scope/justification for uncovered code before choosing this over a smaller MIS.
+2. HTTP response semantics: Success and business failure often redirect and may end
+   at HTTP 200. Tests and k6 must inspect confirmation/error and persisted state;
+   status-only checks would produce false confidence.
+3. Mutation: The OR auto-approval decision is a good small critical module, but that
+   alone does not fulfill four rules, two custom operators, or analysis of >=15
+   surviving mutants. Scope enough business logic and explain equivalent mutants.
+4. API spec/generator: No accurate existing OpenAPI contract was found. You must own
+   constraints, EP groups, 3-point boundaries and regeneration after two changes.
+   Employee field is an index into the current managed-user list, not simply a user
+   database primary key; preserve this when specifying and generating inputs.
+5. Legacy dependencies/import coupling: Modern Vitest/Stryker/browser tooling must
+   coexist with CommonJS and old ORM behavior. Demonstrated unit and browser success
+   reduces uncertainty, but Stryker and Sonar integration remain unverified.
+6. Team artifacts: A repository with many upstream tests is not a shortcut; those
+   tests earn no marks. Keep your tests separately and preserve student ownership.
+
+REMAINING REQUIREMENTS — NOT EXECUTED OR CLAIMED COMPLETE
+
+SonarQube metrics and hand CFG comparison; required 100% coverage; full MCC/MC/DC
+across chosen critical module; complete generated EP/BVA and decision/state cases;
+OpenAPI generator change demonstration; full 4–6 use cases and all flows; Stryker,
+two custom operators and >=15 surviving-mutant analysis; GitHub Actions quality gates
+and blocked/fixed PRs; Lighthouse/axe before/after; keyboard flow; ZAP passive scan;
+all required role-matrix evidence; k6 four >=60-second steady-state runs; controlled
+failure/recovery; risk register, measurable exit criteria, estimates, RCA/Pareto,
+weekly/GQM reports, traceability, final report, release criteria and viva readiness.
+
+NEXT STEPS IF YOU SELECT THIS REPOSITORY
+
+1. Preserve the exact upstream baseline in your working Git history; make a separate
+   reviewed setup change with supported runtime/native dependencies and lockfile.
+   Replace Node Sass or avoid it with documented prebuilt CSS where appropriate.
+2. Provide deterministic seed/reset commands and a pinned local/CI environment.
+   Do not carry the assessment-only require-hook forward as an undocumented fix.
+3. Finalize the two workflows, HTTP contract and allowed coverage boundary; register
+   only after confirming section availability/deadline and validating your setup.
+4. Start your own tests/team Vitest/API/Playwright suites, use this canceled/revoke
+   defect as a candidate regression/PR exercise, and build gates around measured
+   results. Verify and disclose this AI-assisted assessment and retain your prompt.
+
+This report is a repository-selection assessment, not your final academic project
+submission or a production release approval.

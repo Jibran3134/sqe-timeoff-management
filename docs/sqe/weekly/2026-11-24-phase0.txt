@@ -1,0 +1,36 @@
+WEEKLY MONITORING — FIRST INTERIM ENTRY
+Week commencing: 23 November 2026. Entry date: 24 November (Asia/Karachi).
+This is an actual interim entry, not a completed week of work.
+
+PLANNED: Phase 0 baseline, registration, team repository and control records.
+DONE: baseline tag and setup commit; local branch; protected upstream push target;
+initial plan, risk/estimate/effort/AI/ownership records and defect/PR templates.
+DONE: clean-clone installation/startup/reset verification and archival; raw run
+manifest at evidence/phase0/verified-setup-e5ab04b/manifest.json. Source unchanged.
+DONE: authenticated private team origin created; Issues enabled and project label
+configuration saved. Publication/default-branch settings are being finalized.
+PENDING: registration evidence, student identities/section/deadline, accepted
+ownership and human review. Required CI/branch gates await later tooling phases.
+
+GQM SNAPSHOT
+  Requirements: 12 candidate FRs in roadmap; final source-backed basis pending.
+  Requirement execution/PASS coverage: N/A for qualification; no team requirement
+  suite is baselined/executed yet. Setup/upstream checks are not substituted.
+  Validated new-baseline product defects: none triaged yet; one historical
+  canceled/revoke candidate awaits reproduction. No new GitHub issue exists.
+  Defect density: N/A, source KLOC scope and qualification testing not established.
+  Reopen rate: N/A, no defects submitted for retest (zero denominator).
+  Unit statement/branch coverage and mutation: not measured.
+  Estimated total: 215.7 hours +25% reserve ~=270 hours; actual student hours unknown.
+
+CONTROL ACTIONS
+  R13: team-owned private origin is configured; preserve disabled upstream push.
+       Verify default-branch/host controls and plan required CI enforcement.
+  R12: request deadline/capacity; preserve single-implementer uncertainty and genuine
+       two-member contribution requirement. Do not count assistant time as student time.
+  R11: schedule source inventory and production-code tooling spikes as first Phase 1
+       work; do not claim a narrowed business-logic coverage scope.
+  Historical evidence: retain original results/hashes and identify adapted runtime.
+
+Next update will record external inputs if received and Phase 1 progress when
+authorized; no invented remaining-week progress, issues or human review.

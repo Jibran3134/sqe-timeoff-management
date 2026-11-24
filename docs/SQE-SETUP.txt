@@ -61,6 +61,14 @@ VERIFICATION
   npm run test:setup
   npm run test:upstream
 
+For a full Phase 0 setup verification in a CLEAN FRESH CLONE, run:
+
+  npm run verify:phase0
+
+This installs dependencies, verifies startup and setup, and RESETS that clone's
+synthetic db.sqe.sqlite. Do not run it against demo edits you want to keep. Raw
+logs and a commit/environment/SHA256 manifest go to evidence/phase0/runs/.
+
 Setup verification uses a separate temporary SQLite database and an ephemeral
 HTTP port. It checks the reset environment guard, repeatable seed/reset, three
 distinct roles, session logins, calendar pages, settings authorization and the

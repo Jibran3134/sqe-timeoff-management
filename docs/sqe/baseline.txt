@@ -1,0 +1,52 @@
+UPSTREAM AND LOCAL SETUP BASELINE
+
+Upstream URL: https://github.com/timeoff-management/timeoff-management-application
+Exact original SHA: 5b1c1be08038e606bdd6ac5337c937847af1aa11
+Original preservation tag: sqe-upstream-baseline (annotated).
+Licence: MIT, original LICENSE retained without modification.
+LICENSE SHA256: 9f8365c72944ef0dd9c6b3abceb107903104bc924a7e4ffd58e7f22cf07642b3
+Local setup SHA: e5ab04bec4b4553cdd2db024e1d0f684041f8891
+Phase 0 branch: sqe/phase-0-baseline
+
+Source of truth is this application's Git repository, not the enclosing workspace.
+Upstream history remains an ancestor; it has not been replaced or flattened.
+The setup commit changes dependencies, demo database selection, setup helpers,
+verification, ignore rules and documentation. It does not fix leave business rules.
+Historical assessment used a separate runtime adapter; current setup uses direct
+sqlite3 installation. Do not conflate historical and new results.
+
+REPRODUCE LOCAL SETUP
+  Node 24.19.0 and npm 11.17.0; development environment (NODE_ENV unset/development).
+  npm ci
+  npm run db:seed
+  npm start
+  Open http://localhost:3000/login . Stop with Ctrl+C before resetting.
+  npm run db:reset
+  npm run test:setup
+  npm run test:upstream
+Full guide: ../SQE-SETUP.txt. Demo account credentials are synthetic, documented
+there and not suitable for deployment. Fixed fixture year: 2026.
+
+FRESH-CHECKOUT PHASE 0 VERIFICATION
+  Clone the team repository (when known) to a new directory; check out the intended
+  setup commit/branch. Run npm run verify:phase0 in the clean clone.
+  It runs npm ci, seed twice, setup verification, upstream compatibility tests,
+  Sass compilation to ignored output, the real npm start entrypoint, authenticated
+  HTTP login/calendar checks, reset and seed again. Its manifest records commit,
+  clean working-tree states, commands, real outcomes, host details and log hashes.
+  It RESETS ONLY THE CLONE'S db.sqe.sqlite. Do not use an interactive demo you wish
+  to preserve. Raw output goes to ignored evidence/phase0/runs/<UTC-run-id>/.
+  npm start currently equals node bin/wwww; the verifier asserts this mapping and
+  starts that exact executable as an owned child so shutdown does not orphan a
+  server process. This is a setup smoke check, not Playwright/use-case evidence.
+
+HISTORY CHECKS
+  git rev-parse sqe-upstream-baseline^{commit}
+  git merge-base --is-ancestor 5b1c1be08038e606bdd6ac5337c937847af1aa11 HEAD
+  git log --oneline --decorate
+  git diff 5b1c1be08038e606bdd6ac5337c937847af1aa11..HEAD -- lib/ t/ LICENSE
+The last command should show no business-source/upstream-test/licence changes at
+Phase 0. Later intentional changes must be documented in their own defect PRs.
+
+Before packaging, include .git and the preservation tag in the ZIP and verify
+actual history. A source-only download does not satisfy the Git-history requirement.

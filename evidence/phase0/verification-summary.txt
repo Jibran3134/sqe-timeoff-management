@@ -1,0 +1,37 @@
+PHASE 0 FRESH-CHECKOUT VERIFICATION — PASS
+
+Source commit: e5ab04bec4b4553cdd2db024e1d0f684041f8891
+Upstream baseline ancestor/tag: 5b1c1be08038e606bdd6ac5337c937847af1aa11 /
+sqe-upstream-baseline.
+Run command: npm run verify:phase0
+Raw record: verified-setup-e5ab04b/manifest.json (file SHA256 values included).
+Run UTC: 2026-11-24 06:12:18.829Z to 06:13:12.039Z.
+Local equivalent: 24 November 2026 11:12:18.829 to 11:13:12.039, Asia/Karachi.
+Environment: Windows 10.0.26200 x64, Node 24.19.0, npm 11.17.0;
+Intel i7-1265U, 12 logical CPUs, total memory as recorded in manifest.
+
+A separate local clone was created from the committed project branch with no
+installed dependencies/database. Its initial and final Git status were empty.
+
+PASS  Correct runtime/npm version and original upstream ancestor.
+PASS  npm ci --offline=false --no-audit --no-fund (994 packages installed).
+PASS  First seed and repeat seed (no duplicate fixture).
+PASS  Setup checks: environment guard, isolated SQLite, repeat seed/reset,
+      separate roles, logins/calendars, settings permissions, pending request,
+      invalidation of login sessions on reset.
+PASS  Upstream unit suite: 61 passing. Compatibility only; earns no student marks.
+PASS  Replacement Sass compiles original SCSS to ignored generated output.
+PASS  Actual start entrypoint node bin/wwww: login screen -> employee cookie login
+      -> authenticated calendar. Owned child terminated before resetting.
+PASS  Reset after server shutdown, then seed again.
+PASS  Tracked source and lockfile remained unchanged throughout the run.
+
+The child startup command is asserted to equal the package's npm start entrypoint;
+the verifier does not leave npm shell/server descendants running on Windows.
+This is HTTP setup verification, not a Chromium use-case test or full requirement
+qualification. Dependency deprecation warnings are preserved in install.log.
+No fresh vulnerability scan, Sonar analysis, measured coverage or mutation was run.
+
+After copying this run into the project, every copied file hash was checked against
+its original run manifest. Subsequent Phase 0 controls/evidence commits do not
+retroactively change the source SHA of this recorded run.
