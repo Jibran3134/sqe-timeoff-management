@@ -33,5 +33,7 @@ qualification. Dependency deprecation warnings are preserved in install.log.
 No fresh vulnerability scan, Sonar analysis, measured coverage or mutation was run.
 
 After copying this run into the project, every copied file hash was checked against
-its original run manifest. Subsequent Phase 0 controls/evidence commits do not
+its original run manifest. All 22 historical/current records were also verified
+after a real Git checkout to prove evidence bytes survive newline handling.
+Subsequent Phase 0 controls/evidence commits do not
 retroactively change the source SHA of this recorded run.

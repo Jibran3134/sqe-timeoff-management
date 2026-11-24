@@ -1,0 +1,4 @@
+﻿0f0d154c7e504115c7e2cebc82dcb2e7171b6510	refs/heads/main
+0f0d154c7e504115c7e2cebc82dcb2e7171b6510	refs/heads/sqe/phase-0-baseline
+ad3465c28bca6c6616a8851ea1389f54d5f05eea	refs/tags/sqe-upstream-baseline
+5b1c1be08038e606bdd6ac5337c937847af1aa11	refs/tags/sqe-upstream-baseline^{}

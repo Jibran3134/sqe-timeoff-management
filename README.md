@@ -16,6 +16,9 @@ phased roadmap, assignment checklist, test strategy, estimates and release gates
 The [Phase 0 status](docs/sqe/phase0-status.txt) records the preserved baseline,
 verification evidence, initial project controls and outstanding registration details.
 
+Team repository: [Jibran3134/sqe-timeoff-management](https://github.com/Jibran3134/sqe-timeoff-management)
+(currently private; final submission requires public visibility).
+
 <a href="https://travis-ci.org/timeoff-management/timeoff-management-application"><img align="right" src="https://travis-ci.org/timeoff-management/timeoff-management-application.svg?branch=master" alt="Build status" /></a>
 
 ## Features

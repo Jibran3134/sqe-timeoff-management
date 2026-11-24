@@ -23,7 +23,10 @@ Requirement basis: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf, sections 1
     https://github.com/Jibran3134/sqe-timeoff-management and configured as origin.
     Authenticated owner Jibran3134 has ADMIN permission; Issues are enabled.
     Defect/PR templates, lifecycle/area labels and branch-policy checklist are
-    provided. History/baseline publication is the final local Phase 0 step.
+    provided. Full history, main and sqe/phase-0-baseline branches, and the
+    annotated upstream tag are published. Default branch is main. Actual hosted
+    metadata is in evidence/phase0/github/. The main branch is NOT protected yet;
+    this was verified by the API and is not represented as a working quality gate.
     No defect Issues/PRs, required CI checks or deployment gate is claimed created.
     The repository must become public for final submission after a content review.
 0.4 Plan/risks/estimates/AI/effort records: INITIAL RECORDS CREATED.
@@ -45,7 +48,7 @@ NEXT EXTERNAL INPUTS
   - Submission deadline and realistic weekly capacity.
 
 These missing details do not prevent local setup/documentation progress. They do
-prevent an honest claim that repository registration/hosting/team controls are done.
+prevent an honest claim that registration and group/ownership requirements are done.
 
 Review checkpoint: inspect this record, setup guide, implementation plan and raw
 verification evidence. Phase 1 is not marked started by this Phase 0 record.

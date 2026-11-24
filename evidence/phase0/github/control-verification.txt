@@ -1,0 +1,44 @@
+GITHUB PHASE 0 CONTROL SNAPSHOT — 24 NOVEMBER 2026, ASIA/KARACHI
+
+Repository: https://github.com/Jibran3134/sqe-timeoff-management
+Visibility: PRIVATE. Public link/visibility is required for final submission;
+make that change after a final content review, not by assuming it already happened.
+Authenticated account: Jibran3134. Viewer permission: ADMIN.
+Issues enabled: true. Default branch: main.
+Published branches: main and sqe/phase-0-baseline.
+Published annotated baseline tag: sqe-upstream-baseline; peeled SHA equals
+5b1c1be08038e606bdd6ac5337c937847af1aa11.
+19 project labels created/verified; default GitHub labels are also retained.
+Git: 2.55.0.windows.3. GitHub CLI: 2.101.0 (2026-09-15).
+
+SOURCE SNAPSHOT
+repository.json, main-branch.json and remote-refs.txt were collected after pushing
+0f0d154c7e504115c7e2cebc82dcb2e7171b6510. Later documentation/evidence commits will
+advance the remote heads; those files remain authentic snapshots of this check.
+labels.json is the actual API output after label configuration.
+
+PROTECTION RESULT
+main-branch.json reports protected=false. The protection GET returned HTTP 404,
+"Branch not protected"; the raw body/stderr are preserved. This establishes no
+current protection, not that the account cannot support it. CI checks/Sonar/
+coverage/mutation integration and enforcement are future tooling/CI phases.
+No merge-blocked PR, deployment gate, defect fix, collaborator review or second
+member contribution is claimed by this Phase 0 baseline.
+
+CHECKS PERFORMED
+  gh auth status --active (token not recorded in repository).
+  gh repo list Jibran3134 --limit 100 --json ... (filtered locally; no matching
+    pre-existing SQE/TimeOff repository found; unrelated repositories not archived).
+  gh repo create Jibran3134/sqe-timeoff-management --private --description ...
+  gh label create <documented label> --repo ... --color ... --description ... --force
+  git push origin HEAD:refs/heads/main HEAD:refs/heads/sqe/phase-0-baseline
+    refs/tags/sqe-upstream-baseline
+  gh repo edit ... --default-branch main
+  gh repo view ... --json nameWithOwner,url,isPrivate,viewerPermission,
+    hasIssuesEnabled,isFork,defaultBranchRef
+  gh api repos/Jibran3134/sqe-timeoff-management/branches/main
+  gh api repos/Jibran3134/sqe-timeoff-management/branches/main/protection
+  git ls-remote origin <the two branches and annotated/peeled tag>
+
+No credentials, invitation or message to another person was created by these
+configuration actions. Member identity/access and registration remain pending.

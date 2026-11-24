@@ -8,7 +8,9 @@ initial plan, risk/estimate/effort/AI/ownership records and defect/PR templates.
 DONE: clean-clone installation/startup/reset verification and archival; raw run
 manifest at evidence/phase0/verified-setup-e5ab04b/manifest.json. Source unchanged.
 DONE: authenticated private team origin created; Issues enabled and project label
-configuration saved. Publication/default-branch settings are being finalized.
+configuration saved. History, baseline tag and two branches published; default
+branch main verified. API confirms main is not yet protected; no quality gate
+is claimed. All 22 historical/current evidence file hashes survived Git checkout.
 PENDING: registration evidence, student identities/section/deadline, accepted
 ownership and human review. Required CI/branch gates await later tooling phases.
 
