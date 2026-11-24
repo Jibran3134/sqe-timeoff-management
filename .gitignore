@@ -12,7 +12,7 @@ evidence/phase0/runs/
 .sqe/
 .stryker-tmp/
 coverage/
-playwright-report/
+/playwright-report/
 test-results/
 dist/
 .scannerwork/
