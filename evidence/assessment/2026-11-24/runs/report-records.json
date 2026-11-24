@@ -1,0 +1,1431 @@
+{
+  "tables": [
+    {
+      "title": "Record: requirements",
+      "headers": [
+        "id",
+        "workflow",
+        "requirement",
+        "basis",
+        "source",
+        "risk_ids"
+      ],
+      "rows": [
+        [
+          "FR01",
+          "A",
+          "Valid employee request gets confirmation and one row",
+          "source",
+          "lib/route/calendar.js;lib/model/leave/index.js",
+          "R03 R05"
+        ],
+        [
+          "FR02",
+          "A",
+          "Employee/type/date/day-part/comment linkage is preserved",
+          "source plus invalid-index rejection assumption",
+          "lib/route/calendar.js;lib/model/leave/index.js",
+          "R06"
+        ],
+        [
+          "FR03",
+          "A",
+          "Invalid fields and reversed/cross-year dates add no row",
+          "source plus explicit-selection bounds assumption",
+          "lib/route/validator/leave_request.js;lib/model/leave_request_parameters.js",
+          "R05 R06"
+        ],
+        [
+          "FR04",
+          "A",
+          "Allowance equality accepted and overrun rejected",
+          "source",
+          "lib/model/mixin/user/absence_aware.js",
+          "R03"
+        ],
+        [
+          "FR05",
+          "A",
+          "Active overlapping leave rejected without duplicates",
+          "source and interval-intersection interpretation",
+          "lib/model/mixin/user/absence_aware.js;lib/model/db/leave.js",
+          "R04 R05"
+        ],
+        [
+          "FR06",
+          "A",
+          "User OR leave-type auto-approval applies",
+          "source",
+          "lib/model/auto_approval.js",
+          "R03"
+        ],
+        [
+          "FR07",
+          "B",
+          "Only supervised pending requests appear in decision queue",
+          "source",
+          "lib/model/mixin/user/absence_aware.js;lib/route/requests.js",
+          "R01"
+        ],
+        [
+          "FR08",
+          "B",
+          "Authorized approval changes same pending record to approved",
+          "source",
+          "lib/route/requests.js;lib/model/db/leave.js",
+          "R01 R02"
+        ],
+        [
+          "FR09",
+          "B",
+          "Authorized rejection changes same pending record to rejected",
+          "source",
+          "lib/route/requests.js;lib/model/db/leave.js",
+          "R01 R02"
+        ],
+        [
+          "FR10",
+          "B",
+          "Employee and unrelated supervisor cannot decide target record",
+          "source",
+          "lib/route/requests.js;lib/model/mixin/user/absence_aware.js",
+          "R01"
+        ],
+        [
+          "FR11",
+          "B",
+          "Repeated/stale decisions preserve valid state without new rows",
+          "source and atomic state integrity assumption",
+          "lib/model/db/leave.js",
+          "R02 R04"
+        ],
+        [
+          "FR12",
+          "A+B",
+          "Employee sees decision and forbidden lifecycle changes preserve state",
+          "workflow outcome plus terminal-state assumption",
+          "lib/route/requests.js;views/partials/user_requests.hbs;lib/model/db/leave.js",
+          "R02 R06 R08"
+        ]
+      ]
+    },
+    {
+      "title": "Record: risk-register",
+      "headers": [
+        "id",
+        "kind",
+        "risk",
+        "likelihood",
+        "impact",
+        "score",
+        "band",
+        "mitigation",
+        "owner",
+        "status",
+        "evidence",
+        "residual_likelihood",
+        "residual_impact"
+      ],
+      "rows": [
+        [
+          "R01",
+          "product",
+          "Unauthorized leave decision",
+          "4",
+          "5",
+          "20",
+          "critical",
+          "Role matrix plus allowed and denied API/UI checks",
+          "Jibran",
+          "role/API/UI decisions pass; broader authentication remains under review",
+          "tests/team/e2e/roles.spec.cjs",
+          "2",
+          "5"
+        ],
+        [
+          "R02",
+          "product",
+          "Invalid or terminal state reopened",
+          "5",
+          "4",
+          "20",
+          "critical",
+          "Full state-action matrix and stale/repeated request regression",
+          "Jibran",
+          "conditional state updates and terminal-state regressions pass",
+          "docs/sqe/defects/DEF-001.txt",
+          "2",
+          "4"
+        ],
+        [
+          "R03",
+          "product",
+          "Incorrect allowance or limit enforcement",
+          "4",
+          "5",
+          "20",
+          "critical",
+          "Half-day BVA and decision tables with persisted effects",
+          "Jibran",
+          "half-day boundaries and generated policy changes pass; full logic coverage incomplete",
+          "tests/team/unit/rules.test.mjs",
+          "3",
+          "5"
+        ],
+        [
+          "R04",
+          "product",
+          "Duplicate or partial writes on retry",
+          "4",
+          "4",
+          "16",
+          "critical",
+          "Repeated/concurrent request and controlled recovery assertions",
+          "Jibran",
+          "before-write recovery and concurrency pass; no claim of arbitrary outage tolerance",
+          "tests/team/recovery/persistence.test.mjs",
+          "2",
+          "4"
+        ],
+        [
+          "R05",
+          "product",
+          "Date and day-part overlap errors",
+          "4",
+          "4",
+          "16",
+          "critical",
+          "EP/BVA plus calendar fixtures and cross-workflow checks",
+          "Jibran",
+          "enclosure fix and interval/day-part regressions pass",
+          "docs/sqe/defects/DEF-003.txt",
+          "2",
+          "4"
+        ],
+        [
+          "R06",
+          "product",
+          "Misleading HTTP success or inaccurate contract",
+          "3",
+          "4",
+          "12",
+          "high",
+          "Real form OpenAPI spec plus flash and database assertions",
+          "member-2 proposed ownership unaccepted",
+          "real form contract and persisted assertions implemented; misleading legacy 200 remains",
+          "openapi/leave-management.yaml",
+          "3",
+          "4"
+        ],
+        [
+          "R07",
+          "product",
+          "Vulnerable legacy dependencies",
+          "4",
+          "5",
+          "20",
+          "critical",
+          "Fresh Dependency-Check plus reachability and control triage",
+          "Jibran",
+          "fresh npm audit completed; NVD database unavailable and dependency triage open",
+          "docs/sqe/findings/security.txt",
+          "4",
+          "5"
+        ],
+        [
+          "R08",
+          "product",
+          "Keyboard and accessibility barriers",
+          "3",
+          "3",
+          "9",
+          "medium",
+          "Keyboard and correction tasks plus axe/Lighthouse comparison",
+          "Jibran",
+          "keyboard/correction pass; booking serious findings resolved; other findings remain",
+          "docs/sqe/findings/accessibility.csv",
+          "2",
+          "3"
+        ],
+        [
+          "R09",
+          "product",
+          "Slow multi-user operation",
+          "3",
+          "3",
+          "9",
+          "medium",
+          "Four comparable k6 runs with preregistered thresholds",
+          "Jibran",
+          "all four comparable workloads pass; concurrency crash fixed and raw failure retained",
+          "evidence/runs/performance/results.json",
+          "2",
+          "3"
+        ],
+        [
+          "R10",
+          "product",
+          "Session or data disclosure weakness",
+          "3",
+          "4",
+          "12",
+          "high",
+          "Passive ZAP plus cookie and source corroboration",
+          "member-2 proposed ownership unaccepted",
+          "safe passive scan and cookie/source corroboration done; legacy controls remain weak",
+          "docs/sqe/findings/security.txt",
+          "3",
+          "4"
+        ],
+        [
+          "R11",
+          "project",
+          "Full coverage or tool incompatibility",
+          "4",
+          "5",
+          "20",
+          "critical",
+          "Early production-code coverage/Stryker/Sonar spikes and inventory",
+          "Jibran",
+          "100 percent full-server unit coverage not achieved; required gate correctly fails",
+          "docs/sqe/coverage-gaps.csv",
+          "5",
+          "5"
+        ],
+        [
+          "R12",
+          "project",
+          "Single implementer workload and unknown deadline",
+          "5",
+          "4",
+          "20",
+          "critical",
+          "Daily actual effort and weekly re-estimation plus real teammate ownership",
+          "Jibran",
+          "single implementer; actual student effort deadline and member ownership unknown",
+          "docs/sqe/effort.csv",
+          "5",
+          "4"
+        ],
+        [
+          "R13",
+          "project",
+          "Unavailable team hosting or CI permissions",
+          "3",
+          "4",
+          "12",
+          "high",
+          "Confirm team remote and service/runner/branch-rule access early",
+          "Jibran",
+          "workflow scope authorized; protected PR and CI present; gate blocked by qualification",
+          "docs/sqe/defects/implementation-pr.txt",
+          "2",
+          "4"
+        ]
+      ]
+    },
+    {
+      "title": "Record: risk-matrix",
+      "headers": [
+        "impact_backslash_likelihood",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "rows": [
+        [
+          "5 (highest)",
+          "1x5=5",
+          "2x5=10",
+          "3x5=15",
+          "4x5=20 R01 R03 R07 R11",
+          "5x5=25"
+        ],
+        [
+          "4",
+          "1x4=4",
+          "2x4=8",
+          "3x4=12 R06 R10 R13",
+          "4x4=16 R04 R05",
+          "5x4=20 R02 R12"
+        ],
+        [
+          "3",
+          "1x3=3",
+          "2x3=6",
+          "3x3=9 R08 R09",
+          "4x3=12",
+          "5x3=15"
+        ],
+        [
+          "2",
+          "1x2=2",
+          "2x2=4",
+          "3x2=6",
+          "4x2=8",
+          "5x2=10"
+        ],
+        [
+          "1 (lowest)",
+          "1x1=1",
+          "2x1=2",
+          "3x1=3",
+          "4x1=4",
+          "5x1=5"
+        ]
+      ]
+    },
+    {
+      "title": "Record: estimates",
+      "headers": [
+        "area",
+        "optimistic_hours",
+        "most_likely_hours",
+        "pessimistic_hours",
+        "pert_hours",
+        "actual_student_hours",
+        "status"
+      ],
+      "rows": [
+        [
+          "Baseline/repository/setup",
+          "4",
+          "6",
+          "10",
+          "6.3333",
+          "",
+          "technical checks passed; registration pending"
+        ],
+        [
+          "Scope/test management",
+          "8",
+          "12",
+          "18",
+          "12.3333",
+          "",
+          "records implemented; student effort and ownership pending"
+        ],
+        [
+          "Static analysis/CFG",
+          "8",
+          "12",
+          "20",
+          "12.6667",
+          "",
+          "scan completed; required quality gate fails"
+        ],
+        [
+          "Harness/tool/CI foundation",
+          "10",
+          "16",
+          "28",
+          "17",
+          "",
+          "six required CI jobs and protected PR configured"
+        ],
+        [
+          "Full business-logic unit suite",
+          "24",
+          "40",
+          "72",
+          "42.6667",
+          "",
+          "96 unit tests pass; full-server 100 percent coverage unmet"
+        ],
+        [
+          "OpenAPI/generator/API",
+          "16",
+          "24",
+          "40",
+          "25.3333",
+          "",
+          "111 unique generated cases; two constraint changes verified"
+        ],
+        [
+          "Use cases/Playwright",
+          "14",
+          "22",
+          "36",
+          "23",
+          "",
+          "20 flows plus four role checks pass"
+        ],
+        [
+          "Mutation/defect-fix/CI proof",
+          "10",
+          "18",
+          "32",
+          "19",
+          "",
+          "standard 94.98 percent and five custom mutants killed; overall green PR unmet"
+        ],
+        [
+          "Accessibility",
+          "8",
+          "12",
+          "20",
+          "12.6667",
+          "",
+          "real before after; booking serious findings resolved; residual screen findings"
+        ],
+        [
+          "Security",
+          "8",
+          "12",
+          "22",
+          "13",
+          "",
+          "passive scan completed; NVD blocked and legacy triage open"
+        ],
+        [
+          "Performance/recovery",
+          "8",
+          "12",
+          "20",
+          "12.6667",
+          "",
+          "four comparable workloads pass; controlled recovery passes"
+        ],
+        [
+          "Final package/viva",
+          "12",
+          "18",
+          "30",
+          "19",
+          "",
+          "draft report package assembled; human validation viva details pending"
+        ]
+      ]
+    },
+    {
+      "title": "Record: access-matrix",
+      "headers": [
+        "role",
+        "action",
+        "expected",
+        "automated_case",
+        "persisted_assertion"
+      ],
+      "rows": [
+        [
+          "Employee",
+          "Submit own valid request",
+          "allow",
+          "UC01-M;API-FLOW",
+          "One pending own row"
+        ],
+        [
+          "Employee",
+          "Approve own request via supervisor endpoint",
+          "deny",
+          "SEC-ROLE employee;API-AUTH",
+          "Same row remains pending"
+        ],
+        [
+          "Supervisor",
+          "Approve supervised employee",
+          "allow",
+          "UC03-M;SEC-ROLE supervisor",
+          "Same row approved and approver recorded"
+        ],
+        [
+          "Supervisor",
+          "Reject supervised employee",
+          "allow",
+          "UC04-M;API-FLOW reject",
+          "Same row rejected and employee sees it"
+        ],
+        [
+          "Secondary supervisor",
+          "Approve supervised department request",
+          "allow",
+          "UC03-A2;SEC-ROLE secondary",
+          "Same row approved"
+        ],
+        [
+          "Unrelated supervisor",
+          "Approve target employee",
+          "deny",
+          "SEC-ROLE outsider;API-AUTH",
+          "Same row remains pending"
+        ],
+        [
+          "Employee",
+          "Company settings",
+          "deny",
+          "Phase0 setup test",
+          "Redirect and no settings write"
+        ],
+        [
+          "Non-admin supervisor",
+          "Company settings",
+          "deny",
+          "Phase0 setup test",
+          "Redirect and no settings write"
+        ],
+        [
+          "Administrator",
+          "Company settings",
+          "allow",
+          "Phase0 setup test",
+          "Authenticated settings rendered"
+        ],
+        [
+          "Expired session",
+          "Decide request",
+          "deny",
+          "UC03-E2;UC04-E2",
+          "Login shown and state unchanged"
+        ]
+      ]
+    },
+    {
+      "title": "Record: state-table",
+      "headers": [
+        "state",
+        "action",
+        "actor",
+        "expected_state",
+        "allowed",
+        "test"
+      ],
+      "rows": [
+        [
+          "1",
+          "approve",
+          "authorized supervisor",
+          "2",
+          "true",
+          "API-STATE 1 approve;UNIT-STATE 1 approve"
+        ],
+        [
+          "1",
+          "reject",
+          "authorized supervisor",
+          "3",
+          "true",
+          "API-STATE 1 reject;UNIT-STATE 1 reject"
+        ],
+        [
+          "1",
+          "cancel",
+          "owner",
+          "5",
+          "true",
+          "API-STATE 1 cancel;UNIT-STATE 1 cancel"
+        ],
+        [
+          "1",
+          "revoke",
+          "owner",
+          "1",
+          "false",
+          "API-STATE 1 revoke;UNIT-STATE 1 revoke"
+        ],
+        [
+          "2",
+          "approve",
+          "authorized supervisor",
+          "2",
+          "false",
+          "API-STATE 2 approve;UNIT-STATE 2 approve"
+        ],
+        [
+          "2",
+          "reject",
+          "authorized supervisor",
+          "2",
+          "false",
+          "API-STATE 2 reject;UNIT-STATE 2 reject"
+        ],
+        [
+          "2",
+          "cancel",
+          "owner",
+          "2",
+          "false",
+          "API-STATE 2 cancel;UNIT-STATE 2 cancel"
+        ],
+        [
+          "2",
+          "revoke",
+          "owner",
+          "4",
+          "true",
+          "API-STATE 2 revoke;UNIT-STATE 2 revoke"
+        ],
+        [
+          "3",
+          "approve",
+          "authorized supervisor",
+          "3",
+          "false",
+          "API-STATE 3 approve;UNIT-STATE 3 approve"
+        ],
+        [
+          "3",
+          "reject",
+          "authorized supervisor",
+          "3",
+          "false",
+          "API-STATE 3 reject;UNIT-STATE 3 reject"
+        ],
+        [
+          "3",
+          "cancel",
+          "owner",
+          "3",
+          "false",
+          "API-STATE 3 cancel;UNIT-STATE 3 cancel"
+        ],
+        [
+          "3",
+          "revoke",
+          "owner",
+          "3",
+          "false",
+          "API-STATE 3 revoke;UNIT-STATE 3 revoke"
+        ],
+        [
+          "4",
+          "approve",
+          "authorized supervisor",
+          "3",
+          "true",
+          "API-STATE 4 approve;UNIT-STATE 4 approve"
+        ],
+        [
+          "4",
+          "reject",
+          "authorized supervisor",
+          "2",
+          "true",
+          "API-STATE 4 reject;UNIT-STATE 4 reject"
+        ],
+        [
+          "4",
+          "cancel",
+          "owner",
+          "4",
+          "false",
+          "API-STATE 4 cancel;UNIT-STATE 4 cancel"
+        ],
+        [
+          "4",
+          "revoke",
+          "owner",
+          "4",
+          "false",
+          "API-STATE 4 revoke;UNIT-STATE 4 revoke"
+        ],
+        [
+          "5",
+          "approve",
+          "authorized supervisor",
+          "5",
+          "false",
+          "API-STATE 5 approve;UNIT-STATE 5 approve"
+        ],
+        [
+          "5",
+          "reject",
+          "authorized supervisor",
+          "5",
+          "false",
+          "API-STATE 5 reject;UNIT-STATE 5 reject"
+        ],
+        [
+          "5",
+          "cancel",
+          "owner",
+          "5",
+          "false",
+          "API-STATE 5 cancel;UNIT-STATE 5 cancel"
+        ],
+        [
+          "5",
+          "revoke",
+          "owner",
+          "5",
+          "false",
+          "API-STATE 5 revoke;UNIT-STATE 5 revoke"
+        ]
+      ]
+    },
+    {
+      "title": "Record: decisions-mcc-mcdc",
+      "headers": [
+        "rule",
+        "case",
+        "A",
+        "B",
+        "C",
+        "D",
+        "expected",
+        "feasibility",
+        "test"
+      ],
+      "rows": [
+        [
+          "BR02",
+          "AUTO-00",
+          "false",
+          "false",
+          "N/A",
+          "N/A",
+          "false",
+          "executable",
+          "UNIT-AUTO;API-AUTO"
+        ],
+        [
+          "BR02",
+          "AUTO-01",
+          "false",
+          "true",
+          "N/A",
+          "N/A",
+          "true",
+          "executable",
+          "UNIT-AUTO;API-AUTO"
+        ],
+        [
+          "BR02",
+          "AUTO-10",
+          "true",
+          "false",
+          "N/A",
+          "N/A",
+          "true",
+          "executable",
+          "UNIT-AUTO;API-AUTO"
+        ],
+        [
+          "BR02",
+          "AUTO-11",
+          "true",
+          "true",
+          "N/A",
+          "N/A",
+          "true",
+          "executable",
+          "UNIT-AUTO;API-AUTO"
+        ],
+        [
+          "BR04",
+          "FIT-0000",
+          "false",
+          "false",
+          "false",
+          "false",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0001",
+          "false",
+          "false",
+          "false",
+          "true",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0010",
+          "false",
+          "false",
+          "true",
+          "false",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0011",
+          "false",
+          "false",
+          "true",
+          "true",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0100",
+          "false",
+          "true",
+          "false",
+          "false",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0101",
+          "false",
+          "true",
+          "false",
+          "true",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0110",
+          "false",
+          "true",
+          "true",
+          "false",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-0111",
+          "false",
+          "true",
+          "true",
+          "true",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1000",
+          "true",
+          "false",
+          "false",
+          "false",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1001",
+          "true",
+          "false",
+          "false",
+          "true",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1010",
+          "true",
+          "false",
+          "true",
+          "false",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1011",
+          "true",
+          "false",
+          "true",
+          "true",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1100",
+          "true",
+          "true",
+          "false",
+          "false",
+          "false",
+          "infeasible: part equality is constrained by enum 1/2/3",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1101",
+          "true",
+          "true",
+          "false",
+          "true",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1110",
+          "true",
+          "true",
+          "true",
+          "false",
+          "false",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR04",
+          "FIT-1111",
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "executable with real day parts",
+          "UNIT-OVERLAP;UNIT-MCC-OVERLAP"
+        ],
+        [
+          "BR03",
+          "AUTH-00",
+          "false",
+          "false",
+          "N/A",
+          "N/A",
+          "false",
+          "executable",
+          "API-AUTH;API-STATE;SEC-ROLE"
+        ],
+        [
+          "BR03",
+          "AUTH-01",
+          "false",
+          "true",
+          "N/A",
+          "N/A",
+          "false",
+          "executable",
+          "API-AUTH;API-STATE;SEC-ROLE"
+        ],
+        [
+          "BR03",
+          "AUTH-10",
+          "true",
+          "false",
+          "N/A",
+          "N/A",
+          "false",
+          "executable",
+          "API-AUTH;API-STATE;SEC-ROLE"
+        ],
+        [
+          "BR03",
+          "AUTH-11",
+          "true",
+          "true",
+          "N/A",
+          "N/A",
+          "true",
+          "executable",
+          "API-AUTH;API-STATE;SEC-ROLE"
+        ]
+      ]
+    },
+    {
+      "title": "Record: traceability",
+      "headers": [
+        "requirement",
+        "business_rules",
+        "risk_ids",
+        "executed_tests",
+        "passed",
+        "failed",
+        "status",
+        "defects"
+      ],
+      "rows": [
+        [
+          "FR01",
+          "BR01 BR02 BR04",
+          "R03 R05",
+          "2",
+          "2",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR02",
+          "BR03",
+          "R06",
+          "10",
+          "10",
+          "0",
+          "PASS evidence present",
+          "DEF-002"
+        ],
+        [
+          "FR03",
+          "BR01 BR04",
+          "R05 R06",
+          "113",
+          "113",
+          "0",
+          "PASS evidence present",
+          "DEF-002"
+        ],
+        [
+          "FR04",
+          "BR01",
+          "R03",
+          "12",
+          "12",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR05",
+          "BR04",
+          "R04 R05",
+          "3",
+          "3",
+          "0",
+          "PASS evidence present",
+          "DEF-003"
+        ],
+        [
+          "FR06",
+          "BR02",
+          "R03",
+          "8",
+          "8",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR07",
+          "BR03",
+          "R01",
+          "2",
+          "2",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR08",
+          "BR03",
+          "R01 R02",
+          "1",
+          "1",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR09",
+          "BR03",
+          "R01 R02",
+          "1",
+          "1",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR10",
+          "BR03",
+          "R01",
+          "3",
+          "3",
+          "0",
+          "PASS evidence present",
+          ""
+        ],
+        [
+          "FR11",
+          "BR03",
+          "R02 R04",
+          "43",
+          "43",
+          "0",
+          "PASS evidence present",
+          "DEF-001"
+        ],
+        [
+          "FR12",
+          "BR03",
+          "R02 R06 R08",
+          "22",
+          "22",
+          "0",
+          "PASS evidence present",
+          "DEF-001 DEF-004"
+        ]
+      ]
+    },
+    {
+      "title": "Record: defects/pareto",
+      "headers": [
+        "category",
+        "validated_unique_defects",
+        "count",
+        "cumulative_count",
+        "cumulative_percent"
+      ],
+      "rows": [
+        [
+          "State invariant",
+          "DEF-001",
+          "1",
+          "1",
+          "20"
+        ],
+        [
+          "Selection validation",
+          "DEF-002",
+          "1",
+          "2",
+          "40"
+        ],
+        [
+          "Interval logic",
+          "DEF-003",
+          "1",
+          "3",
+          "60"
+        ],
+        [
+          "Decision visibility",
+          "DEF-004",
+          "1",
+          "4",
+          "80"
+        ],
+        [
+          "Concurrent session response",
+          "DEF-005",
+          "1",
+          "5",
+          "100"
+        ]
+      ]
+    },
+    {
+      "title": "Record: defects/github-issues",
+      "headers": [
+        "defect_id",
+        "issue_url",
+        "captured_at_utc"
+      ],
+      "rows": [
+        [
+          "DEF-001",
+          "https://github.com/Jibran3134/sqe-timeoff-management/issues/1",
+          "2026-11-24T09:45:39.3264830Z"
+        ],
+        [
+          "DEF-002",
+          "https://github.com/Jibran3134/sqe-timeoff-management/issues/2",
+          "2026-11-24T09:45:41.3795292Z"
+        ],
+        [
+          "DEF-003",
+          "https://github.com/Jibran3134/sqe-timeoff-management/issues/3",
+          "2026-11-24T09:45:43.7802205Z"
+        ],
+        [
+          "DEF-004",
+          "https://github.com/Jibran3134/sqe-timeoff-management/issues/4",
+          "2026-11-24T09:45:46.0314627Z"
+        ],
+        [
+          "DEF-005",
+          "https://github.com/Jibran3134/sqe-timeoff-management/issues/6",
+          "2026-11-24T10:49:42.6921128Z"
+        ]
+      ]
+    },
+    {
+      "title": "Record: effort",
+      "headers": [
+        "entry_id",
+        "date",
+        "actor_type",
+        "actor",
+        "area",
+        "activity",
+        "started_at",
+        "ended_at",
+        "elapsed_minutes",
+        "student_person_hours",
+        "evidence",
+        "notes"
+      ],
+      "rows": [
+        [
+          "EFF-001",
+          "2026-11-24",
+          "AI assistant",
+          "Codex",
+          "Baseline/repository/setup",
+          "Phase 0 review and reproducibility controls",
+          "2026-11-24T11:10:04+05:00",
+          "2026-11-24T11:22:18+05:00",
+          "12.2333",
+          "",
+          "docs/sqe/phase0-status.txt",
+          "Observed assistant interval through hosted-settings check; excludes subsequent finalization; human time not supplied"
+        ],
+        [
+          "EFF-002",
+          "2026-11-24",
+          "AI assistant",
+          "Codex",
+          "Phases 1 through 7",
+          "Implementation testing scan load investigation and draft assembly",
+          "2026-11-24T09:27:00Z",
+          "2026-11-24T11:08:51Z",
+          "101.85",
+          "",
+          "docs/sqe/completion-report.txt",
+          "Approximate observed assistant interval through latest checkpoint; excludes later finalization; not student person-hours"
+        ]
+      ]
+    },
+    {
+      "title": "Record: ai-use",
+      "headers": [
+        "id",
+        "date",
+        "tool",
+        "purpose",
+        "output",
+        "checks_or_changes",
+        "human_validation_status",
+        "prompt_reference"
+      ],
+      "rows": [
+        [
+          "AI-001",
+          "2026-11-24",
+          "Codex",
+          "Inherited repository feasibility assessment",
+          "evidence/baseline/Repository-Assessment.txt",
+          "Original assessment and selected raw records archived byte-for-byte; adapted runtime clearly identified",
+          "Pending human review; original assessment date 22 November",
+          "prompts/2026-11-24-user-prompts.txt"
+        ],
+        [
+          "AI-002",
+          "2026-11-24",
+          "Codex",
+          "Modernize local setup and synthetic fixtures",
+          "e5ab04bec4b4553cdd2db024e1d0f684041f8891",
+          "Assistant reviewed diff and automated clean-clone setup checks; exact outputs in phase0 evidence",
+          "Pending human review and rerun",
+          "prompts/2026-11-24-user-prompts.txt"
+        ],
+        [
+          "AI-003",
+          "2026-11-24",
+          "Codex",
+          "Prepare complete implementation roadmap",
+          "docs/SQE-IMPLEMENTATION-PLAN.txt",
+          "Read all seven assignment pages; checked estimates arithmetic and requirements mapping; schedule remains provisional",
+          "Pending human review",
+          "prompts/2026-11-24-user-prompts.txt"
+        ],
+        [
+          "AI-004",
+          "2026-11-24",
+          "Codex",
+          "Execute Phase 0 project controls",
+          "docs/sqe/ and evidence/phase0/",
+          "Preserved upstream SHA and history; verified clean-clone run and checksums; configured private team origin and real labels; registration and member details pending",
+          "Pending human review",
+          "prompts/2026-11-24-user-prompts.txt"
+        ],
+        [
+          "AI-005",
+          "2026-11-24",
+          "Codex",
+          "Implement phase 1 through 7 tooling and defect corrections",
+          "sqe/complete-implementation PR 5",
+          "Executed team and browser suites; generated real boundaries; real Sonar and mutation and axe/Lighthouse and passive ZAP; enforced failed full-server coverage; NVD scan blocked; measured four comparable workloads",
+          "Pending student review and independent rerun",
+          "prompts/2026-11-24-user-prompts.txt"
+        ],
+        [
+          "AI-006",
+          "2026-11-24",
+          "Codex",
+          "Investigate load-exposed session crash and qualify correction",
+          "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+          "Preserved failed server series; reproduced late error and ignored save error; corrected handlers and SQLite session write scheduling; four new runs passed; exact original transaction trigger remains hypothesis",
+          "Pending student review and independent rerun",
+          "prompts/2026-11-24-user-prompts.txt"
+        ]
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "title": "Record: scope",
+      "text": "BASELINED TEST SCOPE\nSystem: TimeOff.Management, MIT; original SHA and setup baseline in baseline.txt.\nPrimary module: leave management. Two related workflows:\nA. An authenticated active employee submits dates/day parts/type/comment. Exactly\n   one pending or policy-auto-approved Leave is persisted; rejection adds no row.\nB. An authorized supervisor uses that same pending Leave and approves/rejects it.\n   The original ID persists, its state/approver changes, and the employee sees it.\nShared fields: Leave.id/userId/leaveTypeId/approverId/date_start/date_end/\nday_part_start/day_part_end/status. Allowance is derived from active records/policy.\nSupporting actions: login, calendar, history, cancel, revoke, summary and settings\naccess checks. No unrelated feature rebuild. UI request history now includes\nterminal records without counting rejected/canceled days against allowance.\n\nAll lib/**/*.js, app.js and bin/**/*.js are conservatively included in measured\ncoverage. source-inventory.csv lists each file and hash. No instructor approval\nto reduce server business-logic coverage has been supplied. Extensionless bin/wwww\nis startup transport, exercised by Phase 0; its business dependencies remain included.\nAll four rules apply at unit/API levels; state/permission, dates, limits and overlap\nare applied throughout relevant cases rather than credited as one isolated example.\n\nStudent-owned test location: tests/team/. Upstream t/ earns no assignment marks.\nPrerequisites/limitations: registration, both students' details, deadline, ownership\nacceptance and human review remain pending. Evidence execution is not proof of\nstudent authorship or readiness to explain the work in viva.\n"
+    },
+    {
+      "title": "Record: business-rules",
+      "text": "BR01: deducted working days <= remaining allowance; equality accepted. Half-day\nprecision applies. A positive leave-type cap additionally bounds consumption;\nnonpositive caps are disabled according to the source condition. Pending/approved/\npending-revocation leaves count as active. Rejected/canceled leave deducts zero.\nUse unit and generated API below/at/above probes, including a noncurrent year.\n\nBR02: skip approval iff employee auto-approve OR leave-type auto-approve. Four MCC\nrows and MC/DC pairs in decisions-mcc-mcdc.csv. Real production implementation is\nlib/model/auto_approval.js; DB orchestration delegates to it. This extraction makes\nfunction/file Sonar complexity comparable, and does not narrow coverage scope.\n\nBR03: authorize actor and validate source state before changing a record. State\nnumbers 1=pending; 2=approved; 3=rejected (also approved revocation); 4=pending\nrevocation; 5=canceled. See state-table.csv. Conditional SQL update matches old\nstatus so a stale model cannot overwrite a completed decision. Rejected/canceled\nterminality is a justified assumption supported by the available UI actions.\n\nBR04: intervals intersect if existing.start < requested.end+1 day AND existing.end\n>= requested.start. Every intersecting active record must fit complementary day\nparts; one compatible boundary cannot hide a second conflicting record. Full-day\nconflicts; opposite half-days on a shared endpoint can fit. Read back all affected\nIDs/counts/statuses after accepted and rejected cases.\n\nBusiness-test scope includes these rules and their collaborators; all remaining\nserver business logic is still subject to the assignment's 100% unit requirement.\n"
+    },
+    {
+      "title": "Record: test-basis",
+      "text": "TEST BASIS AND ASSUMPTIONS\n\nAuthoritative assignment: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf, 7 pages.\nUpstream README/source/licence and exact baseline identify actual system behavior.\nrequirements.csv/source-inventory.csv give source references. Do not count an\nobserved bug as correct merely because the unmodified source currently permits it.\n\nA01 Approved-only revocation: UI offers Revoke for approved leave, not canceled or\nrejected requests. Treat pending/rejected/canceled revocation as forbidden. Defect\nDEF-001 demonstrated the contrary behavior and state/action regressions fixed it.\nA02 Explicit employee selection: absent user field means self; supplied invalid\nmanaged-list index must reject. Silent fallback is unintended data misattribution.\nField is an index, not userId. DEF-002 preserves self booking when omitted.\nA03 Any active date/day-part conflict blocks a request, including full enclosure\nand multiple intersecting records. DEF-003 closes the missed containment case.\nA04 Employee must see the supervisor's rejection. Existing Rejected template branch\ncorroborates the intended display, but active-only lookup hid it. DEF-004 fixes it.\nA05 No participant study is required; usability tasks/keyboard/correction are\nautomated with synthetic accounts, as the brief specifies.\nA06 Calendar query bounds in the draft OpenAPI express intended display inputs;\nthe legacy read route may fall back/render instead of reject invalid values.\nUnknown routes and summary lookup errors can return 200. These are documented\nHTTP contract weaknesses; successful status alone is never a write oracle.\nA07 There is no claimed comment-length maximum. EP covers present/empty/omitted;\nlength BVA is N/A until an actual enforced bound exists. Policy regeneration uses\ntwo real database fixture limits (annual and leave-type), not invented constraints.\nA08 Dates/scenario working calendars are fixed, including a synthetic 2026-12-25\nholiday. Fixed year 2026 is explicitly selected; noncurrent-year tests exercise 2027.\nA09 Real source + full server coverage, not copied/reimplemented business logic,\nis measured. Any remaining uncovered code is an open qualification gap; no waiver.\n\nTechnical references consulted for implementation:\nhttps://main.vitest.dev/guide/coverage.html\nhttps://stryker-mutator.io/docs/stryker-js/vitest-runner/\nhttps://stryker-mutator.io/docs/stryker-js/configuration/\nhttps://www.zaproxy.org/docs/api/\nhttps://www.zaproxy.org/docs/desktop/start/features/api/\nhttps://www.zaproxy.org/docs/desktop/start/features/modes/\nInstalled @sonar/scan README/type definitions (official SonarSource package).\n"
+    },
+    {
+      "title": "Record: test-plan",
+      "text": "INITIAL LIVING TEST PLAN \u2014 PHASE 0\nDate/version: 24 November 2026 / 0.1\nDetailed roadmap: ../SQE-IMPLEMENTATION-PLAN.txt.\nAssignment source: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf.\nStatus: initial plan, pending member review and Phase 1 test-basis/source inventory.\n\nSCOPE AND BASIS\nMIS module: leave management. Workflow A submits a request; workflow B approves/\nrejects that SAME record. Supporting cancel/revoke cover lifecycle; login/calendar\nsupport access and visibility. Requirements FR01\u2013FR12 and rules BR01\u2013BR04 are\ndrafted in the roadmap; Phase 1 will create source-linked requirements/test basis.\nFunctional scope exclusions do not reduce the brief's ALL server-side business-\nlogic statement/branch coverage requirement. Inventory/exclusions remain pending.\n\nAPPROACH BY RISK\nCritical risks R01\u2013R05/R07: exhaustive applicable decision/state/boundary classes,\nnegative permissions, persisted assertions, concurrency/recovery and mutation.\nHigh/medium risks: all identified EP/BVA plus workflow integration and automated\nusability/security/performance checks. Mandatory rubric checks apply at every tier.\nUpstream tests are compatibility evidence only; new team tests go in tests/team/.\n\nENVIRONMENT AND DATA\nNode 24.19.0, npm 11.17.0, direct sqlite3 5.1.7, Sass 1.97.3; CommonJS/Express/\nSequelize baseline. Windows local baseline; exact platform in run manifests.\nDemo: db.sqe.sqlite, three synthetic roles, fixed 2026 dates, Asia/Karachi timezone,\nemail sending disabled. Unit/API/browser workers will use isolated scenario DBs;\ntest harness design is Phase 1\u20132, not the interactive demo database.\nBrowser tooling, Vitest coverage, Stryker, Sonar, ZAP, OWASP Dependency-Check,\nLighthouse/axe and k6 compatibility/version capture were verified during the\n24-November implementation; exact versions and measured outputs are preserved.\n\nOWNERS AND SCHEDULE\nMain implementer: Jibran; second member/accepted ownership pending. Proposed pair\nownership and six-week relative roadmap are in the implementation plan. No actual\ndeadline has been supplied. PERT estimate 215.7 person-hours +25% reserve ~=270.\nActual student effort is recorded only when supplied; assistant elapsed time is\nseparate and must not be counted as student person-hours.\n\nENTRY\nPhase 0: upstream SHA/licence present, local setup repeatable, synthetic data only.\nLater suites: reviewed requirement/rule, isolated fixture and working toolchain.\nDo not classify unavailable infrastructure as a product assertion failure.\n\nSUSPENSION / RESUMPTION\nSuspend the affected suite if server/DB/tool unavailable, data corrupt, isolation\nbroken or evidence unreliable. Preserve failure and work on independent tasks.\nResume after cause fixed, setup smoke passes and last valid result is identified.\n\nEXIT / RELEASE TARGETS (ORIGINAL TARGETS; MEASURED RESULTS IN COMPLETION REPORT)\nRC1: 100% required critical functional cases pass; all FRs traced; zero open\ncritical/major authorization/allowance/state-integrity defects [R01\u2013R05].\nRC2: 100% statements/branches across full server business-logic inventory;\ncomplete critical MCC/MC/DC; standard mutation >=90%, all non-equivalent custom\nmutants killed [R02,R03,R11]. Freeze justified gate details after feasibility.\nRC3: each 1/5+ VU workload repeated twice with >=60 seconds steady state meets\np95 <=500ms and unexpected failures <1%; recovery has no partial/duplicate writes\n[R04,R09]. Freeze dataset/workload/limits before measurement.\nRC4: task/keyboard/correction checks pass; improved screen has no unresolved\ncritical/serious axe finding; role checks pass; no unresolved verified high/critical\nworkflow security finding [R01,R07,R08,R10]. Residual advisory risk explained.\nUnmet mandatory work/criteria produces HOLD and a documented remediation plan.\n\nTRACEABILITY AND REPORTING\nPhase 1 creates requirements.csv, business-rules.txt, test-basis.txt and traceability.csv.\nLink FR/BR -> risk -> unique executable test -> result/evidence -> defect/PR -> owner.\nEach case counted once within its level. Four use cases for a pair, each main +\n>=2 alternative +>=2 exception flows, all automated (at least 20 flow cases).\nWeekly: planned vs actual, control actions, risk changes, defect density with LOC\nscope, requirements execution/PASS coverage, reopen rate with counts/N/A for zero\ndenominators. Start now; do not reconstruct fictional weekly progress at the end.\n\nDEFECT AND EVIDENCE MANAGEMENT\nUse GitHub defect template/triage lifecycle when the team remote exists.\nTwo genuine major-defect RCAs require 5 Whys and fishbone, actions and risk links.\nThe historical canceled-to-revocation defect was reproduced on the direct-\ndependency baseline and is tracked as DEF-001 / GitHub issue #1. Its original\nfailing regression and passing retest are retained. Four further verified defects\ninclude the load-exposed concurrent-session crash (#6). Scanner alerts are separate.\nKeep raw logs/source SHA/environment/hash manifest. AI log + prompts preserved.\nCompletion report states tested/not tested, deviations, open defects, residual risk\nper risk and actual/target release/HOLD recommendation. Final ZIP includes .git.\n"
+    },
+    {
+      "title": "Record: use-cases",
+      "text": "PAIR USE-CASE SPECIFICATION \u2014 FOUR USE CASES, FIVE FLOWS EACH\nAll records/accounts synthetic. Reset isolated fixture before each flow. Actor\nownership below is proposed; second-member acceptance/contribution remains pending.\n\nUC01 REQUEST LEAVE (workflow A; proposed Jibran)\nPre: active logged-in employee, editable company, working date/type/policy.\nMain M: open New absence; fill dates/type/parts/comment; keyboard Tab through close,\ntype, start part/date, end part/date, comment, cancel, submit; Enter. Confirmation\nshown and one correctly linked pending Leave saved. Focus assertions are real.\nA1: select non-allowance Sick Leave -> pending row of that type; vacation unaffected.\nA2: employee auto-approval fixture -> same submission ends approved, not pending.\nE1: only 0.5 days remain -> full-day value rejected with meaningful error and zero\nrows; correct the requested day parts to a morning half day -> accepted and confirmed.\nE2: existing overlapping request -> visible overlap error; original row unchanged.\nPost: success one row/correct linkage/status; failure no unwanted row.\n\nUC02 MANAGE OWN REQUEST (supporting workflow A; proposed member 2)\nPre: logged-in owner and own request visible in history.\nM: cancel pending request -> visible cancellation, same row state 5.\nA1: revoke approved request -> same row state 4, supervisor decision required.\nA2: revoke auto-approved request -> immediate stored rejected/revoked state 3.\nE1: load pending page, another actor decides, then stale Cancel -> error; state 2.\nE2: load approved page, fixture cancels record, then stale Revoke -> error; state 5.\nPost: count and original ID preserved, terminal states do not reopen.\n\nUC03 APPROVE REQUEST (workflow B; proposed Jibran)\nPre: authorized non-admin supervisor and supervised pending row.\nM: open queue, Approve -> confirmation; same row state 2, approver recorded;\nemployee logs in separately and sees Approved on that same record.\nA1: approve pending revocation -> state 3 (approved revocation), employee sees result.\nA2: secondary supervisor reviews details in actual popover and approves selected\nrequest; another queued request remains pending.\nE1: load queue then target canceled -> stale Approve rejected, state 5 unchanged.\nE2: load queue then session expires -> submit returns login, target remains pending.\nPost: exactly intended row changes; invalid/expired actions do not change state.\n\nUC04 REJECT REQUEST (workflow B; proposed member 2)\nPre: authorized supervisor and supervised pending row.\nM: Reject -> confirmation, same row state 3; employee sees Rejected in history.\nA1: reject revocation -> approved state 2 remains, employee sees Approved.\nA2: inspect details and reject selected request among multiple pending rows;\nother row unchanged. This is an actual review/navigation path, not just new input.\nE1: target approved after queue load -> stale Reject rejected; state 2 unchanged.\nE2: expired session after queue load -> submit redirects login; state 1 unchanged.\nPost: original identity/count conserved and employee sees the stored decision.\n\nImplementation: tests/team/e2e/workflows.spec.cjs; exact case IDs UCxx-M/A1/A2/E1/E2.\nFour additional SEC-ROLE Playwright tests cover allowed and denied supervisor\nactions across employee/supervisor/secondary/unrelated supervisor. They are not\nmiscounted as use-case alternative flows.\n"
+    },
+    {
+      "title": "Record: mcdc-pairs",
+      "text": "BR02: A=employee policy; B=type policy. A independent: FF/TF; B: FF/FT. All four rows executed.\nBR04: A=same date; B=existing half; C=request half; D=different part.\nA pair: 0111/1111. B pair: 1011/1111. C pair: 1101/1111. D pair: 1110/1111.\nAll pair values can be realized using actual date/part fixtures. Full nominal MCC\nhas 16 rows; ten are feasible and six violate the real enum's part-equality\nconstraints. The CSV documents the six rather than executing contradictory mocks.\nBR03 authorized AND pending: A pair FF/TF is masked; use FT/TT for authorization,\nand TF/TT for pending-state independence. Full four combinations required. Route\npermissions and model state guards are tested together plus direct model cases.\nBR01 scalar boundary and positive limit: below/at/above in half days at annual and\ntype caps; limit-disabled and negative-limit cases verify truth/positivity branches.\n"
+    },
+    {
+      "title": "Record: static-analysis",
+      "text": "METRIC INTERPRETATION AND MANUAL CFG\nReal Sonar data: evidence/runs/static/metrics.json and quality-gate.json; final\ncollected copy is linked from the evidence manifest. Record exact source/LCOV\nprovenance: aggregate coverage and unit-only coverage are different measurements.\n\nComplexity describes independent control-flow paths, not observed correctness.\nCognitive complexity describes nesting/understandability; duplication is repeated\ncode density; code smells/maintainability debt are remediation indicators; bugs and\nvulnerabilities are static findings requiring review, not proven runtime attacks.\nCoverage indicates executed source/branches, not assertion strength. Mutation tests\nassertion sensitivity. Ratings derive from the installed Sonar quality model and\nmust be interpreted alongside raw findings; a zero smell count is not universal\nproof of maintainability or security. Query pagination limits must be recorded.\n\nMANUAL FUNCTION\nlib/model/auto_approval.js contains one actual production function; DB code delegates\nto it. CFG in static-cfg.mmd: N=5 nodes, E=5 edges, P=1 connected component.\nM=E-N+2P=5-5+2=2. Equivalent decision count: one short-circuit OR + base path =2.\nThe right operand yields the return value; its true/false value is not an extra\ncontrol-flow split in this CFG. MCC/MC/DC still covers both Boolean inputs.\nCompare Sonar file complexity/functions in auto-approval-complexity.json: because\nthe file contains exactly one function, its complexity can be compared directly.\nIf the installed engine reports a different count, explain it using the raw metric;\ndo not silently force the manual answer to match or compare full-model complexity.\n\nThe gate applies coverage=100 and branch coverage=100 over the project plus zero\nbugs/vulnerabilities and <=3% duplication. Analysis can finish successfully while\nthis gate fails. A failing gate is a qualification result, not a scanner outage.\n"
+    },
+    {
+      "title": "Record: defects/RCA-DEF-001",
+      "text": "5 WHYS \u2014 FORBIDDEN REVOCATION\n1. Why did canceled/rejected requests reopen? Revoke saved state 4.\n2. Why was that write allowed? Route validated actor/record existence, not status.\n3. Why did the model not reject it? It reloaded and assigned next state unconditionally.\n4. Why was this missed? UI hid Revoke on forbidden states; ordinary happy-path\n   navigation did not exercise a direct/stale request against those records.\n5. Why no preventive detection? No explicit state/action matrix regression or\n   required team quality gate accompanied the baseline.\nRoot cause: missing domain source-state invariant at the persistence boundary.\nCorrective: approved-only route guard and conditional old-status SQL transition.\nPreventive: every state x action; direct model guards; stale decision and recovery\nassertions; required PR gate. Owner proposed Jibran; human review pending.\nRisk R02, FR11/FR12, BR03, issue #1. Before/after raw tests are separate evidence.\nFishbone: fishbones.mmd. Do not infer that all ORM race/creation issues are solved.\n"
+    },
+    {
+      "title": "Record: defects/RCA-DEF-003",
+      "text": "5 WHYS \u2014 ENCLOSING OVERLAP MISSED\n1. Why was a duplicate inner absence saved? Overlap query returned zero candidates.\n2. Why zero when dates intersected? Existing endpoints both lay outside the new span.\n3. Why use endpoint membership? Interval intersection was represented incompletely.\n4. Why did tests miss it? Same-day repeated booking exercises equality, not enclosure.\n5. Why no systematic protection? No interval EP/BVA and multiple-candidate matrix\n   was tied to a required team regression gate in the upstream baseline.\nRoot cause: incomplete interval predicate plus checking only the first candidate.\nCorrective: proper interval intersection and require all intersecting records to fit.\nPreventive: enclosing/covered/equal/touching/complementary/third-conflict cases and\npersisted state/count assertions; mutation review of overlap predicates.\nRisk R04/R05, FR05, BR04, issue #3. Proposed owner Jibran; human review pending.\nFishbone: fishbones.mmd. Concurrent new requests remain a separate risk to assess.\n"
+    },
+    {
+      "title": "Record: defects/DEF-005",
+      "text": "DEF-005: Concurrent SQLite login/session handling can terminate the server\nSeverity: Major. Priority: P1. Risks: R09/R10. Source build: 4867109.\nWorkload: same fixture/build/machine, two 1-VU runs then two 5-VU runs, authenticated\nsupervisor request queue. First three passed (p95 ~53/52/102ms, zero failures).\nObserved fourth: concurrent login followed by unhandled ERR_HTTP_HEADERS_SENT in\nExpress/Handlebars response sending; server process exits. k6 continued and its\nfourth summary records failed connection attempts. This is not a successful test.\nEvidence: performance-server-crash/ snapshot, server execution log, fourth summary;\nfocused error-handler/session-save regression captured before the correction.\nConfirmed source weaknesses: error middleware renders after headers already sent;\nsession-aware redirect ignores session-save errors. The old SQLite session store\nalso uses concurrent findOrCreate transactions for session writes.\nLow-level trigger: likely concurrent session-write/response race; exact original\ntransaction error was not logged, so that hypothesis is not presented as proven.\nCorrection: delegate late errors, forward session-save errors rather than send a\nsecond response, and serialize SQLite session writes. Redis path remains unchanged.\nValidation: focused guards plus concurrent login burst, followed by an entirely\nnew four-run same-build series at the unchanged 500ms/<1% targets.\n"
+    },
+    {
+      "title": "Record: findings/security",
+      "text": "DEFENSIVE SECURITY FINDINGS AND VERIFIED CONTROLS\nScope: local synthetic leave workflows. No active ZAP scan/spider invoked.\nRaw mode is safe, passive queue drained and actual workflow URLs captured. Four\nPlaywright access decisions include allowed and denied actions; roles, observed\npersisted state and cookie flags (without values) are in security/role-decisions/.\nPassive observations are deduplicated by plugin/path/parameter and scoped to the\nactual MIS host; ZAP's own API errors and external font traffic are not MIS defects.\n\nCONTROL 1 \u2014 AUTHORIZATION\nEmployee and unrelated supervisor denied approval; supervisor and secondary\nsupervisor allowed. Original Leave ID/status/count are read back. Source:\nrequests.js and user absence_aware supervisor filtering. Expected/observed outcomes\nare recorded per role. Impact: prevents unauthorized workflow decisions. Risk R01.\nThis does not establish a complete authorization audit of every unrelated route.\n\nCONTROL 2 \u2014 SESSION COOKIE ATTRIBUTES\nPlaywright records HttpOnly, Secure and SameSite for the actual local HTTP cookie.\nHttpOnly is a verified browser observation; Secure=false is expected on local HTTP.\nBrowser-reported Lax is not proof that the server explicitly configured SameSite.\nSource: withSession.js supplies no explicit Secure/SameSite policy and uses an\nupstream hardcoded signing secret. Risk R10; policy issue, not a verified exploit.\nCorrection: environment-managed strong secret/rotation and explicit cookie settings\nappropriate to the eventual HTTPS/proxy deployment; retest authenticated flows.\nDo not claim knowledge of the signing secret alone reveals a server-stored user ID.\n\nOBSERVATION \u2014 WEAK PASSWORD HASHING (SOURCE CONFIRMED)\nComponent: lib/model/db/user.js hashify_password, crypto.createHash('md5'), shared\nconfiguration secret. Root cause: fast deterministic legacy hash rather than a\nmodern per-user salted password KDF. Potential impact after a credential database\nleak: faster guessing; no cracking attack was performed. Proposed severity High,\nrisk R07/R10, correction: versioned salted scrypt/Argon2/bcrypt policy and a tested\nlegacy-account migration path. It is not silently fixed by a dependency update.\n\nOBSERVATIONS \u2014 PASSIVE HEADERS / BROWSER POLICY\nDetailed rows: passive-security.csv, raw alert IDs/evidence/solutions in ZAP JSON.\nMissing defense-in-depth headers require source/config corroboration and context\nbefore assigning final severity. Each row gives risk/correction and explicitly\nmarks root-cause review pending where not established. No raw alert is automatically\npresented as a verified exploitable vulnerability or independent GitHub defect.\n\nDEPENDENCIES\nFresh npm audit records exact lockfile packages and advisory chains; metadata\ncurrently counts affected dependency entries, not independently verified attacks.\nRelevant direct packages such as Handlebars/Sequelize and their transitive paths\nmust be triaged for reachability and compatible corrective versions. No blanket\nnpm audit fix was used. Versions/advisories remain in the raw JSON.\nOWASP Dependency-Check was executed both without a cached DB and with a live NVD\nupdate attempt. The latter failed with an NVD API key/data error; no usable CVE\ndatabase existed and the tool exited 13. This is BLOCKED, not a clean security scan.\nProvide a valid local NVD_API_KEY or usable feed cache, then rerun scan:dependencies.\n\nHTTP CONTRACT WEAKNESSES [R06]\nLegacy summary lookup/unknown-route errors can return HTTP 200, and calendar query\nvalues are loosely coerced/fall back. Form success and rejection both commonly\nredirect; API tests assert messages and persisted state rather than status alone.\nRoot cause: browser-oriented error rendering without explicit HTTP error status.\nProposed severity Minor for client observability, correction: documented consistent\nstatus/message semantics with backward-compatible browser behavior.\n\nLOAD-EXPOSED SESSION ERROR [DEF-005 / issue #6]\nObserved process termination is distinct from a scanner hypothesis. Two confirmed\nerror-handling weaknesses were reproduced by failing tests, fixed and retested.\nThe exact triggering SQLite transaction error remains a hypothesis; session writes\nare serialized for SQLite and all four measured workloads are rerun on one build.\nSee the preserved server-crash series; do not mislabel it a passing measurement.\n"
+    },
+    {
+      "title": "Record: completion-report",
+      "text": "TEST COMPLETION STATUS \u2014 TECHNICAL IMPLEMENTATION, RELEASE HOLD\nDate: 24 November 2026 (Asia/Karachi). This file does not assert academic completion.\nLive measured totals and release table are generated in dist/assessment-summary.json\nand SQE_TimeOff_Report_DRAFT.pdf. Raw evidence is collected with hashes/source IDs.\n\nIMPLEMENTED AND EXECUTED\nPhase 1: source-backed scope, 12 FRs, four rules, roles, state/access matrices,\n64-file conservative server source inventory, risk/estimate plan, actual Sonar\nmetrics and one-function hand CFG comparison (M=2; Sonar complexity=2/functions=1).\nPhase 2: isolated synthetic SQLite fixtures, real session HTTP harness, real form\nOpenAPI, own EP/BVA generator, initial CI and actual pre-fix failure preservation.\nPhase 3: independent Vitest unit/generated API/integration/state/recovery tests;\nall five source states x four actions, all four rules, MCC and feasible MC/DC pairs.\nUnit-only full-server coverage is measured separately from aggregate test coverage.\nPhase 4: four use cases x main/two alternatives/two exceptions; twenty genuine UI\nflows, keyboard focus/Enter, rejected-value correction, persisted postconditions;\nfour additional allowed/denied role cases are not double-counted as flows.\nPhase 5: Stryker plus two custom operators/five emitted mutants and control;\n33 actual initial survivors analyzed; raw score improved 65.58 ->87.44 ->89.95\n->94.98% without lowering the 90% threshold. Main is protected, including admins;\nPR #5 is genuinely blocked. Defect fixes retain before/after failing/passing tests.\nPhase 6: real authenticated Lighthouse/full axe before/after; actual form/link/\ncontrast/landmark fixes; improved booking screen zero serious/critical findings;\nsafe-mode passive ZAP, four access decisions, cookie/source review, fresh npm audit;\nfixed-build four-run k6 automation and controlled before-write recovery test.\nPhase 7: report/traceability/findings/package generation, two major-defect RCAs,\nfishbones/Pareto, honest monitoring/AI/prompt records and viva checklist.\n\nVERIFIED DEFECTS AND DEVIATIONS\n#1 forbidden revocation, #2 invalid index fallback, #3 enclosing overlap missed,\n#4 rejected history hidden; later #6 concurrent session/late-response crash.\nThe first four pass independent regressions after fixes. #6 has two failing-before\nguards and six passing focused error/session tests plus concurrent-login coverage.\nFinal load-series outcome must be read from its actual four-run JSON; prior cookie\nharness error and real server-crash series remain separate preserved evidence.\nInitial harness/viewport/cache/API-host problems are not fabricated product defects.\n\nMANDATORY OPEN QUALIFICATION ITEMS\nMeasured local checkpoint: 245 team tests pass (96 unit tests are a subset),\n24 browser cases pass, 111 deduplicated generated cases and twelve constraint-\nchange assertions pass. Selected-source mutation 94.98 percent; custom control\npasses and all five mutants killed. Qualified local load p95 52.7/63.8/266.3/\n139.6ms, all four with zero unexpected failures; before-write recovery passes.\nExact totals and hashes are in validation-ledger.json and the collected manifest.\nFull-server unit statements 30.31 percent / branches 15.59 percent. Fifty-six\nsource files retain statement or branch gaps. Keep required threshold100 enforced.\nClean clone afc3aa8 passed install/seed-repeat/setup/upstream61/startup/reset/reseed.\nLater source changes affect assessment tooling/UI tests/reporting, not production\nlogic. GitHub retests distinguish portable test/tool fixes from product defects.\n\n1. Unit statement/branch coverage remains far below 100% for the full server\n   inventory. coverage-gaps.csv lists every uncovered file/line/branch count. No\n   instructor scope waiver is assumed and no failing threshold is disabled.\n2. Sonar finishes analysis but its required quality gate fails on coverage and\n   remaining findings. Static/security findings still require human triage/fixes.\n3. Live OWASP Dependency-Check cannot complete without valid NVD API data/key.\n   npm audit is supplemental; no successful NVD-backed report is invented.\n4. The entire protected fix PR is not green/mergeable yet, even when functional\n   regressions and mutation pass. Do not bypass/merge/deploy around the gate.\n5. Registration, announcement/deadline, section, both roll numbers, confirmed\n   identities, actual student effort and genuine accepted member ownership remain\n   unprovided. Public final repository visibility and official filenames pending.\n6. Both students must check/reproduce/understand AI-assisted work, make genuine\n   contributions and rehearse the viva. No second-member commits/reviews are faked.\n\nRISK / RELEASE INTERPRETATION\nCritical leave integrity paths now have strong evidence, but that does not replace\ncoverage of all other server business logic. New/reopened risks remain visible.\nResidual risk is not reduced solely because a tool produced a report. Performance\ntargets are evaluated run-by-run; failed/invalid attempts remain labelled and are\nnever silently overwritten as passing data. Security advisory counts are not\nexploitation claims. Other screens may still have accessibility findings.\n\nActual vs target for RC1\u2013RC4 is in the PDF/JSON. Recommendation: HOLD until mandatory\ngaps close or are explicitly reviewed/accepted according to the assignment. This\nis a runnable technical draft with authentic evidence, not a 120-mark guarantee.\n"
+    },
+    {
+      "title": "Record: viva-checklist",
+      "text": "INDIVIDUAL VALIDATION \u2014 MUST BE PERFORMED BY THE STUDENTS\n\n1. Each member identifies their own actual commits, owned area and AI-assisted\n   work they personally reviewed/changed. No fabricated second-member activity.\n2. Rerun a chosen unit/API/browser test; explain precondition, stimulus, oracle,\n   rejection postcondition and why a status-only check is insufficient.\n3. Explain allowance from active records, half-day boundaries, index-vs-user-ID,\n   five-state lifecycle and approved revocation stored as rejected.\n4. Draw the actual CFG; calculate M=2 and compare Sonar's one-function/file result.\n   Explain full MCC and independent MC/DC pairs, including infeasible combinations.\n5. Change annual allowance and type limit in OpenAPI exercise; predict generated\n   below/at/above data and acceptance; install fixture policy, regenerate, rerun.\n6. Predict failure of a business-rule change before modifying it; show the\n   regression and relevant mutation/coverage/Sonar/required gate without bypasses.\n7. Explain two custom operators and one surviving equivalent vs killable mutant;\n   show actual original/rerun reports and contextual equivalence proof.\n8. Explain two defect RCAs, Pareto's small sample, severity vs priority, lifecycle,\n   risk scores/residual risk, PERT estimate vs actual and GQM denominators.\n9. Show keyboard/correction task and authenticated axe/Lighthouse before/after;\n   explain user impact and deduplication, not merely tool scores.\n10. Show ZAP safe/passive mode and actual traffic, four access decisions, cookie\n    flags without values, dependency versions and the blocked NVD scan limitation.\n11. Explain all four k6 runs, steady window, p95/RPS/unexpected failure definitions,\n    isolated identical fixture/build, and recovery's persisted no-duplicate oracle.\n12. Defend the HOLD decision and every untested requirement/coverage gap; do not\n    claim 100% coverage or a green full PR when actual evidence contradicts it.\n13. Validate final roll-number/section names, public GitHub link and .git in ZIP.\n"
+    }
+  ]
+}

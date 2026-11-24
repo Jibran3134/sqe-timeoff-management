@@ -1,0 +1,1274 @@
+{
+  "mutation": {
+    "id": "CM01-a",
+    "operator": "HalfDayAllowanceTolerance",
+    "file": "lib/model/mixin/user/absence_aware.js",
+    "from": "days_remaining_in_allowance - deducted_days < 0",
+    "to": "days_remaining_in_allowance - deducted_days < -0.5",
+    "status": "KILLED",
+    "exitCode": 1,
+    "failedTests": 1
+  },
+  "report": {
+    "numTotalTestSuites": 9,
+    "numPassedTestSuites": 7,
+    "numFailedTestSuites": 2,
+    "numPendingTestSuites": 0,
+    "numTotalTests": 96,
+    "numPassedTests": 95,
+    "numFailedTests": 1,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "snapshot": {
+      "added": 0,
+      "failure": false,
+      "filesAdded": 0,
+      "filesRemoved": 0,
+      "filesRemovedList": [],
+      "filesUnmatched": 0,
+      "filesUpdated": 0,
+      "matched": 0,
+      "total": 0,
+      "unchecked": 0,
+      "uncheckedKeysByFile": [],
+      "unmatched": 0,
+      "updated": 0,
+      "didUpdate": false
+    },
+    "startTime": 1795519110208,
+    "success": false,
+    "testResults": [
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-GENERATOR deterministic cases merge EP/BVA aliases instead of double counting",
+            "status": "passed",
+            "title": "UNIT-GENERATOR deterministic cases merge EP/BVA aliases instead of double counting",
+            "duration": 4.635099999999966,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-GENERATOR updated policy constraints regenerate different actual boundaries",
+            "status": "passed",
+            "title": "UNIT-GENERATOR updated policy constraints regenerate different actual boundaries",
+            "duration": 0.7878999999999792,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          }
+        ],
+        "startTime": 1795519121080,
+        "endTime": 1795519121085.7878,
+        "status": "passed",
+        "message": "",
+        "name": "C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/generator.test.mjs"
+      },
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [],
+            "fullName": "DEF-005 response error handlers delegate after headers are committed",
+            "status": "passed",
+            "title": "DEF-005 response error handlers delegate after headers are committed",
+            "duration": 1844.5561,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "DEF-005 session-save failure is forwarded and does not redirect",
+            "status": "passed",
+            "title": "DEF-005 session-save failure is forwarded and does not redirect",
+            "duration": 2.5439000000001215,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-HTTP redirect preserves status/location and is sent once",
+            "status": "passed",
+            "title": "UNIT-HTTP redirect preserves status/location and is sent once",
+            "duration": 0.4353000000000975,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          }
+        ],
+        "startTime": 1795519118635,
+        "endTime": 1795519120483.4353,
+        "status": "passed",
+        "message": "",
+        "name": "C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/http-errors.test.mjs"
+      },
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 1 approve",
+            "status": "passed",
+            "title": "UNIT-STATE 1 approve",
+            "duration": 13.947000000000116,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 1 reject",
+            "status": "passed",
+            "title": "UNIT-STATE 1 reject",
+            "duration": 11.944700000000012,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 1 cancel",
+            "status": "passed",
+            "title": "UNIT-STATE 1 cancel",
+            "duration": 13.950900000000047,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 1 revoke",
+            "status": "passed",
+            "title": "UNIT-STATE 1 revoke",
+            "duration": 17.30159999999978,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 2 approve",
+            "status": "passed",
+            "title": "UNIT-STATE 2 approve",
+            "duration": 5.870300000000043,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 2 reject",
+            "status": "passed",
+            "title": "UNIT-STATE 2 reject",
+            "duration": 5.938900000000103,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 2 cancel",
+            "status": "passed",
+            "title": "UNIT-STATE 2 cancel",
+            "duration": 5.579999999999927,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 2 revoke",
+            "status": "passed",
+            "title": "UNIT-STATE 2 revoke",
+            "duration": 19.0329999999999,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 3 approve",
+            "status": "passed",
+            "title": "UNIT-STATE 3 approve",
+            "duration": 6.147600000000011,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 3 reject",
+            "status": "passed",
+            "title": "UNIT-STATE 3 reject",
+            "duration": 5.591799999999921,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 3 cancel",
+            "status": "passed",
+            "title": "UNIT-STATE 3 cancel",
+            "duration": 8.709299999999985,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 3 revoke",
+            "status": "passed",
+            "title": "UNIT-STATE 3 revoke",
+            "duration": 10.961199999999963,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 4 approve",
+            "status": "passed",
+            "title": "UNIT-STATE 4 approve",
+            "duration": 10.860099999999875,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 4 reject",
+            "status": "passed",
+            "title": "UNIT-STATE 4 reject",
+            "duration": 10.925600000000031,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 4 cancel",
+            "status": "passed",
+            "title": "UNIT-STATE 4 cancel",
+            "duration": 5.470100000000002,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 4 revoke",
+            "status": "passed",
+            "title": "UNIT-STATE 4 revoke",
+            "duration": 9.24369999999999,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 5 approve",
+            "status": "passed",
+            "title": "UNIT-STATE 5 approve",
+            "duration": 5.2077999999999065,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 5 reject",
+            "status": "passed",
+            "title": "UNIT-STATE 5 reject",
+            "duration": 6.318200000000161,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 5 cancel",
+            "status": "passed",
+            "title": "UNIT-STATE 5 cancel",
+            "duration": 5.01279999999997,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE 5 revoke",
+            "status": "passed",
+            "title": "UNIT-STATE 5 revoke",
+            "duration": 9.139699999999948,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE missing decision actor is rejected",
+            "status": "passed",
+            "title": "UNIT-STATE missing decision actor is rejected",
+            "duration": 5.005499999999984,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE secondary supervisor identity is persisted on approval and rejection",
+            "status": "passed",
+            "title": "UNIT-STATE secondary supervisor identity is persisted on approval and rejection",
+            "duration": 22.410899999999856,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-STATE stale model cannot overwrite a completed decision",
+            "status": "passed",
+            "title": "UNIT-STATE stale model cannot overwrite a completed decision",
+            "duration": 14.721299999999928,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-LEAVE type name distinguishes absent and loaded association",
+            "status": "passed",
+            "title": "UNIT-LEAVE type name distinguishes absent and loaded association",
+            "duration": 7.220300000000179,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          }
+        ],
+        "startTime": 1795519118155,
+        "endTime": 1795519118392.2202,
+        "status": "passed",
+        "message": "",
+        "name": "C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/lifecycle.test.mjs"
+      },
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [
+              "BR02 complete MCC and MC/DC"
+            ],
+            "fullName": "BR02 complete MCC and MC/DC UNIT-AUTO user=false type=false -> false",
+            "status": "passed",
+            "title": "UNIT-AUTO user=false type=false -> false",
+            "duration": 2.683300000000145,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR02 complete MCC and MC/DC"
+            ],
+            "fullName": "BR02 complete MCC and MC/DC UNIT-AUTO user=false type=true -> true",
+            "status": "passed",
+            "title": "UNIT-AUTO user=false type=true -> true",
+            "duration": 0.20059999999989486,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR02 complete MCC and MC/DC"
+            ],
+            "fullName": "BR02 complete MCC and MC/DC UNIT-AUTO user=true type=false -> true",
+            "status": "passed",
+            "title": "UNIT-AUTO user=true type=false -> true",
+            "duration": 0.11580000000003565,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR02 complete MCC and MC/DC"
+            ],
+            "fullName": "BR02 complete MCC and MC/DC UNIT-AUTO user=true type=true -> true",
+            "status": "passed",
+            "title": "UNIT-AUTO user=true type=true -> true",
+            "duration": 0.15180000000009386,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=1 incoming=1",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=1 incoming=1",
+            "duration": 1.052199999999857,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=1 incoming=2",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=1 incoming=2",
+            "duration": 0.2704000000001088,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=1 incoming=3",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=1 incoming=3",
+            "duration": 0.2219000000000051,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=2 incoming=1",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=2 incoming=1",
+            "duration": 0.20080000000007203,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=2 incoming=2",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=2 incoming=2",
+            "duration": 0.2930999999998676,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=2 incoming=3",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=2 incoming=3",
+            "duration": 0.25949999999988904,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=3 incoming=1",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=3 incoming=1",
+            "duration": 0.16669999999999163,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=3 incoming=2",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=3 incoming=2",
+            "duration": 0.1434999999999036,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-MCC-OVERLAP date mismatch existing=3 incoming=3",
+            "status": "passed",
+            "title": "UNIT-MCC-OVERLAP date mismatch existing=3 incoming=3",
+            "duration": 0.16269999999985885,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=1 incoming=1",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=1 incoming=1",
+            "duration": 0.31169999999997344,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=1 incoming=2",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=1 incoming=2",
+            "duration": 0.17909999999983484,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=1 incoming=3",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=1 incoming=3",
+            "duration": 0.19349999999985812,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=2 incoming=1",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=2 incoming=1",
+            "duration": 0.21019999999998618,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=2 incoming=2",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=2 incoming=2",
+            "duration": 0.1880999999998494,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=2 incoming=3",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=2 incoming=3",
+            "duration": 0.13040000000000873,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=3 incoming=1",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=3 incoming=1",
+            "duration": 0.19780000000014297,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=3 incoming=2",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=3 incoming=2",
+            "duration": 0.2336999999999989,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP existing=3 incoming=3",
+            "status": "passed",
+            "title": "UNIT-OVERLAP existing=3 incoming=3",
+            "duration": 0.21139999999991232,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP different dates cannot be joined as one day",
+            "status": "passed",
+            "title": "UNIT-OVERLAP different dates cannot be joined as one day",
+            "duration": 0.302199999999857,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory leave_type",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory leave_type",
+            "duration": 0.6686999999999443,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory from_date",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory from_date",
+            "duration": 0.12569999999982429,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory from_date_part",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory from_date_part",
+            "duration": 0.08479999999985921,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory to_date",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory to_date",
+            "duration": 0.06860000000006039,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory to_date_part",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory to_date_part",
+            "duration": 0.06930000000011205,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST missing mandatory reason",
+            "status": "passed",
+            "title": "UNIT-REQUEST missing mandatory reason",
+            "duration": 0.0625,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST rejects reversed dates",
+            "status": "passed",
+            "title": "UNIT-REQUEST rejects reversed dates",
+            "duration": 0.1955000000000382,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-REQUEST preserves every submitted field and managed-user index",
+            "status": "passed",
+            "title": "UNIT-REQUEST preserves every submitted field and managed-user index",
+            "duration": 0.7162000000000717,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP multi-day endpoint 2026-12-07",
+            "status": "passed",
+            "title": "UNIT-OVERLAP multi-day endpoint 2026-12-07",
+            "duration": 0.3793000000000575,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP multi-day endpoint 2026-12-08",
+            "status": "passed",
+            "title": "UNIT-OVERLAP multi-day endpoint 2026-12-08",
+            "duration": 0.2680000000000291,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP multi-day endpoint 2026-12-09",
+            "status": "passed",
+            "title": "UNIT-OVERLAP multi-day endpoint 2026-12-09",
+            "duration": 0.21299999999996544,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-OVERLAP MC/DC date mismatch with other three predicates true",
+            "status": "passed",
+            "title": "UNIT-OVERLAP MC/DC date mismatch with other three predicates true",
+            "duration": 0.17059999999992215,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY missing date is diagnosed",
+            "status": "passed",
+            "title": "UNIT-DAY missing date is diagnosed",
+            "duration": 0.18389999999999418,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY missing day_part is diagnosed",
+            "status": "passed",
+            "title": "UNIT-DAY missing day_part is diagnosed",
+            "duration": 0.14859999999998763,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY missing sequelize is diagnosed",
+            "status": "passed",
+            "title": "UNIT-DAY missing sequelize is diagnosed",
+            "duration": 0.10999999999989996,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY missing leave_type_id is diagnosed",
+            "status": "passed",
+            "title": "UNIT-DAY missing leave_type_id is diagnosed",
+            "duration": 0.08929999999986649,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY public day-part and type identity 1",
+            "status": "passed",
+            "title": "UNIT-DAY public day-part and type identity 1",
+            "duration": 0.3689999999999145,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY public day-part and type identity 2",
+            "status": "passed",
+            "title": "UNIT-DAY public day-part and type identity 2",
+            "duration": 0.141399999999976,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR04 half-day truth table"
+            ],
+            "fullName": "BR04 half-day truth table UNIT-DAY public day-part and type identity 3",
+            "status": "passed",
+            "title": "UNIT-DAY public day-part and type identity 3",
+            "duration": 0.09719999999992979,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW nominal=20 taken=0 adjustment=0 carry=0",
+            "status": "passed",
+            "title": "UNIT-ALLOW nominal=20 taken=0 adjustment=0 carry=0",
+            "duration": 2.989599999999882,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW nominal=20 taken=5 adjustment=2 carry=3",
+            "status": "passed",
+            "title": "UNIT-ALLOW nominal=20 taken=5 adjustment=2 carry=3",
+            "duration": 0.37030000000004293,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW nominal=20 taken=20 adjustment=0 carry=0",
+            "status": "passed",
+            "title": "UNIT-ALLOW nominal=20 taken=20 adjustment=0 carry=0",
+            "duration": 0.22499999999990905,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW nominal=20 taken=20.5 adjustment=0 carry=0",
+            "status": "passed",
+            "title": "UNIT-ALLOW nominal=20 taken=20.5 adjustment=0 carry=0",
+            "duration": 0.20260000000007494,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW future employment has no current allowance",
+            "status": "passed",
+            "title": "UNIT-ALLOW future employment has no current allowance",
+            "duration": 0.16640000000006694,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW remaining boundary 0.5 for a one-day request",
+            "status": "failed",
+            "title": "UNIT-ALLOW remaining boundary 0.5 for a one-day request",
+            "duration": 289.6761999999999,
+            "failureMessages": [
+              "Error: promise resolved \"undefined\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/index.DNcttN5a.js:2179:33)\n    at _Assertion.propertyGetter (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/node_modules/chai/index.js:1696:22)\n    at C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/rules.test.mjs:111:42\n    at async file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+            ],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW remaining boundary 1 for a one-day request",
+            "status": "passed",
+            "title": "UNIT-ALLOW remaining boundary 1 for a one-day request",
+            "duration": 274.1355000000001,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW remaining boundary 1.5 for a one-day request",
+            "status": "passed",
+            "title": "UNIT-ALLOW remaining boundary 1.5 for a one-day request",
+            "duration": 258.4946,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT leave-type limit 0 is respected",
+            "status": "passed",
+            "title": "UNIT-LIMIT leave-type limit 0 is respected",
+            "duration": 270.31230000000005,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT leave-type limit -1 is respected",
+            "status": "passed",
+            "title": "UNIT-LIMIT leave-type limit -1 is respected",
+            "duration": 248.36709999999994,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT leave-type limit 1 is respected",
+            "status": "passed",
+            "title": "UNIT-LIMIT leave-type limit 1 is respected",
+            "duration": 257.3905,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT half-day boundary 0.5 at type cap 1",
+            "status": "passed",
+            "title": "UNIT-LIMIT half-day boundary 0.5 at type cap 1",
+            "duration": 369.14530000000013,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT half-day boundary 1 at type cap 1",
+            "status": "passed",
+            "title": "UNIT-LIMIT half-day boundary 1 at type cap 1",
+            "duration": 268.6685000000002,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT half-day boundary 1.5 at type cap 1",
+            "status": "passed",
+            "title": "UNIT-LIMIT half-day boundary 1.5 at type cap 1",
+            "duration": 267.0484999999999,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-ALLOW preserves the requested year when loading existing deductions",
+            "status": "passed",
+            "title": "UNIT-ALLOW preserves the requested year when loading existing deductions",
+            "duration": 250.3079000000007,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT existing non-allowance days consume the leave-type cap",
+            "status": "passed",
+            "title": "UNIT-LIMIT existing non-allowance days consume the leave-type cap",
+            "duration": 243.35080000000016,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "BR01 independent allowance arithmetic"
+            ],
+            "fullName": "BR01 independent allowance arithmetic UNIT-LIMIT a prior-year absence must not consume this year type cap",
+            "status": "passed",
+            "title": "UNIT-LIMIT a prior-year absence must not consume this year type cap",
+            "duration": 254.44970000000012,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "working-day deduction"
+            ],
+            "fullName": "working-day deduction UNIT-DAYS 2026-12-07 part=1",
+            "status": "passed",
+            "title": "UNIT-DAYS 2026-12-07 part=1",
+            "duration": 300.09640000000036,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "working-day deduction"
+            ],
+            "fullName": "working-day deduction UNIT-DAYS 2026-12-07 part=2",
+            "status": "passed",
+            "title": "UNIT-DAYS 2026-12-07 part=2",
+            "duration": 298.0654000000004,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "working-day deduction"
+            ],
+            "fullName": "working-day deduction UNIT-DAYS 2026-12-07 part=3",
+            "status": "passed",
+            "title": "UNIT-DAYS 2026-12-07 part=3",
+            "duration": 344.5133999999998,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "working-day deduction"
+            ],
+            "fullName": "working-day deduction UNIT-DAYS 2026-12-12 part=1",
+            "status": "passed",
+            "title": "UNIT-DAYS 2026-12-12 part=1",
+            "duration": 254.16799999999967,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [
+              "working-day deduction"
+            ],
+            "fullName": "working-day deduction UNIT-DAYS 2026-12-25 part=1",
+            "status": "passed",
+            "title": "UNIT-DAYS 2026-12-25 part=1",
+            "duration": 245.91809999999987,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          }
+        ],
+        "startTime": 1795519111924,
+        "endTime": 1795519116635.9182,
+        "status": "failed",
+        "message": "",
+        "name": "C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/rules.test.mjs"
+      },
+      {
+        "assertionResults": [
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-SESSION request writes never overlap and preserve store context",
+            "status": "passed",
+            "title": "UNIT-SESSION request writes never overlap and preserve store context",
+            "duration": 42.897700000000015,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-SESSION failed callback is delivered once and next write succeeds",
+            "status": "passed",
+            "title": "UNIT-SESSION failed callback is delivered once and next write succeeds",
+            "duration": 1.9878999999999962,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          },
+          {
+            "ancestorTitles": [],
+            "fullName": "UNIT-SESSION promise caller receives synchronous store failure without poisoning queue",
+            "status": "passed",
+            "title": "UNIT-SESSION promise caller receives synchronous store failure without poisoning queue",
+            "duration": 2.3706999999999994,
+            "failureMessages": [],
+            "meta": {},
+            "tags": [],
+            "benchmarks": []
+          }
+        ],
+        "startTime": 1795519120687,
+        "endTime": 1795519120734.3706,
+        "status": "passed",
+        "message": "",
+        "name": "C:/Users/Jibran/AppData/Local/Temp/sqe-mutant-obsk3X/tests/team/unit/session-store.test.mjs"
+      }
+    ]
+  }
+}

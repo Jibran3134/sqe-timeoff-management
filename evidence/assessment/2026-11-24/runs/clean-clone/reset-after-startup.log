@@ -1,0 +1,11 @@
+STDOUT
+
+> TimeOff.Management@1.0.0 db:reset
+> node scripts/demo-db.cjs reset
+
+Resetting local demo database: C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\.sqe\release-verify\db.sqe.sqlite
+Seeded SQE Demo Company, three roles, and one pending request (2026-12-07).
+Demo logins: admin@sqe.test, supervisor@sqe.test, employee@sqe.test
+Demo password: SQE-Demo-2026!
+
+STDERR

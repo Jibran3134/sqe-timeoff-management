@@ -1,0 +1,19 @@
+STDOUT
+
+> TimeOff.Management@1.0.0 test:upstream
+> mocha --recursive t/unit --reporter dot
+
+
+
+  .....................................................Got an error Error: date needs to be defined
+Got an error Error: date needs to be defined
+.Got an error Error: date needs to be defined
+Got an error Error: date needs to be defined
+..
+  .Got an error Error: Invalid date format
+....
+
+  61 passing (157ms)
+
+
+STDERR

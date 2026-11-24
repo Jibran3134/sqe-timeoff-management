@@ -1,0 +1,21 @@
+{
+  "id": "d07735c1-1f1d-4c9c-b633-1df6f2fdf622",
+  "type": "REPORT",
+  "componentId": "ab097e79-f0c0-42e2-99ea-2aa58091d888",
+  "componentKey": "sqe-timeoff-management",
+  "componentName": "SQE TimeOff.Management",
+  "componentQualifier": "TRK",
+  "analysisId": "6a5739ff-ecc3-4844-b07c-8a6127d75af4",
+  "status": "SUCCESS",
+  "submittedAt": "2026-11-24T10:45:24+0000",
+  "submitterLogin": "admin",
+  "startedAt": "2026-11-24T10:45:25+0000",
+  "executedAt": "2026-11-24T10:45:31+0000",
+  "executionTimeMs": 5856,
+  "hasScannerContext": true,
+  "warningCount": 1,
+  "warnings": [
+    "Missing blame information for 7 files. This may lead to some features not working correctly. Please check the analysis logs and refer to <a href=\"https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scm-integration/\" rel=\"noopener noreferrer\" target=\"_blank\">the documentation</a>."
+  ],
+  "infoMessages": []
+}

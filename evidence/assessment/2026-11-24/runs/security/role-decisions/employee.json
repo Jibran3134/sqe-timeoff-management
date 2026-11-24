@@ -1,0 +1,16 @@
+{
+  "role": "employee",
+  "action": "approve employee leave",
+  "expected": "deny",
+  "observedState": 1,
+  "recordId": 1,
+  "passed": true,
+  "cookies": [
+    {
+      "name": "connect.sid",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ]
+}

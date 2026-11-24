@@ -1,0 +1,87 @@
+{
+  "runId": "2026-11-24T10-49-47-653Z",
+  "image": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1265U",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 34029125632
+  },
+  "fixture": {
+    "additionalEmployees": 25,
+    "historicalLeaves": 100,
+    "pendingLeaves": 10,
+    "thinkTimeSeconds": 0.2
+  },
+  "results": [
+    {
+      "id": "vu1-run1",
+      "vus": 1,
+      "repeat": 1,
+      "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-24T10-49-47-653Z\\vu1-run1",
+      "startedAt": "2026-11-24T10:49:49.756Z",
+      "endedAt": "2026-11-24T10:50:55.898Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 52.70656244999999,
+      "requestsPerSecond": 4.066666666666666,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu1-run2",
+      "vus": 1,
+      "repeat": 2,
+      "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-24T10-49-47-653Z\\vu1-run2",
+      "startedAt": "2026-11-24T10:50:56.644Z",
+      "endedAt": "2026-11-24T10:52:02.693Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 63.8091441,
+      "requestsPerSecond": 4.033333333333333,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu5-run1",
+      "vus": 5,
+      "repeat": 1,
+      "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-24T10-49-47-653Z\\vu5-run1",
+      "startedAt": "2026-11-24T10:52:03.615Z",
+      "endedAt": "2026-11-24T10:53:10.022Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 266.3031635999999,
+      "requestsPerSecond": 16.083333333333332,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu5-run2",
+      "vus": 5,
+      "repeat": 2,
+      "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-24T10-49-47-653Z\\vu5-run2",
+      "startedAt": "2026-11-24T10:53:10.866Z",
+      "endedAt": "2026-11-24T10:54:17.157Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 139.5584595,
+      "requestsPerSecond": 18.183333333333334,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    }
+  ]
+}

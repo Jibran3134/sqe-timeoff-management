@@ -1,0 +1,10 @@
+STDOUT
+
+> TimeOff.Management@1.0.0 db:seed
+> node scripts/demo-db.cjs seed
+
+Seeded SQE Demo Company, three roles, and one pending request (2026-12-07).
+Demo logins: admin@sqe.test, supervisor@sqe.test, employee@sqe.test
+Demo password: SQE-Demo-2026!
+
+STDERR

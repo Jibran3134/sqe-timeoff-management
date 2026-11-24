@@ -1,0 +1,19 @@
+{
+  "component": {
+    "key": "sqe-timeoff-management:lib/model/auto_approval.js",
+    "name": "auto_approval.js",
+    "qualifier": "FIL",
+    "path": "lib/model/auto_approval.js",
+    "language": "js",
+    "measures": [
+      {
+        "metric": "complexity",
+        "value": "2"
+      },
+      {
+        "metric": "functions",
+        "value": "1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "component": {
+    "key": "sqe-timeoff-management",
+    "name": "SQE TimeOff.Management",
+    "description": "Simple yet powerful absence management software for small and medium size business",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "26.6",
+        "bestValue": false
+      },
+      {
+        "metric": "complexity",
+        "value": "1725"
+      },
+      {
+        "metric": "reliability_rating",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "code_smells",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "1.1",
+        "bestValue": false
+      },
+      {
+        "metric": "security_rating",
+        "value": "4.0",
+        "bestValue": false
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_index",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      },
+      {
+        "metric": "bugs",
+        "value": "33",
+        "bestValue": false
+      },
+      {
+        "metric": "branch_coverage",
+        "value": "15.6",
+        "bestValue": false
+      },
+      {
+        "metric": "cognitive_complexity",
+        "value": "799",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "8367"
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "4",
+        "bestValue": false
+      },
+      {
+        "metric": "line_coverage",
+        "value": "30.5",
+        "bestValue": false
+      }
+    ]
+  }
+}
