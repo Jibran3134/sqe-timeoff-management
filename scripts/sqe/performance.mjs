@@ -38,7 +38,9 @@ async function main(){
   for(const vus of [1,5])for(const repeat of [1,2]){
     await fixture();const id=`vu${vus}-run${repeat}`,dir=path.join(seriesRoot,id);fs.mkdirSync(dir,{recursive:true});
     const startedAt=new Date().toISOString();
-    const args=['run','--rm','--name',`sqe-k6-${id}`,'--label','sqe.project=timeoff-assessment',
+    const hostUser=process.platform==='linux'?['--user',`${process.getuid()}:${process.getgid()}`]:[];
+    const args=['run','--rm',...hostUser,'--name',`sqe-k6-${id}`,'--label','sqe.project=timeoff-assessment',
+      '--env','K6_NO_USAGE_REPORT=true',
       '--add-host','host.docker.internal:host-gateway','--env',`VUS=${vus}`,
       '--env',`BASE_URL=http://host.docker.internal:${h.server.address().port}`,
       '--volume',`${path.resolve('performance/k6')}:/scripts:ro`,'--volume',`${dir}:/out`,

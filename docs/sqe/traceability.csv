@@ -1,0 +1,13 @@
+requirement,test_patterns,executed_tests,passed,failed,status
+FR01,API-FLOW;UC01,2,2,0,PASS evidence present
+FR02,API-FLOW;UNIT-REQUEST,10,10,0,PASS evidence present
+FR03,API-GEN;API-DATE,113,113,0,PASS evidence present
+FR04,UNIT-ALLOW;remainingAllowance,12,12,0,PASS evidence present
+FR05,API-OVERLAP;API-REPEAT,3,3,0,PASS evidence present
+FR06,UNIT-AUTO;API-AUTO,8,8,0,PASS evidence present
+FR07,API-FLOW;UC03,2,2,0,PASS evidence present
+FR08,API-FLOW approve,1,1,0,PASS evidence present
+FR09,API-FLOW reject,1,1,0,PASS evidence present
+FR10,API-AUTH,3,3,0,PASS evidence present
+FR11,API-STATE;UNIT-STATE,43,43,0,PASS evidence present
+FR12,API-STATE;API-FLOW,22,22,0,PASS evidence present

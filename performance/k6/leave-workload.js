@@ -3,7 +3,7 @@ import {check,sleep} from 'k6';
 import exec from 'k6/execution';
 import {Trend,Rate,Counter} from 'k6/metrics';
 const latency=new Trend('steady_request_duration',true),failures=new Rate('steady_unexpected_failures'),completed=new Counter('steady_requests');
-export const options={vus:Number(__ENV.VUS||1),duration:'65s',noCookiesReset:true,noUsageReport:true,thresholds:{
+export const options={vus:Number(__ENV.VUS||1),duration:'65s',noCookiesReset:true,thresholds:{
   steady_request_duration:['p(95)<=500'],steady_unexpected_failures:['rate<0.01']},summaryTrendStats:['avg','min','med','max','p(95)']};
 export default function(){
   if(__ITER===0){

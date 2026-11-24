@@ -13,15 +13,22 @@ async function login(page,role){
 async function openForm(page,overrides={}){
   await page.locator('[data-target="#book_leave_modal"]').first().click();
   const form=page.locator('#book_leave_modal');
+  // Bootstrap moves focus when its opening transition completes. Wait for that
+  // event before typing so it cannot interrupt the datepicker input on fast CI.
+  await expect(form).toBeFocused();
   const data=h.form(overrides);
   await form.locator('[name="leave_type"]').selectOption(data.leave_type);
   for(const field of ['from_date','to_date']){
     const input=form.locator(`[name="${field}"]`);
-    await input.fill(''); await input.pressSequentially(data[field]); await input.press('Tab');
+    // End delivers a non-navigation keyup so the legacy datepicker parses a
+    // complete pasted value. Arrow keys instead change its selected calendar day.
+    await input.fill(data[field]); await input.press('End'); await input.press('Tab');
+    await expect(input).toHaveValue(data[field]);
   }
   await form.locator('[name="from_date_part"]').selectOption(data.from_date_part);
   await form.locator('[name="to_date_part"]').selectOption(data.to_date_part);
   await form.locator('[name="reason"]').fill(data.reason);
+  for(const field of ['from_date','to_date'])await expect(form.locator(`[name="${field}"]`)).toHaveValue(data[field]);
   return form;
 }
 async function submit(page,form){await Promise.all([page.waitForNavigation(),form.locator('button[type="submit"]').click()]);}

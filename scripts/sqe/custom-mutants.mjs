@@ -15,7 +15,7 @@ const results=[];
 for(const mutant of [{id:'CONTROL',operator:'Original'},...mutants]){
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'sqe-mutant-'));
   try{
-    for(const entry of ['lib','config','views','public','tests','scripts','app.js','package.json','vitest.mutation.config.mjs'])
+    for(const entry of ['lib','config','views','public','tests','scripts','openapi','app.js','package.json','vitest.mutation.config.mjs'])
       fs.cpSync(path.join(root,entry),path.join(temp,entry),{recursive:true,filter:source=>!source.includes(path.sep+'generated'+path.sep)});
     fs.symlinkSync(path.join(root,'node_modules'),path.join(temp,'node_modules'),process.platform==='win32'?'junction':'dir');
     if(mutant.file){const file=path.join(temp,mutant.file),source=fs.readFileSync(file,'utf8');
