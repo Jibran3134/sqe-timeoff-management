@@ -1,5 +1,6 @@
 category,validated_unique_defects,count,cumulative_count,cumulative_percent
-State invariant,DEF-001,1,1,25
-Selection validation,DEF-002,1,2,50
-Interval logic,DEF-003,1,3,75
-Decision visibility,DEF-004,1,4,100
+State invariant,DEF-001,1,1,20
+Selection validation,DEF-002,1,2,40
+Interval logic,DEF-003,1,3,60
+Decision visibility,DEF-004,1,4,80
+Concurrent session response,DEF-005,1,5,100

@@ -1,13 +1,13 @@
 area,optimistic_hours,most_likely_hours,pessimistic_hours,pert_hours,actual_student_hours,status
-Baseline/repository/setup,4,6,10,6.3333,,in progress
-Scope/test management,8,12,18,12.3333,,initial records only
-Static analysis/CFG,8,12,20,12.6667,,not started
-Harness/tool/CI foundation,10,16,28,17,,not started
-Full business-logic unit suite,24,40,72,42.6667,,not started high uncertainty
-OpenAPI/generator/API,16,24,40,25.3333,,not started
-Use cases/Playwright,14,22,36,23,,not started
-Mutation/defect-fix/CI proof,10,18,32,19,,not started
-Accessibility,8,12,20,12.6667,,not started
-Security,8,12,22,13,,not started
-Performance/recovery,8,12,20,12.6667,,not started
-Final package/viva,12,18,30,19,,not started
+Baseline/repository/setup,4,6,10,6.3333,,technical checks passed; registration pending
+Scope/test management,8,12,18,12.3333,,records implemented; student effort and ownership pending
+Static analysis/CFG,8,12,20,12.6667,,scan completed; required quality gate fails
+Harness/tool/CI foundation,10,16,28,17,,six required CI jobs and protected PR configured
+Full business-logic unit suite,24,40,72,42.6667,,96 unit tests pass; full-server 100 percent coverage unmet
+OpenAPI/generator/API,16,24,40,25.3333,,111 unique generated cases; two constraint changes verified
+Use cases/Playwright,14,22,36,23,,20 flows plus four role checks pass
+Mutation/defect-fix/CI proof,10,18,32,19,,standard 94.98 percent and five custom mutants killed; overall green PR unmet
+Accessibility,8,12,20,12.6667,,real before after; booking serious findings resolved; residual screen findings
+Security,8,12,22,13,,passive scan completed; NVD blocked and legacy triage open
+Performance/recovery,8,12,20,12.6667,,four comparable workloads pass; controlled recovery passes
+Final package/viva,12,18,30,19,,draft report package assembled; human validation viva details pending

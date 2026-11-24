@@ -65,14 +65,17 @@ test('UC01-A2 auto approval bypasses supervisor queue',async({page})=>{
   await expect(page.locator('body')).toContainText('New leave request was added');
 });
 test('UC01-E1 allowance rejection explains correction then success',async({page})=>{
-  await h.department.update({allowance:0}); await login(page,'employee');
+  await h.department.update({allowance:0});
+  await h.users.employee.promise_to_update_adjustment({year:2026,adjustment:0.5});
+  await login(page,'employee');
   await submit(page,await openForm(page));
   await expect(page.locator('body')).toContainText('longer than remaining allowance');
   expect(await h.db.Leave.count()).toBe(0);
-  // Correct the rejected value to a non-allowance-consuming type, using the UI.
-  await submit(page,await openForm(page,{leave_type:String(h.sick.id)}));
+  // Correct the requested amount to the available half day using the actual form.
+  await submit(page,await openForm(page,{from_date_part:'2',to_date_part:'2'}));
   await expect(page.locator('body')).toContainText('New leave request was added');
-  const leave=await h.db.Leave.findOne();expect(leave.leaveTypeId).toBe(h.sick.id);await persisted(leave,1);
+  const leave=await h.db.Leave.findOne();expect(leave.leaveTypeId).toBe(h.type.id);
+  expect(leave.day_part_start).toBe(2);expect(leave.day_part_end).toBe(2);await persisted(leave,1);
 });
 test('UC01-E2 overlap rejection preserves original record',async({page})=>{
   const leave=await h.leave();await login(page,'employee');await submit(page,await openForm(page));

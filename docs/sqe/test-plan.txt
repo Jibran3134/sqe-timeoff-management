@@ -26,7 +26,8 @@ Demo: db.sqe.sqlite, three synthetic roles, fixed 2026 dates, Asia/Karachi timez
 email sending disabled. Unit/API/browser workers will use isolated scenario DBs;
 test harness design is Phase 1–2, not the interactive demo database.
 Browser tooling, Vitest coverage, Stryker, Sonar, ZAP, OWASP Dependency-Check,
-Lighthouse/axe and k6 compatibility/version capture are future feasibility work.
+Lighthouse/axe and k6 compatibility/version capture were verified during the
+24-November implementation; exact versions and measured outputs are preserved.
 
 OWNERS AND SCHEDULE
 Main implementer: Jibran; second member/accepted ownership pending. Proposed pair
@@ -45,7 +46,7 @@ Suspend the affected suite if server/DB/tool unavailable, data corrupt, isolatio
 broken or evidence unreliable. Preserve failure and work on independent tasks.
 Resume after cause fixed, setup smoke passes and last valid result is identified.
 
-EXIT / RELEASE TARGETS (PLANNED, NOT MEASURED YET)
+EXIT / RELEASE TARGETS (ORIGINAL TARGETS; MEASURED RESULTS IN COMPLETION REPORT)
 RC1: 100% required critical functional cases pass; all FRs traced; zero open
 critical/major authorization/allowance/state-integrity defects [R01–R05].
 RC2: 100% statements/branches across full server business-logic inventory;
@@ -71,8 +72,10 @@ denominators. Start now; do not reconstruct fictional weekly progress at the end
 DEFECT AND EVIDENCE MANAGEMENT
 Use GitHub defect template/triage lifecycle when the team remote exists.
 Two genuine major-defect RCAs require 5 Whys and fishbone, actions and risk links.
-The historical canceled-to-revocation defect remains a candidate until reproduced
-on the direct-dependency baseline. Do not count it as a new verified issue yet.
+The historical canceled-to-revocation defect was reproduced on the direct-
+dependency baseline and is tracked as DEF-001 / GitHub issue #1. Its original
+failing regression and passing retest are retained. Four further verified defects
+include the load-exposed concurrent-session crash (#6). Scanner alerts are separate.
 Keep raw logs/source SHA/environment/hash manifest. AI log + prompts preserved.
 Completion report states tested/not tested, deviations, open defects, residual risk
 per risk and actual/target release/HOLD recommendation. Final ZIP includes .git.

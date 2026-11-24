@@ -91,10 +91,45 @@ jobs:
   quality-gate:
     name: Required SQE gate
     if: always()
-    needs: [functional, coverage, mutation, sonar]
+    needs: [functional, coverage, mutation, sonar, security, performance]
     runs-on: ubuntu-latest
     steps:
       - name: Require every assessment check to succeed
         env:
           RESULTS: ${{ toJSON(needs) }}
         run: node -e 'const r=JSON.parse(process.env.RESULTS); if(Object.values(r).some(v=>v.result!=="success")) process.exit(1)'
+  security:
+    name: Passive security and dependency assessment
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start a dedicated safe-assessment proxy
+        run: docker run --detach --name sqe-zap-ci --publish 127.0.0.1:8091:8080 --add-host host.docker.internal:host-gateway ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config 'api.addrs.addr.name=.*' -config api.addrs.addr.regex=true
+      - run: npm run scan:security
+        env: {SQE_ZAP_PROXY: 'http://127.0.0.1:8091'}
+      - run: npm run scan:dependencies
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: security-evidence, path: evidence/runs/security/}
+  performance:
+    name: Four workloads and recovery evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: performance-evidence, path: evidence/runs/performance/}

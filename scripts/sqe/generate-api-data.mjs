@@ -5,10 +5,19 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export function generate(spec) {
   const cases = [];
+  const unique = new Map();
   const resolve = value => value?.$ref ? value.$ref.slice(2).split('/').reduce((o,k) => o[k], spec) : value;
   function add(endpoint, method, location, field, partition, value, valid, technique, extra = {}) {
-    cases.push({id:`API-GEN-${String(cases.length+1).padStart(4,'0')}`,endpoint,method,location,field,
-      partition,value,valid,technique,...extra});
+    const key=JSON.stringify([endpoint,method,location,field,value,!!extra.omit,extra.configuredLimit]);
+    if(unique.has(key)){
+      const existing=unique.get(key);existing.partitions.push(partition);
+      if(!existing.techniques.includes(technique))existing.techniques.push(technique);
+      if(technique==='BVA')existing.technique='BVA';
+      return;
+    }
+    const item={id:`API-GEN-${String(cases.length+1).padStart(4,'0')}`,endpoint,method,location,field,
+      partition,partitions:[partition],value,valid,technique,techniques:[technique],...extra};
+    cases.push(item);unique.set(key,item);
   }
   for (const [endpoint, methods] of Object.entries(spec.paths)) for (const [method, operation] of Object.entries(methods)) {
     if (!['get','post'].includes(method)) continue;
@@ -36,6 +45,10 @@ export function generate(spec) {
       if (schema.enum) {
         for (const value of schema.enum) add(endpoint,method,location,name,'enum-member',value,true,'EP');
         add(endpoint,method,location,name,'outside-enum',Math.max(...schema.enum)+1,false,'EP');
+        for(const boundary of [Math.min(...schema.enum),Math.max(...schema.enum)])for(const delta of [-1,0,1]){
+          const value=boundary+delta;
+          add(endpoint,method,location,name,`enum-boundary-${boundary}-${delta}`,value,schema.enum.includes(value),'BVA');
+        }
       }
       for (const [bound, step] of [['minimum',1],['maximum',1]]) if (schema[bound] !== undefined) {
         for (const delta of [-step,0,step]) {

@@ -1,14 +1,14 @@
 id,kind,risk,likelihood,impact,score,band,mitigation,owner,status,evidence,residual_likelihood,residual_impact
-R01,product,Unauthorized leave decision,4,5,20,critical,Role matrix plus allowed and denied API/UI checks,Jibran,planned,,,
-R02,product,Invalid or terminal state reopened,5,4,20,critical,Full state-action matrix and stale/repeated request regression,Jibran,historical candidate pending new-baseline reproduction,,,
-R03,product,Incorrect allowance or limit enforcement,4,5,20,critical,Half-day BVA and decision tables with persisted effects,Jibran,planned,,,
-R04,product,Duplicate or partial writes on retry,4,4,16,critical,Repeated/concurrent request and controlled recovery assertions,Jibran,planned,,,
-R05,product,Date and day-part overlap errors,4,4,16,critical,EP/BVA plus calendar fixtures and cross-workflow checks,Jibran,planned,,,
-R06,product,Misleading HTTP success or inaccurate contract,3,4,12,high,Real form OpenAPI spec plus flash and database assertions,member-2 proposed ownership unaccepted,planned,,,
-R07,product,Vulnerable legacy dependencies,4,5,20,critical,Fresh Dependency-Check plus reachability and control triage,Jibran,historical audit requires rerun,,,
-R08,product,Keyboard and accessibility barriers,3,3,9,medium,Keyboard and correction tasks plus axe/Lighthouse comparison,Jibran,planned,,,
-R09,product,Slow multi-user operation,3,3,9,medium,Four comparable k6 runs with preregistered thresholds,Jibran,planned,,,
-R10,product,Session or data disclosure weakness,3,4,12,high,Passive ZAP plus cookie and source corroboration,member-2 proposed ownership unaccepted,planned,,,
-R11,project,Full coverage or tool incompatibility,4,5,20,critical,Early production-code coverage/Stryker/Sonar spikes and inventory,Jibran,open,,,
-R12,project,Single implementer workload and unknown deadline,5,4,20,critical,Daily actual effort and weekly re-estimation plus real teammate ownership,Jibran,open deadline and capacity unknown,,,
-R13,project,Unavailable team hosting or CI permissions,3,4,12,high,Confirm team remote and service/runner/branch-rule access early,Jibran,private origin created; CI and protection feasibility pending,evidence/phase0/github/,,
+R01,product,Unauthorized leave decision,4,5,20,critical,Role matrix plus allowed and denied API/UI checks,Jibran,role/API/UI decisions pass; broader authentication remains under review,tests/team/e2e/roles.spec.cjs,2,5
+R02,product,Invalid or terminal state reopened,5,4,20,critical,Full state-action matrix and stale/repeated request regression,Jibran,conditional state updates and terminal-state regressions pass,docs/sqe/defects/DEF-001.txt,2,4
+R03,product,Incorrect allowance or limit enforcement,4,5,20,critical,Half-day BVA and decision tables with persisted effects,Jibran,half-day boundaries and generated policy changes pass; full logic coverage incomplete,tests/team/unit/rules.test.mjs,3,5
+R04,product,Duplicate or partial writes on retry,4,4,16,critical,Repeated/concurrent request and controlled recovery assertions,Jibran,before-write recovery and concurrency pass; no claim of arbitrary outage tolerance,tests/team/recovery/persistence.test.mjs,2,4
+R05,product,Date and day-part overlap errors,4,4,16,critical,EP/BVA plus calendar fixtures and cross-workflow checks,Jibran,enclosure fix and interval/day-part regressions pass,docs/sqe/defects/DEF-003.txt,2,4
+R06,product,Misleading HTTP success or inaccurate contract,3,4,12,high,Real form OpenAPI spec plus flash and database assertions,member-2 proposed ownership unaccepted,real form contract and persisted assertions implemented; misleading legacy 200 remains,openapi/leave-management.yaml,3,4
+R07,product,Vulnerable legacy dependencies,4,5,20,critical,Fresh Dependency-Check plus reachability and control triage,Jibran,fresh npm audit completed; NVD database unavailable and dependency triage open,docs/sqe/findings/security.txt,4,5
+R08,product,Keyboard and accessibility barriers,3,3,9,medium,Keyboard and correction tasks plus axe/Lighthouse comparison,Jibran,keyboard/correction pass; booking serious findings resolved; other findings remain,docs/sqe/findings/accessibility.csv,2,3
+R09,product,Slow multi-user operation,3,3,9,medium,Four comparable k6 runs with preregistered thresholds,Jibran,all four comparable workloads pass; concurrency crash fixed and raw failure retained,evidence/runs/performance/results.json,2,3
+R10,product,Session or data disclosure weakness,3,4,12,high,Passive ZAP plus cookie and source corroboration,member-2 proposed ownership unaccepted,safe passive scan and cookie/source corroboration done; legacy controls remain weak,docs/sqe/findings/security.txt,3,4
+R11,project,Full coverage or tool incompatibility,4,5,20,critical,Early production-code coverage/Stryker/Sonar spikes and inventory,Jibran,100 percent full-server unit coverage not achieved; required gate correctly fails,docs/sqe/coverage-gaps.csv,5,5
+R12,project,Single implementer workload and unknown deadline,5,4,20,critical,Daily actual effort and weekly re-estimation plus real teammate ownership,Jibran,single implementer; actual student effort deadline and member ownership unknown,docs/sqe/effort.csv,5,4
+R13,project,Unavailable team hosting or CI permissions,3,4,12,high,Confirm team remote and service/runner/branch-rule access early,Jibran,workflow scope authorized; protected PR and CI present; gate blocked by qualification,docs/sqe/defects/implementation-pr.txt,2,4

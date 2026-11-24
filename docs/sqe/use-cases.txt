@@ -9,8 +9,8 @@ type, start part/date, end part/date, comment, cancel, submit; Enter. Confirmati
 shown and one correctly linked pending Leave saved. Focus assertions are real.
 A1: select non-allowance Sick Leave -> pending row of that type; vacation unaffected.
 A2: employee auto-approval fixture -> same submission ends approved, not pending.
-E1: allowance exhausted -> meaningful rejection and zero rows; correct leave-type
-value using the form -> accepted non-allowance request and confirmation.
+E1: only 0.5 days remain -> full-day value rejected with meaningful error and zero
+rows; correct the requested day parts to a morning half day -> accepted and confirmed.
 E2: existing overlapping request -> visible overlap error; original row unchanged.
 Post: success one row/correct linkage/status; failure no unwanted row.
 

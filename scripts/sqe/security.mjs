@@ -15,9 +15,16 @@ async function zap(component,kind,action,params={}){
   if(body.code)throw new Error(JSON.stringify(body));return body;
 }
 async function main(){
+  let ready=false;
+  for(let attempt=0;attempt<180;attempt++){
+    try{await zap('core','view','version');ready=true;break;}catch{await new Promise(r=>setTimeout(r,1000));}
+  }
+  if(!ready)throw new Error('ZAP did not become ready; passive assessment not run');
   await zap('core','action','setMode',{mode:'safe'});
   await zap('pscan','action','setEnabled',{enabled:'true'});
-  fs.writeFileSync(output+'/mode.json',JSON.stringify(await zap('core','view','mode'),null,2));
+  const mode=await zap('core','view','mode');
+  if(mode.mode!=='safe')throw new Error('ZAP must be in safe mode before workflow traffic');
+  fs.writeFileSync(output+'/mode.json',JSON.stringify(mode,null,2));
   const run=await new Promise((resolve,reject)=>{
     const child=spawn(process.execPath,['node_modules/playwright/cli.js','test','--project=chromium'],{
       env:{...process.env,SQE_ZAP_PROXY:proxy},windowsHide:true});const out=[],err=[];
