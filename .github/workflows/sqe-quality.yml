@@ -1,0 +1,88 @@
+name: SQE quality
+on:
+  pull_request:
+  push:
+    branches: [main, sqe/complete-implementation]
+permissions:
+  contents: read
+jobs:
+  functional:
+    name: All team tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run data:generate
+      - run: npm run test:team
+      - run: npm run test:e2e
+      - run: npm run test:accessibility
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-evidence
+          path: |
+            evidence/runs/
+            playwright-report/
+            test-results/
+  coverage:
+    name: Full server coverage 100 percent
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: coverage-evidence, path: coverage/}
+  mutation:
+    name: Mutation 90 percent and custom operators
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:mutation
+      - run: npm run test:custom-mutants
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mutation-evidence, path: evidence/runs/mutation/}
+  sonar:
+    name: SonarQube quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - name: Require reachable configured Sonar service
+        env:
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: node scripts/sqe/sonar.mjs
+  quality-gate:
+    name: Required SQE gate
+    if: always()
+    needs: [functional, coverage, mutation, sonar]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every assessment check to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: node -e 'const r=JSON.parse(process.env.RESULTS); if(Object.values(r).some(v=>v.result!=="success")) process.exit(1)'

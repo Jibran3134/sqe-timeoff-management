@@ -45,11 +45,20 @@
     "validator": "^3.43.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@sonar/scan": "5.1.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "5.1.1",
     "chai": "^2.2.0",
+    "lighthouse": "13.6.0",
     "mocha": "^6.2.2",
-    "sass": "1.97.3",
     "request-promise": "^4.2.2",
-    "selenium-webdriver": "2.53.3"
+    "sass": "1.97.3",
+    "selenium-webdriver": "2.53.3",
+    "vitest": "5.1.1",
+    "yaml": "2.9.1"
   },
   "scripts": {
     "test": "node node_modules/mocha/bin/mocha --recursive t",
@@ -61,6 +70,20 @@
     "db:reset": "node scripts/demo-db.cjs reset",
     "test:upstream": "mocha --recursive t/unit --reporter dot",
     "test:setup": "node scripts/verify-setup.cjs",
-    "verify:phase0": "node scripts/sqe/verify-phase0.cjs"
+    "verify:phase0": "node scripts/sqe/verify-phase0.cjs",
+    "data:generate": "node scripts/sqe/generate-api-data.mjs",
+    "data:demonstrate": "node scripts/sqe/demonstrate-regeneration.mjs",
+    "inventory": "node scripts/sqe/inventory.mjs",
+    "test:team": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test --project=chromium",
+    "test:accessibility": "node scripts/sqe/accessibility.mjs",
+    "test:mutation": "stryker run stryker.config.mjs",
+    "test:custom-mutants": "node scripts/sqe/custom-mutants.mjs",
+    "test:performance": "node scripts/sqe/performance.mjs",
+    "scan:sonar": "node scripts/sqe/sonar.mjs",
+    "scan:security": "node scripts/sqe/security.mjs",
+    "report": "node scripts/sqe/report.mjs",
+    "package:sqe": "node scripts/sqe/package.mjs"
   }
 }

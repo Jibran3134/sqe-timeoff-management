@@ -1,0 +1,13 @@
+DEF-004: Rejected decisions disappear from the employee request history
+Severity: Major. Priority: P2. Risk: R06/R08. Requirements: FR09/FR12.
+Baseline: 96a921b plus uncommitted team harness; production source unchanged.
+Action: employee submits; authorized supervisor rejects; employee opens /requests/.
+Expected basis: workflow B decision must be visible to the employee; the request
+template already contains a Rejected presentation branch.
+Observed: persisted status is 3, but the employee page has no rejected record.
+Evidence: evidence/functional/before/baseline-tests.json API-FLOW reject failure.
+Root cause: the history route loads active-only records, excluding decided rejections.
+Correction: load own request history including terminal records; label canceled
+and pending-revocation states accurately; deduction remains based on active state.
+Prevention: browser and cross-workflow assertions on the same rejected record ID.
+Status at capture: reproducible; fix not yet applied.

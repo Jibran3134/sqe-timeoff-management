@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: TimeOff leave-management form HTTP contract
+  version: 1.0.0
+  description: Session-authenticated upstream form endpoints; redirects and flash messages require persisted-state assertions.
+servers:
+  - url: http://127.0.0.1:3000
+security:
+  - sessionCookie: []
+x-sqe-policy:
+  fixtureYear: 2026
+  remainingAllowance: 1
+  leaveTypeLimit: 10
+  dayStep: 0.5
+  note: These policy values are installed in isolated fixtures; they are not invented server-wide constants.
+paths:
+  /login:
+    post:
+      security: []
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: {type: string, format: email, example: employee@team.test}
+                password: {type: string, minLength: 1, example: SQE-Test-2026!}
+      responses:
+        '302': {description: Redirect to root after valid credentials or login after failure; inspect session and flash.}
+  /calendar/:
+    get:
+      operationId: calendar
+      parameters:
+        - in: query
+          name: year
+          schema: {type: integer, minimum: 1, maximum: 9999, example: 2026}
+          description: Four-digit calendar year; intended bounds are a documented display-contract assumption.
+      responses:
+        '200': {description: Authenticated calendar HTML.}
+        '302': {description: Unauthenticated redirect.}
+  /calendar/bookleave/:
+    post:
+      operationId: bookLeave
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [leave_type, from_date, to_date, from_date_part, to_date_part]
+              properties:
+                user:
+                  type: integer
+                  minimum: 0
+                  example: 0
+                  description: Optional zero-based index into the actor's managed-user list; not a database user ID. Omission selects self.
+                  x-sqe-dynamic-maximum: managedUsers.length-1
+                leave_type: {type: integer, minimum: 1, example: 1, x-sqe-reference: companyLeaveType}
+                from_date: {type: string, format: date, example: '2026-12-07'}
+                to_date: {type: string, format: date, example: '2026-12-07', x-sqe-relation: from_date <= to_date; same calendar year}
+                from_date_part: {type: integer, enum: [1, 2, 3], example: 1}
+                to_date_part: {type: integer, enum: [1, 2, 3], example: 1}
+                reason: {type: string, example: Synthetic generated request, description: Optional comment; no enforced length maximum has been claimed.}
+                redirect_back_to: {type: string, example: '/calendar/?year=2026', description: Optional return location; external locations are an observed contract/security weakness to review.}
+      responses:
+        '302': {description: Success or business rejection redirects; assert flash and exact Leave fields/count/state.}
+  /requests/:
+    get:
+      operationId: requests
+      responses:
+        '200': {description: Own records plus supervised pending queue HTML.}
+        '302': {description: Unauthenticated redirect.}
+  /requests/approve/:
+    post:
+      operationId: approve
+      requestBody: {$ref: '#/components/requestBodies/Decision'}
+      responses:
+        '302': {description: Approved pending leave or revocation; error flash on invalid state/actor/ID.}
+  /requests/reject/:
+    post:
+      operationId: reject
+      requestBody: {$ref: '#/components/requestBodies/Decision'}
+      responses:
+        '302': {description: Rejected pending leave or retained approved leave after revocation refusal.}
+  /requests/cancel/:
+    post:
+      operationId: cancel
+      requestBody: {$ref: '#/components/requestBodies/Decision'}
+      responses:
+        '302': {description: Own pending request canceled; invalid action preserves state.}
+  /requests/revoke/:
+    post:
+      operationId: revoke
+      requestBody: {$ref: '#/components/requestBodies/Decision'}
+      responses:
+        '302': {description: Approved request enters pending revocation or immediate revoked/rejected state by policy.}
+  /calendar/leave-summary/{leaveId}/:
+    get:
+      operationId: summary
+      parameters:
+        - in: path
+          name: leaveId
+          required: true
+          schema: {type: integer, minimum: 1, example: 1, x-sqe-reference: existingLeave}
+      responses:
+        '200': {description: Role-limited details HTML or legacy textual error; 200 is not proof of successful lookup.}
+components:
+  securitySchemes:
+    sessionCookie: {type: apiKey, in: cookie, name: connect.sid}
+  requestBodies:
+    Decision:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [request]
+            properties:
+              request: {type: integer, minimum: 1, example: 1, x-sqe-reference: existingLeave}
