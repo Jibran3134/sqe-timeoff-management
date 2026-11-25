@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-11-25T07:15:43.798Z",
+  "functionalPassed": 556,
+  "unitPassed": 407,
+  "browserPassed": 24,
+  "qualifiedLoadBuild": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+  "fourQualifiedWorkloadsPass": true,
+  "recoveryPassed": true,
+  "selectedMutationSourceChecks": [
+    {
+      "file": "lib/model/auto_approval.js",
+      "sameSourceIgnoringLineEndings": true
+    },
+    {
+      "file": "lib/model/db/leave.js",
+      "sameSourceIgnoringLineEndings": true
+    },
+    {
+      "file": "lib/model/leave_day.js",
+      "sameSourceIgnoringLineEndings": true
+    },
+    {
+      "file": "lib/model/leave_request_parameters.js",
+      "sameSourceIgnoringLineEndings": true
+    },
+    {
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "sameSourceIgnoringLineEndings": true
+    }
+  ],
+  "customControlPassed": true,
+  "customMutantsKilled": 5,
+  "fullServerUnitCoverage": {
+    "lines": {
+      "total": 3429,
+      "covered": 3429,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3553,
+      "covered": 3553,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1085,
+      "covered": 1085,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1222,
+      "covered": 1222,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "mandatoryCoverageTargetMet": true,
+  "releaseDecision": "HOLD",
+  "limitations": [
+    "Sonar findings and current gate require qualification",
+    "NVD-backed Dependency-Check blocked",
+    "Fully green protected PR not yet achieved",
+    "Registration and group details and actual student effort and individual validation pending"
+  ]
+}

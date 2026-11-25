@@ -37,7 +37,7 @@ for name in ['requirements', 'risk-register', 'risk-matrix', 'estimates', 'acces
         tables.append(dict(title='Record: ' + name, headers=rows[0], rows=rows[1:]))
 for name in ['scope', 'business-rules', 'test-basis', 'test-plan', 'use-cases',
              'mcdc-pairs', 'static-analysis', 'defects/RCA-DEF-001', 'defects/RCA-DEF-003',
-             'defects/DEF-005', 'findings/security', 'completion-report', 'viva-checklist']:
+             'defects/DEF-005', 'findings/security', 'completion-report', 'coverage-qualification-2026-11-25', 'viva-checklist']:
     file = root / 'docs/sqe' / (name + '.txt')
     if file.exists():
         texts.append(dict(title='Record: ' + name, text=file.read_text(encoding='utf-8-sig')))

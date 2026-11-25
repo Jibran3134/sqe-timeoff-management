@@ -1,5 +1,19 @@
 Complete the SQE assessment tooling and fix verified leave-management defects
 
+25 November coverage qualification:407 unit tests pass with100 percent statements,
+branches, functions and lines across all64 server files. The existing100/100
+threshold and full include list are unchanged. GitHub's Linux coverage job also
+passes for source416374667d2985d0394cdf87f8580220704a7825:
+https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/45566459022/job/139042351164
+
+Full regression:556 team tests,24 browser cases and61 upstream unit tests pass.
+Standard mutation94.98 percent and all five custom mutants killed after a passing
+control. Coverage-driven fixes contain authentication/reset/schedule/update error
+paths and safe calendar metadata fallbacks. Detailed behavior, test design and
+unreachable-code rationale:docs/sqe/coverage-qualification-2026-11-25.txt.
+Coverage is now qualified; overall release remains HOLD for outstanding static,
+security/NVD and submission/individual-validation requirements. No gate bypass.
+
 The team baseline independently reproduces four defects: forbidden revocation
 transitions, invalid employee-index fallback, missed enclosing overlaps, and
 invisible rejected decisions. The initial commit intentionally retains the real

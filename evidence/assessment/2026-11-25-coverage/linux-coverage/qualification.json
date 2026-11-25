@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a590c5ec9d5089ea6825df8f21218cfc73123f0e",
+  "recordedAt": "2026-11-25T07:14:28.024Z",
+  "sourceFiles": 64,
+  "passedUnitTests": 407,
+  "include": [
+    "lib/**/*.js",
+    "app.js",
+    "bin/**/*.js"
+  ],
+  "exclude": [],
+  "thresholds": {
+    "statements": 100,
+    "branches": 100
+  },
+  "totals": {
+    "lines": {
+      "total": 3429,
+      "covered": 3429,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3553,
+      "covered": 3553,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1085,
+      "covered": 1085,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1222,
+      "covered": 1222,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "files": [
+    {
+      "file": "app.js",
+      "sha256": "8c9b38894b619be62d0fb841d255d520bb340f7c4bb34ef8a9822244c5ba1f17"
+    },
+    {
+      "file": "bin/calculate_carry_over_allowance_for_all_users.js",
+      "sha256": "16fc826d0708224cecfad9ebda3804e590330e021c524974e06597319b951361"
+    },
+    {
+      "file": "bin/check_where_i_am_on_google.js",
+      "sha256": "2c4b90f0535ab846e825c1ac154a7f915286541717c2947a2d105eadf05d6f6f"
+    },
+    {
+      "file": "bin/fetch_user_stat.js",
+      "sha256": "ea8dad5222160b306758b3def72f899aafab40a21aeec48e5c6e78fdb69ecf6f"
+    },
+    {
+      "file": "lib/config.js",
+      "sha256": "e95883f3f38c06dd53095a7072767a764716d488cc255bf8e6fc9a5a62817f64"
+    },
+    {
+      "file": "lib/email.js",
+      "sha256": "f6750c85c929ac5e597241d359573d069b9e2f0c9ec6caa3df425a83856f2e68"
+    },
+    {
+      "file": "lib/error/index.js",
+      "sha256": "b1bb316c180a11a0cc4b4c01a27858a97bbd78fdc2f308c1183d606006ff7716"
+    },
+    {
+      "file": "lib/middleware/ensure_user_is_admin.js",
+      "sha256": "b18cbe053166a3539aa3befade3db80a0c414fc4ac7b6e59ab1ea725994d8f22"
+    },
+    {
+      "file": "lib/middleware/flash_messages.js",
+      "sha256": "8bffdb720987e15eb74d49cda508a89c74b219eaa117942937c6d69147d25284"
+    },
+    {
+      "file": "lib/middleware/serialize_store_writes.js",
+      "sha256": "e766ba806bcbdce4bd4587a02afdc0c1eeecaec19c57dd69e331cce98a06fe76"
+    },
+    {
+      "file": "lib/middleware/session_aware_redirect.js",
+      "sha256": "d9287cbc4da032346643b61c67b2b5e91a9cab4aa162ee54cdbd6fa03c1564c3"
+    },
+    {
+      "file": "lib/middleware/withSession.js",
+      "sha256": "24a4016c4a0ac93cef4033421a4a552452b7ec1b3946280730dc576719c361c6"
+    },
+    {
+      "file": "lib/model/Report.js",
+      "sha256": "a4ceba48e0d3342fd8925244641fc623a625b4c87338443b1ff69f7c06243e5f"
+    },
+    {
+      "file": "lib/model/audit.js",
+      "sha256": "5693c2e87adeea263b1718e78ab8dc21cd1f9e3e865ded27912b007ee9d78ec0"
+    },
+    {
+      "file": "lib/model/auto_approval.js",
+      "sha256": "524c94c36dcb7390d9cc05a824c2b409bdd0160b28d297f0f044055a0ba83489"
+    },
+    {
+      "file": "lib/model/calculateCarryOverAllowance.js",
+      "sha256": "229bc30f954a2cc9c3707b80f068afbb6cee2c62fb97550713e5e269822233bc"
+    },
+    {
+      "file": "lib/model/calendar_month.js",
+      "sha256": "3610f044ab4cf78470cf6e299168c94dc7837cc87cc34b447392e3061692c1ef"
+    },
+    {
+      "file": "lib/model/comment.js",
+      "sha256": "3f61314c572568ee09e0419f517f42eb935bb10f34824cee590c63127bd79f85"
+    },
+    {
+      "file": "lib/model/company/exporter/index.js",
+      "sha256": "8600ea389e602ea5f336e160c4af139dcb20bf86e89b8eaec29f97cf91038f47"
+    },
+    {
+      "file": "lib/model/company/exporter/summary.js",
+      "sha256": "4161514d6e1c49fefd9f88b5c00c1fbb3ab10b6747ae871ff00c48eedf83114d"
+    },
+    {
+      "file": "lib/model/company/remover.js",
+      "sha256": "e0ea2026c910f5ebd58d58c38b2955aa9017b8e6e809d4061eea31ae40345e50"
+    },
+    {
+      "file": "lib/model/db/audit.js",
+      "sha256": "c4207743b28d36ef30f6e89a5d32b6b9c0ec69547623cd68b1e390d6bffa3c8e"
+    },
+    {
+      "file": "lib/model/db/bank_holiday.js",
+      "sha256": "64bfe77fff44dd77411ca152eae8a0f665128e00ae06d6384b3d33c4e0b33ebf"
+    },
+    {
+      "file": "lib/model/db/comment.js",
+      "sha256": "af691f77717dc22a070c5b75773f53f6dee323fa1734e585e0bac59314767d87"
+    },
+    {
+      "file": "lib/model/db/company.js",
+      "sha256": "a7946e67d26ded740b96ac9275aca39362c26ce18d4fb1a2e8de8076b7e4361b"
+    },
+    {
+      "file": "lib/model/db/department.js",
+      "sha256": "03fc6a1732b2ad259da387e17967b965749bbc41fbe01824b166599dd38c2ad0"
+    },
+    {
+      "file": "lib/model/db/department_supervisor.js",
+      "sha256": "9c4a26131a3ba0f5cfdd93790b1ac3cb48494b477e6162aaadc65757b39ac78d"
+    },
+    {
+      "file": "lib/model/db/email_audit.js",
+      "sha256": "74aa76bce3a65bc4ca3004ffb7548e6cd4f0c2ec1ff49a64eca2422aba1b6473"
+    },
+    {
+      "file": "lib/model/db/index.js",
+      "sha256": "0079cd7a1c3b9806dbe30e9cefb8118a2465ba40ea74b7d753e8d2d21ab1a3a3"
+    },
+    {
+      "file": "lib/model/db/leave.js",
+      "sha256": "4b4fcd4092dc7057ecadba974f59c19bc206ab78afa4c363d9d4e06616b27d2d"
+    },
+    {
+      "file": "lib/model/db/leave_type.js",
+      "sha256": "1ef8e641e86fea6ee10e0a36529ef7e165717becd1ff2fa48b51a9b96df36183"
+    },
+    {
+      "file": "lib/model/db/schedule.js",
+      "sha256": "700b6054e2ee560942c699ba506e134ee4d47cd3c43c3781433d2701df6dd005"
+    },
+    {
+      "file": "lib/model/db/user.js",
+      "sha256": "4ef1c9c1b252f2de12eb8fb1ba808fe41e420bd3907d3f60d4738cda79140882"
+    },
+    {
+      "file": "lib/model/db/user_allowance_adjustment.js",
+      "sha256": "73a661d50195ddf494fee9d2ac4a6ee4a683962588a9ee71e710dce7d1a53df2"
+    },
+    {
+      "file": "lib/model/db/user_feed.js",
+      "sha256": "cedd64ec5823cf2cf429fd47b9cef5fa7c524c86c24c9d27a420db434108a487"
+    },
+    {
+      "file": "lib/model/leave/index.js",
+      "sha256": "f17047c346940270b0ff93d540bb5c0a59f891e045b8523f8e61e62df8a0a55c"
+    },
+    {
+      "file": "lib/model/leave_collection.js",
+      "sha256": "b9dfc40498ddaf7e2618ad2b615aa026c4afbef2751d3e5a9d807e8292a31e45"
+    },
+    {
+      "file": "lib/model/leave_day.js",
+      "sha256": "3947cb1736d87df4320ecda6c166d4454296fa0182a807d022ac840e704c888a"
+    },
+    {
+      "file": "lib/model/leave_request_parameters.js",
+      "sha256": "18ff3b2f7f31d3b3ed0a2aa54e6901447c93fc73cc61cb99ee720238012be953"
+    },
+    {
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "sha256": "dd1b44863a3e7b7dc523bf06ddcf8eeaa10f7bca2571a68ef250df8c6522c42e"
+    },
+    {
+      "file": "lib/model/mixin/user/company_aware.js",
+      "sha256": "3f5e0c5bc1e0415c2acb7fd52e6320c3ed705045a19a4c87d52ca8eb7d8f2df7"
+    },
+    {
+      "file": "lib/model/team_view.js",
+      "sha256": "adcc700b74f489ca545f4d46bd29d0af9418f03cd71ad6307bfbb6ae7edc5d89"
+    },
+    {
+      "file": "lib/model/user_allowance.js",
+      "sha256": "96b9c73cf03671110ee714da4c6a3f6d9dcfdae835a732839a28615d8c20f2b5"
+    },
+    {
+      "file": "lib/model/user_importer.js",
+      "sha256": "7d43457a82375dec5b98a7d6584440babb9a23574bfb5a15249c1301bff898e4"
+    },
+    {
+      "file": "lib/passport/getCompanyAdminByToken.js",
+      "sha256": "f5c8175dd789125e3b713c9883f524df84b9d55386d3517938cfe46c42f92721"
+    },
+    {
+      "file": "lib/passport/index.js",
+      "sha256": "c836250495cbd4d70b6979263a5948cfc9ec8a64cb4328d2db6b1571da4627bd"
+    },
+    {
+      "file": "lib/route/api/index.js",
+      "sha256": "d4f5e36045be9d769cfd6e8bbd598c72c987d0da06f7d65cf91ff0b7e9aae6fd"
+    },
+    {
+      "file": "lib/route/audit.js",
+      "sha256": "09e8baefac1b618636e70d6f874d90896952033f60789a6a78de32cca3612d2d"
+    },
+    {
+      "file": "lib/route/bankHolidays.js",
+      "sha256": "5c4a57d9ae40de838b011ae6021ef5a7761634741982964b6e9643ff0e8d350f"
+    },
+    {
+      "file": "lib/route/calendar.js",
+      "sha256": "7aa51e640960ab79cbe373241c68819d25442cadb4d93dc1fc47444c529554e2"
+    },
+    {
+      "file": "lib/route/dashboard.js",
+      "sha256": "f2eb05d7ed90b4b99d0dae3f189088836cef4e563429da1d0ac4ea640cd0da23"
+    },
+    {
+      "file": "lib/route/departments.js",
+      "sha256": "599362100cac0122aea1e59cefeb8fd93018588a0692f5150f9187ddaf75f954"
+    },
+    {
+      "file": "lib/route/feed.js",
+      "sha256": "f506d0d171a9928a80d733ad714b0e6df394db67d28b553c14d28d6b79f56186"
+    },
+    {
+      "file": "lib/route/integration_api.js",
+      "sha256": "7d9590f275f66e5cf078c05c04731260ac70543cb7ed0018a694060b2a5461c5"
+    },
+    {
+      "file": "lib/route/login.js",
+      "sha256": "124cf8f4c0958ccfd3b2613aae6b1af1b18a1d6e06f3a94b27f58e0c467032db"
+    },
+    {
+      "file": "lib/route/reports.js",
+      "sha256": "b865838bd53ac349233f470a9b176b0a05f71693cd66ec9e93683ec3e2c72008"
+    },
+    {
+      "file": "lib/route/requests.js",
+      "sha256": "e666958e539abaeff53ce3dc0eab56e78395f7efbe99e41d0d2d84724c83cf4e"
+    },
+    {
+      "file": "lib/route/settings.js",
+      "sha256": "2a94fbdecf786402a670f3cefeb89877a56c8de92b1bd3ac2d9107efbaf2eaa8"
+    },
+    {
+      "file": "lib/route/users/index.js",
+      "sha256": "4105d04b0280b2ea3e34661fa3f9527ac9045ea6a353b27ef74d69a96da01d42"
+    },
+    {
+      "file": "lib/route/users/summary.js",
+      "sha256": "1483c6232bb6713cc08cc127ff4357477adae7cc2bd508ead0674124c06bbf52"
+    },
+    {
+      "file": "lib/route/utils/pager.js",
+      "sha256": "5e791d250ece20e1327986d857c2fca088afe1a48891ecc6ff02eacf3b5ee49f"
+    },
+    {
+      "file": "lib/route/validator/leave_request.js",
+      "sha256": "02e2529154092cfe0ac834f72cd4b8cbb964879950c1aa612454017fc1628b90"
+    },
+    {
+      "file": "lib/util/index.js",
+      "sha256": "f8f39906e0b252c07d9ca57705b32ac51e74d85c33473a0fe2096fb467419b33"
+    },
+    {
+      "file": "lib/view/helpers.js",
+      "sha256": "14bff630fd15c168771e684574e26b3ce31507aa572ab472d1b27673dfc34a00"
+    }
+  ]
+}

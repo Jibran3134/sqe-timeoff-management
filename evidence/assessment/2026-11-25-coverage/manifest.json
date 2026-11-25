@@ -1,0 +1,1168 @@
+{
+  "capturedAt": "2026-11-25T07:23:04.947999+00:00",
+  "clientDate": "2026-11-25",
+  "assessedSourceCommit": "416374667d2985d0394cdf87f8580220704a7825",
+  "sourceAndTestsUnchangedSinceAssessment": true,
+  "files": [
+    {
+      "file": "browser-report/index.html",
+      "bytes": 608938,
+      "sha256": "9b05dca00f91a4ba341e8c5eae920ce540043965f459e58f172064b746160535"
+    },
+    {
+      "file": "linux-coverage/coverage-final.json",
+      "bytes": 786756,
+      "sha256": "8e57a803a0a338490aa252ceafff0e62dace46f6adcbbf172f48ca620825ceb0"
+    },
+    {
+      "file": "linux-coverage/coverage-summary.json",
+      "bytes": 21523,
+      "sha256": "546e7cfb11427d7cc47c50255c73a05e4f66ad66b894c2e0b241328ccd8905aa"
+    },
+    {
+      "file": "linux-coverage/lcov.info",
+      "bytes": 102930,
+      "sha256": "6f9fa8194ce99fa81b3ffdd9bb38fae13546a7dcc8d726bbda0400728efd1153"
+    },
+    {
+      "file": "linux-coverage/qualification.json",
+      "bytes": 9858,
+      "sha256": "13096981ade3c28cbda33d1d80c30afefb080ca50f81b7cd9956deeae1617af1"
+    },
+    {
+      "file": "README.txt",
+      "bytes": 1791,
+      "sha256": "9875575917d0cd869418ddfe1bff945ff8201fee535797710f8f5499adc1a155"
+    },
+    {
+      "file": "runs/coverage-100-verification.log",
+      "bytes": 32284,
+      "sha256": "b146bbfcecb8bda9d3ffc3207df20b0078ec8064bf25326a1f49d4ba7641d756"
+    },
+    {
+      "file": "runs/coverage-absence-auth-fixed.log",
+      "bytes": 12172,
+      "sha256": "4e5fec94e055fa9bbdd964f712ed13a65bfa288dfe513f701f2dfe7e8417a7b5"
+    },
+    {
+      "file": "runs/coverage-absence-auth.log",
+      "bytes": 13932,
+      "sha256": "e9eb9eb3b0cb01c426a25820570d121d02f63c76b96a590499da3746a73de9d3"
+    },
+    {
+      "file": "runs/coverage-ci-jobs-4163746.json",
+      "bytes": 16340,
+      "sha256": "14cb38d623939eb708402864795dbc59036d9e8ac573d2e63dfdf3cfbad186b7"
+    },
+    {
+      "file": "runs/coverage-final-browser-regression.log",
+      "bytes": 479240,
+      "sha256": "5df368e62870b8fb87b80a7d2f1919c35645bdccf039e53ff028d95839134eb0"
+    },
+    {
+      "file": "runs/coverage-final-custom-mutants.log",
+      "bytes": 374,
+      "sha256": "06cb084e79b2ef30c3d4c593e2dd1923994c4b356b9ae83adef01462e7525de9"
+    },
+    {
+      "file": "runs/coverage-final-mutation.log",
+      "bytes": 106904,
+      "sha256": "0533a39091872690d118757bad860637de551360f91d3d1db36bf55878c38d74"
+    },
+    {
+      "file": "runs/coverage-final-team-regression.log",
+      "bytes": 1594978,
+      "sha256": "22466c547779072aa5c24cec22c3bc8b63de02858d4b71e1e225afc6164d98a7"
+    },
+    {
+      "file": "runs/coverage-final-upstream-regression.log",
+      "bytes": 826,
+      "sha256": "78dea8641b79417fb6ed0a8e0c5f46d69858e5923680bab292cda678716e0794"
+    },
+    {
+      "file": "runs/coverage-linux-job-4163746.json",
+      "bytes": 2634,
+      "sha256": "c3eea95bbac26233fa8b5d13f1e7beb0dba157b419d05dae60445e2d2c1924b4"
+    },
+    {
+      "file": "runs/coverage-qualified-committed.log",
+      "bytes": 32638,
+      "sha256": "7936b6ba2a8fe465b4bc5568a0ae1c10f261109e3377c8589aac2351868d161c"
+    },
+    {
+      "file": "runs/mutation/after-first-improvement.json",
+      "bytes": 143585,
+      "sha256": "9cad82b61081944ae6a01ecf5c901b30c97c3ee5411197d3d3821c1427d784d6"
+    },
+    {
+      "file": "runs/mutation/after-second-improvement.json",
+      "bytes": 149886,
+      "sha256": "dfa934d8f1c6a304527c8ef6a7e0f417babf09b46fa0fcfd614928bfa2919d4f"
+    },
+    {
+      "file": "runs/mutation/before-improvement.json",
+      "bytes": 129956,
+      "sha256": "c192c2cca152f87f2ad3dc6ace07e98e97f7c6c4a61b80204be4e626e3a08f49"
+    },
+    {
+      "file": "runs/mutation/custom/CM01-a.json",
+      "bytes": 199860,
+      "sha256": "f931b8c9675bbd400eee4b01e7018f9cb36cb49a2b4e3acb9c96e5d23b1e6ea8"
+    },
+    {
+      "file": "runs/mutation/custom/CM01-a.log",
+      "bytes": 355,
+      "sha256": "cd955541c385795e79e57983b8cd21503b4dbc72b6b1641e91b23f021ec3e15e"
+    },
+    {
+      "file": "runs/mutation/custom/CM01-b.json",
+      "bytes": 199884,
+      "sha256": "6c7f74988c0242f1a35b83715d202aa1916cb4387540675ec7d63c4f52a8a902"
+    },
+    {
+      "file": "runs/mutation/custom/CM01-b.log",
+      "bytes": 355,
+      "sha256": "51b3d225ee603a37cd052825e5ca81f34186431d9f76461b14f21bde1c492b5c"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-1.json",
+      "bytes": 199845,
+      "sha256": "344bcdf83fe7a7ff2c4b748776ddf2551ef79fb9927842db3c7ef3d8088824e7"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-1.log",
+      "bytes": 355,
+      "sha256": "989ef276c1d8c0887603672d1d12f53cc5754418d86a03a04dc5bc3bb50f4b2d"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-2.json",
+      "bytes": 199930,
+      "sha256": "9cb48a357d7b4fcf09bf67edc7eb9bf04fb474de82a85595db3f96b3a7f8c347"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-2.log",
+      "bytes": 355,
+      "sha256": "3d13d6e924c277ebdae7e8292adeb33fef430ed7ea6bfdc5bbfba6567ca33c4b"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-3.json",
+      "bytes": 199855,
+      "sha256": "51e3ee381457be66fe84e068417bb63002865c9a0dd72a99c7b45263bd4e5ed9"
+    },
+    {
+      "file": "runs/mutation/custom/CM02-3.log",
+      "bytes": 355,
+      "sha256": "b3a60d817ffe166e931f202c03be3d5bf309693b1efd211b6fd78a0bee7b981d"
+    },
+    {
+      "file": "runs/mutation/custom/CONTROL.json",
+      "bytes": 198746,
+      "sha256": "6007852980746e793f9b343bb6943c05e07ea4f2b8247017fa19c189a6babcd3"
+    },
+    {
+      "file": "runs/mutation/custom/CONTROL.log",
+      "bytes": 354,
+      "sha256": "e12db718777a77b2cc85fa323f23cc04ea5db2bf031d45a9b897bc80eaa9a82c"
+    },
+    {
+      "file": "runs/mutation/custom/summary.json",
+      "bytes": 1795,
+      "sha256": "b62fbe062b65ba1282b543a95bd240076b31a621220300c42f0338605fefc4d0"
+    },
+    {
+      "file": "runs/mutation/equivalence-proofs.json",
+      "bytes": 1436,
+      "sha256": "dfe2db2a24ec7a3e2fbb8837fc82d2c3e4caf9c45d8c633a4be065e85027d68c"
+    },
+    {
+      "file": "runs/mutation/index.html",
+      "bytes": 606211,
+      "sha256": "946ce569a7a4a9b812f778d44b34262da06cf2dff21bf3658b5552989f7e9d9a"
+    },
+    {
+      "file": "runs/mutation/mutation.json",
+      "bytes": 373164,
+      "sha256": "7fd255377efec1e3df1b0b8053f50856f0ccdafbcebd8eb62ba21cde42119a71"
+    },
+    {
+      "file": "runs/playwright-results.json",
+      "bytes": 452152,
+      "sha256": "63a74146ccb080e4ffde9598efcb6e552daa8c71c1d44c4f2e7df22124859df3"
+    },
+    {
+      "file": "runs/unit-results.json",
+      "bytes": 897507,
+      "sha256": "09d911034f2d5307d59c8065146129a45b3d18c7f59d89ca7a715c4f894b8cde"
+    },
+    {
+      "file": "runs/validation-ledger.json",
+      "bytes": 1768,
+      "sha256": "b46ada97204129f8441aa97dcd689157f7c28012f8994f494bb60b1d27fa70ec"
+    },
+    {
+      "file": "runs/vitest-results.json",
+      "bytes": 178237,
+      "sha256": "9d71b9d9e8b7c22c5f1cd6f087b169341dff1ccdb3c2e71a076361db20bb39cd"
+    },
+    {
+      "file": "unit-coverage/base.css",
+      "bytes": 13295,
+      "sha256": "bb41cbcaae9bd07c78ffb933e562b9a776bf6a11b15d2fbc4e46df9cca48899e"
+    },
+    {
+      "file": "unit-coverage/block-navigation.js",
+      "bytes": 2336,
+      "sha256": "c964530b19f1fd3290fa53bbc185af53b2f55132ba1e13528e09fb67657b763c"
+    },
+    {
+      "file": "unit-coverage/coverage-final.json",
+      "bytes": 763014,
+      "sha256": "e9c0ae3dbf285b8d3c56048a386722204c78c9f8451333485ba1482016321c6a"
+    },
+    {
+      "file": "unit-coverage/coverage-summary.json",
+      "bytes": 22249,
+      "sha256": "2e6f0fb03dc684290ca1c6626e6dca99066a0e4d212342dcff689d9b0757cc7a"
+    },
+    {
+      "file": "unit-coverage/favicon.png",
+      "bytes": 445,
+      "sha256": "5b0cfd52dc0bfbe544f4e1a9c77aa46b8629b0e0aad6c54f95eef457b86c2a89"
+    },
+    {
+      "file": "unit-coverage/index.html",
+      "bytes": 19033,
+      "sha256": "1ced0923382b15b2d6a7e607e741047d918e1ebfffbe318166d61b3de54acfa2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/base.css",
+      "bytes": 13295,
+      "sha256": "bb41cbcaae9bd07c78ffb933e562b9a776bf6a11b15d2fbc4e46df9cca48899e"
+    },
+    {
+      "file": "unit-coverage/lcov-report/block-navigation.js",
+      "bytes": 2336,
+      "sha256": "c964530b19f1fd3290fa53bbc185af53b2f55132ba1e13528e09fb67657b763c"
+    },
+    {
+      "file": "unit-coverage/lcov-report/favicon.png",
+      "bytes": 445,
+      "sha256": "5b0cfd52dc0bfbe544f4e1a9c77aa46b8629b0e0aad6c54f95eef457b86c2a89"
+    },
+    {
+      "file": "unit-coverage/lcov-report/index.html",
+      "bytes": 19033,
+      "sha256": "a8e462752db42c8935ff6a5d8c529608e8ce04219668c9bffcb4a987bbe414f1"
+    },
+    {
+      "file": "unit-coverage/lcov-report/prettify.css",
+      "bytes": 1060,
+      "sha256": "31c66a00ede9f0a6ac6dfc0c3819a6cb925ebb771cde59d8228ec8bc8595a91b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/prettify.js",
+      "bytes": 26708,
+      "sha256": "5b36332f32c5a4781348fb2c63f5f672c01497eb9508989ff1c8ac3795061386"
+    },
+    {
+      "file": "unit-coverage/lcov-report/readex-pro-license.txt",
+      "bytes": 4392,
+      "sha256": "3c9ee4cebc80a5fbdffbdbee28290ce0d3f359dbf4262fec4f80f6eb81a67ff7"
+    },
+    {
+      "file": "unit-coverage/lcov-report/readex-pro.woff2",
+      "bytes": 31428,
+      "sha256": "7074eeb987a25349069ed5c784e204904b928f4c878e9c3c88d636c01081ae52"
+    },
+    {
+      "file": "unit-coverage/lcov-report/sort-arrow-sprite.png",
+      "bytes": 138,
+      "sha256": "42c895355f9838ede83fdfdca90127d8471aefed5ecf5342374f65ec7c3f10ab"
+    },
+    {
+      "file": "unit-coverage/lcov-report/sorter.js",
+      "bytes": 5744,
+      "sha256": "e281b0b47445030f6e26cbf7ab1187498516694b8716ed1351c875129d567c0c"
+    },
+    {
+      "file": "unit-coverage/lcov-report/theme.js",
+      "bytes": 3942,
+      "sha256": "86af6f748e43b56e91ee114ee869b546a31386ae68590eb0d3975cfed0b1839f"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/app.js.html",
+      "bytes": 24550,
+      "sha256": "2a23664633fd03da72e78eef9b2f38f442d788d70bb88929c777a1d5aff3ef33"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/bin/calculate_carry_over_allowance_for_all_users.js.html",
+      "bytes": 5237,
+      "sha256": "e014e71152fc0958d51ec287a59456ea83e3c17cb9eda53dcc39f28bf827aeb1"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/bin/check_where_i_am_on_google.js.html",
+      "bytes": 11071,
+      "sha256": "3af3be40f4107beba78ed03f5e07a0c074b5e3eb5bc12c40c158f76c96f0ee79"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/bin/fetch_user_stat.js.html",
+      "bytes": 16122,
+      "sha256": "469469d61e044b9d0fb740f357ed412bda86cf4de4b3f20faf63def1f24857dd"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/bin/index.html",
+      "bytes": 6403,
+      "sha256": "3726cc2efd0118958cafdce01be250c13a2129ee72d6c3599a234995dbd5daac"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/index.html",
+      "bytes": 4818,
+      "sha256": "49b6d377711e6fd2f551fbae9d142c599ed33aff5053d9e789ac5c9e4195213e"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/config.js.html",
+      "bytes": 4747,
+      "sha256": "86c73a7c1010c7454ecd2109046409defa55784159e84a6f8f920c63b62ab2a1"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/email.js.html",
+      "bytes": 59388,
+      "sha256": "d32efb5012d239fa10c35385943dfcf2f0610a7bf53fe487f04f7b4368017d55"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/error/index.html",
+      "bytes": 4898,
+      "sha256": "5d103ba51f0fd7ba70aaa4e3d7bb5da7ac6e29670c74802a1ef1b41d026a94ec"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/error/index.js.html",
+      "bytes": 13187,
+      "sha256": "5153a6a84394f337d87441b3ada7725042c63a130fc47f955b943b95294f6665"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/index.html",
+      "bytes": 5541,
+      "sha256": "f896038aab22b03d4ba9aaffb8420d03218fac170c76907195bdb1477bb81655"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/ensure_user_is_admin.js.html",
+      "bytes": 6093,
+      "sha256": "7c84321789d5c97085aecb6efdfedda545cdd6fadc763c392787da9bfd47c2ed"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/flash_messages.js.html",
+      "bytes": 12172,
+      "sha256": "72611fc96ea500901f9f1805056a3374cfa1a9f904b6ebab01e53d598be79d04"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/index.html",
+      "bytes": 7779,
+      "sha256": "9d6a231f56be8f8927670ed9dab65de378dcb61e89884a49e7b7e1285c5e0b12"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/serialize_store_writes.js.html",
+      "bytes": 6714,
+      "sha256": "fac482711c92148438687c13dd8490ebeb9c4850089a61b239170713ae358cbd"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/session_aware_redirect.js.html",
+      "bytes": 7547,
+      "sha256": "9011fbace19ac8dd80c8c98c9ff2ae5aa9201ad1a61761ca02f83b2af89ee10e"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/middleware/withSession.js.html",
+      "bytes": 9607,
+      "sha256": "586ac990b02b92361dde1280f9b93af80fb78ac2d5e3a9b9a030ea4f903d62e8"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/audit.js.html",
+      "bytes": 7889,
+      "sha256": "9c8195f7301f8efc033db21e56e5cd8c93602695cd388868cfd18ed08334e631"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/auto_approval.js.html",
+      "bytes": 4515,
+      "sha256": "24cc3b7676bd18068327a90d73426644be243931b1faeace7b95a854db77e901"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/calculateCarryOverAllowance.js.html",
+      "bytes": 9076,
+      "sha256": "45de795761d3171f7efec6645dc49a3b7a5912aa4d05822b46406b16269a0c0f"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/calendar_month.js.html",
+      "bytes": 43767,
+      "sha256": "c59f17aed124e6bd88605eb774591842f3be4a9f1ea2f6c71729e503574c76bf"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/comment.js.html",
+      "bytes": 6971,
+      "sha256": "f2833171667736280454a2164744ea02572f793135666178ac1d260f57556599"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/company/exporter/index.html",
+      "bytes": 5667,
+      "sha256": "db24314fed5359582b050aa7fc5f32eb173a274d393259fb2548a013d83cd0be"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/company/exporter/index.js.html",
+      "bytes": 11106,
+      "sha256": "68a1c4eacf9adea76f2e5c0fcc29873a494823d89c094497e890d9e476ac2b41"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/company/exporter/summary.js.html",
+      "bytes": 15747,
+      "sha256": "bf1a5b5c9532164f69f5a3dca226dd696e70b590ac18cca0f7ae3f679dfadd8b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/company/index.html",
+      "bytes": 4947,
+      "sha256": "6a23c8c09c107a3ab1ac8694c481d2d71bb7af889d2973fc530f024c1912b3b9"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/company/remover.js.html",
+      "bytes": 13203,
+      "sha256": "27a76686f65a51bf8bf711e369f35717d2189fa2e4c2e34bb96f3442fc733dd7"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/audit.js.html",
+      "bytes": 10151,
+      "sha256": "763067d92ff32fe9c094c07b8264741657ec8063bd3bfdd0e5ea99988963b738"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/bank_holiday.js.html",
+      "bytes": 12329,
+      "sha256": "423eb78d2764d9293850040f1a12aa3dbe47984ff4e222475a7a6bd3e86abce0"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/comment.js.html",
+      "bytes": 8882,
+      "sha256": "bcef9bb96c27aeb1994316d6ff691b780b1619a3772e83d7fb752477701cedf2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/company.js.html",
+      "bytes": 56243,
+      "sha256": "1d3441d657e74d6904aabd2ce4eb3149470fc08390efc410ede05e2503f3c5fc"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/department.js.html",
+      "bytes": 36192,
+      "sha256": "dbfa8b3686c676e5339822ddfe9241683bea9e43e450309a333a30e2130aa06d"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/department_supervisor.js.html",
+      "bytes": 7628,
+      "sha256": "39c2d5aad63859c0b837f01ed661feaa71a4ea784a2f04de45395c161891a3c2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/email_audit.js.html",
+      "bytes": 10395,
+      "sha256": "8a4c2751a36ff804081cc6c32395b0794baa542ac5262206cbeee98dab525007"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/index.html",
+      "bytes": 13870,
+      "sha256": "0f5086e850dcce1e5873bf792270670c3d32797d86a6b5c673fe5ab605aea185"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/index.js.html",
+      "bytes": 9170,
+      "sha256": "50a43986037c5f642b36676a00b16aa39c5cad01839fa0524017b436d38b9d2b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/leave.js.html",
+      "bytes": 56377,
+      "sha256": "505a5cc49dd0cf83428501521f9912ce743c61c98ddc52158a242b233a7c00e8"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/leave_type.js.html",
+      "bytes": 13155,
+      "sha256": "60f0bc02ea6bd4cf3d20a8db3f3714ab54ff6d2264327eac3cdaf0c83eaf96f2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/schedule.js.html",
+      "bytes": 22360,
+      "sha256": "32180413a5f10de28c67d0a47105489b48439044b8f9d33bf5f0fbf5c86d85e1"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/user.js.html",
+      "bytes": 79520,
+      "sha256": "2b5a6eae8374eeddfbb95bf00e5bb9d1cb14e92eee1745a97b5cd70adc86f34b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/user_allowance_adjustment.js.html",
+      "bytes": 9546,
+      "sha256": "40c949cb0b58575b82371ff4876d193f6fbb25598fd061ebe69710355523f475"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/db/user_feed.js.html",
+      "bytes": 11256,
+      "sha256": "9d7645ee3bdaf950d1c11571eb66774c8685fd70a37f7a9f7cb266efcd885e7e"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/index.html",
+      "bytes": 12602,
+      "sha256": "d3b46332723db8a4e0a0934d1e3c49af0635e4e821ffc4d5c5fe35ba3471822d"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/leave/index.html",
+      "bytes": 4942,
+      "sha256": "b915462fd3230e1843ebe19fdf9016db26ed8f31bb8c9496afa1329f626f2c48"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/leave/index.js.html",
+      "bytes": 20932,
+      "sha256": "c7d3dbf73f9c93c205ce508204acf48e7f91b38dde37d03262555bd3571d3202"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/leave_collection.js.html",
+      "bytes": 13154,
+      "sha256": "e44f6729a9c3d141676ff9f67611aeec75ffe8a8bfe5b1396c898712fdd51bc6"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/leave_day.js.html",
+      "bytes": 11652,
+      "sha256": "fe74545701ee0fd6deada64ccd91c97c0a039aafedcbd32aac3bb3e42b8f2050"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/leave_request_parameters.js.html",
+      "bytes": 15999,
+      "sha256": "096f1004bd0a410a4e2b4806574db6d8c771c70ceb80057fe1d556a9bf1f37fd"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/mixin/user/absence_aware.js.html",
+      "bytes": 88602,
+      "sha256": "2018bb79aeb5b0df8c7e6b7f1c3a72d160305261ae719aacd98460cb1ad40dc2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/mixin/user/company_aware.js.html",
+      "bytes": 21398,
+      "sha256": "f1bac9a7e0768b6bc5419cede47a9d2f275225c5c92f1b56ede48fdc28bd8ea4"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/mixin/user/index.html",
+      "bytes": 5707,
+      "sha256": "9dcaa5d2ecba3d4fe5b50190725da29a0a5a5045dc524d078d8f6c07c3b6bad8"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/Report.js.html",
+      "bytes": 23360,
+      "sha256": "b9af229dfc8c12954dc9336d5895e4eb85d667799cac96ddfdd26a6a2a7386c0"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/team_view.js.html",
+      "bytes": 34536,
+      "sha256": "db947290d7cee7adea8edea0a71be277ffe1323f380932d3ac5e3d5d096bc539"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/user_allowance.js.html",
+      "bytes": 36407,
+      "sha256": "79632fc257199f2c3debc4e324703a4510485d33a1e1856f5aea3ecf43d5454b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/model/user_importer.js.html",
+      "bytes": 29004,
+      "sha256": "fdda986ca5a34fcb3a27ee53ada1df66dfa4b8d533586c01d532ea65dc0970b4"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/passport/getCompanyAdminByToken.js.html",
+      "bytes": 8132,
+      "sha256": "b45691f6daddf604f084c664b063b599ececd20a23246e2621b64344db90a61d"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/passport/index.html",
+      "bytes": 5627,
+      "sha256": "43aa6edf1b9dbc603de3e5e1f63569a6a27a2d0e9e1699b7ed878856ebe63623"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/passport/index.js.html",
+      "bytes": 24716,
+      "sha256": "6d02d83402aafc86f92a53bde995a1e6543ba30d73a94f357b15f1cbc7e0cbdf"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/api/index.html",
+      "bytes": 4928,
+      "sha256": "7ed04c274b0943619f648319554a14d249815942259ac8a678f8827bad4056d2"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/api/index.js.html",
+      "bytes": 8392,
+      "sha256": "18c54183133c038bf71b87f9a1a7aeb82107965d4f999b0b166969aaa9d4b5b6"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/audit.js.html",
+      "bytes": 16012,
+      "sha256": "144503bb2e3405c4db508cf7ffa3207c1e8293423dbcfde6c055d84c5ed51705"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/bankHolidays.js.html",
+      "bytes": 34441,
+      "sha256": "cf22dc649b81134d95952fabb0c89027dfc2ab7345a00b3a88103cd393df5fce"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/calendar.js.html",
+      "bytes": 47045,
+      "sha256": "780e9e515103cc3655734de50d5a04a63d6fe2f37ca38fb0bc92019d09fc8f55"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/dashboard.js.html",
+      "bytes": 8027,
+      "sha256": "45b201558c547831356da1401f49ed776d3138cb3f73dc59de53372886e9b86f"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/departments.js.html",
+      "bytes": 62651,
+      "sha256": "581e0da2c548b91356bd2d9fedf7cc37a335b8caf48a4b38e51e7dc0975225b4"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/feed.js.html",
+      "bytes": 22380,
+      "sha256": "8435fd36151aa2b43357acec2dd7c3d4f77e7c74d5a2b1d3b2617ff71ca7ce37"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/index.html",
+      "bytes": 11810,
+      "sha256": "64bedc51225c169c2d214d128a17363e99c3a54d3d4d8b6a46efb065eaac17a8"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/integration_api.js.html",
+      "bytes": 19133,
+      "sha256": "739ff5693635f6660755b2b0a78585907f8b4cb85f35393a2c2345c554c70096"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/login.js.html",
+      "bytes": 43132,
+      "sha256": "756205c971e02c4c5a5f93ec1355d50337924619d146955804542b48a1afeaeb"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/reports.js.html",
+      "bytes": 40310,
+      "sha256": "9999cdac6336d140461802fc53d9fe0cca20cf5bd78c0d0c52c2de1aa42aaa89"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/requests.js.html",
+      "bytes": 39315,
+      "sha256": "2ec06c60a774d29413ead22476fd1c63d169439d10d63f7285d1a4453df77c30"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/settings.js.html",
+      "bytes": 85700,
+      "sha256": "480244ba10cc20463dc3ad867419cd0d70bee5d6844252b2c8ffbd85ef8a6bf9"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/users/index.html",
+      "bytes": 5644,
+      "sha256": "b5d6b384448697e9bcda31ed6925ed5a0bf27162609d642943d96d829953fd56"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/users/index.js.html",
+      "bytes": 135960,
+      "sha256": "e7e39f71335455a302020e4da8ecde20667913709d2a6fd5ce6c343f8098853f"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/users/summary.js.html",
+      "bytes": 13501,
+      "sha256": "9f7c172423e42499bcb04809ca72fc5dee99c5d8258ff228016fa4cf68c73ce1"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/utils/index.html",
+      "bytes": 4922,
+      "sha256": "1918c7fb466755a0dd7b48934ccc0fcadbf7d6378f39523ad3e808d49350598b"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/utils/pager.js.html",
+      "bytes": 10582,
+      "sha256": "c38d9cd3b8a8c4a8a042830b45a4d0be5aa4ddacb9cfd4a0043055616ae342d3"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/validator/index.html",
+      "bytes": 4969,
+      "sha256": "9f239680256c325034e2f733b4fca8f01ceaf328c9c38590cc34e01c629aa931"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/route/validator/leave_request.js.html",
+      "bytes": 13990,
+      "sha256": "a417a0d7d06df6bc7065e7e5ef955a42b81e78df054eacbaf7093f8b713c6f0e"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/util/index.html",
+      "bytes": 4881,
+      "sha256": "d2ccb665d62c5affd0af8171b473a82cfcdf3d520b1b583fc0896541f6b1270d"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/util/index.js.html",
+      "bytes": 5058,
+      "sha256": "4c89cd89cbcdc55e3bcbf925392ae540a89c7db5e93a96204b318c748af1ddbf"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/view/helpers.js.html",
+      "bytes": 23704,
+      "sha256": "804b84077dba5b8a60671bd6bfdd3b24698a3f15afd5e9afd18773b7351aa6eb"
+    },
+    {
+      "file": "unit-coverage/lcov-report/timeoff-management-application/lib/view/index.html",
+      "bytes": 4907,
+      "sha256": "6640d88ab53cfb7458077765455c4a5d0c77b9c6fcb04bfefac1f857423d576b"
+    },
+    {
+      "file": "unit-coverage/lcov.info",
+      "bytes": 102930,
+      "sha256": "9ab4a92370594feb25590273e19a2e96585df43eb669fde0bd5fadbdc643adfe"
+    },
+    {
+      "file": "unit-coverage/prettify.css",
+      "bytes": 1060,
+      "sha256": "31c66a00ede9f0a6ac6dfc0c3819a6cb925ebb771cde59d8228ec8bc8595a91b"
+    },
+    {
+      "file": "unit-coverage/prettify.js",
+      "bytes": 26708,
+      "sha256": "5b36332f32c5a4781348fb2c63f5f672c01497eb9508989ff1c8ac3795061386"
+    },
+    {
+      "file": "unit-coverage/qualification.json",
+      "bytes": 9858,
+      "sha256": "459e95b50253c27712c3488bf23fe38f88b4f1e4a30f3407a9697f5c75352b47"
+    },
+    {
+      "file": "unit-coverage/readex-pro-license.txt",
+      "bytes": 4392,
+      "sha256": "3c9ee4cebc80a5fbdffbdbee28290ce0d3f359dbf4262fec4f80f6eb81a67ff7"
+    },
+    {
+      "file": "unit-coverage/readex-pro.woff2",
+      "bytes": 31428,
+      "sha256": "7074eeb987a25349069ed5c784e204904b928f4c878e9c3c88d636c01081ae52"
+    },
+    {
+      "file": "unit-coverage/sort-arrow-sprite.png",
+      "bytes": 138,
+      "sha256": "42c895355f9838ede83fdfdca90127d8471aefed5ecf5342374f65ec7c3f10ab"
+    },
+    {
+      "file": "unit-coverage/sorter.js",
+      "bytes": 5744,
+      "sha256": "e281b0b47445030f6e26cbf7ab1187498516694b8716ed1351c875129d567c0c"
+    },
+    {
+      "file": "unit-coverage/theme.js",
+      "bytes": 3942,
+      "sha256": "86af6f748e43b56e91ee114ee869b546a31386ae68590eb0d3975cfed0b1839f"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/app.js.html",
+      "bytes": 24550,
+      "sha256": "b280ba9d6c849f2299b98df286c0671f150135f1fce0dcbf76874b4e846a3cb4"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/bin/calculate_carry_over_allowance_for_all_users.js.html",
+      "bytes": 5237,
+      "sha256": "0d008a15cd8b5a9abefd3c6ae0f15877539c27d10a66fe290493016b83d5229b"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/bin/check_where_i_am_on_google.js.html",
+      "bytes": 11071,
+      "sha256": "3d67a6f80bc61eff60eca1f23417160a1282610b6f240ff1af7724760f4d59b8"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/bin/fetch_user_stat.js.html",
+      "bytes": 16122,
+      "sha256": "7b5eae6a5395a71d9c0cd0b511d0b4f00679cc208161a0f37335e90451234b16"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/bin/index.html",
+      "bytes": 6403,
+      "sha256": "3ac932d97fc5ceb688f7b574b71ce5c8ba5f8ad7b7f91ff554440d5fc66d31ed"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/index.html",
+      "bytes": 4818,
+      "sha256": "661549ddf691172c1c1f83c37764f00b441295928b7e1b4001a4123bf93fd915"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/config.js.html",
+      "bytes": 4747,
+      "sha256": "f9703c0998f8cdf099c624d60580efe606891c0c988e1b5b27db63c656a20dc9"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/email.js.html",
+      "bytes": 59388,
+      "sha256": "481d542697253490ba0ff61168a644d8c0176ae2d1d178aea50779f50880138a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/error/index.html",
+      "bytes": 4898,
+      "sha256": "fcb97159b0e047035a2d6f1cdf114c25a9d7e2d00b55be84d3e198d5094f9702"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/error/index.js.html",
+      "bytes": 13187,
+      "sha256": "5f1f6aefc926cb9ffd22048deae2fb2c3c3ad5166773aea4b35eab9550ba8d32"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/index.html",
+      "bytes": 5541,
+      "sha256": "3b7d6a09be95e541740a5f90236f54cdb5b99e2e8d70d7e1a34dc9143ad8fa7a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/ensure_user_is_admin.js.html",
+      "bytes": 6093,
+      "sha256": "533d8c3e3b08f4f0d960a98c4ed8197e3aa0615331e2d0a48c96dd1dd8834d89"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/flash_messages.js.html",
+      "bytes": 12172,
+      "sha256": "295e34ef943a3592e83ea39c55e9b747547fa336fa68454962846e678cc07423"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/index.html",
+      "bytes": 7779,
+      "sha256": "bb4722ab5b0883e13f32118c816bfc6c0dfbd3258e4363c9f9605b895b38974a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/serialize_store_writes.js.html",
+      "bytes": 6714,
+      "sha256": "4016870648c2e04cb541ad0a4678118057f6ceabd67dd18f62cfe40958b8b998"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/session_aware_redirect.js.html",
+      "bytes": 7547,
+      "sha256": "41cc0559fa3c7aa397cc1db4faa7ab7b5640224cad3a9dca9fd7a87dd7c91f52"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/middleware/withSession.js.html",
+      "bytes": 9607,
+      "sha256": "d4b96d7324c11d6eccd629e49b3bcb94a9932f443029cc597283611bcee9a436"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/audit.js.html",
+      "bytes": 7889,
+      "sha256": "fe7d95d7aa39798bdc4970ea8ef61bd3045424de2f42c0aeffd6522e8d3b0392"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/auto_approval.js.html",
+      "bytes": 4515,
+      "sha256": "9a6434cc301299b26537b7f3b2bd06e5fe8bbeb9ae7e6364986837dba0c6da41"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/calculateCarryOverAllowance.js.html",
+      "bytes": 9076,
+      "sha256": "f7f7fe75c07448fd6fc3644bf2db80bc9012ef167579faafbeadcea8fda0c43e"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/calendar_month.js.html",
+      "bytes": 43767,
+      "sha256": "fada2b2307ffe6c34f9f4921df472792ffec64348a4410b65e206a8c2eb076ca"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/comment.js.html",
+      "bytes": 6971,
+      "sha256": "8c415db5fee898463a1ddc359b54bb174904f1ca873c732673adde7e0e604f0a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/company/exporter/index.html",
+      "bytes": 5667,
+      "sha256": "a4ed2b975ef1761d9346083de72ed12e98beb20d8e5d4c452ad0a81edf534c4a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/company/exporter/index.js.html",
+      "bytes": 11106,
+      "sha256": "f8e26945399e94d452979f9596540c75008c31b80bec1dc60f19d162d0cfa809"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/company/exporter/summary.js.html",
+      "bytes": 15747,
+      "sha256": "2d5af930c7276ffdada4112a6cdb996d8ce931194a502a4c22357ba815f518d6"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/company/index.html",
+      "bytes": 4947,
+      "sha256": "0ee62a6f387a33bd43122d4ce17e2aff0613cd1cb699c02d968fcabafdc88f6a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/company/remover.js.html",
+      "bytes": 13203,
+      "sha256": "e456cd009d6500261bd36f9b8ee1872d3c2748f95cd345fd8588fa231344aa88"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/audit.js.html",
+      "bytes": 10151,
+      "sha256": "51e587809238f5dfa1b77179347f7737eaf56fe2eef6fd177a1c8789dbd8d2df"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/bank_holiday.js.html",
+      "bytes": 12329,
+      "sha256": "9e861bef913d420ab00e1a54d8e0e9be943aad9bd3f3b481d8f830e9a3867db4"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/comment.js.html",
+      "bytes": 8882,
+      "sha256": "14a1a9875e95da3b47a415d7fc7647e6345f2e6b8e0ff37e8ab793b0bde3616d"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/company.js.html",
+      "bytes": 56243,
+      "sha256": "a043e47f6169ad4c73d9e7199618da245d0c754b065f23a58abb615336b11c0c"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/department.js.html",
+      "bytes": 36192,
+      "sha256": "ff511960b0fb5ad764fb4b7c9d64d67bde61908baa0218ef8222c5dafea39576"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/department_supervisor.js.html",
+      "bytes": 7628,
+      "sha256": "c2d8cf07db4be9eec527eb5e537c2028d47f8b0f9b2971b9e78f2f7e34dd301d"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/email_audit.js.html",
+      "bytes": 10395,
+      "sha256": "3bc81eebeaffee21849aa01bd91ca0c98857b5baa0cc73871cf35c54fcba883e"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/index.html",
+      "bytes": 13870,
+      "sha256": "aa6590774ff802fae383fb2abd6e4ae4b4968f475ea805f6bed1516c0c3ae5c1"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/index.js.html",
+      "bytes": 9170,
+      "sha256": "8776645a1f57c0f70117b46199aedfc20b00e650e96bc02855c6c3866de3ded1"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/leave.js.html",
+      "bytes": 56377,
+      "sha256": "5ca69fc872b9938621cad70a0fa935e488fe98b27b137df152682f5ec2171ff8"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/leave_type.js.html",
+      "bytes": 13155,
+      "sha256": "bd75fc991cffcdee1a455d288c8989721093d4128f480552c29224a8016716ee"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/schedule.js.html",
+      "bytes": 22360,
+      "sha256": "62c701aec13e3e4a6f0d44836b20fde95d42cd9f1e92fd33f79ca63eb50e155f"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/user.js.html",
+      "bytes": 79520,
+      "sha256": "e835ef248eda7285016d753c25d2b8df00c46f92c0e0531195bfc3ee15769922"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/user_allowance_adjustment.js.html",
+      "bytes": 9546,
+      "sha256": "8d613af2d8f48b5efdb50ca5039f5a6d5c173067103f7bcc39653f360fb04c1c"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/db/user_feed.js.html",
+      "bytes": 11256,
+      "sha256": "895b806019d26081f9ce39397719a9f304a6907eb48162f8640875c347c9f075"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/index.html",
+      "bytes": 12602,
+      "sha256": "cd82d59dc56e86a70b938d5cf7c2924d66abfa1d8afd680fbbf373b8e5d0c996"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/leave/index.html",
+      "bytes": 4942,
+      "sha256": "451de331026c29c1f5eb37983a8f16af447a39c81167b99851fbca640beef839"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/leave/index.js.html",
+      "bytes": 20932,
+      "sha256": "e3b3db68fbeffdc0729b974d999e890809ff830bc1b5efaf7636531dfd74894b"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/leave_collection.js.html",
+      "bytes": 13154,
+      "sha256": "6a46ce5906eaef3f48cb824da3763f88f00eba6e422a8fb23964b27aa36a1bbd"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/leave_day.js.html",
+      "bytes": 11652,
+      "sha256": "5473c2b6567edda81f52dcca9dbad2693e674b586e6dbc1e8aa6dbb868a5861c"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/leave_request_parameters.js.html",
+      "bytes": 15999,
+      "sha256": "6e8e77cf433ab663b29073ecc4534a84b3b5327f633bb7f5ac921e576d4bbe9d"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/mixin/user/absence_aware.js.html",
+      "bytes": 88602,
+      "sha256": "aef85f55b1dc60eff9de43139ae3fc51f1fca02d2fc799c5bc485b265ab7d8b7"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/mixin/user/company_aware.js.html",
+      "bytes": 21398,
+      "sha256": "0f8d3619f0eaad1a4602843d86e2b8546cec2941d858fd510039bb34a7d62fd3"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/mixin/user/index.html",
+      "bytes": 5707,
+      "sha256": "b50d8f38c38cb78618320c3861e195f3b9a87e6519c7371a745148412a7e32bf"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/Report.js.html",
+      "bytes": 23360,
+      "sha256": "a6610ec523b3a3456892d568f43d83d1df0f03c51fa236a9c854e2e654ca695e"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/team_view.js.html",
+      "bytes": 34536,
+      "sha256": "a5792ada7f5ef09098def68007c56479cdc2f3c94731e388c4663f3ce2530803"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/user_allowance.js.html",
+      "bytes": 36407,
+      "sha256": "a7d9f650c19987c760f0f2ebd0bcb4d3eb44013e9b801ac54729cf27a4508a69"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/model/user_importer.js.html",
+      "bytes": 29004,
+      "sha256": "083a0b6496f028df337ca5edaa64d70385cd82bef462a1ccd0709bee86776281"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/passport/getCompanyAdminByToken.js.html",
+      "bytes": 8132,
+      "sha256": "f9f2a0d47d4153c45ebd9e93b7372cf338f727e88d8356cbe8d2742402b75662"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/passport/index.html",
+      "bytes": 5627,
+      "sha256": "e0b7bf7f664069c2f59850e515aead6e04983b642dff4845c6bf43152f406637"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/passport/index.js.html",
+      "bytes": 24716,
+      "sha256": "fc21939a053be0db2514b16231fab9a6ae5b62924b18fcd1edeaa2060b272ebe"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/api/index.html",
+      "bytes": 4928,
+      "sha256": "d02978eae147879fb774e855535bc11fc8183cb5a7d8a95464368cdc9e2dd6ae"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/api/index.js.html",
+      "bytes": 8392,
+      "sha256": "482407fa748b0cb94294ff42e20e4a5151ffe370442a13d709c327d3d1b80189"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/audit.js.html",
+      "bytes": 16012,
+      "sha256": "4e6967c1981b04f3f88f4fd22a5926ab5b4eaa29a566e001afcf571ff116e181"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/bankHolidays.js.html",
+      "bytes": 34441,
+      "sha256": "38691392f42b5580cb4b9d611702e3cf344f50dacd8aabee916d1f7f1f861bf8"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/calendar.js.html",
+      "bytes": 47045,
+      "sha256": "57673e07ef3867836d2690d56f1f8e31aaa367a3fb3a60fbed02d684cfbb1045"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/dashboard.js.html",
+      "bytes": 8027,
+      "sha256": "10846620fc907d0b0a40a48a445e605932cc47a1a89b9a643d745f496c6e9952"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/departments.js.html",
+      "bytes": 62651,
+      "sha256": "cc8f5200a270538f1fd536e3c56cf7dfd2be47ca602b06031d2e4533b6ac32b4"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/feed.js.html",
+      "bytes": 22380,
+      "sha256": "107af96787c800ade971fa237e0b5536f1801b0774155f418cf8717835e95196"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/index.html",
+      "bytes": 11810,
+      "sha256": "66e7d8ad74cf36670090aea4c632040ed17af0231fef4a062cc8b3c629d9a474"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/integration_api.js.html",
+      "bytes": 19133,
+      "sha256": "7c47d72da2e0661eff560470c1cb33234212d3d733c8daa5dde28b792c65f19b"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/login.js.html",
+      "bytes": 43132,
+      "sha256": "8a5506f6a87061d0375fb3aa8a01007d5e4e700ad624603b334c759cf5aaad7a"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/reports.js.html",
+      "bytes": 40310,
+      "sha256": "900a6a46835d4f1e4540f318370d0aceaf43930d5101502ff243af8486c66cb8"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/requests.js.html",
+      "bytes": 39315,
+      "sha256": "3109b4f8b8071dbe2f70d7a100c55793e1ccccadcda6a7e6ddb8828eff5d9700"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/settings.js.html",
+      "bytes": 85700,
+      "sha256": "712436e9fa11462814a059a8f791110b69a0a17cdff709730b7d5fb3fec66c2f"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/users/index.html",
+      "bytes": 5644,
+      "sha256": "883b343534a6b294d4b5bceb0c9ce58491e5891d3f5a574e813c4a2cf42bb77e"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/users/index.js.html",
+      "bytes": 135960,
+      "sha256": "5bd5f8d3c7ac980823d2b11069f63ef8711cdb2fe638c20aa4d1c7dcbdb6b9a5"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/users/summary.js.html",
+      "bytes": 13501,
+      "sha256": "f8534ab3d779f3e8e6fc66589d80ff0b7deb960c0f9bd92545f9fa014365650c"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/utils/index.html",
+      "bytes": 4922,
+      "sha256": "e03d99729ddf01bf19240dbc1a59f569583dd9731b3b74e9e8d38adc5d95ca67"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/utils/pager.js.html",
+      "bytes": 10582,
+      "sha256": "07a3208fbba4ea67b679941747bbd4febd44baf6589a1cfe9d9e8fbf7cc7ea09"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/validator/index.html",
+      "bytes": 4969,
+      "sha256": "0896537ca0eb52a2d3b9c307a7318e5de7d90c8ae05cf2c56630f12599b60ce7"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/route/validator/leave_request.js.html",
+      "bytes": 13990,
+      "sha256": "7eedbce07ab0b213499d5f6da98e4277b5fbce551bf4de32e0ee6c9c3a7a96f0"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/util/index.html",
+      "bytes": 4881,
+      "sha256": "b96407016185a796e9b02359ea73e700c3e68bd3684196445777cfd58c52244e"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/util/index.js.html",
+      "bytes": 5058,
+      "sha256": "865ecf7fc42586983c612ded70ce92813b9ec937f0bfab301986a5f4d35acc1f"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/view/helpers.js.html",
+      "bytes": 23704,
+      "sha256": "2816d7b4e73eb64a071ddc8d71a5d542c43962ef09325d29c238c0c07e7df4c6"
+    },
+    {
+      "file": "unit-coverage/timeoff-management-application/lib/view/index.html",
+      "bytes": 4907,
+      "sha256": "19ad71d76b7002cf08b5f3f181ef773a8c10de1b1777c70399cad8fe376b4364"
+    }
+  ]
+}
