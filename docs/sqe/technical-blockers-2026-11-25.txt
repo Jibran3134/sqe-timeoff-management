@@ -20,12 +20,16 @@ Corrections:
   endpoint (normally465); plaintext SMTP is no longer supported.
 - Express x-powered-by is disabled. Unit assertions cover these settings and
   salted verification, wrong passwords and rejected legacy credentials.
-- Dependency-Check uses the official complete NVD JSON2.0 yearly/modified feeds,
+- Dependency-Check uses the OWASP-maintained complete NVD JSON2.0 yearly/modified feeds,
   refreshes before analysis, and records incremental output even if interrupted.
   CI caches its database and allows90minutes for a cold bootstrap. No NVD years
   are omitted; no vulnerability suppressions or disabled update are introduced.
   Documentation: https://dependency-check.github.io/DependencyCheck/data/mirrornvd.html
 
-Qualification is pending fresh scanner results at the time of this code commit.
+Local Sonar confirmation on da828ae: quality gate OK; bugs0, vulnerabilities0;
+coverage100%,branch coverage100%,duplication1.1%. Full unit coverage still passes.
+The official NVD feed timed out and yielded CVE processing errors, so the documented
+OWASP-maintained API-derived mirror is used with a fresh independent database.
+Dependency scan qualification remains pending at this checkpoint.
 Do not infer dependency safety from completion: findings require triage, and the
 existing dependency/secret/deployment residual risks remain in the HOLD decision.
