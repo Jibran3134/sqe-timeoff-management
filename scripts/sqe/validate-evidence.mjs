@@ -21,13 +21,18 @@ assert.equal(custom.results.find(r=>r.id==='CONTROL').status,'PASS');
 assert(custom.results.filter(r=>r.id!=='CONTROL').every(r=>r.status==='KILLED'));
 const cases=(functional.testResults||[]).flatMap(s=>s.assertionResults||[]);
 assert(cases.some(c=>c.fullName.includes('REC-001')&&c.status==='passed'));
+const sonar=read('evidence/runs/static/quality-gate.json');
+const dependency=read('evidence/runs/security/dependency-check/execution.json');
+let ci;try{ci=read('evidence/runs/ci-status.json');}catch{}
 const summary={checkedAt:new Date().toISOString(),functionalPassed:functional.numPassedTests,unitPassed:unit.numPassedTests,
   browserPassed:browser.stats.expected,qualifiedLoadBuild:load.results[0].sourceCommit,
   fourQualifiedWorkloadsPass:true,recoveryPassed:true,selectedMutationSourceChecks:sourceChecks,
   customControlPassed:true,customMutantsKilled:5,fullServerUnitCoverage:coverage,
   mandatoryCoverageTargetMet:coverage.statements.pct===100&&coverage.branches.pct===100,releaseDecision:'HOLD',
-  limitations:[...(coverage.statements.pct===100&&coverage.branches.pct===100?[]:['Full-server unit coverage below mandatory 100 percent']),'Sonar findings and current gate require qualification',
-    'NVD-backed Dependency-Check blocked','Fully green protected PR not yet achieved',
+  limitations:[...(coverage.statements.pct===100&&coverage.branches.pct===100?[]:['Full-server unit coverage below mandatory 100 percent']),...(sonar.projectStatus.status==='OK'?[]:['Sonar gate requires qualification']),
+    ...(dependency.status==='COMPLETED'?[]:['NVD-backed Dependency-Check blocked']),
+    ...(ci?.conclusion==='success'?[]:['Fully green protected PR not yet achieved']),
+    'Dependency findings and deployment secret/session policy require release review',
     'Registration and group details and actual student effort and individual validation pending']};
 fs.writeFileSync('evidence/runs/validation-ledger.json',JSON.stringify(summary,null,2));
 console.log('Evidence consistency checks passed; release decision remains HOLD.');

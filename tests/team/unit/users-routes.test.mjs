@@ -12,9 +12,9 @@ function fixture(){
   const user={id:1,companyId:8,company,getCompany:vi.fn(()=>P.resolve(company)),get_company_for_add_user:()=>P.resolve(company),get_company_for_user_details:()=>P.resolve(company)};
   const model={Department:{default_order_field:()=> 'name'},User:{hashify_password:v=>'hash:'+v,find_by_email:vi.fn(()=>P.resolve(null)),count:vi.fn(()=>P.resolve(1))},Leave:{status_approved:()=>2,status_new:()=>1,status_pended_revoke:()=>4},LeaveType:{},Comment:{findAll:()=>P.resolve([]),getEntityTypeLeave:()=> 'LEAVE'}};
   const services={validate_email_to_be_free:vi.fn(()=>P.resolve()),add_user:vi.fn(v=>P.resolve(v)),add_users_in_bulk:vi.fn(()=>P.resolve({users:[{email:'a@team.test'},{email:'b@team.test'}],errors:[{email:'bad@team.test',error:'invalid'}]})),email:vi.fn(()=>P.resolve()),audit:vi.fn(()=>P.resolve())};
-  const file={size:20,path:'fixture'},csv={value:'email,lastname,name,department\na@team.test,User,Ada,Sales'};
+  const file={size:20,filepath:'fixture'},csv={value:'email,lastname,name,department\na@team.test,User,Ada,Sales'};
   let uploadLimits;
-  function IncomingForm(options){uploadLimits=options;this.parse=(req,done)=>done(null,{}, {users_import:file});}
+  function IncomingForm(options){uploadLimits=options;this.parse=(req,done)=>done(null,{}, {users_import:[file]});}
   function Email(){this.promise_add_new_user_email=services.email;}
   const router=routes.load('lib/route/users/index.js',{'lib/model/user_importer.js':services,'lib/email.js':Email,'lib/model/audit.js':{getAuditCaptureForUser:()=>services.audit},formidable:{IncomingForm},fs:{...require('node:fs'),readFileAsync:()=>P.resolve(csv.value)}});
   return {router,user,employee,company,model,services,file,csv,allowance,get uploadLimits(){return uploadLimits;}};
