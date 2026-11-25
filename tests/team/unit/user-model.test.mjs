@@ -6,6 +6,8 @@ it('UNIT-USER identity, activity dates, password checks and activation preserve 
   const {model,build}=setup(),u=build({id:1,name:'Ada',lastname:'User',email:'ada@team.test',start_date:'2026-01-01',password:model.hashify_password('correct')});
   expect(u.full_name()).toBe('Ada User');expect(u.start_date).toBe('2026-01-01');expect(u.end_date).toBeNull();
   expect(u.is_my_password('correct')).toBe(true);expect(u.is_my_password('wrong')).toBe(false);
+  expect(model.hashify_password('correct')).not.toBe(u.password);
+  const currentHash=u.password;u.password='legacy-md5';expect(u.is_my_password('correct')).toBe(false);u.password=currentHash;
   u.save=vi.fn(()=>P.resolve(u));expect(await u.maybe_activate()).toBe(u);expect(u.activated).toBe(true);await u.maybe_activate();expect(u.save).toHaveBeenCalledTimes(2);
   expect(u.is_admin()).toBe(false);u.admin=true;expect(u.is_admin()).toBe(true);expect(u.is_auto_approve()).toBe(false);u.auto_approve=true;expect(u.is_auto_approve()).toBe(true);
   expect(u.is_active()).toBe(true);u.end_date='2000-01-01';expect(u.end_date).toBe('2000-01-01');expect(u.is_active()).toBe(false);u.end_date='2999-01-01';expect(u.is_active()).toBe(true);

@@ -13,10 +13,11 @@ function fixture(){
   const model={Department:{default_order_field:()=> 'name'},User:{hashify_password:v=>'hash:'+v,find_by_email:vi.fn(()=>P.resolve(null)),count:vi.fn(()=>P.resolve(1))},Leave:{status_approved:()=>2,status_new:()=>1,status_pended_revoke:()=>4},LeaveType:{},Comment:{findAll:()=>P.resolve([]),getEntityTypeLeave:()=> 'LEAVE'}};
   const services={validate_email_to_be_free:vi.fn(()=>P.resolve()),add_user:vi.fn(v=>P.resolve(v)),add_users_in_bulk:vi.fn(()=>P.resolve({users:[{email:'a@team.test'},{email:'b@team.test'}],errors:[{email:'bad@team.test',error:'invalid'}]})),email:vi.fn(()=>P.resolve()),audit:vi.fn(()=>P.resolve())};
   const file={size:20,path:'fixture'},csv={value:'email,lastname,name,department\na@team.test,User,Ada,Sales'};
-  function IncomingForm(){this.parse=(req,done)=>done(null,{}, {users_import:file});}
+  let uploadLimits;
+  function IncomingForm(options){uploadLimits=options;this.parse=(req,done)=>done(null,{}, {users_import:file});}
   function Email(){this.promise_add_new_user_email=services.email;}
   const router=routes.load('lib/route/users/index.js',{'lib/model/user_importer.js':services,'lib/email.js':Email,'lib/model/audit.js':{getAuditCaptureForUser:()=>services.audit},formidable:{IncomingForm},fs:{...require('node:fs'),readFileAsync:()=>P.resolve(csv.value)}});
-  return {router,user,employee,company,model,services,file,csv,allowance};
+  return {router,user,employee,company,model,services,file,csv,allowance,get uploadLimits(){return uploadLimits;}};
 }
 it('UNIT-USERS add/import screens and sample export preserve department identity and human-readable fields',async()=>{
   const f=fixture();expect((await routes.invoke(f.router,'get','/add/',f)).reply.args[0]).toBe('user_add');expect((await routes.invoke(f.router,'get','/import/',f)).reply.args[0]).toBe('users_import');const sample=await routes.invoke(f.router,'post','/import-sample/',f);expect(sample.attachments).toEqual(['Team.csv']);expect(sample.reply.args[0]).toContain('ada@team.test,User,Ada,Sales');
@@ -33,7 +34,7 @@ it('UNIT-USERS LDAP account creation permits omitted password and handled domain
 it.each(['valid','empty','large','too-many','all-success','all-failed'])('UNIT-USERS import %s validates file limits and reports each imported/failed account',async(scenario)=>{
   const f=fixture();if(scenario==='empty')f.file.size=0;if(scenario==='large')f.file.size=2097153;if(scenario==='too-many')f.csv.value=Array(203).fill('a,b,c,d').join('\n');
   if(scenario==='all-success')f.services.add_users_in_bulk.mockImplementation(()=>P.resolve({users:[{email:'a@team.test'}],errors:[]}));if(scenario==='all-failed')f.services.add_users_in_bulk.mockImplementation(()=>P.resolve({users:[],errors:[{email:'bad',error:'invalid'}]}));
-  const r=await routes.invoke(f.router,'post','/import/',f);expect(r.reply.args).toEqual(['/users/import/']);if(['empty','large','too-many'].includes(scenario)){expect(f.services.add_users_in_bulk).not.toHaveBeenCalled();expect(r.errors.join(' ')).toContain('Failed to import');}else{expect(f.services.add_users_in_bulk).toHaveBeenCalled();expect(r.messages.length).toBe(scenario==='all-failed'?0:1);expect(r.errors.length).toBe(scenario==='all-success'?0:1);}
+  const r=await routes.invoke(f.router,'post','/import/',f);expect(f.uploadLimits).toEqual({maxFileSize:2097152,maxFieldsSize:65536});expect(r.reply.args).toEqual(['/users/import/']);if(['empty','large','too-many'].includes(scenario)){expect(f.services.add_users_in_bulk).not.toHaveBeenCalled();expect(r.errors.join(' ')).toContain('Failed to import');}else{expect(f.services.add_users_in_bulk).toHaveBeenCalled();expect(r.messages.length).toBe(scenario==='all-failed'?0:1);expect(r.errors.length).toBe(scenario==='all-success'?0:1);}
 });
 it.each(['/edit/:user_id/','/edit/:user_id/absences/','/edit/:user_id/schedule/','/edit/:user_id/calendar/'])('UNIT-USERS %s loads scoped employee data and rejects malformed IDs',async(path)=>{
   const f=fixture();let r=await routes.invoke(f.router,'get',path,{...f,params:{user_id:'2'},query:{year:'2026'}});expect(r.reply.args[0]).toBe('user_details');expect(r.reply.args[1].employee).toBe(f.employee);

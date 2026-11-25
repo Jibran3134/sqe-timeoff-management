@@ -10,6 +10,7 @@ it('UNIT-STARTUP production/development middleware initializes local state and s
   replacements['lib/route/login.js']=()=>stub;replacements['lib/route/integration_api.js']=()=>stub;
   for(const env of ['development','production']){
     vi.stubEnv('NODE_ENV',env);const app=load('app.js',replacements),handlers=app._router.stack.filter(l=>l.handle.name==='').map(l=>l.handle);
+    expect(app.enabled('x-powered-by')).toBe(false);
     const ordinary=handlers.filter(fn=>fn.length===3),errors=handlers.filter(fn=>fn.length===4);
     for(const user of [undefined,{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:false},admin:false},{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:true},admin:false},{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:true},admin:true}]){
       const req={user,session:{id:'fixture'},originalUrl:'/calendar/'},res={locals:{},render:vi.fn()},next=vi.fn();ordinary[0](req,res,next);expect(res.locals.logged_user).toBe(user);expect(res.locals.requested_path).toBe('/calendar/');expect(res.locals.keep_team_view_hidden).toBe(!!(user?.company.is_team_view_hidden&&!user.admin));expect(moment.isMoment(res.locals.booking_start)).toBe(true);

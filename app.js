@@ -9,6 +9,7 @@ var moment       = require('moment');
 const createSessionMiddleware = require('./lib/middleware/withSession');
 
 var app = express();
+app.disable('x-powered-by');
 
 // View engine setup
 var handlebars = require('express-handlebars')

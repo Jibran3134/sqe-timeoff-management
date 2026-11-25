@@ -101,7 +101,7 @@ jobs:
   security:
     name: Passive security and dependency assessment
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -113,9 +113,13 @@ jobs:
         run: docker run --detach --name sqe-zap-ci --publish 127.0.0.1:8091:8080 --add-host host.docker.internal:host-gateway ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config 'api.addrs.addr.name=.*' -config api.addrs.addr.regex=true
       - run: npm run scan:security
         env: {SQE_ZAP_PROXY: 'http://127.0.0.1:8091'}
+      - name: Restore NVD database (scanner still refreshes before assessment)
+        uses: actions/cache@v4
+        with:
+          path: .sqe/dependency-check-data
+          key: dependency-check-0e8f69ad-${{ github.run_id }}
+          restore-keys: dependency-check-0e8f69ad-
       - run: npm run scan:dependencies
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: security-evidence, path: evidence/runs/security/}

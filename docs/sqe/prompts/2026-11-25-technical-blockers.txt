@@ -1,0 +1,4 @@
+User instruction: resolve the two technical blockers.
+Context: failed Sonar quality gate and cancelled Dependency-Check assessment.
+AI changes and actual validation are recorded in technical-blockers-2026-11-25.txt.
+No student effort or independent student review is claimed.

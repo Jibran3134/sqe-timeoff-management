@@ -1,3 +1,9 @@
+CURRENT REMEDIATION: 25 NOVEMBER 2026
+Password KDF, SMTP TLS, upload bounds and Express header corrections are recorded
+in ../technical-blockers-2026-11-25.txt. The observations below describe the prior
+assessed build; consult the new qualification before treating a finding as open.
+
+HISTORICAL ASSESSMENT
 DEFENSIVE SECURITY FINDINGS AND VERIFIED CONTROLS
 Scope: local synthetic leave workflows. No active ZAP scan/spider invoked.
 Raw mode is safe, passive queue drained and actual workflow URLs captured. Four
