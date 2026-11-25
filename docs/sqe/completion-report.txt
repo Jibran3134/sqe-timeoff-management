@@ -1,5 +1,21 @@
+CURRENT TECHNICAL BLOCKER CHECKPOINT - 25 NOVEMBER 2026
+Both requested scanner blockers pass on the corrected source504b3da locally.
+GitHub confirms Sonar OK,bugs0,vulnerabilities0,coverage100%,branches100%.
+Strict Dependency-Check13 completes on the exact lockfile with no update errors:
+1078 dependencies assessed;58 with scanner findings. Raw findings are retained.
+The independent GitHub security/aggregate job is still running at this checkpoint.
+Current CI functional557/557, browser24/24, unit407/407 across64 server files,
+mutation>=90% plus custom control/all5 mutants, four workloads and recovery pass.
+A real multipart regression verifies valid import and oversized file/field denial
+with unchanged database counts. Upstream61 unit cases also pass locally.
+Migration: old MD5 users must reset passwords; SMTP needs verified implicit TLS.
+Release remains HOLD for dependency/deployment risk review, protected merge,
+registration/group/submission details and individual student validation.
+See technical-blockers-2026-11-25.txt for corrections and actual provenance.
+
+HISTORICAL COVERAGE AND IMPLEMENTATION CHECKPOINTS
 TEST COMPLETION STATUS — TECHNICAL IMPLEMENTATION, RELEASE HOLD
-CURRENT CHECKPOINT: 25 NOVEMBER 2026
+PREVIOUS COVERAGE CHECKPOINT: 25 NOVEMBER 2026
 The mandatory full-server unit coverage target is now achieved locally:
 407/407 unit tests; 64/64 server files; statements3553/3553 and branches1222/1222.
 Functions1085/1085 and lines3429/3429 also100 percent. Required thresholds and

@@ -1,3 +1,9 @@
+LATEST SCANNER CHECKPOINT - 25 NOVEMBER 2026
+GitHub run45581560898 on504b3da: Sonar gate OK, coverage100%, branches100%,
+bugs0, vulnerabilities0, duplication1.1%. No thresholds or analysis scope lowered.
+Earlier findings and measurements remain historical evidence. See the blocker
+qualification record and its frozen before/after reports for source IDs.
+
 METRIC INTERPRETATION AND MANUAL CFG
 Real Sonar data: evidence/runs/static/metrics.json and quality-gate.json; final
 collected copy is linked from the evidence manifest. Record exact source/LCOV

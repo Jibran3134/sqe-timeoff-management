@@ -1,6 +1,8 @@
 SQE AUTOMATION RUNBOOK
 Pinned runtime: Node 24.19.0, npm 11.17.0. Run from the application repository.
-Read completion-report.txt for actual results and unresolved requirements.
+Read completion-report.txt and technical-blockers-2026-11-25.txt for current
+results and unresolved requirements. Legacy MD5 users must request password reset;
+SMTP must use an implicit TLS endpoint with a valid certificate (normally465).
 
   npm ci
   npm run inventory
@@ -53,9 +55,13 @@ traffic is proxied to the synthetic host; cookies are not exported with values.
 DEPENDENCY CHECK
   npm run scan:dependencies
 It runs the pinned OWASP Dependency-Check image against package-lock.json and
-uses ignored .sqe/dependency-check-data. Configure NVD_API_KEY in the local process
-environment if available; never paste it into the report or commit it. Missing/
-rejected database access is a BLOCKED scan, not an empty successful report.
+uses ignored .sqe/dependency-check13-mirror-data and the complete OWASP-maintained
+NVD JSON2.0 feed mirror. No API key is required. CI restores its database cache
+and bootstraps a missing database from the checksum-pinned complete snapshot
+listed in nvd-cache-bootstrap.json. Updates remain enabled;90minutes is the
+maximum scan timeout rather than a replacement for successful qualification. A signal,
+refresh/CVE processing error, absent JSON report or empty inventory fails the
+check. Never treat stale cached data after a failed update as a qualified scan.
 The npm audit JSON in the security evidence is supplemental and its advisory
 entry counts are not independently verified exploit counts.
 

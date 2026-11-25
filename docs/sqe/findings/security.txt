@@ -1,4 +1,8 @@
 CURRENT REMEDIATION: 25 NOVEMBER 2026
+Sonar gate passes on504b3da with bugs0/vulnerabilities0 and full coverage.
+Strict local OWASP Dependency-Check13 completes with1078 dependencies and58
+vulnerable dependency entries. Findings are inventoried in dependency-check-2026-11-25.csv;
+these are scanner matches requiring reachability/upgrade review, not proven exploits.
 Password KDF, SMTP TLS, upload bounds and Express header corrections are recorded
 in ../technical-blockers-2026-11-25.txt. The observations below describe the prior
 assessed build; consult the new qualification before treating a finding as open.

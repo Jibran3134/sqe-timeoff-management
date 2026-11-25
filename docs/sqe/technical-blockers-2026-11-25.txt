@@ -34,6 +34,20 @@ Local Sonar confirmation on da828ae: quality gate OK; bugs0, vulnerabilities0;
 coverage100%,branch coverage100%,duplication1.1%. Full unit coverage still passes.
 The official NVD feed timed out and yielded CVE processing errors, so the documented
 OWASP-maintained API-derived mirror is used with a fresh independent database.
-Dependency scan qualification remains pending at this checkpoint.
+Final strict local Dependency-Check13.0.0 assessment on504b3da: COMPLETED,
+exit0,updateFailed=false;1078 dependencies,58 vulnerable dependencies. Exact
+package-lock SHA256:6d9da9cf5c3a5e622733fe08d81a438e59e20cece85ed816757e83103393950e.
+NVD mirror last modified2026-11-24T20:51:54Z. Raw reports retain all findings;
+completion is not a clean bill of health or a claim of exploitability.
+Final-build GitHub Sonar/coverage/functional/mutation/performance jobs pass;
+security/aggregate run45581560898 remains in progress at this checkpoint.
 Do not infer dependency safety from completion: findings require triage, and the
 existing dependency/secret/deployment residual risks remain in the HOLD decision.
+
+CI COLD START CORRECTION
+The complete validated NVD database is packaged as a private repository cache
+artifact. Its SHA256 is pinned in the workflow and nvd-cache-bootstrap.json.
+It contains only public vulnerability metadata, not an application database or
+credentials. A cold runner restores it only when no cached database exists;
+normal feed freshness checks and strict failure handling remain enabled.
+This avoids repeating the long full-history import on each fresh runner.

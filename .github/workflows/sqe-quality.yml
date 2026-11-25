@@ -119,6 +119,16 @@ jobs:
           path: .sqe/dependency-check13-mirror-data
           key: dependency-check13-mirror-0e8f69ad-${{ github.run_id }}
           restore-keys: dependency-check13-mirror-0e8f69ad-
+      - name: Bootstrap a cold cache from the complete validated NVD database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f .sqe/dependency-check13-mirror-data/odc.mv.db ]; then
+            gh release download sqe-nvd-cache-2026-11-25 --repo "$GITHUB_REPOSITORY" --pattern dependency-check13-nvd-2026-11-25.tar.gz --dir .sqe
+            echo 'c7c3b85bba1627a83554b894f14c566db37ff7f3eae30eac68628792efe4594d  .sqe/dependency-check13-nvd-2026-11-25.tar.gz' | sha256sum --check
+            mkdir -p .sqe/dependency-check13-mirror-data
+            tar -xzf .sqe/dependency-check13-nvd-2026-11-25.tar.gz -C .sqe/dependency-check13-mirror-data
+          fi
       - run: npm run scan:dependencies
       - uses: actions/upload-artifact@v4
         if: always()
