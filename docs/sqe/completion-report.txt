@@ -1,4 +1,16 @@
 TEST COMPLETION STATUS — TECHNICAL IMPLEMENTATION, RELEASE HOLD
+CURRENT CHECKPOINT: 25 NOVEMBER 2026
+The mandatory full-server unit coverage target is now achieved locally:
+407/407 unit tests; 64/64 server files; statements3553/3553 and branches1222/1222.
+Functions1085/1085 and lines3429/3429 also100 percent. Required thresholds and
+complete include list remain unchanged. Native CommonJS mapping is documented in
+coverage-qualification-2026-11-25.txt; zero uncovered entries in coverage-gaps.csv.
+All556 team tests and all24 browser cases pass; upstream compatibility61 passes.
+The previous load/security/static snapshots below remain historical evidence;
+current mutation and GitHub qualification results must be read from their actual
+retest records. Security/NVD/static/submission requirements remain open. HOLD.
+
+HISTORICAL CHECKPOINT (SUPERSEDED FOR UNIT COVERAGE ONLY)
 Date: 24 November 2026 (Asia/Karachi). This file does not assert academic completion.
 Live measured totals and release table are generated in dist/assessment-summary.json
 and SQE_TimeOff_Report_DRAFT.pdf. Raw evidence is collected with hashes/source IDs.

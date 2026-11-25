@@ -25,3 +25,6 @@ it('UNIT-HTTP redirect preserves status/location and is sent once',()=>{
   middleware({session:{save:callback=>{callback();callback();}}},response,next);
   response.redirect_with_session(303,'/requests/');expect(response.redirect).toHaveBeenCalledExactlyOnceWith(303,'/requests/');
 });
+it('UNIT-HTTP a successfully saved session does not redirect after another response committed headers',()=>{
+  const middleware=require('../../../lib/middleware/session_aware_redirect'),response={headersSent:true,redirect:vi.fn()};middleware({session:{save:done=>done()}},response,vi.fn());response.redirect_with_session('/');expect(response.redirect).not.toHaveBeenCalled();
+});

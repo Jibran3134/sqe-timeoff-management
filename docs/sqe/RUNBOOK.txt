@@ -84,6 +84,12 @@ Every member must independently review/rerun and explain their genuine work.
 Do not treat generated docs, AI assistance or another member's commits as proof
 of individual contribution. Follow viva-checklist.txt and preserve all prompts.
 EVIDENCE AND DRAFT DELIVERABLES (24 NOVEMBER IMPLEMENTATION)
+25-November update: npm run test:coverage now PASSES at100 percent statements,
+branches, functions and lines across all64 server files (407 unit tests).
+Its post-check verifies every source file is present and fully covered; no scope
+exclusions or threshold reduction. See coverage-qualification-2026-11-25.txt.
+Full regression:556 team tests,24 browser cases and61 upstream units pass.
+The following 24-November totals are historical, preserved for comparison:
 Local final checks: 245 team tests (including 96 unit tests), 24 browser cases,
 five custom mutants killed with passing control, selected-source standard mutation
 94.98 percent, four qualifying load runs and before-write recovery pass.

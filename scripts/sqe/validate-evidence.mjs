@@ -4,8 +4,10 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const functional=read('evidence/runs/vitest-results.json'),unit=read('evidence/runs/unit-results.json');
 const browser=read('evidence/runs/playwright-results.json'),load=read('evidence/runs/performance/results.json');
 const coverage=read('coverage/unit/coverage-summary.json').total;
-assert.equal(functional.numFailedTests,0);assert.equal(functional.numPassedTests,245);
-assert.equal(unit.numPassedTests,96);assert.equal(unit.numFailedTests,0);
+assert.equal(functional.numFailedTests,0);assert.equal(functional.numPassedTests,functional.numTotalTests);
+assert(functional.numTotalTests>=245);
+assert.equal(unit.numPassedTests,unit.numTotalTests);assert.equal(unit.numFailedTests,0);
+assert(unit.numTotalTests>=96);
 assert.equal(browser.stats.expected,24);assert.equal(browser.stats.unexpected,0);assert.equal(browser.stats.skipped,0);
 assert.equal(load.results.length,4);assert(load.results.every(r=>r.passed&&r.steadySeconds>=60));
 assert(read('evidence/runs/performance/source-integrity.json').allRecordedInputsUnchanged);
@@ -24,7 +26,7 @@ const summary={checkedAt:new Date().toISOString(),functionalPassed:functional.nu
   fourQualifiedWorkloadsPass:true,recoveryPassed:true,selectedMutationSourceChecks:sourceChecks,
   customControlPassed:true,customMutantsKilled:5,fullServerUnitCoverage:coverage,
   mandatoryCoverageTargetMet:coverage.statements.pct===100&&coverage.branches.pct===100,releaseDecision:'HOLD',
-  limitations:['Full-server unit coverage below mandatory 100 percent','Sonar gate fails and findings need triage',
+  limitations:[...(coverage.statements.pct===100&&coverage.branches.pct===100?[]:['Full-server unit coverage below mandatory 100 percent']),'Sonar findings and current gate require qualification',
     'NVD-backed Dependency-Check blocked','Fully green protected PR not yet achieved',
     'Registration and group details and actual student effort and individual validation pending']};
 fs.writeFileSync('evidence/runs/validation-ledger.json',JSON.stringify(summary,null,2));

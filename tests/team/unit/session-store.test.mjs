@@ -16,6 +16,7 @@ it('UNIT-SESSION failed callback is delivered once and next write succeeds',asyn
   const store=serialize({set(id,data,cb){id==='bad'?cb(failure):cb(null,id);}});
   await store.set('bad',{},callback);expect(callback).toHaveBeenCalledExactlyOnceWith(failure);
   await expect(store.set('good',{})).resolves.toBe('good');
+  const success=vi.fn();await store.set('callback',{},success);expect(success).toHaveBeenCalledExactlyOnceWith(null,'callback');
 });
 it('UNIT-SESSION promise caller receives synchronous store failure without poisoning queue',async()=>{
   const store=serialize({set(id,data,cb){if(id==='bad')throw new Error('sync failure');cb(null,id);}});

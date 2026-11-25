@@ -1,0 +1,8 @@
+USER REQUEST - 25 NOVEMBER 2026 (Asia/Karachi client date)
+**Reach mandatory 100% unit statement and branch coverage**
+
+Assistant work: expand own unit tests across the unchanged complete server
+inventory; validate exact statements and branches; correct uncovered error paths
+and documented unreachable code; rerun integration/browser/upstream regressions;
+preserve actual evidence and publish commits to the existing implementation PR.
+No student's actual hours or human validation/contribution are inferred.

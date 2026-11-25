@@ -7,8 +7,7 @@
 var
     optimist = require('optimist').argv,
     search_query    = optimist.query  || 'time off manager',
-    web_site_domain = optimist.domain || 'timeoffmanager.com',
-    stop_on_first   = true;
+    web_site_domain = optimist.domain || 'timeoffmanager.com';
 
 console.log('-----------------------------------');
 console.log('  Cheking query string : '+search_query);
@@ -50,11 +49,9 @@ _.map([
     driver.getPageSource().then(function(source){
         if (source.match(new RegExp('http(s)?://(www.)?'+web_site_domain))) {
           console.log('>>>>>>> Found on '+(1+i/10)+' page');
-          if (stop_on_first) {
-            driver.quit().then(function(){
-              process.exit();
-            });
-          }
+          driver.quit().then(function(){
+            process.exit();
+          });
         } else {
           console.log((1+i/10)+'...');
         }

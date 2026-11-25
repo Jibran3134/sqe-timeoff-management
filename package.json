@@ -78,6 +78,7 @@
     "inventory": "node scripts/sqe/inventory.mjs",
     "test:team": "vitest run",
     "test:coverage": "vitest run tests/team/unit --coverage --coverage.reportsDirectory=coverage/unit --outputFile=evidence/runs/unit-results.json",
+    "posttest:coverage": "node scripts/sqe/verify-unit-coverage.mjs",
     "test:coverage:aggregate": "vitest run --coverage",
     "test:e2e": "playwright test --project=chromium",
     "test:accessibility": "node scripts/sqe/accessibility.mjs",

@@ -3,7 +3,7 @@ Baseline/repository/setup,4,6,10,6.3333,,technical checks passed; registration p
 Scope/test management,8,12,18,12.3333,,records implemented; student effort and ownership pending
 Static analysis/CFG,8,12,20,12.6667,,scan completed; required quality gate fails
 Harness/tool/CI foundation,10,16,28,17,,six required CI jobs and protected PR configured
-Full business-logic unit suite,24,40,72,42.6667,,96 unit tests pass; full-server 100 percent coverage unmet
+Full business-logic unit suite,24,40,72,42.6667,,407 unit tests pass; all64 files100 percent statements branches functions and lines
 OpenAPI/generator/API,16,24,40,25.3333,,111 unique generated cases; two constraint changes verified
 Use cases/Playwright,14,22,36,23,,20 flows plus four role checks pass
 Mutation/defect-fix/CI proof,10,18,32,19,,standard 94.98 percent and five custom mutants killed; overall green PR unmet
