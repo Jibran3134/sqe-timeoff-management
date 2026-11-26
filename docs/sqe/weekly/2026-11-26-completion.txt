@@ -15,7 +15,7 @@ selected source verified, not invented as a new run. All raw attempts retained.
 
 GQM:12/12 functional requirements have executed passing evidence (presence,
 not exhaustive inputs). Validated defect numerator5,declared current server
-NCloc=8415; density=0.594defects/KLOC. Scanner associations excluded.
+NCloc=8413; density=0.594defects/KLOC. Scanner associations excluded.
 Accepted closed/reopened retest denominator not supplied; reopen rate N/A.
 
 Estimate vs actual: planning PERT215.7 student person-hours plus reserve53.9.
