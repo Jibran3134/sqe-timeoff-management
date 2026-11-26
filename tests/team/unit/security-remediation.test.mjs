@@ -29,7 +29,7 @@ it.each(['/calendar/?year=2026','../requests/','?year=2026','#history'])('SEC-FI
   middleware({session:{save:done=>done()}},res,vi.fn());res.redirect_with_session(target);
   expect(res.redirect).toHaveBeenCalledWith(target);
 });
-it.each(['https://untrusted.invalid/','//untrusted.invalid/','/\\untrusted.invalid/','javascript:alert(1)','/bad\nheader','//[',undefined])('SEC-FIX external or malformed redirect %j falls back internally',target=>{
+it.each(['https://untrusted.invalid/','//untrusted.invalid/','//internal.invalid','', '/\\untrusted.invalid/','javascript:alert(1)','/bad\nheader','//[',undefined])('SEC-FIX external or malformed redirect %j falls back internally',target=>{
   const middleware=require('../../../lib/middleware/session_aware_redirect'),res={redirect:vi.fn()};
   middleware({session:{save:done=>done()}},res,vi.fn());res.redirect_with_session(303,target);
   expect(res.redirect).toHaveBeenCalledWith(303,'/');
