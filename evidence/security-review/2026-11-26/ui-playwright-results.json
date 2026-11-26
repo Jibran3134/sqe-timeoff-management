@@ -1,0 +1,1234 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Jibran\\Desktop\\SQE Project\\timeoff-management-application\\node_modules\\playwright\\cli.js",
+      "test",
+      "tests/team/e2e/defensive-security.spec.cjs",
+      "--project=chromium"
+    ],
+    "configFile": "C:\\Users\\Jibran\\Desktop\\SQE Project\\timeoff-management-application\\playwright.config.cjs",
+    "rootDir": "C:/Users/Jibran/Desktop/SQE Project/timeoff-management-application/tests/team/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Jibran/Desktop/SQE Project/timeoff-management-application/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Jibran/Desktop/SQE Project/timeoff-management-application/tests/team/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Jibran\\Desktop\\SQE Project\\timeoff-management-application\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\Jibran\\Desktop\\SQE Project\\timeoff-management-application\\tests\\team\\e2e",
+        "snapshotDir": "C:\\Users\\Jibran\\Desktop\\SQE Project\\timeoff-management-application\\tests\\team\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "headless": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "launchOptions": {
+            "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+            "args": []
+          },
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "evidence/security-review/2026-11-26/ui-playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "defensive-security.spec.cjs",
+      "file": "defensive-security.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SEC-UI-01 employee submits own leave",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4757,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 42.067 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 9.435 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 10.092 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 9.221 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 12.068 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 12.208 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 12.575 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 8.832 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 10.580 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 8.846 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 2.494 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 34.917 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 17.743 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 12.089 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 5.061 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 262.307 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 17.825 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 2.046 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 2.312 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 2.360 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 2.414 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 2.474 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.401 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 2.247 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 2.569 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 2.556 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 99.094 ms - 70724\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.425 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 4.505 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 50.498 ms - 11\u001b[0m\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"employee@team.test\",\"subject\":\"Leave request is awaiting decision\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request is awaiting decision</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Employee,</strong></p>\\r\\n\\r\\n<p>Your leave request <strong>Holiday from 2026-12-07 to 2026-12-07 was sent</strong> to SQE Supervisor.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>There will be another email upon decision.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"supervisor@team.test\",\"subject\":\"New leave request\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>New leave request</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Supervisor</strong>,</p>\\r\\n\\r\\n<p><strong>SQE Employee</strong> sent new leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>\\r\\n  This year SQE Employee has taken 0 days from holiday allowance. While  20 days are still available. \\r\\n</p>\\r\\n<p>Please visit <a href=\\\"http://app.timeoff.management/requests/\\\" style=\\\"color: #5ba4e5;\\\">Pending requests</a> page to approve or reject outstanding requests.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"secondary@team.test\",\"subject\":\"New leave request\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>New leave request</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Secondary</strong>,</p>\\r\\n\\r\\n<p><strong>SQE Employee</strong> sent new leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>\\r\\n  This year SQE Employee has taken 0 days from holiday allowance. While  20 days are still available. \\r\\n</p>\\r\\n<p>Please visit <a href=\\\"http://app.timeoff.management/requests/\\\" style=\\\"color: #5ba4e5;\\\">Pending requests</a> page to approve or reject outstanding requests.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /calendar/bookleave/ \u001b[36m302\u001b[0m 196.028 ms - 64\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 66.769 ms - 72666\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.551 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.838 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.954 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.184 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.425 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.838 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.888 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 1.123 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 1.746 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.389 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 2.115 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m304\u001b[0m 36.061 ms - -\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:25.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-4c143b6cb86d7fe96b0c",
+          "file": "defensive-security.spec.cjs",
+          "line": 33,
+          "column": 45
+        },
+        {
+          "title": "SEC-UI-02 supervisor submits own leave",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4712,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 13.545 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 3.486 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 4.810 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 4.385 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 4.233 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 2.578 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 2.792 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 1.649 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 1.914 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 2.663 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 2.175 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 21.633 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 10.742 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 8.634 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 2.384 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 187.563 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 13.136 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.523 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.637 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.654 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 0.789 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.420 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 1.625 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 1.596 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 1.953 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 47.992 ms - 71196\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 4.252 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.574 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 2.363 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 29.429 ms - 11\u001b[0m\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"supervisor@team.test\",\"subject\":\"Leave request is awaiting decision\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request is awaiting decision</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Supervisor,</strong></p>\\r\\n\\r\\n<p>Your leave request <strong>Holiday from 2026-12-07 to 2026-12-07 was sent</strong> to SQE Supervisor.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>There will be another email upon decision.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"supervisor@team.test\",\"subject\":\"New leave request\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>New leave request</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Supervisor</strong>,</p>\\r\\n\\r\\n<p><strong>SQE Supervisor</strong> sent new leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>\\r\\n  This year SQE Supervisor has taken 0 days from holiday allowance. While  20 days are still available. \\r\\n</p>\\r\\n<p>Please visit <a href=\\\"http://app.timeoff.management/requests/\\\" style=\\\"color: #5ba4e5;\\\">Pending requests</a> page to approve or reject outstanding requests.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"secondary@team.test\",\"subject\":\"New leave request\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>New leave request</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Secondary</strong>,</p>\\r\\n\\r\\n<p><strong>SQE Supervisor</strong> sent new leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n    <p><strong>Comment:</strong> Section 4 synthetic security assessment</p>\\r\\n\\r\\n<p>\\r\\n  This year SQE Supervisor has taken 0 days from holiday allowance. While  20 days are still available. \\r\\n</p>\\r\\n<p>Please visit <a href=\\\"http://app.timeoff.management/requests/\\\" style=\\\"color: #5ba4e5;\\\">Pending requests</a> page to approve or reject outstanding requests.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /calendar/bookleave/ \u001b[36m302\u001b[0m 147.247 ms - 64\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 54.248 ms - 73138\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.904 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 1.929 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 2.534 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 2.955 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 4.449 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 1.326 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.868 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.848 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.874 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.587 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 2.131 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 35.733 ms - 115\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:33.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-eced4bea97eddfe0efec",
+          "file": "defensive-security.spec.cjs",
+          "line": 33,
+          "column": 45
+        },
+        {
+          "title": "SEC-UI-03 employee cannot decide pending requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3126,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 12.810 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 3.192 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 4.215 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 4.293 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 3.360 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 4.092 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 3.865 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 2.111 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 2.186 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 2.882 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 4.212 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 15.515 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 11.470 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 7.749 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 3.471 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 234.885 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 16.069 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.714 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 2.134 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 2.099 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 2.285 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 2.919 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.844 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.636 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.687 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.722 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 59.715 ms - 72617\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.378 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 1.334 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 33.607 ms - 11\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /requests/ \u001b[32m200\u001b[0m 40.158 ms - 10296\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.854 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.814 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.393 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 0.420 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.414 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.418 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.776 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.960 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 1.032 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.382 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 1.279 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m304\u001b[0m 29.366 ms - -\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:38.337Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-f42ef403908aa55353b1",
+          "file": "defensive-security.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "SEC-UI-04 employee cannot open company settings",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2650,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 10.127 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 3.119 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 3.305 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 2.881 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 3.847 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 2.572 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 2.530 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 1.655 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 1.763 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 2.284 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 1.800 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 23.615 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 10.438 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 9.191 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 2.436 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 231.539 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 13.873 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 1.596 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 1.918 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 2.230 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 2.849 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.916 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.949 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 1.250 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 2.013 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.344 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 46.986 ms - 70724\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.356 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 1.976 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 38.662 ms - 11\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /settings/ \u001b[36m303\u001b[0m 25.049 ms - 50\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 15.752 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 52.203 ms - 70641\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.895 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 1.741 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 1.041 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.898 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 1.099 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 1.162 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.621 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.620 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.567 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.547 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 1.801 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m304\u001b[0m 33.555 ms - -\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:41.482Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-e2d821fc4f262fd91e8c",
+          "file": "defensive-security.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "SEC-UI-05 supervisor approves supervised leave",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2541,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 16.365 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 4.110 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 4.984 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 5.063 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 6.388 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 4.473 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 3.887 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 2.488 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 3.290 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 3.061 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 2.341 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 22.669 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 11.445 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 8.044 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 2.351 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 224.138 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 15.614 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 1.073 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.702 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.942 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.043 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 1.008 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.909 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 1.387 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.767 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 46.562 ms - 71196\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.493 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.430 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 1.183 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 32.317 ms - 115\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /requests/ \u001b[32m200\u001b[0m 50.332 ms - 10607\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.446 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.848 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.902 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.503 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 1.111 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.622 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.480 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.512 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 0.517 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.430 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 0.694 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m304\u001b[0m 39.694 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"supervisor@team.test\",\"subject\":\"Leave request decision is made\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request decision is made</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Supervisor</strong>,<p>\\r\\n\\r\\n\\r\\n<p>You just processed leave request Holiday from 2026-12-07 to 2026-12-07 for SQE Employee: to approve.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"employee@team.test\",\"subject\":\"Leave request was accepted\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request was accepted</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Employee</strong>,</p>\\r\\n\\r\\n\\r\\n<p>SQE Supervisor decided to <strong>approve</strong> your leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /requests/approve/ \u001b[36m302\u001b[0m 82.762 ms - 50\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.379 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.881 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.909 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 0.864 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.372 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.505 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /requests/ \u001b[32m200\u001b[0m 27.569 ms - 9100\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.397 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 1.293 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 1.259 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.984 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 0.484 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 30.600 ms - 11\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:44.150Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-bf94629507c1452de3be",
+          "file": "defensive-security.spec.cjs",
+          "line": 67,
+          "column": 42
+        },
+        {
+          "title": "SEC-UI-06 supervisor rejects supervised leave",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4492,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "\u001b[0mGET /login \u001b[32m200\u001b[0m 10.151 ms - 7625\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[32m200\u001b[0m 2.862 ms - 26715\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[32m200\u001b[0m 2.917 ms - 122280\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[32m200\u001b[0m 3.378 ms - 4870\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[32m200\u001b[0m 3.094 ms - 763\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[32m200\u001b[0m 2.933 ms - 30445\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[32m200\u001b[0m 2.564 ms - 95935\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[32m200\u001b[0m 1.594 ms - 35957\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[32m200\u001b[0m 1.653 ms - 55179\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[32m200\u001b[0m 1.609 ms - 8406\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[32m200\u001b[0m 2.028 ms - 64464\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m303\u001b[0m 18.243 ms - 27\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 11.155 ms - 30\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /login/ \u001b[32m200\u001b[0m 8.539 ms - 7626\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[32m200\u001b[0m 4.038 ms - 959\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /login \u001b[36m302\u001b[0m 212.136 ms - 46\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET / \u001b[36m302\u001b[0m 14.911 ms - 66\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 1.742 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.978 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 1.081 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.219 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 1.303 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 0.636 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.591 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 1.677 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 1.453 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /calendar/ \u001b[32m200\u001b[0m 60.085 ms - 71196\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.359 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 0.408 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 51.200 ms - 115\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /requests/ \u001b[32m200\u001b[0m 50.194 ms - 10607\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.399 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.670 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.712 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.397 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 0.742 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 1.455 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 0.908 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 0.919 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 1.151 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.337 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 0.627 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[36m304\u001b[0m 28.285 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"employee@team.test\",\"subject\":\"Leave request was denied\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request was denied</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Employee</strong>,</p>\\r\\n\\r\\n\\r\\n<p>SQE Supervisor decided to <strong>reject</strong> your leave request <strong>Holiday from 2026-12-07 to 2026-12-07</strong>.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "Pretend to send email: {\"0\":{\"from\":\"email@test.com\",\"to\":\"supervisor@team.test\",\"subject\":\"Leave request decision is made\",\"html\":\"<!DOCTYPE html PUBLIC \\\"-//W3C//DTD XHTML 1.0 Strict//EN\\\" \\\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\\\">\\r\\n\\r\\n<html xmlns=\\\"http://www.w3.org/1999/xhtml\\\">\\r\\n<head>\\r\\n  <meta http-equiv=\\\"Content-Type\\\" content=\\\"text/html; charset=utf-8\\\" />\\r\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\"/>\\r\\n  <title>Leave request decision is made</title>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    #outlook a {padding:0;}\\r\\n    body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}\\r\\n    .ExternalClass {width:100%;}\\r\\n    .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}\\r\\n    #backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}\\r\\n    img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}\\r\\n    a img {border:none;}\\r\\n    .image_fix {display:block;}\\r\\n    p {color: #61686b; font-family: sans-serif; font-size: 15px; font-weight: normal; line-height: 1.5em; margin: 0; padding: 0 0 1.5em 0; }\\r\\n    h1, h2, h3, h4, h5, h6 {color: black !important;}\\r\\n    h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}\\r\\n    h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {\\r\\n      color: red !important;\\r\\n     }\\r\\n\\r\\n    h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {\\r\\n      color: purple !important;\\r\\n    }\\r\\n    table td {border-collapse: collapse;}\\r\\n    table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }\\r\\n    a {color: orange;}\\r\\n    @media only screen and (max-device-width: 480px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: black; /* or whatever your want */\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important; /* or whatever your want */\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {\\r\\n      a[href^=\\\"tel\\\"], a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: none;\\r\\n            color: blue;\\r\\n            pointer-events: none;\\r\\n            cursor: default;\\r\\n          }\\r\\n\\r\\n      .mobile_link a[href^=\\\"tel\\\"], .mobile_link a[href^=\\\"sms\\\"] {\\r\\n            text-decoration: default;\\r\\n            color: orange !important;\\r\\n            pointer-events: auto;\\r\\n            cursor: default;\\r\\n          }\\r\\n    }\\r\\n\\r\\n    @media only screen and (-webkit-min-device-pixel-ratio: 2) {\\r\\n      /* Put your iPhone 4g styles in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:.75){\\r\\n      /* Put CSS for low density (ldpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1){\\r\\n      /* Put CSS for medium density (mdpi) Android layouts in here */\\r\\n    }\\r\\n    @media only screen and (-webkit-device-pixel-ratio:1.5){\\r\\n      /* Put CSS for high density (hdpi) Android layouts in here */\\r\\n    }\\r\\n  </style>\\r\\n  <!--[if IEMobile 7]>\\r\\n  <style type=\\\"text/css\\\">\\r\\n    /* Targeting Windows Mobile */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n  <!--[if gte mso 9]>\\r\\n  <style>\\r\\n    /* Target Outlook 2007 and 2010 */\\r\\n  </style>\\r\\n  <![endif]-->\\r\\n</head>\\r\\n<body>\\r\\n  <table cellpadding=\\\"0\\\" cellspacing=\\\"0\\\" border=\\\"0\\\" id=\\\"backgroundTable\\\">\\r\\n  <tr>\\r\\n    <td>\\r\\n      <div style=\\\"-moz-border-radius: 3px; -webkit-border-radius: 3px; border: #e5e3d8 1px solid; border-radius: 3px; margin: 2%; padding: 5% 8%;\\\">\\r\\n      <p>Hello <strong>SQE Supervisor</strong>,<p>\\r\\n\\r\\n\\r\\n<p>You just processed leave request Holiday from 2026-12-07 to 2026-12-07 for SQE Employee: to reject.</p>\\r\\n\\r\\n<p>Thanks</p>\\r\\n      </div>\\r\\n\\r\\n      <div style=\\\"padding: 0 4%;\\\">\\r\\n        <table width=\\\"100%\\\" border=\\\"0\\\" cellspacing=\\\"0\\\" cellpadding=\\\"0\\\">\\r\\n          <tr>\\r\\n            <td align=\\\"right\\\" style=\\\"color: #888888; font-family: sans-serif; font-size: 11px; line-height: 1.3; padding: 0 0 20px 0;\\\">\\r\\n              Sent by <a href=\\\"http://timeoff.management\\\" style=\\\"color: #5ba4e5;\\\">TimeOff.Management</a>\\r\\n            </td>\\r\\n          </tr>\\r\\n        </table>\\r\\n      </div>\\r\\n\\r\\n    </td>\\r\\n  </tr>\\r\\n  </table>\\r\\n</body>\\r\\n</html>\"}}\n"
+                    },
+                    {
+                      "text": "\u001b[0mPOST /requests/reject/ \u001b[36m302\u001b[0m 67.638 ms - 50\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap.min.css \u001b[36m304\u001b[0m 0.443 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/font-awesome.min.css \u001b[36m304\u001b[0m 0.546 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/style.css \u001b[36m304\u001b[0m 0.986 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/sqe-accessibility.css \u001b[36m304\u001b[0m 1.618 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /css/bootstrap-datepicker3.standalone.css \u001b[36m304\u001b[0m 1.394 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/jquery.min.js \u001b[36m304\u001b[0m 1.569 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap.min.js \u001b[36m304\u001b[0m 2.041 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/bootstrap-datepicker.js \u001b[36m304\u001b[0m 1.998 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /js/global.js \u001b[36m304\u001b[0m 2.540 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /requests/ \u001b[32m200\u001b[0m 25.428 ms - 9100\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /fonts/fontawesome-webfont.woff2?v=4.4.0 \u001b[36m304\u001b[0m 0.355 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /favicon.ico \u001b[36m304\u001b[0m 3.354 ms - -\u001b[0m\n"
+                    },
+                    {
+                      "text": "\u001b[0mGET /api/v1/notifications/ \u001b[32m200\u001b[0m 32.809 ms - 11\u001b[0m\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-26T17:28:46.708Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4632c7ccddb6f7e0c187-125eac86146cb0285547",
+          "file": "defensive-security.spec.cjs",
+          "line": 67,
+          "column": 42
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-26T17:28:24.750Z",
+    "duration": 26726.352000000003,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

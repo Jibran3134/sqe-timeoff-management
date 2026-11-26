@@ -12,7 +12,7 @@ module.exports={
     const errors=[],messages=[],responses=[],attachments=[];
     let finish,fail;const done=new Promise((resolve,reject)=>{finish=resolve;fail=reject;});
     const timer=setTimeout(()=>fail(new Error('Controller did not complete: '+method+' '+path)),2500);
-    const req={user,body,query,params,app:{get:()=>model},session:{...sessionData,flash_error:v=>errors.push(v),flash_message:v=>messages.push(v),flash_has_errors:()=>errors.length>0,keep_old:()=>{}},...extras};
+    const req={user,body,query,params,app:{get:()=>model},session:{regenerate:done=>done(),...sessionData,flash_error:v=>errors.push(v),flash_message:v=>messages.push(v),flash_has_errors:()=>errors.length>0,keep_old:()=>{}},...extras};
     const res={locals:{custom_java_script:[],custom_css:[],url_to_the_site_root:'/'},
       status(code){res.statusCode=code;return res;},attachment:name=>attachments.push(name)};
     for(const kind of ['render','send','json','redirect_with_session'])res[kind]=(...args)=>{responses.push({kind,args});finish();return res;};

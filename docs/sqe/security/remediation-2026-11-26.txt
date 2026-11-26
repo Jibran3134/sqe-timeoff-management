@@ -1,0 +1,63 @@
+SECURITY REMEDIATION AFTER THE SECTION4 ASSESSMENT -26 NOVEMBER2026
+
+The original26-November passive reports, screenshots, dependency reports and
+verification results are historical evidence captured BEFORE these corrections.
+They are not edited or relabelled as measurements of the corrected application.
+Current finding status: remediation.csv. New qualification: evidence/qualification/2026-11-26/.
+
+IMPLEMENTED
+SF01: hard-coded session signing material removed. Production requires
+SESSION_SECRET; keys shorter than32 UTF-8 bytes are rejected. Supply cryptographic
+random material with at least32 bytes of entropy (length alone is not entropy).
+SESSION_PREVIOUS_SECRETS accepts comma-separated prior keys for planned rotation.
+Unconfigured development uses random process-local material, so restart invalidates
+old local cookies. Multi-process deployments must share configured secret material.
+SF02: explicit HttpOnly,SameSite=Lax,eight-hour cookie maximum age. Secure=true in
+production. TRUST_PROXY_CIDRS defaults tofalse; configure only known TLS proxy
+networks. Real TLS/proxy termination was not deployed/tested here.
+SF04/SF06: DENY framing and nosniff headers are set before static handling.
+SF05: CSP frame-ancestors none,base-uri self,object-src none; a full script/style
+nonce policy remains a compatibility task. Referrer-Policy:no-referrer and
+no-store for dynamic responses reduce token/referrer/cache disclosure exposure.
+SF08: login and registration renew the session before storing authentication;
+logout renews the anonymous session. Only per-request flash methods transfer,
+never the prior authentication/session data. Failures reach error middleware.
+SF11: redirects preserve internal relative paths but reject external/protocol-
+relative destinations, schemes,backslashes,controls and malformed URLs.
+Additional source correction: disabled self-registration is enforced on POST
+as well as GET. A unit regression verifies no account creation under that policy.
+
+QUALIFICATION
+422 unit cases currently pass. All64 server files retain100% statements,
+branches,functions and lines, with existing thresholds/includes/excludes unchanged.
+Broader actual results are recorded in the final qualification summary after
+each suite completes. No hosted CI success or merge is claimed before publication.
+
+CI OWNERSHIP CORRECTION
+Failed hosted job139106413583 (run45585640338) reported inability to acquire an
+exclusive H2 update lock and exit13. The scanner image's configured user is1000;
+the restored/extracted database belongs to the Linux runner account. The scanner
+now uses process.getuid():process.getgid() on POSIX, matching runner ownership,
+with normal refresh,full history and strict error handling retained. Windows
+Docker Desktop retains its default identity. The corrected Linux branch still
+needs a hosted rerun after explicit upload authorization; local execution alone
+does not demonstrate Linux ownership behavior. No chmod777/disabled update/gate
+bypass/suppression was introduced.
+
+STILL OPEN
+SF03 synchronizer-token/origin policy; SF05 full script/style CSP;
+SF07 vendored JavaScript migration; SF09 expiring/single-use reset tokens;
+SF10 compatible runtime/tooling dependency migrations. Reports distinguish
+conditional package matches from demonstrated application vulnerabilities.
+No dependency version was changed during this batch. No owner acceptance is
+invented. These remaining risks are disclosed in the HOLD submission.
+
+PRODUCTION CONFIGURATION (EXAMPLE; SECRET VALUE MUST NOT BE PRINTED/COMMITTED)
+  $env:SESSION_SECRET = & node -e "process.stdout.write(require('node:crypto').randomBytes(48).toString('base64'))"
+Persist that value using the deployment's protected secret store, not source/Git.
+Set NODE_ENV=production only when serving HTTPS directly or through a configured
+trusted TLS proxy. For local synthetic HTTP testing use the documented development
+mode. Never change Secure=false in production merely to make HTTP login succeed.
+Rotating keys must be planned across all instances; removing a previous key
+invalidates cookies signed with it. Do not store real deployment credentials in
+the project or evidence archive.

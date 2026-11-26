@@ -1,0 +1,102 @@
+CURRENT SECTION4 ASSESSMENT: 26 NOVEMBER 2026
+The remaining defensive assessment is completed with findings. Six normal UI
+permission checks pass; all26 selected workflow/UI cases pass through scoped
+safe-mode ZAP with queue0/active0/spider0.31 existing control unit cases pass.
+112 raw passive alerts yield39 local plugin/path/parameter observations.
+Fresh strict Dependency-Check13 checks1078 entries and flags58; all212 package/
+advisory associations have source/context triage.63 analyzer warnings are retained.
+No production code/configuration/lockfile was changed. No active scan, exploitation,
+brute force or control bypass is part of this Section4 assessment.
+
+Current authoritative review: ../security/section4-assessment.txt
+Per-finding cause/severity/impact/risk/correction: ../security/findings.csv
+Per-alert review: ../security/passive-findings.csv
+Package/version inventory and triage: ../security/checked-packages.csv,
+dependency-components.csv and dependency-advisories.csv
+Control expected/actual/source/evidence: ../security/controls-review.csv
+Rerun instructions: ../security/rerun.txt
+Actual reports: evidence/security-review/2026-11-26/ (relative to repository root).
+
+HOLD remains appropriate: assessment completion is not remediation or acceptance.
+Shared secrets, implicit cookie policy, legacy session renewal, missing CSRF/
+headers, reset expiry, unsafe return-location handling and dependency/vendored-JS
+corrections remain open as labelled. HttpOnly/RBAC/password/TLS-option controls
+pass their reviewed scopes; local HTTP is not an HTTPS deployment test.
+The older blocked-NVD and pending-triage statements below are historical and are
+superseded by the dated actual report. They are retained as prior evidence.
+
+HISTORICAL REMEDIATION: 25 NOVEMBER 2026
+Sonar gate passes on504b3da with bugs0/vulnerabilities0 and full coverage.
+Strict local OWASP Dependency-Check13 completes with1078 dependencies and58
+vulnerable dependency entries. Findings are inventoried in dependency-check-2026-11-25.csv;
+these are scanner matches requiring reachability/upgrade review, not proven exploits.
+Password KDF, SMTP TLS, upload bounds and Express header corrections are recorded
+in ../technical-blockers-2026-11-25.txt. The observations below describe the prior
+assessed build; consult the new qualification before treating a finding as open.
+
+HISTORICAL ASSESSMENT
+DEFENSIVE SECURITY FINDINGS AND VERIFIED CONTROLS
+Scope: local synthetic leave workflows. No active ZAP scan/spider invoked.
+Raw mode is safe, passive queue drained and actual workflow URLs captured. Four
+Playwright access decisions include allowed and denied actions; roles, observed
+persisted state and cookie flags (without values) are in security/role-decisions/.
+Passive observations are deduplicated by plugin/path/parameter and scoped to the
+actual MIS host; ZAP's own API errors and external font traffic are not MIS defects.
+
+CONTROL 1 — AUTHORIZATION
+Employee and unrelated supervisor denied approval; supervisor and secondary
+supervisor allowed. Original Leave ID/status/count are read back. Source:
+requests.js and user absence_aware supervisor filtering. Expected/observed outcomes
+are recorded per role. Impact: prevents unauthorized workflow decisions. Risk R01.
+This does not establish a complete authorization audit of every unrelated route.
+
+CONTROL 2 — SESSION COOKIE ATTRIBUTES
+Playwright records HttpOnly, Secure and SameSite for the actual local HTTP cookie.
+HttpOnly is a verified browser observation; Secure=false is expected on local HTTP.
+Browser-reported Lax is not proof that the server explicitly configured SameSite.
+Source: withSession.js supplies no explicit Secure/SameSite policy and uses an
+upstream hardcoded signing secret. Risk R10; policy issue, not a verified exploit.
+Correction: environment-managed strong secret/rotation and explicit cookie settings
+appropriate to the eventual HTTPS/proxy deployment; retest authenticated flows.
+Do not claim knowledge of the signing secret alone reveals a server-stored user ID.
+
+OBSERVATION — WEAK PASSWORD HASHING (SOURCE CONFIRMED)
+Component: lib/model/db/user.js hashify_password, crypto.createHash('md5'), shared
+configuration secret. Root cause: fast deterministic legacy hash rather than a
+modern per-user salted password KDF. Potential impact after a credential database
+leak: faster guessing; no cracking attack was performed. Proposed severity High,
+risk R07/R10, correction: versioned salted scrypt/Argon2/bcrypt policy and a tested
+legacy-account migration path. It is not silently fixed by a dependency update.
+
+OBSERVATIONS — PASSIVE HEADERS / BROWSER POLICY
+Detailed rows: passive-security.csv, raw alert IDs/evidence/solutions in ZAP JSON.
+Missing defense-in-depth headers require source/config corroboration and context
+before assigning final severity. Each row gives risk/correction and explicitly
+marks root-cause review pending where not established. No raw alert is automatically
+presented as a verified exploitable vulnerability or independent GitHub defect.
+
+DEPENDENCIES
+Fresh npm audit records exact lockfile packages and advisory chains; metadata
+currently counts affected dependency entries, not independently verified attacks.
+Relevant direct packages such as Handlebars/Sequelize and their transitive paths
+must be triaged for reachability and compatible corrective versions. No blanket
+npm audit fix was used. Versions/advisories remain in the raw JSON.
+OWASP Dependency-Check was executed both without a cached DB and with a live NVD
+update attempt. The latter failed with an NVD API key/data error; no usable CVE
+database existed and the tool exited 13. This is BLOCKED, not a clean security scan.
+Provide a valid local NVD_API_KEY or usable feed cache, then rerun scan:dependencies.
+
+HTTP CONTRACT WEAKNESSES [R06]
+Legacy summary lookup/unknown-route errors can return HTTP 200, and calendar query
+values are loosely coerced/fall back. Form success and rejection both commonly
+redirect; API tests assert messages and persisted state rather than status alone.
+Root cause: browser-oriented error rendering without explicit HTTP error status.
+Proposed severity Minor for client observability, correction: documented consistent
+status/message semantics with backward-compatible browser behavior.
+
+LOAD-EXPOSED SESSION ERROR [DEF-005 / issue #6]
+Observed process termination is distinct from a scanner hypothesis. Two confirmed
+error-handling weaknesses were reproduced by failing tests, fixed and retested.
+The exact triggering SQLite transaction error remains a hypothesis; session writes
+are serialized for SQLite and all four measured workloads are rerun on one build.
+See the preserved server-crash series; do not mislabel it a passing measurement.

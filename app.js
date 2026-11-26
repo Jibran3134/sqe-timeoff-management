@@ -10,6 +10,17 @@ const createSessionMiddleware = require('./lib/middleware/withSession');
 
 var app = express();
 app.disable('x-powered-by');
+// Only explicitly configured proxy networks may supply HTTPS forwarding state.
+app.set('trust proxy', process.env.TRUST_PROXY_CIDRS || false);
+app.use(function securityHeaders(req, res, next) {
+  res.set({
+    'X-Frame-Options': 'DENY',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  });
+  next();
+});
 
 // View engine setup
 var handlebars = require('express-handlebars')
@@ -44,6 +55,10 @@ app.use(createSessionMiddleware({
 }))
 app.use(passport.initialize());
 app.use(passport.session());
+app.use(function privateResponsePolicy(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 
 

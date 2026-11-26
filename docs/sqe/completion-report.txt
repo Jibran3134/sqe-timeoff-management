@@ -1,4 +1,29 @@
-CURRENT TECHNICAL BLOCKER CHECKPOINT - 25 NOVEMBER 2026
+FINAL SECTION4 RUBRIC AUDIT -26 NOVEMBER2026
+Verified against the original brief pages4/5/6/7.50 unique flagged package names
+at58 name/version pairs;212 associations and201 advisory IDs are distinct counts.
+All six expected/observed access outcomes and both proxied workflows are indexed;
+per-finding fields and risk references are checked. RC4 remains unmet, so HOLD
+is justified independently of scanner completion. Section4 compliance table and
+PDF supplement: security/compliance.csv and security/Section4_Final_Verification.pdf.
+Original raw evidence is preserved. Individual student validation and final group
+PDF/ZIP consolidation remain pending; this is not a mark guarantee.
+
+CURRENT SECTION4 CHECKPOINT - 26 NOVEMBER 2026
+Defensive assessment COMPLETE WITH FINDINGS. Six normal UI access cases and all26
+proxied workflow/UI cases pass;31 existing security-control unit cases pass.
+Safe/local-scope ZAP:112 raw alerts,39 deduplicated observations; queue0,active0,
+spider0. Fresh strict Dependency-Check13:1078 entries,58 flagged,212 associations
+triaged, updateFailed=false, exit0. All63 analyzer warnings remain visible.
+Source-correlated controls/findings, risk/traceability/AI records and reproduction
+commands are in security/section4-assessment.txt and security/*.csv.
+Raw evidence and hashes: evidence/security-review/2026-11-26/.
+Production source/config/lockfile unchanged. No scoped exploitation or active scan.
+Security review is now performed; security corrections/owner acceptance and
+actual HTTPS/proxy deployment retests remain pending. Overall release stays HOLD.
+Final draft PDF/ZIP must be regenerated from the eventual approved final state;
+this assessment does not relabel old packaged reports as current.
+
+PREVIOUS TECHNICAL BLOCKER CHECKPOINT - 25 NOVEMBER 2026
 Both requested scanner blockers pass on the corrected source504b3da locally.
 GitHub confirms Sonar OK,bugs0,vulnerabilities0,coverage100%,branches100%.
 Strict Dependency-Check13 completes on the exact lockfile with no update errors:

@@ -1,0 +1,104 @@
+[INFO] Checking for updates
+[INFO] Download Started for NVD Cache - https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-modified.json.gz
+[INFO] Begin database maintenance
+[INFO] Updated the CPE ecosystem on 145527 NVD records
+[INFO] End database maintenance (238008 ms)
+[INFO] Updating CISA Known Exploited Vulnerability list: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[INFO] Begin database defrag
+[INFO] End database defrag (88852 ms)
+[INFO] Check for updates complete (348764 ms)
+[INFO] 
+
+Dependency-Check is an open source tool performing a best effort analysis of 3rd party dependencies; false positives and false negatives may exist in the analysis performed by the tool. Use of the tool and the reporting provided constitutes acceptance for use in an AS IS condition, and there are NO warranties, implied or otherwise, with regard to the analysis or its use. Any use of the tool and the reporting provided is at the user's risk. In no event shall the copyright holder or OWASP be held liable for any damages whatsoever arising out of or in connection with the use of this tool, the analysis performed, or the resulting report.
+
+
+   About ODC: https://dependency-check.github.io/DependencyCheck/general/internals.html
+   False Positives: https://dependency-check.github.io/DependencyCheck/general/suppression.html
+
+
+[INFO] Analysis Started
+[INFO] Finished File Name Analyzer (0 seconds)
+[WARN] dependency skipped: node module @emnapi/core seems optional and not installed
+[WARN] dependency skipped: node module @emnapi/runtime seems optional and not installed
+[WARN] dependency skipped: node module @emnapi/wasi-threads seems optional and not installed
+[WARN] dependency skipped: node module @napi-rs/wasm-runtime seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-android-arm-eabi seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm-musleabihf seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-ppc64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-riscv64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-riscv64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-s390x-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-x64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-openharmony-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-win32-arm64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-win32-ia32-msvc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm-glibc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm64-glibc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-x64-glibc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-win32-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-android-arm-eabi seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-ppc64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-s390x-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-x64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-openharmony-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-wasm32-wasi seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-win32-arm64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @tybys/wasm-util seems optional and not installed
+[WARN] dependency skipped: node module fsevents seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-x64-gnu seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-win32-arm64-msvc seems optional and not installed
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/node-gyp/node_modules/npmlog/package.json
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/npmlog/node_modules/are-we-there-yet/package.json
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/npmlog/node_modules/gauge/package.json
+[INFO] Finished Node Package Analyzer (58 seconds)
+[INFO] Finished Dependency Merging Analyzer (0 seconds)
+[INFO] Finished Hint Analyzer (0 seconds)
+[INFO] Created CPE Index (2 seconds)
+[INFO] Finished CPE Analyzer (9 seconds)
+[INFO] Finished False Positive Analyzer (0 seconds)
+[INFO] Finished NVD CVE Analyzer (0 seconds)
+[INFO] Finished Node Audit Analyzer (0 seconds)
+[INFO] Finished Vulnerability Suppression Analyzer (0 seconds)
+[INFO] Finished Known Exploited Vulnerability Analyzer (0 seconds)
+[INFO] Finished Dependency Bundling Analyzer (0 seconds)
+[INFO] Finished Unused Suppression Rule Analyzer (0 seconds)
+[INFO] Analysis Complete (68 seconds)
+[INFO] Writing XML report to: /report/dependency-check-report.xml
+[INFO] Writing HTML report to: /report/dependency-check-report.html
+[INFO] Writing JSON report to: /report/dependency-check-report.json
+[INFO] Writing CSV report to: /report/dependency-check-report.csv
+[INFO] Writing SARIF report to: /report/dependency-check-report.sarif
+[INFO] Writing JENKINS report to: /report/dependency-check-jenkins.html
+[INFO] Writing JUNIT report to: /report/dependency-check-junit.xml
+[INFO] Writing GITLAB report to: /report/dependency-check-gitlab.json

@@ -1,0 +1,20 @@
+USER PROMPT
+Do what is left
+
+USER DETAILS PROVIDED IN RESPONSE TO THE MISSING-INFORMATION QUESTION
+Muhammad Jibran (24i-3134)
+Alishba Nasir (24i-3176)
+Section: C
+
+Question asked for both members' names/rolls, section, registration evidence,
+deadline, actual contributions and hours. Only the details above were supplied.
+No registration/deadline/effort/ownership acceptance is inferred.
+
+AI ASSISTANCE AND AUTHORIZATION BOUNDARY
+Local CI/security corrections, testing, updated records, content screening,
+and preparation of the final PDF/ZIP were performed under the completion task.
+An attempted combined commit/push was automatically rejected: the broad request
+did not explicitly authorize exporting private project source/evidence to GitHub.
+No push or visibility change is claimed. Follow-up local work preserves required
+gates and raw evidence; hosted actions await explicit authorization.
+Student review, individual work/commits and real effort are not fabricated.

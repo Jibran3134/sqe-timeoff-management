@@ -13,8 +13,9 @@ for(const role of ['employee','supervisor','outsider','secondary'])test(`SEC-ROL
   const allowed=['supervisor','secondary'].includes(role);
   expect(leave.status).toBe(allowed?2:1);expect(await h.db.Leave.count()).toBe(1);
   const text=await response.text();expect(text).toContain(allowed?'was processed':'Failed to approve');
-  fs.mkdirSync('evidence/runs/security/role-decisions',{recursive:true});
-  fs.writeFileSync(`evidence/runs/security/role-decisions/${role}.json`,JSON.stringify({role,action:'approve employee leave',
+  const output=process.env.SQE_SECURITY_OUTPUT||'evidence/runs/security';
+  fs.mkdirSync(`${output}/role-decisions`,{recursive:true});
+  fs.writeFileSync(`${output}/role-decisions/${role}.json`,JSON.stringify({role,action:'approve employee leave',
     expected:allowed?'allow':'deny',observedState:leave.status,recordId:leave.id,responseStatus:response.status,
     passed:true,cookies:(await page.context().cookies()).map(({name,httpOnly,secure,sameSite})=>({name,httpOnly,secure,sameSite}))},null,2));
 });

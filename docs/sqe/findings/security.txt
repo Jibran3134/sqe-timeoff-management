@@ -1,4 +1,31 @@
-CURRENT REMEDIATION: 25 NOVEMBER 2026
+CURRENT SECTION4 ASSESSMENT: 26 NOVEMBER 2026
+The remaining defensive assessment is completed with findings. Six normal UI
+permission checks pass; all26 selected workflow/UI cases pass through scoped
+safe-mode ZAP with queue0/active0/spider0.31 existing control unit cases pass.
+112 raw passive alerts yield39 local plugin/path/parameter observations.
+Fresh strict Dependency-Check13 checks1078 entries and flags58; all212 package/
+advisory associations have source/context triage.63 analyzer warnings are retained.
+No production code/configuration/lockfile was changed. No active scan, exploitation,
+brute force or control bypass is part of this Section4 assessment.
+
+Current authoritative review: ../security/section4-assessment.txt
+Per-finding cause/severity/impact/risk/correction: ../security/findings.csv
+Per-alert review: ../security/passive-findings.csv
+Package/version inventory and triage: ../security/checked-packages.csv,
+dependency-components.csv and dependency-advisories.csv
+Control expected/actual/source/evidence: ../security/controls-review.csv
+Rerun instructions: ../security/rerun.txt
+Actual reports: evidence/security-review/2026-11-26/ (relative to repository root).
+
+HOLD remains appropriate: assessment completion is not remediation or acceptance.
+Shared secrets, implicit cookie policy, legacy session renewal, missing CSRF/
+headers, reset expiry, unsafe return-location handling and dependency/vendored-JS
+corrections remain open as labelled. HttpOnly/RBAC/password/TLS-option controls
+pass their reviewed scopes; local HTTP is not an HTTPS deployment test.
+The older blocked-NVD and pending-triage statements below are historical and are
+superseded by the dated actual report. They are retained as prior evidence.
+
+HISTORICAL REMEDIATION: 25 NOVEMBER 2026
 Sonar gate passes on504b3da with bugs0/vulnerabilities0 and full coverage.
 Strict local OWASP Dependency-Check13 completes with1078 dependencies and58
 vulnerable dependency entries. Findings are inventoried in dependency-check-2026-11-25.csv;

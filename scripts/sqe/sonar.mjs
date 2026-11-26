@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {scan} from '@sonar/scan';
 const host=process.env.SONAR_HOST_URL||'http://127.0.0.1:9000';
-const output='evidence/runs/static';fs.mkdirSync(output,{recursive:true});fs.mkdirSync('.sqe',{recursive:true});
+const output=process.env.SQE_SONAR_OUTPUT||'evidence/runs/static';fs.mkdirSync(output,{recursive:true});fs.mkdirSync('.sqe',{recursive:true});
 let token=process.env.SONAR_TOKEN;
 if(!token&&fs.existsSync('.sqe/sonar-auth.json'))token=JSON.parse(fs.readFileSync('.sqe/sonar-auth.json','utf8')).token;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));

@@ -85,6 +85,19 @@ credentials, caches, node_modules and SQLite files. Preserve the exact applicati
 source SHA/hash manifest; later report commits do not retroactively rewrite a run.
 Do not publish/merge/deploy by bypassing the required gate.
 
+SECTION4 DEFENSIVE ASSESSMENT - 26 NOVEMBER CURRENT RECORD
+See security/section4-assessment.txt for the completed/failed/pending checklist
+and security/rerun.txt for exact PowerShell commands with new output directories.
+Six normal UI role cases supplement historical four endpoint checks.26 selected
+workflow/UI cases passed through locally scoped safe/passive-only ZAP;31 existing
+security-control unit cases passed. Fresh Dependency-Check13 completed1078/58;
+212 advisory associations are reviewed. Actual HTML/JSON reports and a checksum
+manifest are under evidence/security-review/2026-11-26/. Derived indexes:
+  python scripts/sqe/review-security.py
+This command validates/indexes measured evidence; it does not rerun the scanners.
+No production code/library changes, external-target tests, active scans or exploit
+claims are implied. Open controls and dependency corrections retain HOLD.
+
 VIVA
 Every member must independently review/rerun and explain their genuine work.
 Do not treat generated docs, AI assistance or another member's commits as proof

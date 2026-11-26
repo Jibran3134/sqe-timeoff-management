@@ -9,8 +9,15 @@ it('UNIT-STARTUP production/development middleware initializes local state and s
   for(const route of ['feed','dashboard','calendar','settings','departments','bankHolidays','users/summary','users/index','requests','audit','reports','api/index'])replacements['lib/route/'+route+'.js']=stub;
   replacements['lib/route/login.js']=()=>stub;replacements['lib/route/integration_api.js']=()=>stub;
   for(const env of ['development','production']){
+    vi.stubEnv('TRUST_PROXY_CIDRS',env==='production'?'loopback':'');
     vi.stubEnv('NODE_ENV',env);const app=load('app.js',replacements),handlers=app._router.stack.filter(l=>l.handle.name==='').map(l=>l.handle);
     expect(app.enabled('x-powered-by')).toBe(false);
+    expect(app.get('trust proxy')).toBe(env==='production'?'loopback':false);
+    const response={set:vi.fn()},advance=vi.fn();
+    app._router.stack.find(l=>l.handle.name==='securityHeaders').handle({},response,advance);
+    expect(response.set).toHaveBeenCalledWith(expect.objectContaining({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}));
+    app._router.stack.find(l=>l.handle.name==='privateResponsePolicy').handle({},response,advance);
+    expect(response.set).toHaveBeenCalledWith('Cache-Control','no-store');expect(advance).toHaveBeenCalledTimes(2);
     const ordinary=handlers.filter(fn=>fn.length===3),errors=handlers.filter(fn=>fn.length===4);
     for(const user of [undefined,{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:false},admin:false},{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:true},admin:false},{company:{get_today:()=>moment.utc('2026-06-01'),is_team_view_hidden:true},admin:true}]){
       const req={user,session:{id:'fixture'},originalUrl:'/calendar/'},res={locals:{},render:vi.fn()},next=vi.fn();ordinary[0](req,res,next);expect(res.locals.logged_user).toBe(user);expect(res.locals.requested_path).toBe('/calendar/');expect(res.locals.keep_team_view_hidden).toBe(!!(user?.company.is_team_view_hidden&&!user.admin));expect(moment.isMoment(res.locals.booking_start)).toBe(true);

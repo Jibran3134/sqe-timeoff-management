@@ -2,17 +2,34 @@
   "project": "SE3002 Software Quality Engineering final project",
   "system": "TimeOff.Management",
   "module": "Leave management",
-  "primaryWorkflows": ["Employee requests leave", "Supervisor approves or rejects the same leave request"],
+  "primaryWorkflows": [
+    "Employee requests leave",
+    "Supervisor approves or rejects the same leave request"
+  ],
   "groupSize": 2,
   "mainImplementer": "Jibran",
   "gitConfiguredAuthor": "Muhammad Jibran",
   "members": [
-    {"displayName": "Jibran", "confirmedFullName": null, "rollNumber": null, "ownershipAccepted": false},
-    {"displayName": null, "confirmedFullName": null, "rollNumber": null, "ownershipAccepted": false}
+    {
+      "displayName": "Jibran",
+      "confirmedFullName": "Muhammad Jibran",
+      "rollNumber": "24i-3134",
+      "ownershipAccepted": false
+    },
+    {
+      "displayName": "Alishba Nasir",
+      "confirmedFullName": "Alishba Nasir",
+      "rollNumber": "24i-3176",
+      "ownershipAccepted": false
+    }
   ],
-  "section": null,
+  "section": "C",
   "announcementDate": null,
-  "registration": {"status": "unverified", "sheetUrl": null, "evidence": null},
+  "registration": {
+    "status": "unverified",
+    "sheetUrl": null,
+    "evidence": null
+  },
   "submissionDeadline": null,
   "timezone": "Asia/Karachi",
   "teamRepositoryUrl": "https://github.com/Jibran3134/sqe-timeoff-management",
@@ -29,5 +46,7 @@
   "licence": "MIT",
   "setupCommit": "e5ab04bec4b4553cdd2db024e1d0f684041f8891",
   "phase0Status": "local_work_verified_external_details_pending",
-  "verificationManifest": "evidence/phase0/verified-setup-e5ab04b/manifest.json"
+  "verificationManifest": "evidence/phase0/verified-setup-e5ab04b/manifest.json",
+  "submissionPdfFilename": "Project_24i-3134_24i-3176_C.pdf",
+  "submissionZipFilename": "Project_24i-3134_24i-3176_C.zip"
 }

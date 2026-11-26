@@ -1,0 +1,199 @@
+{
+  "files": [
+    {
+      "path": "docs/sqe/ai-use.csv",
+      "sha256": "f1445029c2e3e969adb1d27664f87125e7a28f85737b985ae020f3a412d3f289",
+      "bytes": 4068
+    },
+    {
+      "path": "docs/sqe/prompts/2026-11-26-section4-final-verification.txt",
+      "sha256": "dd2714dc3d212e9bb5cdcc181b02f957593f3b7aebfbcb675a8bcd2dc0a9b916",
+      "bytes": 4884
+    },
+    {
+      "path": "docs/sqe/security/access-verification.csv",
+      "sha256": "44dbbd5aa5754cf6031b8406eb52162a82a69f16b7f57ce7efbf1ae155f644ba",
+      "bytes": 1962
+    },
+    {
+      "path": "docs/sqe/security/checked-packages.csv",
+      "sha256": "feee2595691823c973fc56d73480a2baf53704b7eb05a6aa70c54c462cadc4bb",
+      "bytes": 169154
+    },
+    {
+      "path": "docs/sqe/security/compliance.csv",
+      "sha256": "882acd9097b72aa5823e17630ca002208d440302a2f28f5d6bbfa77c206317b9",
+      "bytes": 4027
+    },
+    {
+      "path": "docs/sqe/security/controls-review.csv",
+      "sha256": "b6fcb003df8f72383fc8ffa5a41bda089bac3e715a48d3f6983e1f9442aae74f",
+      "bytes": 1987
+    },
+    {
+      "path": "docs/sqe/security/dependency-advisories.csv",
+      "sha256": "c2c0c245d6e7d77b5c10c14f9fffce1a37c70261658ed1120d1c884c15948ea4",
+      "bytes": 435043
+    },
+    {
+      "path": "docs/sqe/security/dependency-components.csv",
+      "sha256": "682ab5321f3972fc64c4f5b1e345ef6e6be8a45f08f4d22c95b51b6f57ed00e4",
+      "bytes": 35642
+    },
+    {
+      "path": "docs/sqe/security/dependency-warnings.csv",
+      "sha256": "96478fc6e60f74d138f1b6281a10f7d884cc28ef96e3a49be5966ad196017993",
+      "bytes": 17272
+    },
+    {
+      "path": "docs/sqe/security/findings.csv",
+      "sha256": "58110aa2a6bcee5abf5c6312befe43717c723cc37f5325e14ce631e445a93737",
+      "bytes": 5928
+    },
+    {
+      "path": "docs/sqe/security/passive-findings.csv",
+      "sha256": "3b4cb0ffa2708114aa666352760d7884c8682c0f1fe174120bb921f65a62d3d9",
+      "bytes": 23376
+    },
+    {
+      "path": "docs/sqe/security/release-criteria-verification.txt",
+      "sha256": "5a39665fc474c7b4a72538be4b9d644491b3352bb1ab335a44948a83fb87d32c",
+      "bytes": 3626
+    },
+    {
+      "path": "docs/sqe/security/rerun.txt",
+      "sha256": "4a888f8d961e46c837fdd6374ab31da30126fc1825cf64d790337a8e8c7907e4",
+      "bytes": 6074
+    },
+    {
+      "path": "docs/sqe/security/section4-assessment.txt",
+      "sha256": "fc66ba62565993a9c2943dcc9924d300ed8bd45663b4001d6cdcd02476ae5c1c",
+      "bytes": 13634
+    },
+    {
+      "path": "docs/sqe/security/Section4_Final_Verification.html",
+      "sha256": "05724815ec664d4ef1a183afdac5c35ebd9c7f781f8a1ab66098608818808514",
+      "bytes": 96010
+    },
+    {
+      "path": "docs/sqe/security/Section4_Final_Verification.pdf",
+      "sha256": "1cf1f67e05d32134944bcf7d6ab98d247804b88dd988a0c9b0361a28e9ccd3c1",
+      "bytes": 514005
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/access-matrix.csv",
+      "sha256": "8dfde56ead833a5d269396135161738586562e14c21111dfc7baff24ed4cf547",
+      "bytes": 2957
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/ai-use.csv",
+      "sha256": "ea622566d9195fb1cb4a5fa4d23bb36741d080d8c398e6dde6578515cd1f0f58",
+      "bytes": 3320
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/completion-report.txt",
+      "sha256": "28e60a5921f8a16bca89ab2d2ac2ee9321c19354bf1acb7653df49afca130349",
+      "bytes": 8565
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/findings/security.txt",
+      "sha256": "b1dad1509d865c35183c0d1e061350c6fbc9453d4f7720aedeb75f516382c1ec",
+      "bytes": 6851
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/prompts/2026-11-26-defensive-security.txt",
+      "sha256": "899e9d752fcec79d42b92090492f96c703d1424d210e8e4ba40addc41082888a",
+      "bytes": 2098
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/risk-register.csv",
+      "sha256": "c98ba184990b743f23386e0e8e8f2d62af04461976db4b1bfbe13292d81f0585",
+      "bytes": 3975
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/RUNBOOK.txt",
+      "sha256": "8ba4779c6556914b44077935da2e4c7939dcb3a8822a92a881d247c10bdd6810",
+      "bytes": 7796
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/access-verification.csv",
+      "sha256": "44dbbd5aa5754cf6031b8406eb52162a82a69f16b7f57ce7efbf1ae155f644ba",
+      "bytes": 1962
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/checked-packages.csv",
+      "sha256": "feee2595691823c973fc56d73480a2baf53704b7eb05a6aa70c54c462cadc4bb",
+      "bytes": 169154
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/controls-review.csv",
+      "sha256": "b6fcb003df8f72383fc8ffa5a41bda089bac3e715a48d3f6983e1f9442aae74f",
+      "bytes": 1987
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/dependency-advisories.csv",
+      "sha256": "c2c0c245d6e7d77b5c10c14f9fffce1a37c70261658ed1120d1c884c15948ea4",
+      "bytes": 435043
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/dependency-components.csv",
+      "sha256": "682ab5321f3972fc64c4f5b1e345ef6e6be8a45f08f4d22c95b51b6f57ed00e4",
+      "bytes": 35642
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/dependency-warnings.csv",
+      "sha256": "96478fc6e60f74d138f1b6281a10f7d884cc28ef96e3a49be5966ad196017993",
+      "bytes": 17272
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/findings.csv",
+      "sha256": "58110aa2a6bcee5abf5c6312befe43717c723cc37f5325e14ce631e445a93737",
+      "bytes": 5928
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/passive-findings.csv",
+      "sha256": "f06af589f48933e36ce136e9b259d6122e486d44c5fe1117e40a8809e7e7d6c8",
+      "bytes": 18374
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/rerun.txt",
+      "sha256": "406e7ca275362f3fa8652ae7d9c392c0161f7f0ab0349833719a64b9d5bfd96c",
+      "bytes": 5066
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/section4-assessment.txt",
+      "sha256": "c4f2431167aa587799e8a7b9e315dac2a4e90f30d87984cc1df3e4d0b3bd00ce",
+      "bytes": 11934
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/traceability.csv",
+      "sha256": "19066989697c4d841046455cbb884aca10ccd66d41be66784e62839b18bd2ba8",
+      "bytes": 19109
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/original-brief-extract.txt",
+      "sha256": "e7a17faa0674cb1de6db1e398960cbe50e7234d6eadba5ffac1264b998b9bd77",
+      "bytes": 17872
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/original-manifest-check.json",
+      "sha256": "74038163dc228b6da98def0c2d93d5f939a1922e1df0c79541ca1a249c3a0161",
+      "bytes": 51
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/source-before-verification.json",
+      "sha256": "c2753ae1fcb23220205a5018cbf88de736dec1612ab4b7057a990671fa0f0bfb",
+      "bytes": 20713
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/verification-results.json",
+      "sha256": "7f1c88318710dd81b22d2376c505c11f92b40ad6d39b2c217f4f0e20614e33b3",
+      "bytes": 8839
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/final-verification/verify-section4.py",
+      "sha256": "1398022d5771912ab62e63baff1510f8fdeda4a118178f0b30242f3486dbf183",
+      "bytes": 19117
+    }
+  ]
+}

@@ -8,7 +8,9 @@ destination = root / 'dist' / 'SQE_TimeOff_Repository_DRAFT.zip'
 excluded = {'node_modules', '.sqe', '.stryker-tmp', 'coverage', 'dist', 'test-results', 'playwright-report', '__pycache__'}
 destination.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-    tracked=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode('utf-8').split('\0')
+    # An approval-blocked push must not silently omit the reviewed local snapshot.
+    # Preserve Git history and identify the uncommitted snapshot separately.
+    tracked=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=root).decode('utf-8').split('\0')
     files=[root/name for name in tracked if name]
     for folder, directories, names in os.walk(root/'.git'):
         files.extend(Path(folder)/name for name in names)
@@ -23,7 +25,7 @@ with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED, compres
         if relative.parts[:2] == ('evidence', 'runs') or item.name.startswith(('evidence-baseline-', 'evidence-postfix-')):
             continue
         archive.write(item, Path('sqe-timeoff-management') / relative)
-    for name in ['SQE_TimeOff_Report_DRAFT.pdf','SQE_TimeOff_Report_DRAFT.html','assessment-summary.json']:
+    for name in ['SQE_TimeOff_Report_DRAFT.pdf','SQE_TimeOff_Report_DRAFT.html','assessment-summary.json','Project_24i-3134_24i-3176_C.pdf']:
         report=root/'dist'/name
         if report.exists(): archive.write(report,name)
 with zipfile.ZipFile(destination) as archive:

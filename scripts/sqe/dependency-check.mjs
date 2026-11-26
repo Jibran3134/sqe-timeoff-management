@@ -2,11 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawn,execFileSync} from 'node:child_process';
-const root=process.cwd(),output=path.resolve('evidence/runs/security/dependency-check');
+const root=process.cwd(),output=path.resolve(process.env.SQE_DEPENDENCY_OUTPUT||'evidence/runs/security/dependency-check');
 fs.mkdirSync(output,{recursive:true});fs.mkdirSync('.sqe/dependency-check13-mirror-data',{recursive:true});
 const reportPath=path.join(output,'dependency-check-report.json');
 fs.rmSync(reportPath,{force:true}); // A previous report cannot qualify a failed new run.
-const args=['run','--rm','--volume',`${root}:/src:ro`,'--volume',`${path.resolve('.sqe/dependency-check13-mirror-data')}:/usr/share/dependency-check/data`,
+// Cache/archive files belong to the runner, not the image's default UID. On
+// Linux, use that same UID/GID so H2 can create its exclusive update lock.
+const identity=process.getuid?['--user',`${process.getuid()}:${process.getgid()}`]:[];
+const args=['run','--rm',...identity,'--volume',`${root}:/src:ro`,'--volume',`${path.resolve('.sqe/dependency-check13-mirror-data')}:/usr/share/dependency-check/data`,
   '--volume',`${output}:/report`,'owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a',
   '--project','SQE-TimeOff','--scan','/src/package-lock.json','--out','/report','--format','ALL',
   '--connectiontimeout','30000','--readtimeout','180000','--nvdMaxRetryCount','1','--disableAssembly','--disableOssIndex'];
@@ -31,7 +34,7 @@ child.on('close',code=>{
   const updateFailed=/Unable to update 1 or more Cached Web DataSource|Failed to process CVE-|\[ERROR\]/.test(log);
   if(updateFailed||!report?.dependencies?.length)exitCode=exitCode||1;
   fs.writeFileSync(output+'/execution.json',JSON.stringify({timestamp:new Date().toISOString(),exitCode,
-    datafeed,updateFailed,scannerVersion:report?.scanInfo?.engineVersion,
+    datafeed,updateFailed,containerIdentity:identity[1]||'Docker Desktop default',scannerVersion:report?.scanInfo?.engineVersion,
     sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
     lockfileSha256:crypto.createHash('sha256').update(fs.readFileSync('package-lock.json')).digest('hex'),
     dependencies:report?.dependencies?.length,

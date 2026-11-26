@@ -1,0 +1,34 @@
+USER REQUESTS - 26 NOVEMBER 2026 (ASIA/KARACHI)
+
+1. "What is left in my project"
+2. "First delete any extra files, folders or scripts"
+3. "Do the security review which is remaining"
+4. "What do you mean"
+5. Continue and complete remaining Section4 Defensive Security Assessment of the
+   SE3002 SQE semester project, inspecting/reusing completed work and implementing
+   only remaining requirements. Required: two-role workflow access matrix; four
+   or more normal-interaction Playwright checks including allowed/denied actions;
+   safe/passive-only ZAP for both workflow suites and actual reports; at least
+   two source/config-correlated controls; Dependency-Check/pip-audit package
+   versions/findings/corrections; full component/evidence/root-cause/severity/
+   impact/risk/correction fields; actual execution; separate team/upstream tests;
+   updated docs/traceability/risks/AI records; reproduction commands and completed/
+   failed/pending checklist. Document actual blockers, preserve working components.
+
+EXPLICIT SCOPE (verbatim from final request):
+"Test only our locally running application."
+"Use synthetic records and designated test accounts."
+"Use passive inspection, source review and normal application actions only."
+"Do not perform active vulnerability scanning, exploitation, brute-force testing or security-control bypassing."
+"Do not test external or production systems."
+"Do not fabricate reports, screenshots, test results or evidence."
+"If any requirement cannot be completed, document the actual blocker."
+
+AI-ASSISTED WORK
+Repository/status/source/report inspection; six normal UI permission tests;
+safe-mode local-scope/report/provenance improvements; fresh scanner execution;
+source-informed dependency/alert triage; reporting/index/documentation changes.
+No production implementation, library migration or hosted merge was performed.
+Pre-restriction exploratory work is kept outside the Section4 submission evidence
+and is not relied on to claim a scoped exploitation test or passing control.
+Generated interpretations require independent student review and rerun.

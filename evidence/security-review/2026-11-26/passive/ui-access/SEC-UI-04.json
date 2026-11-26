@@ -1,0 +1,35 @@
+{
+  "role": "employee",
+  "workflow": "A+B",
+  "action": "Navigate to company settings",
+  "expected": "Deny; redirect to calendar; company unchanged",
+  "responseHeaders": {
+    "x-powered-by": null,
+    "x-frame-options": null,
+    "content-security-policy": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "strict-transport-security": null
+  },
+  "cookieAttributes": {
+    "serverHttpOnly": true,
+    "serverSecure": false,
+    "serverSameSite": "absent",
+    "browser": [
+      {
+        "name": "connect.sid",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  "actual": "Denied; calendar shown and company name unchanged",
+  "id": "SEC-UI-04",
+  "test": "SEC-UI-04 employee cannot open company settings",
+  "passed": true,
+  "errors": [],
+  "screenshot": "evidence\\security-review\\2026-11-26\\passive\\ui-access\\SEC-UI-04.png",
+  "capturedAt": "2026-11-26T17:30:43.680Z",
+  "method": "Normal browser navigation and visible controls; no crafted requests"
+}

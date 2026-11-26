@@ -47,3 +47,14 @@ it('UNIT-RESET unknown tokens and storage failures stop the password chain and r
   const f=fixture(),body={t:'bad-token',password:'new',confirm_password:'new'};f.model.User.get_user_by_reset_password_token.mockImplementation(()=>P.resolve(null));let r=await routes.invoke(f.router,'post','/reset-password/',{...f,body});expect(r.errors[0]).toContain('Unknown reset password link');expect(f.account.save).not.toHaveBeenCalled();expect(r.responses).toHaveLength(1);
   f.model.User.get_user_by_reset_password_token.mockImplementation(()=>P.reject(new Error('offline')));r=await routes.invoke(f.router,'post','/reset-password/',{...f,body});expect(r.errors[0]).toContain('Failed to reset password');expect(r.responses).toHaveLength(1);
 });
+it('SEC-FIX login, registration and logout propagate renewal failure without continuing authentication',async()=>{
+  for(const [method,path,extra] of [['post','/login',{}],['post','/register',{body:registration}],['get','/logout',{user:{id:2}}]]){
+    const f=fixture();await expect(routes.invoke(f.router,method,path,{...f,...extra,
+      sessionData:{regenerate:done=>done(new Error('renewal failed'))}})).rejects.toThrow('renewal failed');
+  }
+});
+it('SEC-FIX disabled registration is enforced on POST without creating an account',async()=>{
+  const f=fixture();f.settings.allow_create_new_accounts='false';
+  const r=await routes.invoke(f.router,'post','/register',{...f,body:registration});
+  expect(r.reply.args).toEqual(['/']);expect(f.model.User.register_new_admin_user).not.toHaveBeenCalled();
+});

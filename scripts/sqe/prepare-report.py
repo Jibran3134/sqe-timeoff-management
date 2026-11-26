@@ -9,6 +9,11 @@ with (root/'docs/sqe/requirements.csv').open(encoding='utf-8-sig',newline='') as
     requirements={r['id']:r for r in csv.DictReader(stream)}
 trace_file=root/'evidence/runs/traceability-input.json'
 if trace_file.exists():
+    preserved=[]
+    existing=root/'docs/sqe/traceability.csv'
+    if existing.exists():
+        with existing.open(encoding='utf-8-sig',newline='') as stream:
+            preserved=[row for row in csv.DictReader(stream) if row['requirement'] not in requirements]
     links={'FR01':'BR01 BR02 BR04','FR02':'BR03','FR03':'BR01 BR04','FR04':'BR01',
            'FR05':'BR04','FR06':'BR02','FR07':'BR03','FR08':'BR03','FR09':'BR03',
            'FR10':'BR03','FR11':'BR03','FR12':'BR03'}
@@ -23,9 +28,11 @@ if trace_file.exists():
                 failed=r['failed'],status=r['status'],defects=defects.get(r['id'],''),
                 implementation_pr='https://github.com/Jibran3134/sqe-timeoff-management/pull/5',
                 owner_validation='Codex-assisted implementation; Jibran and member 2 human acceptance pending'))
+        writer.writerows(preserved)
 for name in ['requirements', 'risk-register', 'risk-matrix', 'estimates', 'access-matrix',
              'state-table', 'decisions-mcc-mcdc', 'traceability', 'defects/pareto',
-             'defects/github-issues', 'effort', 'ai-use']:
+             'defects/github-issues', 'effort', 'ai-use', 'security/findings',
+             'security/remediation', 'security/access-verification', 'security/compliance']:
     file = root / 'docs/sqe' / (name + '.csv')
     if file.exists():
         with file.open(encoding='utf-8-sig', newline='') as stream:

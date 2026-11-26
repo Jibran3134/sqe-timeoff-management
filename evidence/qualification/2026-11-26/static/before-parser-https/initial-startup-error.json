@@ -1,0 +1,4 @@
+{
+  "timestamp": "2026-11-26T18:12:15.058Z",
+  "error": "Error: SonarQube is not reachable/UP; analysis is not complete\n    at main (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/scripts/sqe/sonar.mjs:25:19)"
+}

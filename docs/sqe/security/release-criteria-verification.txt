@@ -1,0 +1,55 @@
+SECTION4 FINAL RELEASE-CRITERIA VERIFICATION
+Basis: docs/sqe/test-plan.txt, EXIT / RELEASE TARGETS; original brief page2
+(measurable exits/test completion), page5 Section6 (actual versus target and
+release/HOLD), and page6 monitoring/completion rubric.
+
+RC4 is a conjunction, not a tool-execution checklist:
+1. Task/keyboard/correction checks pass.
+2. Improved screen has no unresolved critical/serious axe issue.
+3. Role checks pass.
+4. No unresolved verified high/critical workflow security finding.
+Residual advisory risk must also be explained. Passing ZAP execution or a
+Dependency-Check process does not make any of those security risks disappear.
+
+CURRENT SECTION4 ACTUAL VS TARGET
+Role target: required access decisions pass. Actual:6/6 normal UI decisions,
+including allowed and denied actions across employee/supervisor; PASS in scope.
+Assessment target: safe/passive local workflow evidence and reviewed findings.
+Actual:26/26 proxied UI cases; passive queue0; active0/spider0;1078 audited
+dependency entries,58 flagged package/version pairs,50 unique package names;
+212 advisory associations reviewed. Assessment execution/documentation PASS.
+Verified high-control target: zero unresolved verified high/critical workflow
+security findings. Actual: SF01 is source-confirmed hard-coded session signing
+material, assessed High, mapped toR10 and still open. This is a verified control
+weakness, not proof of an exploit or disclosure of a victim's session ID.
+Target is NOT MET. SF02 cookie policy and SF08 session lifecycle remain open;
+production HTTPS/proxy behavior and residual acceptance have not been verified.
+SF10High represents conditional package risk; scanner severity alone is NOT
+used to assert a verified critical/high exploit or to manufacture an RC4 failure.
+
+RC4 RESULT: HOLD / NOT SATISFIED. No authorized residual-risk acceptance exists.
+Assessment completion with findings is compatible with a failed release target.
+Changing the target, lowering severity merely to pass, or treating a scanner
+exit0 as a clean application would not justify release.
+
+OTHER RELEASE CRITERIA / BOUNDARY OF THIS AUDIT
+RC1 functional integrity: target100% required critical functional cases and zero
+open major authorization/allowance/state defects. Historical final records show
+557 team cases at the latest implementation checkpoint; main draft reports older
+556 totals and unresolved merge/triage. Live issue/PR state is not reverified in
+this local Section4 audit. Do not assert final RC1 clearance from these records.
+RC2 white-box: target100% full-server statement/branch coverage and >=90% mutation.
+Recorded coverage qualification407 unit cases/64 files/100% statements/branches;
+recorded selected mutation94.98%. This audit does not rerun or newly qualify RC2.
+RC3 load/recovery: target each of four runs p95<=500ms,unexpected failures<1%,
+recovery with no partial/duplicate writes. The draft's historical figures are
+52.7/63.8/266.3/139.6ms,zero errors; the validation ledger links the assessed build.
+This audit does not rerun loads or transfer those measurements to another build.
+Evidence: docs/sqe/coverage-qualification-2026-11-25.txt,
+evidence/runs/validation-ledger.json and dist/assessment-summary.json.
+
+Overall decision remains HOLD independently of unresolved RC1/final-submission
+items because current RC4 is not met. Section4 does not declare all four criteria
+qualified, a green protected PR, production safety or academic completion.
+Students must review severity/scope, validate their work and make any real risk
+acceptance explicit. This audit invents no owner decision or student sign-off.

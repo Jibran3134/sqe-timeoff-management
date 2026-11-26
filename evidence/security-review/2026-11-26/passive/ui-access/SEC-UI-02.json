@@ -1,0 +1,36 @@
+{
+  "role": "supervisor",
+  "workflow": "A",
+  "action": "Submit own valid leave through booking form",
+  "expected": "Allow; exactly one own pending record",
+  "responseHeaders": {
+    "x-powered-by": null,
+    "x-frame-options": null,
+    "content-security-policy": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "strict-transport-security": null
+  },
+  "cookieAttributes": {
+    "serverHttpOnly": true,
+    "serverSecure": false,
+    "serverSameSite": "absent",
+    "browser": [
+      {
+        "name": "connect.sid",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  "actual": "Allowed; confirmation visible; exactly one own pending record",
+  "recordId": 1,
+  "id": "SEC-UI-02",
+  "test": "SEC-UI-02 supervisor submits own leave",
+  "passed": true,
+  "errors": [],
+  "screenshot": "evidence\\security-review\\2026-11-26\\passive\\ui-access\\SEC-UI-02.png",
+  "capturedAt": "2026-11-26T17:30:36.145Z",
+  "method": "Normal browser navigation and visible controls; no crafted requests"
+}

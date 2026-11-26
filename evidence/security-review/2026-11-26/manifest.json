@@ -1,0 +1,406 @@
+{
+  "sourceCommit": "c46eedf390d19e697abffddbdb1db898318c6916",
+  "clientDate": "2026-11-26",
+  "files": [
+    {
+      "path": "app.js",
+      "bytes": 4423,
+      "sha256": "b895f02ef4d674a720a205a532cc34d6975f480705b5900bb753f2b1be359149"
+    },
+    {
+      "path": "config/app.json",
+      "bytes": 749,
+      "sha256": "07ffeb555c33177cf0103efc60de583eea27f0321504d01981ef38e5252a8d2a"
+    },
+    {
+      "path": "docs/sqe/access-matrix.csv",
+      "bytes": 2957,
+      "sha256": "8dfde56ead833a5d269396135161738586562e14c21111dfc7baff24ed4cf547"
+    },
+    {
+      "path": "docs/sqe/ai-use.csv",
+      "bytes": 3320,
+      "sha256": "ea622566d9195fb1cb4a5fa4d23bb36741d080d8c398e6dde6578515cd1f0f58"
+    },
+    {
+      "path": "docs/sqe/completion-report.txt",
+      "bytes": 8565,
+      "sha256": "28e60a5921f8a16bca89ab2d2ac2ee9321c19354bf1acb7653df49afca130349"
+    },
+    {
+      "path": "docs/sqe/findings/security.txt",
+      "bytes": 6851,
+      "sha256": "b1dad1509d865c35183c0d1e061350c6fbc9453d4f7720aedeb75f516382c1ec"
+    },
+    {
+      "path": "docs/sqe/prompts/2026-11-26-defensive-security.txt",
+      "bytes": 2098,
+      "sha256": "899e9d752fcec79d42b92090492f96c703d1424d210e8e4ba40addc41082888a"
+    },
+    {
+      "path": "docs/sqe/risk-register.csv",
+      "bytes": 3975,
+      "sha256": "c98ba184990b743f23386e0e8e8f2d62af04461976db4b1bfbe13292d81f0585"
+    },
+    {
+      "path": "docs/sqe/RUNBOOK.txt",
+      "bytes": 7796,
+      "sha256": "8ba4779c6556914b44077935da2e4c7939dcb3a8822a92a881d247c10bdd6810"
+    },
+    {
+      "path": "docs/sqe/security/access-verification.csv",
+      "bytes": 1962,
+      "sha256": "44dbbd5aa5754cf6031b8406eb52162a82a69f16b7f57ce7efbf1ae155f644ba"
+    },
+    {
+      "path": "docs/sqe/security/checked-packages.csv",
+      "bytes": 169154,
+      "sha256": "feee2595691823c973fc56d73480a2baf53704b7eb05a6aa70c54c462cadc4bb"
+    },
+    {
+      "path": "docs/sqe/security/controls-review.csv",
+      "bytes": 1987,
+      "sha256": "b6fcb003df8f72383fc8ffa5a41bda089bac3e715a48d3f6983e1f9442aae74f"
+    },
+    {
+      "path": "docs/sqe/security/dependency-advisories.csv",
+      "bytes": 435043,
+      "sha256": "c2c0c245d6e7d77b5c10c14f9fffce1a37c70261658ed1120d1c884c15948ea4"
+    },
+    {
+      "path": "docs/sqe/security/dependency-components.csv",
+      "bytes": 35642,
+      "sha256": "682ab5321f3972fc64c4f5b1e345ef6e6be8a45f08f4d22c95b51b6f57ed00e4"
+    },
+    {
+      "path": "docs/sqe/security/dependency-warnings.csv",
+      "bytes": 17272,
+      "sha256": "96478fc6e60f74d138f1b6281a10f7d884cc28ef96e3a49be5966ad196017993"
+    },
+    {
+      "path": "docs/sqe/security/findings.csv",
+      "bytes": 5928,
+      "sha256": "58110aa2a6bcee5abf5c6312befe43717c723cc37f5325e14ce631e445a93737"
+    },
+    {
+      "path": "docs/sqe/security/passive-findings.csv",
+      "bytes": 18374,
+      "sha256": "f06af589f48933e36ce136e9b259d6122e486d44c5fe1117e40a8809e7e7d6c8"
+    },
+    {
+      "path": "docs/sqe/security/rerun.txt",
+      "bytes": 5066,
+      "sha256": "406e7ca275362f3fa8652ae7d9c392c0161f7f0ab0349833719a64b9d5bfd96c"
+    },
+    {
+      "path": "docs/sqe/security/section4-assessment.txt",
+      "bytes": 11934,
+      "sha256": "c4f2431167aa587799e8a7b9e315dac2a4e90f30d87984cc1df3e4d0b3bd00ce"
+    },
+    {
+      "path": "docs/sqe/traceability.csv",
+      "bytes": 19109,
+      "sha256": "19066989697c4d841046455cbb884aca10ccd66d41be66784e62839b18bd2ba8"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/assessment-summary.json",
+      "bytes": 1376,
+      "sha256": "8a631fd2b621c71bdd3a8961f4427f80ab3ecb3c99b368ec6e4bff67ea059f21"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/control-unit-results.json",
+      "bytes": 11795,
+      "sha256": "cf58ee041ee965bc80f75f0bf7dbf4617eb171f66ab7e6631d5dd6c30c89ab98"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-gitlab.json",
+      "bytes": 1739815,
+      "sha256": "14ecc199fecfd2cfe7e9363a1e280cfa3bf7573051347211d2a2c7dcc13fbd84"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-jenkins.html",
+      "bytes": 1483064,
+      "sha256": "cd74b43cded60e7456d7a4043e2c8d52577b92b60e7ac30bafed25090dedd7e4"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-junit.xml",
+      "bytes": 853950,
+      "sha256": "03b9310b7f2d25f43b81a7f86faa3126cf48c1753cb18139d2ec9e6d25d975e1"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-report.csv",
+      "bytes": 507391,
+      "sha256": "c52714abe007305a71b2c9dcad72aab6902e909946bcb674fe11f53de3bb5843"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-report.html",
+      "bytes": 6696053,
+      "sha256": "64c777a984d944f125b604dbbacfaf25108bb1280f6dcdecb3b49b3dee40d3bd"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-report.json",
+      "bytes": 5234657,
+      "sha256": "a2c6c49199ba03622c875d0cad2341da828ce831d8124927752e77aadc862fda"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-report.sarif",
+      "bytes": 1742328,
+      "sha256": "69071b39d1fc5d4e00c392d44f5c18a5682220c40a7aece8972932fa349a1699"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/dependency-check-report.xml",
+      "bytes": 5381742,
+      "sha256": "9af56c642f0d749c08347111c5cdc92bd77d8ce6342aa5f869541172a6260bf7"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/execution.json",
+      "bytes": 453,
+      "sha256": "9b87a05d120fcbecc426dc3b9698db29a2984968c587ee616905efbfc00a6f04"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/dependency-check/execution.log",
+      "bytes": 9196,
+      "sha256": "56aa12671124789ffdf29af28afa31ce906209e521f94e4a44337a98a3459f4c"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/mode.json",
+      "bytes": 20,
+      "sha256": "91df1cfa7cce9aa79c5da9fd73fe5f1323e4b2ff66431dd23f783a317f7ee107"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/playwright-results.json",
+      "bytes": 513024,
+      "sha256": "67ed8d13efdcd5e6d77ff06c4d1617aee8d517343bef553489e79b8b1d9668e6"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/proxied-browser.log",
+      "bytes": 275017,
+      "sha256": "4a6993ed6eaf37bc9e6dcbcc33836302592d19a8a177c2ef7a0f7951839d1678"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/scope-and-activity.json",
+      "bytes": 3638,
+      "sha256": "9ed6bae3efbce71857447b5266c11759c1e891f83d510844c41308c56ecc01c6"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/summary.json",
+      "bytes": 317,
+      "sha256": "13a4d890ac5cf1b8805eda7179dbab02b46da1b2f95fd5323becd681b7fddcc7"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-01.json",
+      "bytes": 1061,
+      "sha256": "37a2797e8cdacb596d54f537346dad7c8d284f6d461579bec96ab7a96aa62ccc"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-01.png",
+      "bytes": 122921,
+      "sha256": "127800629b3dd90f2cb647c082f7154986c9fae743408917ea673c50674a5134"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-02.json",
+      "bytes": 1065,
+      "sha256": "5fe33eb5e0ce3faa3fc14b7a67e67fac9ef5c2a1ade5cdc61750e8215420c536"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-02.png",
+      "bytes": 123448,
+      "sha256": "cc6fa4dc7d6d9314c32b4b2482ef43f0dd40ab43c0075c5c34c717451cc6d1f1"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-03.json",
+      "bytes": 1112,
+      "sha256": "d6311e86d2a7096f7347ed003bf14d2aaffa6ddffd80bf0922db5f681fd7a2a6"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-03.png",
+      "bytes": 50068,
+      "sha256": "fdeb82dd8e5109a3dc94b2aa43cf74d6f5146eaff0427f9ce56beba2d6e740d0"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-04.json",
+      "bytes": 1038,
+      "sha256": "726e7acd2f47740ea3d4f8e61a631d7ab2a2b74e878462e95fe6e7f980f0f835"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-04.png",
+      "bytes": 106813,
+      "sha256": "6dab8d0d6a3032418dc62edfc57fd9cae4effbad684631d0d41b6311b4093a5a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-05.json",
+      "bytes": 1083,
+      "sha256": "80e358303be64166755c5266ee331c8bb881d7e1f93c65bea1073818cc9533e7"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-05.png",
+      "bytes": 37266,
+      "sha256": "f296b6b075768c0af76931d569ad9fb1ec7c9c119f968e220eafc282971ab14a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-06.json",
+      "bytes": 1081,
+      "sha256": "c9c19c5424024d5154e4eb31de4469865f24e163d3acbee27d1b080608e4bcfd"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/ui-access/SEC-UI-06.png",
+      "bytes": 37266,
+      "sha256": "f296b6b075768c0af76931d569ad9fb1ec7c9c119f968e220eafc282971ab14a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/zap-alerts.json",
+      "bytes": 330397,
+      "sha256": "1ba17e20fc11f1661bd73e5b85c5dd84a25203240a51a7364cf6aaf47c131890"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/zap-passive-queue.json",
+      "bytes": 26,
+      "sha256": "b69823a3265cd120e38de644f747d158da4623669bad369858f94ce15a5c32e2"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/zap-report.html",
+      "bytes": 131428,
+      "sha256": "a2b4c2109c111c9811df9b60ae506f9bf9b17b29c2139267c40db382f330bd4f"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/passive/zap-urls.json",
+      "bytes": 4677,
+      "sha256": "7599a5dae951beda45a6188cc4cd939562167b7ae541212c61d24a8820f1e744"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/README.txt",
+      "bytes": 1374,
+      "sha256": "9461eb0a42465e7cf4448ed03b6b9571f446744c4f6663dd7b80f56c32e10830"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-01.json",
+      "bytes": 1052,
+      "sha256": "1da7db03a4e94baa897bcbdaa39a64ebd8b380a33e9dae1e39a7487ac0ffb801"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-01.png",
+      "bytes": 122921,
+      "sha256": "127800629b3dd90f2cb647c082f7154986c9fae743408917ea673c50674a5134"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-02.json",
+      "bytes": 1056,
+      "sha256": "59bbc971d2e6ffaa702be35df6c7fd44f2be01ee982a199ae484bb5779caa5a2"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-02.png",
+      "bytes": 123448,
+      "sha256": "cc6fa4dc7d6d9314c32b4b2482ef43f0dd40ab43c0075c5c34c717451cc6d1f1"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-03.json",
+      "bytes": 1103,
+      "sha256": "755434c1b4b378182c401f23c41ca73d32aa0c48adf2f3bbc0514d25f43e6849"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-03.png",
+      "bytes": 50068,
+      "sha256": "fdeb82dd8e5109a3dc94b2aa43cf74d6f5146eaff0427f9ce56beba2d6e740d0"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-04.json",
+      "bytes": 1029,
+      "sha256": "b01836986b0bc42a7582f529d8259b0d79d5b6434a7e90796b61caac04577a70"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-04.png",
+      "bytes": 106813,
+      "sha256": "6dab8d0d6a3032418dc62edfc57fd9cae4effbad684631d0d41b6311b4093a5a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-05.json",
+      "bytes": 1074,
+      "sha256": "54d6f7480c657772fdffdc43388e79a5e230ab303e8e3303672b9fadbd8236f3"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-05.png",
+      "bytes": 37266,
+      "sha256": "f296b6b075768c0af76931d569ad9fb1ec7c9c119f968e220eafc282971ab14a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-06.json",
+      "bytes": 1072,
+      "sha256": "e8e4335b9efa78bda53a612a7b7a042caf844f76f14cb9a83dc3410f220d3ecc"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-access/SEC-UI-06.png",
+      "bytes": 37266,
+      "sha256": "f296b6b075768c0af76931d569ad9fb1ec7c9c119f968e220eafc282971ab14a"
+    },
+    {
+      "path": "evidence/security-review/2026-11-26/ui-playwright-results.json",
+      "bytes": 110198,
+      "sha256": "8b42b9c7e17217def5bbbbe68a266a49a88b626ef0996dd8742752654f11bddc"
+    },
+    {
+      "path": "lib/email.js",
+      "bytes": 13856,
+      "sha256": "7e01a647d7b6f4494c4a63cd51d6b059b2c5c37f232e17770f514bb1ff9d1d12"
+    },
+    {
+      "path": "lib/middleware/withSession.js",
+      "bytes": 1595,
+      "sha256": "34fdbf9e723c2046c0404e5af141f14beaca3694f7e94d9da1099e8814573432"
+    },
+    {
+      "path": "lib/model/db/user.js",
+      "bytes": 18992,
+      "sha256": "3835d9576acfecf33e75d6fff92347bb6ab4d05480014fc7e4497f89efc75993"
+    },
+    {
+      "path": "lib/model/mixin/user/absence_aware.js",
+      "bytes": 20758,
+      "sha256": "c1f75985b4d07a021c55545a35a428383ebecfa771b3e8bdfc136fdf33aa57e0"
+    },
+    {
+      "path": "lib/route/calendar.js",
+      "bytes": 11565,
+      "sha256": "55738e8b5d83c9a39190f239f44b2628c76090eb290ebb894aa02e5592d9c8f2"
+    },
+    {
+      "path": "lib/route/requests.js",
+      "bytes": 9079,
+      "sha256": "7db3f7175a768560bc93e8f8d7b948c538e222446d02aff62360dba4d356860e"
+    },
+    {
+      "path": "node_modules/passport/lib/http/request.js",
+      "bytes": 2494,
+      "sha256": "9cab905d59a3d5dc4b35802d85f18440982c3d715154911feadcfe60fae0b4f3"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 617043,
+      "sha256": "6d9da9cf5c3a5e622733fe08d81a438e59e20cece85ed816757e83103393950e"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3681,
+      "sha256": "6c672fa9edce7857b0dd2a0d3de4d93907cb249c660bfe73a22572995c6b2a36"
+    },
+    {
+      "path": "scripts/sqe/dependency-check.mjs",
+      "bytes": 3268,
+      "sha256": "6ee6303b5635ae5686a52cdc3c231c8cc3d932d5c6ab89f122b0c89f8c6ee06c"
+    },
+    {
+      "path": "scripts/sqe/review-security.py",
+      "bytes": 34876,
+      "sha256": "491baa3d8c23875affc3d12512e67538f9af3d8746d285b43971a762d5348fb6"
+    },
+    {
+      "path": "scripts/sqe/security.mjs",
+      "bytes": 6073,
+      "sha256": "0798e216f18f9b127a867a01cfd2257540a858862a6c11bdac14886e791a18b1"
+    },
+    {
+      "path": "tests/team/e2e/defensive-security.spec.cjs",
+      "bytes": 6286,
+      "sha256": "00cca0a8cee2d339bb0b87d6b8bd4bb94b4ad4de9e49a0e35c9056d81a8c1746"
+    }
+  ]
+}

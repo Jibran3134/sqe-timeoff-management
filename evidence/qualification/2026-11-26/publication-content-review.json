@@ -1,0 +1,10 @@
+{
+  "candidateFiles": 1208,
+  "tokenPrivateKeyFindings": [],
+  "scope": "Tracked and non-ignored candidate files; static pattern screening only",
+  "limitations": [
+    "Not a guarantee of absence of secrets",
+    "Known upstream default configuration values and synthetic data are separately documented",
+    "No GitHub upload or visibility change performed"
+  ]
+}

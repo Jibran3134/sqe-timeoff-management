@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-26T18:16:47.390Z",
+  "zapMode": "safe",
+  "activeScanInvoked": false,
+  "spiderInvoked": false,
+  "scanOnlyInScope": true,
+  "proxiedBrowserExitCode": 0,
+  "passiveAlerts": 168,
+  "queueRemaining": 0,
+  "supplementalNpmAudit": "Not requested; OWASP Dependency-Check is assessed separately"
+}
