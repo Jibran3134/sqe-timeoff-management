@@ -1,4 +1,7 @@
 {
+  "finalizedAt": "2026-11-26T19:10:32.303358+00:00",
+  "assessmentClientDate": "2026-11-26",
+  "finalizationClientDate": "2026-11-27",
   "files": [
     {
       "path": "app.js",
@@ -69,6 +72,61 @@
       "path": "evidence/qualification/2026-11-26-final/dependency-check/execution.log",
       "bytes": 9080,
       "sha256": "c0842ec81cc5576b66ce0f21f7f85038839a9c8332655bb3c9d0a8546cee15af"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/dependency-check/REUSE-NOTE.txt",
+      "bytes": 284,
+      "sha256": "0b1e84c027cf42e32845f1305130f699cb98df81f14009e9e2291adfbf470188"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/linux-ownership-proof.json",
+      "bytes": 451,
+      "sha256": "719214963ea5ecc17660adec8e08f63e5e10cd3ed46c88ba091349c2074f26da"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-runtime-payload.json",
+      "bytes": 28491,
+      "sha256": "26de48191e61b1f8ed797bbff546eca7e857944696b9df8b6223f83261a9f22f"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/clean-install.log",
+      "bytes": 19972,
+      "sha256": "37e1f678e9cf7cacf014548d3ed6649c686d04bc2b65a3dd0c1ee884ef68aac4"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/clean-selected-tests.log",
+      "bytes": 1154,
+      "sha256": "12956a100d1b9f24f1c9d3afb21979408d8d8f26843c0dc7c7aa2b8c8f479072"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/clean-setup.log",
+      "bytes": 2190,
+      "sha256": "2f84461eb8dc6b57659e2c8f0c6330687c65452ed023c20e2197d6cf82ac47b1"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/final-runtime-target.json",
+      "bytes": 28491,
+      "sha256": "2f55342c8319bf635eee76150ce64fa2aa29972fe95de1905bfb43a42c73372a"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/module-resolution.json",
+      "bytes": 949,
+      "sha256": "6fb8feb1a5d30378c20236f1bec556bb8079c244982566a5230d755708e6a246"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/result.json",
+      "bytes": 509,
+      "sha256": "200c9ec87b59ed34f9530e135a7381477d0869e193431ef8dd3441418f24ecef"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/runtime-comparison.json",
+      "bytes": 302,
+      "sha256": "d9f1cf7e510270808e58b86eaf318d489a3994c7c42db4bb635152bcb399ce28"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/package-verification/selected-tests.json",
+      "bytes": 12188,
+      "sha256": "aeebb67d6d2027ae136912b7483c8e1576a2cbd74c0db2ddf747f1b80953dac4"
     },
     {
       "path": "evidence/qualification/2026-11-26-final/passive/mode.json",
@@ -194,6 +252,16 @@
       "path": "evidence/qualification/2026-11-26-final/passive/zap-urls.json",
       "bytes": 6054,
       "sha256": "ea9d864ee0e898404df0f40488b62693280a9ed7999ef3a6d9c6d90e4ccc2ff5"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/performance-input-integrity.json",
+      "bytes": 19966,
+      "sha256": "1de92316413eb789d550326d6ab92543cf536c5cd1a43875985e648c05c3a630"
+    },
+    {
+      "path": "evidence/qualification/2026-11-26-final/publication-content-review.json",
+      "bytes": 235,
+      "sha256": "58d331b47bdf4155d893923042d27ec46941f8270cd82cacdb905d9d73d65c7c"
     },
     {
       "path": "evidence/qualification/2026-11-26-final/runs/accessibility/after/booking-modal-axe.json",
