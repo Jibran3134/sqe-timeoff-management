@@ -1,3 +1,11 @@
+CURRENT LOCAL COMPLETION (26 NOVEMBER2026)
+Names/rolls/SectionC are confirmed in project-register.json. Required main-branch
+protection exists, including administrators. The current remote PR is blocked
+by an earlier H2 dependency-cache failure. The POSIX UID/GID fix and later local
+security hardening are checkpointed locally; no new push, merge or publication
+is authorized/claimed. See publication-pending.txt and final-submission-status.txt.
+The Phase0 snapshot below is historical, not the current control state.
+
 REPOSITORY, OWNERSHIP AND DEFECT CONTROLS
 
 Current: origin points to the private team repository

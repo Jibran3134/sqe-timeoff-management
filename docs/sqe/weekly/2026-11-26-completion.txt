@@ -1,0 +1,29 @@
+WEEKLY CONTROL ENTRY -26 NOVEMBER2026
+Week commencing23 November2026. This is another actual entry in the same week,
+not a claim of an additional elapsed week of student effort.
+
+Plan vs actual: completed remaining defensive assessment/verification, implemented
+local security/CI ownership corrections, reran full local gates and prepared the
+submission process. Hosted integration/publication blocked pending explicit
+source/evidence export authorization. Registration and individual records pending.
+
+Actual local evidence: 574 team;424 units;64 files/100%
+all coverage metrics;30 browser cases;30 proxied cases (26 UI and4 endpoint decisions);Sonar OK;fresh dependency
+scan1078/58;custom control/all5 mutants;four passing load runs and recovery.
+Full standard mutation score94.98% is reused with identical
+selected source verified, not invented as a new run. All raw attempts retained.
+
+GQM:12/12 functional requirements have executed passing evidence (presence,
+not exhaustive inputs). Validated defect numerator5,declared current server
+NCloc=8415; density=0.594defects/KLOC. Scanner associations excluded.
+Accepted closed/reopened retest denominator not supplied; reopen rate N/A.
+
+Estimate vs actual: planning PERT215.7 student person-hours plus reserve53.9.
+Actual student person-hours remain N/A; assistant wall time is not substituted.
+Names/rolls/SectionC confirmed; actual accepted ownership still pending.
+
+Control actions: preserve100/90/Sonar gates; request explicit upload authorization;
+verify corrected Linux CI before protected merge; retest/close real issues through
+that merge; obtain registration/deadline/effort/ownership; package fresh evidence
+with honest HOLD and verify extracted source. Retain residual R07/R10 risks rather
+than lowering scores simply because scanners ran successfully.

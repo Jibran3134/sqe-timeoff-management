@@ -1,3 +1,10 @@
+CURRENT SOURCE / FINAL SUBMISSION
+Use submission-rerun.txt for the latest post-remediation source. It qualifies
+all30 browser cases through safe ZAP and prepares the official group filenames.
+The older26-November Section4 verifier targets its original pre-remediation
+snapshot; do not use its no-source-change assertion against intentional fixes.
+Raw historical evidence is preserved. Current risk disposition: security/remediation.csv.
+
 SQE AUTOMATION RUNBOOK
 Pinned runtime: Node 24.19.0, npm 11.17.0. Run from the application repository.
 Read completion-report.txt and technical-blockers-2026-11-25.txt for current

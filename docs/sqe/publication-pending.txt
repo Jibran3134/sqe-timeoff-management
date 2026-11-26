@@ -1,0 +1,28 @@
+EXTERNAL ACTIONS PENDING EXPLICIT AUTHORIZATION
+
+Destination: https://github.com/Jibran3134/sqe-timeoff-management
+Existing feature branch: sqe/complete-implementation; existing PR#5.
+Current remote repository visibility: PRIVATE (confirmed by GitHub API).
+
+Automatic approval review rejected the earlier combined commit/push because it
+would export private project source and evidence without explicit authorization.
+No alternative tool, HTTP upload, temporary host or indirect push was used.
+Subsequent local-only commits were separately allowed as reversible checkpoints.
+
+The concrete reviewable result is the local source/evidence diff, prepared PR
+description and group-named PDF/ZIP. Source, synthetic evidence and student
+names/roll numbers are included. Static token/key screening found no matches at
+the recorded checkpoint; this is a screening result, not a guarantee.
+
+Requested authorized sequence when approved:
+1. Push reviewed local checkpoints to the existing team feature branch.
+2. Observe the actual GitHub security/aggregate gates, including the Linux H2
+   ownership correction. Correct failures without disabling gates.
+3. Merge through the protected PR only after all required checks pass; retain
+   history/baseline and record actual issue retest/closure outcomes.
+4. Make the reviewed team repository public for the assignment; verify public
+   access and refresh the report/ZIP with the real hosted results.
+
+No approval for those actions is inferred from providing names/roll numbers.
+Independent student ownership, hours, registration and deadline remain separate
+missing records. A publication approval is not an ownership/review attestation.

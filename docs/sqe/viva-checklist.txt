@@ -19,9 +19,9 @@ INDIVIDUAL VALIDATION — MUST BE PERFORMED BY THE STUDENTS
 9. Show keyboard/correction task and authenticated axe/Lighthouse before/after;
    explain user impact and deduplication, not merely tool scores.
 10. Show ZAP safe/passive mode and actual traffic, four access decisions, cookie
-    flags without values, dependency versions and the blocked NVD scan limitation.
+    flags without values, dependency versions, the completed local NVD scan and the separate hosted H2 ownership failure.
 11. Explain all four k6 runs, steady window, p95/RPS/unexpected failure definitions,
     isolated identical fixture/build, and recovery's persisted no-duplicate oracle.
-12. Defend the HOLD decision and every untested requirement/coverage gap; do not
+12. Defend the HOLD decision and every remaining risk/submission gap; do not
     claim 100% coverage or a green full PR when actual evidence contradicts it.
 13. Validate final roll-number/section names, public GitHub link and .git in ZIP.

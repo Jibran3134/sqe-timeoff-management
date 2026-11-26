@@ -3,7 +3,7 @@ SECURITY REMEDIATION AFTER THE SECTION4 ASSESSMENT -26 NOVEMBER2026
 The original26-November passive reports, screenshots, dependency reports and
 verification results are historical evidence captured BEFORE these corrections.
 They are not edited or relabelled as measurements of the corrected application.
-Current finding status: remediation.csv. New qualification: evidence/qualification/2026-11-26/.
+Current finding status: remediation.csv. New qualification: evidence/qualification/2026-11-26-final/.
 
 IMPLEMENTED
 SF01: hard-coded session signing material removed. Production requires
@@ -28,7 +28,7 @@ Additional source correction: disabled self-registration is enforced on POST
 as well as GET. A unit regression verifies no account creation under that policy.
 
 QUALIFICATION
-422 unit cases currently pass. All64 server files retain100% statements,
+424 unit cases currently pass. All64 server files retain100% statements,
 branches,functions and lines, with existing thresholds/includes/excludes unchanged.
 Broader actual results are recorded in the final qualification summary after
 each suite completes. No hosted CI success or merge is claimed before publication.

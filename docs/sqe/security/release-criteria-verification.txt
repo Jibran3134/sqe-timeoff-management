@@ -1,3 +1,17 @@
+POST-REMEDIATION UPDATE -CURRENT LOCAL CHECKPOINT
+SF01 has been corrected locally and independently covered by the production-key
+and cookie tests. Its earlier unresolved-secret rationale below is historical,
+not a claim that the latest code still embeds a shared session signing key.
+Current actual/target evidence: docs/sqe/final-submission-status.txt and
+evidence/qualification/2026-11-26-final/summary.json. Local functional/coverage/
+Sonar/load/recovery checks pass. RC1/protected integration is still blocked by
+the earlier failed hosted security/aggregate check and open fix issues; no new
+hosted success or closure is invented. Security residuals still require review;
+there is no fabricated acceptance. Overall HOLD remains justified by those
+mandatory hosted and academic/submission gaps. Student validation is pending.
+
+HISTORICAL PRE-REMEDIATION RATIONALE FOLLOWS
+
 SECTION4 FINAL RELEASE-CRITERIA VERIFICATION
 Basis: docs/sqe/test-plan.txt, EXIT / RELEASE TARGETS; original brief page2
 (measurable exits/test completion), page5 Section6 (actual versus target and

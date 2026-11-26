@@ -1,3 +1,12 @@
+CURRENT SOURCE AFTER LOCAL SECURITY CORRECTIONS
+See remediation.csv,remediation-2026-11-26.txt and final-submission-status.txt.
+Final actual qualification:574 team cases (including424 units),64 files/100%
+all metrics,30 browser cases through passive ZAP,Sonar OK,four passing workloads
+and recovery. The earlier26-case/112-alert assessment below is an intentionally
+preserved before-remediation snapshot, not the current application's findings.
+Original raw reports and screenshots have not been edited. Current reports:
+evidence/qualification/2026-11-26-final/. Current reproduction:submission-rerun.txt.
+
 FINAL RUBRIC VERIFICATION ADDENDUM -26 NOVEMBER2026
 Original PDF: page4 Section4; page6 Defensive security6 marks; page5 adds per-finding
 report requirements; page7 requires disclosed, checked AI use and retained prompts.

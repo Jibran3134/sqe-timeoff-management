@@ -32,7 +32,7 @@ if trace_file.exists():
 for name in ['requirements', 'risk-register', 'risk-matrix', 'estimates', 'access-matrix',
              'state-table', 'decisions-mcc-mcdc', 'traceability', 'defects/pareto',
              'defects/github-issues', 'effort', 'ai-use', 'security/findings',
-             'security/remediation', 'security/access-verification', 'security/compliance']:
+             'security/remediation', 'security/access-verification', 'security/compliance', 'security/final-passive-findings']:
     file = root / 'docs/sqe' / (name + '.csv')
     if file.exists():
         with file.open(encoding='utf-8-sig', newline='') as stream:

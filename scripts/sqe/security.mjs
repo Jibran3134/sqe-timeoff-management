@@ -37,8 +37,9 @@ async function main(){
   if(mode.mode!=='safe')throw new Error('ZAP must be in safe mode before workflow traffic');
   fs.writeFileSync(output+'/mode.json',JSON.stringify(mode,null,2));
   const run=await new Promise((resolve,reject)=>{
-    const child=spawn(process.execPath,['node_modules/playwright/cli.js','test','tests/team/e2e/workflows.spec.cjs',
-      'tests/team/e2e/defensive-security.spec.cjs','--project=chromium'],{
+    const selection=process.env.SQE_SECURITY_ALL_BROWSER_TESTS==='1'?[]:
+      ['tests/team/e2e/workflows.spec.cjs','tests/team/e2e/defensive-security.spec.cjs'];
+    const child=spawn(process.execPath,['node_modules/playwright/cli.js','test',...selection,'--project=chromium'],{
       env:{...process.env,SQE_ZAP_PROXY:proxy,SQE_SECURITY_OUTPUT:output,
         SQE_PLAYWRIGHT_JSON_OUTPUT:output+'/playwright-results.json'},windowsHide:true});const out=[],err=[];
     child.stdout.on('data',v=>out.push(v));child.stderr.on('data',v=>err.push(v));child.on('error',reject);

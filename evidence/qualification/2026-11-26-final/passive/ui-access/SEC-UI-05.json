@@ -1,0 +1,36 @@
+{
+  "role": "supervisor",
+  "workflow": "B",
+  "action": "approve supervised pending request using visible button",
+  "expected": "Allow; same record becomes approved",
+  "responseHeaders": {
+    "x-powered-by": null,
+    "x-frame-options": "DENY",
+    "content-security-policy": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": null
+  },
+  "cookieAttributes": {
+    "serverHttpOnly": true,
+    "serverSecure": false,
+    "serverSameSite": "Lax",
+    "browser": [
+      {
+        "name": "connect.sid",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  "actual": "Allowed; same record persisted as approved with supervisor ID",
+  "recordId": 1,
+  "id": "SEC-UI-05",
+  "test": "SEC-UI-05 supervisor approves supervised leave",
+  "passed": true,
+  "errors": [],
+  "screenshot": "evidence\\qualification\\2026-11-26-final\\passive\\ui-access\\SEC-UI-05.png",
+  "capturedAt": "2026-11-26T18:39:22.394Z",
+  "method": "Normal browser navigation and visible controls; no crafted requests"
+}

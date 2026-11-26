@@ -1,3 +1,111 @@
+FINAL LOCAL COMPLETION CHECKPOINT -26 NOVEMBER2026 (ASIA/KARACHI)
+Group: Muhammad Jibran (24i-3134), Alishba Nasir (24i-3176), Section C.
+Assessed application checkpoint: 847289ee6f7b7478b8c4c21ec6d25e268ea8d171; file hashes in
+unit-coverage/qualification.json and manifest.json are authoritative for tests
+run before the local checkpoint. Later documentation commits do not change the
+assessed64-file server source. No push/publication/merge is claimed.
+
+LOCAL CHECKS COMPLETE
+Team 574/574; unit424/424;
+64 server files at100% statements/branches/functions/lines.
+Browser30/30; proxied workflows/access26/26;
+six normal UI permission decisions; safe passive ZAP active0/spider0.
+Fresh Dependency-Check COMPLETED: 1078 entries,
+58 flagged name/version pairs; unchanged lockfile.
+Sonar OK: bugs0,vulnerabilities0,
+coverage100.0%,branches100.0%,duplication1.1%.
+Standard mutation94.98% is the preserved measured report on
+identical selected source, verified by source comparison; it is NOT a new Stryker
+run. Fresh custom control PASS/all5 killed. Upstream61 cases pass for compatibility
+and earn no assignment test credit. Recovery REC-001 passes.
+All four fresh workloads meet the original500ms/<1% limits:
+vu1-run1: p95=45.18ms, 4.23requests/s, errors=0%; vu1-run2: p95=40.92ms, 4.25requests/s, errors=0%; vu5-run1: p95=82.68ms, 20.58requests/s, errors=0%; vu5-run2: p95=62.49ms, 20.90requests/s, errors=0%
+
+CHANGES
+Removed hard-coded session signing secret; production requires configured keys.
+Explicit cookie policy and trusted proxy configuration; session renewal on login,
+registration and logout; framing/MIME/referrer/cache protections; local-only
+redirects; POST registration policy.424-unit/64-file gate remains100%.
+CI container now uses POSIX runner UID/GID so the restored H2 cache is writable.
+New successful local reports are separate from failed-before/startup attempts.
+
+HOSTED / HUMAN / RELEASE ITEMS STILL PENDING
+Automatic approval review rejected the combined source/evidence push because
+export of private project material was not explicitly authorized. Local-only
+checkpointing was subsequently allowed. The existing PR#5 still has the earlier
+failed security/aggregate checks, and five fix issues remain open pending proper
+protected integration. No gate is weakened or bypassed. Repository remains private.
+Registration evidence, announcement/deadline, student hours, accepted contributions
+and independent validation are not provided. Both members must do their own viva
+preparation/review and genuine work; AI assistance and prompts are disclosed.
+CSRF/reset-expiry/full-CSP/vendored JS/dependency migration risks remain documented;
+no fake owner acceptance or exploit claim is made. Security remediation is not
+represented as eliminating every scanner advisory.
+
+RELEASE: HOLD. Local functional/assurance/load targets pass. Hosted integration,
+open issue closure, residual-risk disposition and academic/submission details are
+not complete. A green local scanner is not permission to bypass protected CI.
+Official filenames: Project_24i-3134_24i-3176_C.pdf and .zip. These can be prepared
+locally with HOLD/pending items displayed; final/public submission remains gated.
+
+Linux ownership mechanism proof passed in an isolated empty Docker volume:
+UID1000 write denied; matching ownerUID1001 write permitted. No private source
+or application DB was mounted. This is not a successful hosted workflow run.
+
+EARLIER CHECKPOINTS BELOW (HISTORICAL)
+
+FINAL LOCAL COMPLETION CHECKPOINT -26 NOVEMBER2026 (ASIA/KARACHI)
+Group: Muhammad Jibran (24i-3134), Alishba Nasir (24i-3176), Section C.
+Assessed application checkpoint: a7827d0cde75260592747e4bc9f9c3a653f63a61; file hashes in
+unit-coverage/qualification.json and manifest.json are authoritative for tests
+run before the local checkpoint. Later documentation commits do not change the
+assessed64-file server source. No push/publication/merge is claimed.
+
+LOCAL CHECKS COMPLETE
+Team 572/572; unit422/422;
+64 server files at100% statements/branches/functions/lines.
+Browser30/30; proxied workflows/access26/26;
+six normal UI permission decisions; safe passive ZAP active0/spider0.
+Fresh Dependency-Check COMPLETED: 1078 entries,
+58 flagged name/version pairs; unchanged lockfile.
+Sonar OK: bugs0,vulnerabilities0,
+coverage100.0%,branches100.0%,duplication1.1%.
+Standard mutation94.98% is the preserved measured report on
+identical selected source, verified by source comparison; it is NOT a new Stryker
+run. Fresh custom control PASS/all5 killed. Upstream61 cases pass for compatibility
+and earn no assignment test credit. Recovery REC-001 passes.
+All four fresh workloads meet the original500ms/<1% limits:
+vu1-run1: p95=48.83ms, 4.13requests/s, errors=0%; vu1-run2: p95=50.78ms, 4.13requests/s, errors=0%; vu5-run1: p95=83.73ms, 20.18requests/s, errors=0%; vu5-run2: p95=91.48ms, 20.13requests/s, errors=0%
+
+CHANGES
+Removed hard-coded session signing secret; production requires configured keys.
+Explicit cookie policy and trusted proxy configuration; session renewal on login,
+registration and logout; framing/MIME/referrer/cache protections; local-only
+redirects; POST registration policy.422-unit/64-file gate remains100%.
+CI container now uses POSIX runner UID/GID so the restored H2 cache is writable.
+New successful local reports are separate from failed-before/startup attempts.
+
+HOSTED / HUMAN / RELEASE ITEMS STILL PENDING
+Automatic approval review rejected the combined source/evidence push because
+export of private project material was not explicitly authorized. Local-only
+checkpointing was subsequently allowed. The existing PR#5 still has the earlier
+failed security/aggregate checks, and five fix issues remain open pending proper
+protected integration. No gate is weakened or bypassed. Repository remains private.
+Registration evidence, announcement/deadline, student hours, accepted contributions
+and independent validation are not provided. Both members must do their own viva
+preparation/review and genuine work; AI assistance and prompts are disclosed.
+CSRF/reset-expiry/full-CSP/vendored JS/dependency migration risks remain documented;
+no fake owner acceptance or exploit claim is made. Security remediation is not
+represented as eliminating every scanner advisory.
+
+RELEASE: HOLD. Local functional/assurance/load targets pass. Hosted integration,
+open issue closure, residual-risk disposition and academic/submission details are
+not complete. A green local scanner is not permission to bypass protected CI.
+Official filenames: Project_24i-3134_24i-3176_C.pdf and .zip. These can be prepared
+locally with HOLD/pending items displayed; final/public submission remains gated.
+
+HISTORICAL CHECKPOINTS FOLLOW; CURRENT STATUS IS ABOVE
+
 FINAL SECTION4 RUBRIC AUDIT -26 NOVEMBER2026
 Verified against the original brief pages4/5/6/7.50 unique flagged package names
 at58 name/version pairs;212 associations and201 advisory IDs are distinct counts.

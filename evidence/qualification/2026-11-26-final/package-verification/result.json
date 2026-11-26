@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-11-26T18:59:17.206821+00:00",
+  "archiveExtracted": true,
+  "archiveCrcPassed": true,
+  "freshNpmCiPassed": true,
+  "setupSeedResetLoginRolesPassed": true,
+  "selectedTestsPassed": 36,
+  "selectedTestsFailed": 0,
+  "independentNativeModuleResolution": true,
+  "upstreamCommitObjectPreserved": true,
+  "testedServerCheckpoint": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+  "scope": "Fresh source archive; final regenerated archive must retain identical runtime payload"
+}
