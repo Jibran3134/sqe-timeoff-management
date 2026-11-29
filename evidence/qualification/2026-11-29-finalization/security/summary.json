@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-29T16:57:48.979Z",
+  "zapMode": "safe",
+  "activeScanInvoked": false,
+  "proxiedBrowserExitCode": 0,
+  "passiveAlerts": 49,
+  "dependencyAuditExitCode": 1,
+  "auditMetadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 6,
+      "moderate": 18,
+      "high": 40,
+      "critical": 12,
+      "total": 76
+    },
+    "dependencies": {
+      "prod": 728,
+      "dev": 525,
+      "optional": 152,
+      "peer": 148,
+      "peerOptional": 0,
+      "total": 1421
+    }
+  }
+}

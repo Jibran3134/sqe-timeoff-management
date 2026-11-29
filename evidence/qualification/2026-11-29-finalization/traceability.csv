@@ -1,0 +1,13 @@
+requirement,executed_cases,passed,failed,status,hosted_source_commit
+FR01,2,2,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR02,22,22,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR03,113,113,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR04,18,18,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR05,3,3,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR06,8,8,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR07,2,2,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR08,1,1,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR09,1,1,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR10,3,3,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR11,48,48,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b
+FR12,22,22,0,PASS evidence present,6c28f68033ed412c053194a2b032aa69d9333d7b

@@ -1,0 +1,167 @@
+Unable to find image 'owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a' locally
+docker.io/owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a: Pulling from owasp/dependency-check
+e6f31ffc071e: Pulling fs layer
+24cadc73030d: Pulling fs layer
+6de38e210efd: Pulling fs layer
+636ddee25723: Pulling fs layer
+0b81a78f4d17: Pulling fs layer
+63412a635afe: Pulling fs layer
+751d9cdba640: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e4beda22fd5c: Pulling fs layer
+c0e17e265e54: Pulling fs layer
+bced962b17ba: Pulling fs layer
+14bdcc1aee9f: Pulling fs layer
+4f4fb700ef54: Already exists
+e6f31ffc071e: Download complete
+6de38e210efd: Download complete
+636ddee25723: Download complete
+751d9cdba640: Download complete
+bced962b17ba: Download complete
+acef193f33b9: Download complete
+c0e17e265e54: Download complete
+e6f31ffc071e: Pull complete
+751d9cdba640: Pull complete
+0b81a78f4d17: Download complete
+e4beda22fd5c: Download complete
+14bdcc1aee9f: Download complete
+24cadc73030d: Download complete
+63412a635afe: Download complete
+bced962b17ba: Pull complete
+636ddee25723: Pull complete
+24cadc73030d: Pull complete
+0b81a78f4d17: Pull complete
+e4beda22fd5c: Pull complete
+14bdcc1aee9f: Pull complete
+4f4fb700ef54: Pull complete
+63412a635afe: Pull complete
+6de38e210efd: Pull complete
+c0e17e265e54: Pull complete
+Digest: sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a
+Status: Downloaded newer image for owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a
+[INFO] Checking for updates
+[INFO] Download Started for NVD Cache - https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-modified.json.gz
+[INFO] Begin database maintenance
+[INFO] Updated the CPE ecosystem on 145532 NVD records
+[INFO] Cleaned up 1 orphaned NVD records
+[INFO] End database maintenance (11126 ms)
+[INFO] Updating CISA Known Exploited Vulnerability list: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[INFO] Begin database defrag
+[INFO] End database defrag (9668 ms)
+[INFO] Check for updates complete (24762 ms)
+[INFO] 
+
+Dependency-Check is an open source tool performing a best effort analysis of 3rd party dependencies; false positives and false negatives may exist in the analysis performed by the tool. Use of the tool and the reporting provided constitutes acceptance for use in an AS IS condition, and there are NO warranties, implied or otherwise, with regard to the analysis or its use. Any use of the tool and the reporting provided is at the user's risk. In no event shall the copyright holder or OWASP be held liable for any damages whatsoever arising out of or in connection with the use of this tool, the analysis performed, or the resulting report.
+
+
+   About ODC: https://dependency-check.github.io/DependencyCheck/general/internals.html
+   False Positives: https://dependency-check.github.io/DependencyCheck/general/suppression.html
+
+
+[INFO] Analysis Started
+[INFO] Finished File Name Analyzer (0 seconds)
+[WARN] dependency skipped: node module @emnapi/core seems optional and not installed
+[WARN] dependency skipped: node module @emnapi/runtime seems optional and not installed
+[WARN] dependency skipped: node module @emnapi/wasi-threads seems optional and not installed
+[WARN] dependency skipped: node module @napi-rs/wasm-runtime seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-android-arm-eabi seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm-musleabihf seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-ppc64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-riscv64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-riscv64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-s390x-gnu seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-openharmony-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-win32-arm64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-win32-ia32-msvc seems optional and not installed
+[WARN] dependency skipped: node module @oxc-parser/binding-win32-x64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm-glibc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm64-glibc seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-win32-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @parcel/watcher-win32-x64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-android-arm-eabi seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-ppc64-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-s390x-gnu seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-openharmony-arm64 seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-wasm32-wasi seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-win32-arm64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @rolldown/binding-win32-x64-msvc seems optional and not installed
+[WARN] dependency skipped: node module @tybys/wasm-util seems optional and not installed
+[WARN] dependency skipped: node module fsevents seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-android-arm64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-darwin-arm64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-darwin-x64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-freebsd-x64 seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm-gnueabihf seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm64-gnu seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-arm64-musl seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-linux-x64-musl seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-win32-arm64-msvc seems optional and not installed
+[WARN] dependency skipped: node module lightningcss-win32-x64-msvc seems optional and not installed
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/node-gyp/node_modules/npmlog/package.json
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/npmlog/node_modules/are-we-there-yet/package.json
+[WARN] Unable to find node module: /src/node_modules/sqlite3/node_modules/npmlog/node_modules/gauge/package.json
+[INFO] Finished Node Package Analyzer (1 seconds)
+[INFO] Finished Dependency Merging Analyzer (0 seconds)
+[INFO] Finished Hint Analyzer (0 seconds)
+[INFO] Created CPE Index (1 seconds)
+[INFO] Finished CPE Analyzer (4 seconds)
+[INFO] Finished False Positive Analyzer (0 seconds)
+[INFO] Finished NVD CVE Analyzer (0 seconds)
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[WARN] Unsupported CVSS vector format in NPM Audit results, please file a feature request at https://github.com/dependency-check/DependencyCheck/issues/new/choose to support vector format '' 
+[INFO] Finished Node Audit Analyzer (1 seconds)
+[INFO] Finished Vulnerability Suppression Analyzer (0 seconds)
+[INFO] Finished Known Exploited Vulnerability Analyzer (0 seconds)
+[INFO] Finished Dependency Bundling Analyzer (0 seconds)
+[INFO] Finished Unused Suppression Rule Analyzer (0 seconds)
+[INFO] Analysis Complete (7 seconds)
+[INFO] Writing XML report to: /report/dependency-check-report.xml
+[INFO] Writing HTML report to: /report/dependency-check-report.html
+[INFO] Writing JSON report to: /report/dependency-check-report.json
+[INFO] Writing CSV report to: /report/dependency-check-report.csv
+[INFO] Writing SARIF report to: /report/dependency-check-report.sarif
+[INFO] Writing JENKINS report to: /report/dependency-check-jenkins.html
+[INFO] Writing JUNIT report to: /report/dependency-check-junit.xml
+[INFO] Writing GITLAB report to: /report/dependency-check-gitlab.json

@@ -1,0 +1,33 @@
+PROGRESS REPORT - 29 NOVEMBER 2026
+Week starting 23 November; this is another checkpoint in the same week.
+
+Against plan: full protected aggregate succeeded; PR5 merged without bypass;
+issues #1/#2/#3/#4/#6 closed and labeled verified/closed. Public access checked
+without credentials. Security controls, full server scope and survivor proof
+completed. Final evidence frozen from actual hosted artifacts.
+
+Results: 635 team / 446 unit / 30 browser cases pass;
+68 server files at 100% statement/branch/function/line coverage;
+mutation 97.72%, all five custom mutants killed; Sonar OK;
+four load runs and controlled recovery pass. Dependency assessment completed:
+1083 entries, 50 flagged. Npm audit separately
+reports 76 affected package entries; these are not
+added to OWASP entries as unique confirmed defects.
+
+GQM: requirement evidence 12/12 (100%); confirmed product-defect density
+0.589 per 1000 Sonar NCloc (8495-line denominator);
+reopen rate 0/5 = 0% since issue creation, verified
+from actual event histories. Scanner findings are not counted as product defects.
+
+Effort: original PERT estimate preserved; per-area actual/variance uses the
+user-adopted retrospective ranges, including five defects and two RCAs. Exact
+times and additional student commits are not invented. Both students reviewed
+work according to Jibran; independent reruns remain unverified.
+
+Control actions: preserve 100% coverage, mutation >=90%, Sonar and all required
+checks. Retain legacy dependency risk R07/R10 and accessibility findings
+(the booking screen has no serious/critical findings; supervisor label mismatch
+remains visible). Scan completion does not imply risk acceptance. Registration
+URL/date/deadline left unprovided at the user's request. Release remains HOLD.
+Hosted evidence: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+Raw GQM: evidence/qualification/2026-11-29-finalization/gqm.json and issue-events.json.

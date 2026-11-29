@@ -1,0 +1,36 @@
+{
+  "role": "supervisor",
+  "workflow": "B",
+  "action": "reject supervised pending request using visible button",
+  "expected": "Allow; same record becomes rejected",
+  "responseHeaders": {
+    "x-powered-by": null,
+    "x-frame-options": "DENY",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-JZXz5sltk2PkV7Id5wH+hZccV+RCDrzR' https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": null
+  },
+  "cookieAttributes": {
+    "serverHttpOnly": true,
+    "serverSecure": false,
+    "serverSameSite": "Lax",
+    "browser": [
+      {
+        "name": "connect.sid",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  "actual": "Allowed; same record persisted as rejected with supervisor ID",
+  "recordId": 1,
+  "id": "SEC-UI-06",
+  "test": "SEC-UI-06 supervisor rejects supervised leave",
+  "passed": true,
+  "errors": [],
+  "screenshot": "evidence/runs/security/ui-access/SEC-UI-06.png",
+  "capturedAt": "2026-11-29T16:58:48.688Z",
+  "method": "Normal browser navigation and visible controls; no crafted requests"
+}

@@ -1,0 +1,12 @@
+{
+  "requirementsWithPassingEvidence": 12,
+  "requirementsTotal": 12,
+  "requirementsCoveragePercent": 100,
+  "confirmedProductDefects": 5,
+  "sonarNclocDenominator": 8495,
+  "defectsPerKSonarNcloc": 0.5885815185403178,
+  "closedDistinctDefects": 5,
+  "reopenedDistinctDefects": 0,
+  "reopenRatePercent": 0.0,
+  "basis": "Actual GitHub event history since issue creation; scanner advisories excluded from confirmed defects; requirements coverage denotes linked evidence, not exhaustive behavior."
+}
