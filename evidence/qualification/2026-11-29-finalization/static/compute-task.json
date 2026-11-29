@@ -1,0 +1,19 @@
+{
+  "id": "25b17562-3f1c-4291-b4ce-25155f5b8c23",
+  "type": "REPORT",
+  "componentId": "6b347070-2807-47c7-8604-18db854d5edf",
+  "componentKey": "sqe-timeoff-management",
+  "componentName": "SQE TimeOff.Management",
+  "componentQualifier": "TRK",
+  "analysisId": "6b9e56db-4bb8-4702-b25e-cb10812a1fbb",
+  "status": "SUCCESS",
+  "submittedAt": "2026-11-29T16:57:19+0000",
+  "submitterLogin": "admin",
+  "startedAt": "2026-11-29T16:57:20+0000",
+  "executedAt": "2026-11-29T16:57:23+0000",
+  "executionTimeMs": 3225,
+  "hasScannerContext": true,
+  "warningCount": 0,
+  "warnings": [],
+  "infoMessages": []
+}

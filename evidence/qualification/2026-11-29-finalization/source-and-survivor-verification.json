@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "testedPrHead": "6c28f68033ed412c053194a2b032aa69d9333d7b",
+  "runnerCheckout": "af771b66dadb2cf931ad4698ac6d6d8ccd69c065",
+  "protectedMerge": "08d2326c26f2cb91a96e219ddd2ff6ec2b7b9c32",
+  "serverFilesMatchedToCommittedBlobs": 68,
+  "baselineCommitRetained": true,
+  "standardMutationPopulationAndOutcomesIdentical": true,
+  "hostedKilled": 214,
+  "hostedContextuallyEquivalentSurvivors": 5,
+  "survivorProof": "evidence/qualification/2026-11-29-mutation/survivor-equivalence-proofs.json",
+  "limitations": "Equivalence applies to declared valid data model and dependency versions; not universal input equivalence."
+}

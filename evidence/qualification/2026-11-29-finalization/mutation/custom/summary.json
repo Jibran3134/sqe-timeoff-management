@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "id": "CONTROL",
+      "operator": "Original",
+      "status": "PASS",
+      "exitCode": 0,
+      "failedTests": 0
+    },
+    {
+      "id": "CM01-a",
+      "operator": "HalfDayAllowanceTolerance",
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "from": "days_remaining_in_allowance - deducted_days < 0",
+      "to": "days_remaining_in_allowance - deducted_days < -0.5",
+      "status": "KILLED",
+      "exitCode": 1,
+      "failedTests": 1
+    },
+    {
+      "id": "CM01-b",
+      "operator": "HalfDayAllowanceTolerance",
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "from": "days_remaining_in_allowance - deducted_days < 0",
+      "to": "days_remaining_in_allowance - deducted_days < 0.5",
+      "status": "KILLED",
+      "exitCode": 1,
+      "failedTests": 1
+    },
+    {
+      "id": "CM02-1",
+      "operator": "ForbiddenRevocationSource",
+      "file": "lib/model/db/leave.js",
+      "from": "allowed: [Leave.status_approved()]",
+      "to": "allowed: [Leave.status_approved(), Leave.status_new()]",
+      "status": "KILLED",
+      "exitCode": 1,
+      "failedTests": 1
+    },
+    {
+      "id": "CM02-2",
+      "operator": "ForbiddenRevocationSource",
+      "file": "lib/model/db/leave.js",
+      "from": "allowed: [Leave.status_approved()]",
+      "to": "allowed: [Leave.status_approved(), Leave.status_rejected()]",
+      "status": "KILLED",
+      "exitCode": 1,
+      "failedTests": 1
+    },
+    {
+      "id": "CM02-3",
+      "operator": "ForbiddenRevocationSource",
+      "file": "lib/model/db/leave.js",
+      "from": "allowed: [Leave.status_approved()]",
+      "to": "allowed: [Leave.status_approved(), Leave.status_canceled()]",
+      "status": "KILLED",
+      "exitCode": 1,
+      "failedTests": 1
+    }
+  ],
+  "score": 100
+}

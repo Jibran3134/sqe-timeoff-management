@@ -1,282 +1,72 @@
-FINALIZATION STATUS - 29 NOVEMBER 2026
-This section supersedes the older dated verification summaries below.
-Current security implementation adds CSRF, reset expiry/single use, password-bound
-sessions, Passport 0.7 async logout, stricter CSP, HSTS and compatible dependency
-updates. Production application source has changed since the mutation snapshot.
-Unit verification after these changes: 446 cases across 68 server files; all
-statements, branches, functions and executable lines covered. Migrations excluded.
-All 30 browser flows passed; production-mode TLS/proxy verification passed.
-The all-team preliminary run found one incorrect redirect-location assertion;
-the isolated corrected reset/session suite now passes. A fresh complete hosted
-run is required; local results do not substitute for that run.
-Sonar caught a new CSRF path-normalization regex issue; source corrected and
-coverage/Sonar requalification is running before the protected upload.
+TEST COMPLETION REPORT - 29 NOVEMBER 2026
+Release recommendation: HOLD.
+Public repository: https://github.com/Jibran3134/sqe-timeoff-management
+Protected implementation PR: https://github.com/Jibran3134/sqe-timeoff-management/pull/5 (MERGED).
+Fresh successful hosted aggregate: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+PR head assessed: 6c28f68033ed412c053194a2b032aa69d9333d7b; exact runner checkout/source manifest is
+preserved in unit-coverage/qualification.json. Merge checks were not bypassed.
 
-Final hosted results, public visibility, issue states and artifact measurements
-are recorded in evidence/qualification/2026-11-29-finalization/github.json and
-summary.json when available, and in the regenerated group PDF. These files are
-actual run outputs; absence means qualification is still pending.
-Release remains HOLD for unresolved legacy dependency risks and unprovided
-academic registration/date evidence. No individual rerun/second-member commit is
-invented. Both members reviewed their work according to Jibran's confirmation.
-Original area estimates are reconciled against user-reported retrospective
-ranges; five defects and two major RCAs are included as confirmed by the user.
+TESTED AND RESULTS
+- 635 team tests pass, including 446 unit tests.
+- 68 server files: 100% statements/branches/functions/executable lines.
+  3696 statement counters; 1336 branch outcomes;
+  3543 executable lines. Database migrations excluded from coverage.
+- 30 browser cases pass: four use cases with main/two alternatives/
+  two exceptions each, plus role checks; saved postconditions verified.
+- Generated EP/three-point BVA, decision/state combinations, repeated requests,
+  rejection read-backs and controlled dependency recovery all pass.
+- Sonar gate OK; standard mutation 97.72%;
+  mutant statuses {'Killed': 214, 'Survived': 5}. Two custom operators/five mutations
+  pass their gate; raw reports and 15+ initial-survivor analysis are retained.
+- axe/Lighthouse after assessment and earlier before baseline are preserved.
+- HTTPS verification uses real TLS with certificate validation and a production-
+  mode application behind a trusted proxy; login/submission/approval and cookie,
+  CSRF, CSP and HSTS assertions pass. This is not a public cloud deployment.
+- Dependency assessment COMPLETED: 1083 entries,
+  50 flagged; findings remain available for review.
 
-HISTORICAL VERIFICATION RECORDS FOLLOW
+NOT TESTED / LIMITS / DEVIATIONS
+Public cloud production deployment, external real SMTP/LDAP/Redis services,
+arbitrary outage timing and all possible input combinations are not claimed.
+Server unit coverage measures execution of the classified inventory, not proof
+of exhaustive correctness. MCC/MC/DC targets the documented critical decisions.
+Migration tests run separately from the server coverage denominator.
+Earlier local/hosted failures remain dated evidence. One local reset regression
+initially assumed a direct login redirect; its corrected multi-hop assertion
+passes in the fresh complete hosted suite. Sonar's new regex issue was corrected
+before the successful run. No threshold/error bypass was used.
+Actual student effort is user-reported retrospective ranges, not a time log.
+Original area PERT versus those ranges is reconciled in estimates.csv and
+effort-area-reconciliation.csv; scope differences and AI assistance are explicit.
 
-LATEST MUTATION AND UNIT VERIFICATION - 29 NOVEMBER 2026
-Fresh Stryker run: 219 mutants, 214 killed, 5 survived, raw score 97.72%.
-Of the 11 former final survivors, 6 are now killed; all 5 remaining survivors
-have explicit contextual-equivalence explanations and supporting checks.
-They are one undefined-approver update, three year-format substitutions and
-one redundant numeric-zero comparison. These claims are limited to the declared
-valid data model and installed dependencies, not arbitrary inputs or future code.
-No unexplained survivors, no uncovered mutants and no timeout-based kills.
-Mutation population, source and 90% threshold were not reduced or changed.
-Original 33-survivor analysis: 31 now killed, 2 contextually equivalent.
-Current runtime unit tests: 436/436; all 66 files retain 100% statements,
-branches, functions and lines. Migrations remain excluded from coverage.
-Current statements 3619/3619, branches 1261/1261, functions 1099/1099,
-lines 3486/3486. Production application source was not changed.
-Evidence: evidence/qualification/2026-11-29-mutation/summary.json,
-standard/mutation.json, final-survivor-review.csv, original-survivors-retest.csv,
-survivor-equivalence-proofs.json and coverage-qualification.json in that folder.
-Readable proof: docs/sqe/mutation/survivor-verification.txt.
-Custom mutation, full combined suite, browser, Sonar, security/load and hosted
-CI were not rerun by this standard-mutation verification. Their earlier results
-remain dated evidence. Full hosted integration/release HOLD is unchanged.
-
-TEST COMPLETION REPORT
-Updated: 29 November 2026 (Asia/Karachi)
-Group: Muhammad Jibran (24i-3134), Alishba Nasir (24i-3176), Section C.
-System: TimeOff.Management. Module: leave management.
-
-SUMMARY AND DECISION
-RELEASE RECOMMENDATION: HOLD.
-Latest local runtime coverage and Sonar quality gates pass. Several broader
-assessment results are preserved from 26 November, not rerun on 29 November.
-Protected GitHub integration, security-risk disposition and final submission
-verification are still incomplete. The 29 November standard-mutation and unit-coverage results are recorded below;
-other results retain their original dates.
-
-SCOPE AND EXPECTED BEHAVIOR
-Workflow A: employee submits a leave request.
-Workflow B: authorized supervisor approves or rejects the same saved request.
-Supporting login, history, cancel/revoke, permission and state checks are included.
-Twelve functional requirements and four business rules are documented in
-requirements.csv and business-rules.txt. Traceability is in traceability.csv.
-
-Runtime unit coverage includes all source in lib/, app.js and bin/, including
-bin/wwww and bin/wwww_cluster. There are 66 runtime source files. Migrations
-are explicitly excluded at the user's request; this is a declared boundary,
-not instructor approval of a scope waiver. Browser scripts, templates, vendor
-code and assessment tooling are outside the server-unit denominator.
-Scope details: business-logic-coverage-scope.txt and coverage-scope-audit.csv.
-
-LATEST VERIFIED RUNTIME COVERAGE - 28 NOVEMBER 2026
-- Unit tests: 429/429 passed; no skipped unit tests.
-- Included runtime source files: 66.
-- Statements: 3619/3619 (100%).
-- Branches: 1261/1261 (100%).
-- Functions: 1099/1099 (100%).
-- Lines: 3486/3486 (100%).
-- Database migration files in coverage: zero.
-- The 37 migration tests are supplementary in tests/team/migrations/; they are
-  separate from the runtime unit-only command. The focused earlier run passed;
-  relocation is not represented as a new migration-test run.
-- Current runtime source hashes match the saved coverage qualification.
-Evidence: evidence/runs/sonar-gate-20261128-185104/coverage-qualification.json
-Frozen audit: evidence/qualification/2026-11-28-runtime/summary.json.
-
-LATEST VERIFIED SONAR AND QUALITY GATE - 28 NOVEMBER 2026
-The local commands used by CI's coverage and Sonar jobs were rerun successfully.
-- Sonar quality gate: OK.
-- Coverage and branch coverage: 100%.
-- Bugs: 0. Vulnerabilities: 0. Code smells: 0.
-- Technical debt: 0 minutes. Duplication: 1.1%.
-- Non-comment source lines: 8413; executable lines to cover: 3522.
-- Conditions to cover: 1251; uncovered lines/conditions: zero.
-- Sonar recognizes 64 JavaScript files and 1093 functions. It does not recognize
-  the two extensionless startup files; Vitest covers those as part of its 66.
-- Saved issues include two CLOSED/FIXED HTTP warnings, not two open findings.
-- Profile: Sonar way core. Whole-project gate requires 100% coverage/branches,
-  zero reported bugs/vulnerabilities and duplication at most 3%.
-Evidence: evidence/runs/sonar-gate-20261128-185104/summary.json and static/.
-This was not a rerun of the full hosted GitHub Actions aggregate gate.
-Zero scanner findings do not prove the absence of security problems.
-
-MANUAL CFG AND SONAR COMPARISON
-Primary diagram: docs/sqe/CFG.png, updated by the user on 28 November.
-Function: lib/model/auto_approval.js (one function in the file).
-Nodes=5, edges=5, connected components=1.
-Manual cyclomatic complexity = E-N+2P = 5-5+2 = 2.
-Recorded Sonar complexity=2, functions=1: the results match.
-The short-circuit OR returns true for an enabled employee setting; otherwise
-it evaluates and directly returns the leave-type setting.
-Calculation and viewing instructions: static-analysis.txt.
-The superseded six-node image/calculation is no longer the current diagram.
-
-OTHER MEASURED RESULTS - 26 NOVEMBER 2026, NOT NEW RERUNS
-- Combined team suite: 574/574, including 424 unit tests at that checkpoint.
-  The new 429-unit run is separate; do not add it to 574 or claim a new full-suite total.
-- Browser suite: 30/30, comprising 20 workflow flows, six normal UI permission
-  checks and four endpoint permission checks. The six are part of the 26 UI
-  cases; they are not another six cases to add to 30.
-- Proxied browser checks: 30/30; passive ZAP, active scans=0 and spiders=0.
-- Standard mutation: 94.98%, above the 90% target. This is the earlier measured
-  selected-source result reused after source-equivalence verification, not the fresh 29 November Stryker run reported above.
-- Custom mutation: control PASS and all five mutants killed; two operators.
-- Recovery: REC-001 passed for a controlled storage failure before the write.
-- Accessibility: keyboard and error-correction tasks passed; the improved
-  booking screen had zero serious/critical axe findings. Other findings remain.
-- Passive security: 218 raw alerts grouped into 67 observations.
-- Dependency audit: 1078 entries checked; 58 flagged package/version pairs.
-  These are findings requiring review, not 58 demonstrated exploits.
-- Upstream 61-unit compatibility result is separate and earns no team-test credit.
-
-PERFORMANCE - PRESERVED 26 NOVEMBER MEASUREMENTS
-Target for each run: p95 <=500 ms and unexpected failures <1%.
-Each run used five seconds warm-up and 60 seconds steady measurement.
-- 1 users, run 1: p95 45.18 ms; 4.23 requests/second; unexpected failures 0%.
-- 1 users, run 2: p95 40.92 ms; 4.25 requests/second; unexpected failures 0%.
-- 5 users, run 1: p95 82.68 ms; 20.58 requests/second; unexpected failures 0%.
-- 5 users, run 2: p95 62.49 ms; 20.90 requests/second; unexpected failures 0%.
-All four met the original limits. No new load run or hosted-capacity test was
-performed for the later coverage, diagram, ownership or document changes.
-Main evidence: evidence/qualification/2026-11-26-final/summary.json.
-
-TESTED AREAS
-Unit calculations and server branches; generated EP/BVA inputs; real form HTTP
-integration; same-record approval/rejection; permissions; full state/action
-checks; overlap and allowance boundaries; repeated/stale requests; browser
-flows; accessibility tasks; passive security; dependencies; mutation; controlled
-recovery; four local load runs. Technique and assertion details remain in the
-individual test files and supporting records.
-
-NOT TESTED OR NOT FINISHED
-- Full hosted aggregate CI for the latest local changes, protected merge and
-  actual GitHub issue closure have not been verified anew.
-- Browser/accessibility, mutation, dependency/security, load and full combined
-  suites were not rerun during the 28 November coverage/Sonar refresh.
-- Production HTTPS/proxy behavior, broad outage tolerance and final deployment
-  security were not fully qualified.
-- CSRF/reset-expiry/CSP/vendored-library/dependency migration work remains.
-- Registration/deadline evidence and independent student sign-off remain pending.
-- The original area-level PERT-versus-actual comparison is incomplete; activity
-  effort ranges must not be substituted for unrelated development-area totals.
-- Current PDF/ZIP regeneration and re-verification are still required.
-
-CHANGES SINCE THE PREVIOUS PACKAGE
-- Repaired the three synthetic accounts' old password hashes and verified their
-  login/calendar access without deleting existing demo leave data.
-- Added a visible Requests link on the calendar and clarified that its empty
-  absence message refers to the signed-in user's own requests.
-- Removed disposable extracted copies, caches, previews and an identical draft
-  ZIP; retained application dependencies, evidence, Git history and demo database.
-- Expanded the runtime coverage scope from 64 to 66 files; added startup tests,
-  a scope audit and verification of all runtime file coverage.
-- Explicitly excluded migrations and separated their supplementary tests.
-- Reran coverage and Sonar gates locally using the fresh coverage report.
-- Adopted the user's updated CFG.png and corrected the matching M=2 comparison.
-- Recorded the latest student contribution split and simplified effort records.
-These later changes do not rewrite the dates or results of historical evidence.
-
-STUDENT CONTRIBUTIONS, OWNERSHIP AND EFFORT
-Current reported activity allocation: Jibran 22; Alishba 19. Activities 8, 9 and
-10 belong to Jibran. The earlier 19/22 count was superseded; there is no current
-allocation conflict. student-contributions.csv contains the detailed checklist.
-The earlier 50/50 allocation was a responsibility plan, not measured historical
-hours or code authorship. Unequal activity counts do not prove unequal effort.
-
-effort.csv now contains only area, activity, contributor, estimated_hours and
-actual_hours. The user reports actual activity effort equal to the previously
-adopted estimated ranges. These are retrospective ranges, not clock-measured
-exact hours. Per-defect entries keep their units and require counts to total.
-Start/end timestamps are not required and were removed. Original three-point
-area estimates remain in estimates.csv (PERT total about 215.7 person-hours,
-about 270 with the earlier 25% reserve); area-level actual totals remain blank.
-AI assistance is disclosed separately in ai-use.csv and saved prompts. Student
-participation is reported, not independent proof of every commit or original
-implementation. No contribution, validation or accepted review is inferred
-solely from an ownership percentage.
-
-DEFECTS AND ROOT CAUSES
-DEF-001: forbidden revocation/state reopening.
-DEF-002: invalid employee selection fallback.
-DEF-003: enclosing leave-date overlap missed.
-DEF-004: rejected decisions hidden from history.
-DEF-005: concurrent session/response failure (GitHub issue #6).
-Local regression evidence exists for the fixes. This does not close hosted
-issues automatically. Last recorded fix PR is #5 with earlier failed hosted
-security/aggregate checks; its live status has not been reverified here.
-Major-defect 5 Whys: defects/RCA-DEF-001.txt and RCA-DEF-003.txt.
-Fishbones/Pareto: defects/fishbones.mmd and defects/pareto.csv.
-Five defects in five categories is a small sample; no dominant category is implied.
-
-EXIT CRITERIA - TARGET VERSUS RECORDED ACTUAL
-RC1: 100% required critical functional cases pass; no open major integrity defects.
-Actual: preserved 574/574 team result and requirement links; hosted fix integration
-and real issue closure remain unverified. Local evidence present; release HOLD.
-RC2: runtime statement/branch coverage 100%, applicable MCC/MC/DC, mutation >=90%.
-Actual: fresh 100% across 66 runtime files and 436 units; documented decision
-records and fresh 97.72% selected-source mutation, with 214 killed and five
-contextually equivalent survivors. Migrations excluded. Local runtime coverage
-and mutation qualification PASS; full hosted integration remains separate.
-RC3: four 60-second steady workloads meet <=500 ms/<1%; recovery has no duplicate.
-Actual: all four preserved loads pass and REC-001 passes. PASS for that measured
-local snapshot; no new production or hosted performance qualification.
-RC4: task/keyboard/role checks pass; improved screen has no serious/critical axe
-finding; no unresolved verified high/critical workflow security findings.
-Actual: measured UI/accessibility checks pass in scope, but residual security
-review/corrections and deployment validation remain incomplete. Release HOLD.
+DEFECTS
+Issues #1/#2/#3/#4/#6 are actually closed after the protected fix merge. Major
+regressions pass. The baseline capture and two major-defect RCAs retain their
+original observed behavior; their latest closure status is attached separately.
+Remaining legacy dependency risks are not silently accepted or called fixed.
 
 RESIDUAL RISK PER REGISTER ENTRY
-Scores below are the register's existing residual judgments (likelihood x impact),
-not newly measured probabilities or automatically lowered scanner-based scores.
-R01 - Unauthorized leave decision
-  Residual score: 2 x 5 = 10. Role checks pass; missing CSRF protection remains a separate action-authenticity concern.
-R02 - Invalid or terminal state reopened
-  Residual score: 2 x 4 = 8. Terminal/stale transition regressions pass; preserve state guards and verify protected integration.
-R03 - Incorrect allowance or limit enforcement
-  Residual score: 3 x 5 = 15. Allowance/boundary unit coverage passes; policy interactions still require review when rules change.
-R04 - Duplicate or partial writes on retry
-  Residual score: 2 x 4 = 8. Controlled before-write recovery and repeated-action checks pass; arbitrary outages and simultaneous new writes are not universally proven safe.
-R05 - Date and day-part overlap errors
-  Residual score: 2 x 4 = 8. Enclosure and half-day regressions pass; new calendar/policy combinations still require testing.
-R06 - Misleading HTTP success or inaccurate contract
-  Residual score: 3 x 4 = 12. Form-route responses and saved data are checked; legacy HTTP success/error semantics remain a documented weakness.
-R07 - Vulnerable legacy dependencies
-  Residual score: 4 x 5 = 20. Dependency findings remain; compatible upgrades and vendored-library migration are not completed or accepted.
-R08 - Keyboard and accessibility barriers
-  Residual score: 2 x 3 = 6. Booking screen serious/critical findings were resolved in the measured scan; other screen findings remain.
-R09 - Slow multi-user operation
-  Residual score: 2 x 3 = 6. Four local loads passed; no new production/hosted-capacity qualification is claimed.
-R10 - Session or data disclosure weakness
-  Residual score: 3 x 4 = 12. Session protections improved locally; CSRF, reset expiry, CSP and HTTPS/proxy deployment review remain.
-R11 - Full coverage or tool incompatibility
-  Residual score: 2 x 5 = 10. 66-file runtime scope is now verified at 100%; migrations are explicitly excluded and Sonar recognizes only 64 files.
-R12 - Single implementer workload and unknown deadline
-  Residual score: 5 x 4 = 20. Contributions and effort ranges are now reported; deadline/registration and individual validation remain pending. Counts are not measured workload shares.
-R13 - Unavailable team hosting or CI permissions
-  Residual score: 2 x 4 = 8. Full protected hosted integration remains unverified after the local changes; previous CI ownership fix is not a new hosted success.
+R01: residual 2 x 5; Role checks and CSRF rejection pass in fresh hosted workflows; no unauthorized saved decision
+R02: residual 2 x 4; All state/action and terminal/stale request regressions pass; defect issues closed after protected merge
+R03: residual 3 x 5; 446 unit tests; all 68 server files at 100 percent statements/branches/functions/lines; decision and allowance regressions pass
+R04: residual 2 x 4; Before-write controlled outage, restoration, repeated/concurrent requests pass; arbitrary outage tolerance not claimed
+R05: residual 2 x 4; enclosure fix and interval/day-part regressions pass
+R06: residual 3 x 4; Internal return destinations enforced and unit-verified; legacy HTTP200 error semantics remain open
+R07: residual 4 x 5; 1083 dependencies assessed; 50 flagged entries; compatible updates completed; remaining legacy risk unaccepted and release HOLD
+R08: residual 2 x 3; Fresh keyboard/browser and axe/Lighthouse assessment passed its checks; screen-level findings remain visible
+R09: residual 2 x 3; All four hosted load runs pass original 500ms/<1 percent thresholds; controlled recovery passes
+R10: residual 3 x 4; CSRF, expiring atomic reset, session invalidation, secure cookie/TLS proxy, CSP and HSTS verified; legacy dependencies remain residual risk
+R11: residual 2 x 5; Complete classified server scope passes hosted 100 percent coverage and mutation/Sonar gates; migrations excluded by user instruction
+R12: residual 5 x 4; User confirms both reviewed assigned work; retrospective effort ranges reconciled for five defects/two RCAs; registration/deadline left unprovided; independent reruns and separate commits not invented
+R13: residual 2 x 4; Public repository and strict admin-enforced required gate verified; full hosted aggregate succeeds; protected implementation merged
 
-DEVIATIONS AND EVIDENCE LIMITS
-The 26 November full assessment, 28 November coverage/Sonar refresh and
-29 November standard-mutation/unit run are distinct checkpoints. They are not
-one full fresh assessment. Contribution/effort document updates are not tests.
-Source/coverage statements describe the measured snapshot and its declared
-boundaries, not exhaustive correctness or proof of all possible input behavior.
-Failed-before and failed scanner attempts remain in their original records.
-The full GitHub gate requires functional, coverage, mutation, Sonar, security
-and performance jobs; running only coverage and Sonar does not satisfy all six.
-
-FINAL PACKAGE STATUS AND RELEASE ACTIONS
-The official PDF and ZIP in dist/ were prepared on 27 November and have not
-been regenerated for the subsequent changes. Do not call them current.
-Expected names: Project_24i-3134_24i-3176_C.pdf and .zip.
-Before submission: complete current required checks, integrate through protected
-CI, triage/close real issues, resolve or formally disposition risks, complete
-student/academic records, regenerate PDF/ZIP with the current CFG and records,
-and verify the extracted package and hashes. Public-link compliance remains
-pending in the last recorded repository status (private); not rechecked here.
-RECOMMENDATION: HOLD until the outstanding mandatory work is addressed.
+RELEASE / HOLD RATIONALE
+Functional, coverage/mutation and measured load exit targets pass. Security
+assessment is complete but unaccepted legacy dependency exposure prevents a
+production release recommendation. Registration evidence/date/deadline are left
+unprovided at the user's request; academic compliance cannot be asserted.
+Both members reviewed their work according to Jibran's confirmation. Independent
+personal reruns, second-member commits and viva readiness are not fabricated.
+Final PDF/ZIP are regenerated from this working state and independently checked;
+the ZIP retains .git and excludes live databases, credentials and caches.
+Current raw results: evidence/qualification/2026-11-29-finalization/.

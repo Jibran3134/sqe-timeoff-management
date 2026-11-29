@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-29T16:58:39.872Z",
+  "exitCode": 0,
+  "datafeed": "https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz",
+  "updateFailed": false,
+  "containerIdentity": "1001:1001",
+  "scannerVersion": "13.0.0",
+  "sourceCommit": "af771b66dadb2cf931ad4698ac6d6d8ccd69c065",
+  "lockfileSha256": "8787dafbe3f9822bac6a02ff238e7786cdc32edefea225dbfda66200ffe954f1",
+  "dependencies": 1083,
+  "vulnerableDependencies": 50,
+  "status": "COMPLETED"
+}

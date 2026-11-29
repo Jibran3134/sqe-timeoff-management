@@ -1,69 +1,19 @@
-CURRENT LOCAL COMPLETION (26 NOVEMBER2026)
-Names/rolls/SectionC are confirmed in project-register.json. Required main-branch
-protection exists, including administrators. The current remote PR is blocked
-by an earlier H2 dependency-cache failure. The POSIX UID/GID fix and later local
-security hardening are checkpointed locally; no new push, merge or publication
-is authorized/claimed. See publication-pending.txt and final-submission-status.txt.
-The Phase0 snapshot below is historical, not the current control state.
+CURRENT REPOSITORY POLICY - 29 NOVEMBER 2026
+Public team repository: https://github.com/Jibran3134/sqe-timeoff-management
+Implementation PR: https://github.com/Jibran3134/sqe-timeoff-management/pull/5 (MERGED after successful required gate).
+Hosted evidence: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+Main requires strict up-to-date Required SQE gate, including administrators;
+force pushes/deletion are disabled. The aggregate requires all team/browser/
+accessibility tests, complete server coverage, Sonar, standard/custom mutation,
+passive security plus dependency assessment, performance and HTTPS checks.
+No continue-on-error, shell success override or threshold reduction was added.
+The older failed PR5 H2 run and blocked merge are preserved in github-before/.
+Current hosted Dependency-Check completes using the runner-owned H2 cache.
+No automatic public cloud deployment is configured or claimed. Production
+release remains HOLD because residual legacy dependency risk is unaccepted.
 
-REPOSITORY, OWNERSHIP AND DEFECT CONTROLS
-
-Current: origin points to the team's private repository:
-https://github.com/Jibran3134/sqe-timeoff-management. Upstream is kept for fetching
-and has a disabled push URL. Work branch: sqe/phase-0-baseline.
-GitHub owner Jibran3134 is authenticated and has ADMIN permission. Required-check
-enforcement remains pending the tool/pipeline phases. Student details are pending.
-
-REMOTE SETUP CHECKLIST
-1. Confirm a repository owned by the team/account, not the original maintainers.
-2. Preserve original source, MIT licence, baseline tag and full history.
-3. Add team destination as origin after verifying owner/URL. Retain upstream for
-   fetch. Upstream currently has a local disabled push URL. Git remotes/branch
-   rules live in configuration; they are not transmitted by source files.
-4. Publish the branch/baseline tag only to the confirmed team destination.
-5. Use a public team GitHub link for final submission as required by the brief.
-6. Verify actual host permissions and branch protection, then save evidence.
-The repository was created as private under the authenticated account after no
-matching SQE/TimeOff destination was found. Its history was published in Phase 0.
-Public visibility waits for a final-submission content review. No teammate access
-or invitation is assumed; get their account details before setting up access.
-
-OWNERSHIP
-The local Git identity is Muhammad Jibran. AI-assisted edits are disclosed in
-ai-use.csv; the identity does not prove independent human work. The second member
-must contribute using their own account. Proposed work areas are not accepted until
-the members review them. Do not invent commits, reviews, hours or contribution
-shares. Both members must explain all work in the viva.
-
-BRANCH AND REVIEW POLICY
-  Phase 0 branch: sqe/phase-0-baseline.
-  Future branches: sqe/<area>, fix/<defect-id>-<short-description>.
-  Record requirement/risk/test IDs and AI assistance in the PR body.
-  Retain failing-before and passing-after commits/run links for the documented fix.
-  Baseline/setup is separate from future defect fixes. No student test is credited
-  merely because upstream t/ or the Phase 0 smoke suite passes.
-
-REQUIRED HOST SETTINGS TO APPLY/VERIFY WHEN AVAILABLE
-  - Pull requests for the team default branch; genuine review where available.
-  - Required Sonar, all-team-test, coverage and mutation checks once implemented.
-  - Verify bypass/admin policy; demonstrate merge blocked by a failing required check.
-  - Deployment, if any, depends on those same checks. Deployment is not required.
-  - No continue-on-error, '|| true', silently skipped required tests or lowered
-    coverage/mutation/Sonar thresholds to turn a failure into success.
-These checks belong to future Phases 1–5. No GitHub Actions gate exists yet.
-
-PROJECT ISSUE LABELS (ACTUAL CONFIGURATION IN evidence/phase0/github/labels.json)
-  type:defect, type:task; severity:critical, severity:major, severity:minor;
-  priority:p1, priority:p2, priority:p3; state:triaged, state:in-progress,
-  state:retest, state:reopened; area:unit, area:api, area:e2e, area:accessibility,
-  area:security, area:performance, area:ci.
-Maintain issue state/triage history; GitHub Open/Closed alone is not the lifecycle.
-Defect template is .github/ISSUE_TEMPLATE/defect.yml. Severity describes impact;
-priority describes scheduling. Duplicate/rejected reports require a reason.
-
-PRESERVATION
-Historical assessment evidence: evidence/baseline/ and its SHA256 manifest.
-Current verification: evidence/phase0/ with source SHA and real commands/results.
-Do not edit raw failures into passes. Keep evaluation and raw reports separate.
-Before publishing, review synthetic-data-only scope and logs for unintended
-personal data/secrets; no actual credentials belong in repository files.
+Use genuine per-member Git identities; never invent another person's commits.
+Jibran reports that both members reviewed their assigned work. Independent
+reruns and separate-member commits remain student responsibilities. Codex help
+and prompt records remain disclosed in ai-use.csv and prompts/.
+Original upstream history and baseline tag are retained in the repository ZIP.

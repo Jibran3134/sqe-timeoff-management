@@ -1,3 +1,6 @@
+LATEST STATUS - 29 NOVEMBER 2026: FIX VERIFIED; GitHub issue #6 CLOSED after protected PR5 merge. Fresh regression evidence: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+Original capture below is historical.
+
 DEF-005: Concurrent SQLite login/session handling can terminate the server
 Severity: Major. Priority: P1. Risks: R09/R10. Source build: 4867109.
 Workload: same fixture, build and machine; two 1-VU runs followed by two 5-VU

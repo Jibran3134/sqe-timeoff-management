@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-11-29T17:00:13.299Z",
+  "stage": "after",
+  "screens": [
+    {
+      "id": "calendar-employee",
+      "role": "employee",
+      "path": "/calendar/?year=2026",
+      "useCases": [
+        "UC01"
+      ],
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.95,
+        "best-practices": 1,
+        "seo": 0.91
+      }
+    },
+    {
+      "id": "booking-modal",
+      "role": "employee",
+      "useCases": [
+        "UC01"
+      ],
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requests-employee",
+      "role": "employee",
+      "path": "/requests/",
+      "useCases": [
+        "UC02"
+      ],
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.95,
+        "best-practices": 1,
+        "seo": 0.91
+      }
+    },
+    {
+      "id": "requests-supervisor",
+      "role": "supervisor",
+      "path": "/requests/",
+      "useCases": [
+        "UC03",
+        "UC04"
+      ],
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th[colspan=\"2\"]"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Notifications\"]"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.95,
+        "best-practices": 1,
+        "seo": 0.91
+      }
+    }
+  ]
+}

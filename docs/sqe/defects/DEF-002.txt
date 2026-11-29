@@ -1,3 +1,6 @@
+LATEST STATUS - 29 NOVEMBER 2026: FIX VERIFIED; GitHub issue #2 CLOSED after protected PR5 merge. Fresh regression evidence: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+Original capture below is historical.
+
 DEF-002: Invalid employee index books leave for the acting user
 Severity: Major. Priority: P2. Risk: R06. Requirements: FR02/FR03.
 Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.

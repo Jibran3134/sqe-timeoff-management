@@ -1,3 +1,6 @@
+LATEST STATUS - 29 NOVEMBER 2026: FIX VERIFIED; GitHub issue #4 CLOSED after protected PR5 merge. Fresh regression evidence: https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46286641875
+Original capture below is historical.
+
 DEF-004: Employees cannot see rejected requests in their history
 Severity: Major. Priority: P2. Risk: R06/R08. Requirements: FR09/FR12.
 Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.

@@ -1,0 +1,19 @@
+PRODUCTION-MODE HTTPS VERIFICATION
+This command verifies an isolated temporary application behind a real TLS proxy.
+It does not deploy to a public cloud or alter the demo database.
+
+Windows PowerShell, from the application directory:
+New-Item -ItemType Directory -Force .sqe/tls
+& "C:/Program Files/Git/usr/bin/openssl.exe" req -x509 -newkey rsa:2048 -nodes -keyout .sqe/tls/key.pem -out .sqe/tls/cert.pem -days 2 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+node scripts/sqe/verify-https.cjs
+
+Linux/macOS: create .sqe/tls and use openssl with the same arguments, then run
+the same Node command. Assessment certificates expire after two days; regenerate
+when needed. The client explicitly trusts this certificate and validates its
+name and chain. Private keys are ignored and excluded from submission packages.
+
+Expected result: PASS. Evidence: evidence/runs/https/verification.json.
+Checks: employee and supervisor login, Secure/HttpOnly/SameSite cookies, HSTS,
+restricted CSP, missing-CSRF rejection with no database write, same-record leave
+submission and approval, and the plain-HTTP secure-cookie restriction.
+GitHub Actions runs this as a mandatory job of Required SQE gate.

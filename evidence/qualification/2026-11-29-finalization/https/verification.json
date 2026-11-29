@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-29T16:55:13.549Z",
+  "environment": "Isolated production-mode application behind a real loopback TLS reverse proxy; synthetic SQLite data only",
+  "tls": "Client explicitly trusts the assessment certificate and validates its SAN/chain; no rejectUnauthorized=false",
+  "checks": [
+    {
+      "role": "employee",
+      "login": "PASS",
+      "cookieAttributes": [
+        "Path=/",
+        "Expires=Mon, 30 Nov 2026 00:55:12 GMT",
+        "HttpOnly",
+        "Secure",
+        "SameSite=Lax"
+      ],
+      "tlsCertificateValidated": true
+    },
+    {
+      "role": "supervisor",
+      "login": "PASS",
+      "cookieAttributes": [
+        "Path=/",
+        "Expires=Mon, 30 Nov 2026 00:55:13 GMT",
+        "HttpOnly",
+        "Secure",
+        "SameSite=Lax"
+      ],
+      "tlsCertificateValidated": true
+    }
+  ],
+  "workflow": "Employee submission and supervisor approval preserve one saved record",
+  "csrfMissingToken": "403 with zero writes",
+  "secureCookieOverPlainHttp": "Not issued",
+  "hsts": "max-age=31536000",
+  "limitations": "This verifies the local production/proxy configuration, not an unrelated Railway application or an internet-hosted deployment."
+}

@@ -1,5 +1,5 @@
 TEST PLAN - SIMPLE VERSION
-Date / version: 24 November 2026 / 0.2
+Date / version: 29 November 2026 / 1.0
 
 PURPOSE
 This test plan explains how the leave-management application will be tested.
@@ -185,3 +185,5 @@ The final report must show:
 - The final release or HOLD recommendation.
 
 The report must use real evidence and must not hide failures or open problems.
+
+FINAL CHECKPOINT: See completion-report.txt, weekly/2026-11-29-completion.txt and evidence/qualification/2026-11-29-finalization/. Hosted integration verified; release HOLD for disclosed residual risks and unprovided academic evidence.
