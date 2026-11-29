@@ -25,7 +25,7 @@ with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED, compres
         if relative.parts[:2] == ('evidence', 'runs') or item.name.startswith(('evidence-baseline-', 'evidence-postfix-')):
             continue
         archive.write(item, Path('sqe-timeoff-management') / relative)
-    for name in ['SQE_TimeOff_Report_DRAFT.pdf','SQE_TimeOff_Report_DRAFT.html','assessment-summary.json','Project_24i-3134_24i-3176_C.pdf']:
+    for name in ['SQE_TimeOff_Report_DRAFT.pdf','SQE_TimeOff_Report_DRAFT.html','assessment-summary.json','Project_24i-3134_24i-3176_C.pdf','Project_24i-3134_24i-3176_C_Checklist.pdf','checklist-audit.html']:
         report=root/'dist'/name
         if report.exists(): archive.write(report,name)
 with zipfile.ZipFile(destination) as archive:

@@ -2,13 +2,13 @@ USE CASES - SIMPLE VERSION
 
 These tests use fake users and fake leave records. The test data is reset before
 each flow. Work was divided equally between the team members on 28 November 2026.
-Each person's own review of the work is still pending.
+Jibran reports that both members reviewed their work. Independent individual reruns and separate commits are not verified. These owners follow the existing allocation in ownership-allocation.txt; they are not new authorship claims.
 
 Each use case has one main flow, two alternatives, and two error cases.
 
 
 UC01 - REQUEST LEAVE
-Main owner: Muhammad Jibran
+Assigned demonstration/review owner: Muhammad Jibran
 This is workflow A: an employee asks for leave.
 
 Before the test:
@@ -43,7 +43,7 @@ status. A failed request does not create an unwanted record.
 
 
 UC02 - MANAGE YOUR OWN REQUEST
-Main owner: Muhammad Jibran
+Assigned demonstration/review owner: Alishba Nasir
 This supports workflow A: an employee manages a request they created.
 
 Before the test:
@@ -76,7 +76,7 @@ The same record remains. A completed request must not be reopened.
 
 
 UC03 - APPROVE A REQUEST
-Main owner: Muhammad Jibran
+Assigned demonstration/review owner: Muhammad Jibran
 This is workflow B: a supervisor decides on an employee's request.
 
 Before the test:
@@ -110,7 +110,7 @@ change its status.
 
 
 UC04 - REJECT A REQUEST
-Main owner: Muhammad Jibran
+Assigned demonstration/review owner: Alishba Nasir
 This is workflow B: a supervisor rejects an employee's request.
 
 Before the test:

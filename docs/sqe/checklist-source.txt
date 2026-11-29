@@ -1,0 +1,320 @@
+Below is the detailed, assignment-based PDF checklist. Each checkbox explains exactly what the report section must document, so another AI can use it to prepare or verify the report without guessing what the assignment means.
+
+I have retained the assignment's required numbers, testing criteria, evidence, and report contents. I have not added general academic-report sections such as an abstract, acknowledgements, or literature review because the assignment does not require them.
+
+The checklist distinguishes between:
+- Information and evidence that must appear in the PDF.
+- Files or implementation artifacts that the assignment requires you to submit separately in the repository or package.
+SE3002 Final Project — Detailed PDF Report Checklist
+Software Quality Engineering | Automated Testing of an Open-Source MIS | 120 Marks
+1. System and scope — 5 marks
+1.1 Selected MIS and repository
+- [ ] Identify the selected MIS. State the name of the existing open-source, web-based Management Information System selected from GitHub.
+- [ ] Provide the upstream repository URL. Include the original GitHub repository link.
+- [ ] Record the software licence. State the licence under which the selected repository is distributed.
+- [ ] Record the exact commit hash. Identify the precise upstream version used for the project.
+- [ ] Describe the selected module. Identify the module containing the two workflows selected for testing.
+- [ ] Establish the test environment. State that the MIS was run locally using synthetic records.
+1.2 Selected workflows
+- [ ] Describe two related workflows in one module. Explain what each workflow does in the selected MIS.
+- [ ] Document the starting condition of each workflow. State the system or record condition that must exist before the workflow begins.
+- [ ] Document the user action of each workflow. State the action performed by the user to execute the workflow.
+- [ ] Document the expected outcome of each workflow. State what the system should do after the user action.
+- [ ] Identify a shared record or value. Specify one record or value that one workflow changes and the other workflow uses.
+- [ ] Identify shared records for both workflows. State which records each workflow reads and which records it changes.
+1.3 Functional requirements
+- [ ] Document at least eight functional requirements. List the requirements identified across the two selected workflows.
+- [ ] Meet the minimum requirement count for each workflow. Include at least three functional requirements for each workflow.
+- [ ] Make the requirements traceable to the selected workflows. Identify which workflow each requirement belongs to.
+1.4 Business rules and roles
+- [ ] Document four business rules. State the four rules governing the selected workflows.
+- [ ] Include a boundary or limit rule. Identify the rule that defines a boundary, threshold, or limit.
+- [ ] Include a Boolean-condition decision rule. Identify a rule involving at least two Boolean conditions.
+- [ ] Include a state-change rule. Identify a business rule governing a change of state.
+- [ ] Document two user roles. Identify the two roles that have different permissions.
+- [ ] Explain the expected behaviour. Base the expected behaviour on repository documentation or on justified assumptions recorded in the test basis.
+1.5 Baseline and reproducibility
+- [ ] Identify the baseline version saved in Git. State which version of the MIS is used as the baseline.
+- [ ] Document installation commands. Provide the commands needed to install the selected MIS.
+- [ ] Document application startup commands. Provide the commands needed to start the application.
+- [ ] Document test-data seeding commands. Provide the commands used to create the synthetic test records.
+- [ ] Document reset commands. Provide the commands needed to reset the test environment between runs.
+
+2. Static analysis and metrics — 5 marks
+2.1 SonarQube analysis
+- [ ] Report complexity. Include the complexity metric obtained from SonarQube.
+- [ ] Report duplication. Include the code-duplication metric.
+- [ ] Report code smells. Include the code-smell results.
+- [ ] Report bugs. Include the bugs identified by SonarQube.
+- [ ] Report vulnerabilities. Include the vulnerabilities identified by SonarQube.
+- [ ] Report coverage. Include the code-coverage result.
+- [ ] Report technical debt. Include the technical-debt metric.
+- [ ] Report ratings. Include the relevant SonarQube quality ratings.
+- [ ] Explain the meaning of each metric. Describe what each reported metric reveals about the project's quality and risk.
+2.2 Cyclomatic complexity
+- [ ] Select one business-rule function. Identify the function whose cyclomatic complexity is calculated manually.
+- [ ] Include its Control Flow Graph (CFG). Show the control-flow structure used for the calculation.
+- [ ] Show the hand calculation. Document how the cyclomatic complexity is calculated from the CFG.
+- [ ] Compare with SonarQube. State the manually calculated value and the corresponding SonarQube value.
+
+3. Test plan, estimation and traceability — 7 marks
+3.1 Test plan
+- [ ] Define the testing scope. State what will be tested within the selected workflows.
+- [ ] Define the testing approach by risk level. Explain how testing techniques and depth are selected according to risk.
+- [ ] Identify testing roles. Document the roles and responsibilities involved in testing.
+- [ ] Describe the test environment. Identify the environment used for testing.
+- [ ] Describe the test data. Identify the data used in the tests.
+- [ ] Provide the testing schedule. Document the planned testing activities and schedule.
+- [ ] Define entry criteria. State the conditions required before testing begins.
+- [ ] Define exit criteria. State the conditions required for testing to finish.
+- [ ] Define suspension criteria. State the conditions under which testing is suspended.
+- [ ] Define resumption criteria. State the conditions under which suspended testing resumes.
+- [ ] Document testing risks. Identify the risks relevant to the testing plan.
+- [ ] Keep the test plan updated. Reflect changes made during the project.
+3.2 Estimation
+- [ ] Provide a three-point estimate for each area. Include the three-point estimates for every testing area.
+- [ ] Compare estimated and actual effort. At project completion, report the actual effort and compare it with the original estimates.
+3.3 Traceability
+- [ ] Include a Requirements Traceability Matrix (RTM). Connect the functional requirements to the corresponding tests.
+- [ ] Report requirements coverage. Show which requirements are covered by the tests.
+
+4. Risk register and exit criteria — 5 marks
+4.1 Risk register
+- [ ] Document at least eight product risks. Identify risks related to the product being tested.
+- [ ] Document at least two project risks. Identify risks related to carrying out the project.
+- [ ] Assign likelihood scores. Score each risk's likelihood from 1 to 5.
+- [ ] Assign impact scores. Score each risk's impact from 1 to 5.
+- [ ] Calculate risk scores. Use likelihood × impact.
+- [ ] Include a 5 × 5 risk matrix. Represent the risk levels using the required matrix.
+- [ ] Map risk levels to testing techniques. Explain which techniques are selected for different risk levels.
+- [ ] Map risk levels to testing depth. Explain how the depth of testing is determined by risk.
+4.2 Exit criteria
+- [ ] Define at least three exit criteria. Include a minimum of three criteria for deciding whether testing can finish.
+- [ ] Make every criterion measurable. The criteria must relate to functional, performance, usability, or security testing.
+- [ ] Link at least two criteria to the highest risks. Identify the high-risk items addressed by these exit criteria.
+
+5. White-box unit testing — 16 marks
+- [ ] Report unit-testing results for server-side business logic. Document the testing performed on the business logic.
+- [ ] Report statement coverage. Show whether 100% statement coverage has been achieved.
+- [ ] Report branch coverage. Show whether 100% branch coverage has been achieved.
+- [ ] Justify uncovered code. If any code remains uncovered, explain why it is uncovered.
+- [ ] Identify the critical module. State which module is treated as critical for condition-coverage testing.
+- [ ] Show complete MCC. Document complete Multiple Condition Coverage for the critical module.
+- [ ] Identify MC/DC pairs from MCC tables. Show the MC/DC pairs derived from the MCC tables.
+- [ ] Show coverage of all four business rules. Identify how the unit tests cover each of the four documented rules.
+
+6. API and integration testing — 10 marks
+6.1 Input testing techniques
+- [ ] Apply Equivalence Partitioning to every input. Identify the valid and invalid input groups for each input.
+- [ ] Test every identified equivalence partition. Include every valid and invalid group, using one invalid value per test.
+- [ ] Apply three-point Boundary Value Analysis to every input. Identify the boundary values for each input.
+- [ ] Test all three boundary positions. For every limit, test just below the limit, exactly at the limit, and just above the limit.
+- [ ] Use generated test data. Show that API and integration tests use the generated data required by the assignment.
+6.2 API coverage and behaviour
+- [ ] Report all API coverage criteria. Show the results demonstrating that all required API coverage criteria have been met.
+- [ ] Test business-rule rejections. Include tests for requests rejected by business rules.
+- [ ] Test invalid state transitions. Include tests for state changes that are not permitted.
+- [ ] Test repeated requests. Verify that repeated requests do not create duplicate records.
+- [ ] Read back shared records after success. Verify the shared records after successful operations.
+- [ ] Read back shared records after rejection. Verify that shared records remain correct after rejected operations.
+- [ ] Report endpoint weaknesses. Identify the weaknesses found in the tested endpoints.
+- [ ] Include cross-workflow checks. Verify the shared-record behaviour between the two workflows.
+6.3 Decision table and state transition testing
+- [ ] Prepare decision tables for applicable rules. For every business rule with two or more conditions, list the condition combinations and their expected outcomes.
+- [ ] Test the decision-table outcomes. Include tests for the expected outcomes of the listed combinations.
+- [ ] Test every allowed state transition. Include a test for each permitted change of state.
+- [ ] Test disallowed transitions. Include at least one disallowed change from each state.
+
+7. Automated test-data generation — 7 marks
+- [ ] Provide the OpenAPI specification. Include the specification for the selected endpoints, or use the project's existing specification if it is accurate.
+- [ ] Describe the generator. Document the generator built by the team and how it reads the OpenAPI specification.
+- [ ] Show generated EP classes. Demonstrate that the generator produces Equivalence Partitioning classes.
+- [ ] Show generated BVA values. Demonstrate that the generator produces three-point Boundary Value Analysis values.
+- [ ] Confirm API tests use generated output. Document that the API tests use the generator's output.
+- [ ] Show two changed constraints. Identify the two constraints changed in the specification.
+- [ ] Show regenerated test data. Document the regeneration after changing the constraints.
+- [ ] Demonstrate the effect of the changes. Show how the changed constraints affect the generated data.
+
+8. Use-case specification — 3 marks
+- [ ] Document two use cases per member. Include the required number of use cases for each group member.
+- [ ] Derive use cases from requirements. Identify the requirements from which the use cases are derived, or document use cases written by the team.
+- [ ] Include at least two alternative flows per use case. Describe the alternative flows for each use case.
+- [ ] Include at least two exception flows per use case. Describe the exception flows for each use case.
+- [ ] Document preconditions. State the conditions that must exist before each use case starts.
+- [ ] Document postconditions. State the conditions that must hold after each use case completes.
+
+9. Use-case test automation — 6 marks
+- [ ] Automate every use-case flow. Include Playwright automation for every alternative, exception, and main flow.
+- [ ] Assert the result shown by the application. Verify the result displayed to the user during the test.
+- [ ] Assert the postconditions. Verify the expected final conditions after each automated flow.
+
+10. Mutation analysis and CI quality gate — 8 marks
+10.1 Mutation testing
+- [ ] Run mutation testing on the business-rule module. Identify the module on which mutation testing was performed.
+- [ ] Report the mutation score. Include the score produced by the mutation tool.
+- [ ] Implement at least two custom mutation operators. Base the operators on the documented business rules.
+- [ ] Analyse at least 15 surviving mutants. Include the required number of surviving mutants in the analysis.
+- [ ] Classify surviving mutants. Identify whether each analysed mutant is equivalent, represents a missing test, or has a weak assertion.
+- [ ] Kill the killable mutants. Document the tests or assertions added or changed to kill mutants that can be killed.
+10.2 CI quality gate
+- [ ] Document the GitHub Actions pipeline. State that the pipeline runs on every pull request.
+- [ ] Include SonarQube in the pipeline.
+- [ ] Include all tests in the pipeline.
+- [ ] Include mutation testing in the pipeline.
+- [ ] Document the coverage threshold. State the justified coverage threshold used by the quality gate.
+- [ ] Document the mutation threshold. State the justified mutation threshold.
+- [ ] Document the SonarQube threshold. State the justified SonarQube threshold.
+- [ ] Show merge and deployment blocking. Demonstrate that failures or results below the justified thresholds block merging and deployment.
+- [ ] Document one fix through a pull request. Show the pipeline failing before the fix and passing after the fix.
+- [ ] Include one blocked pull request. Provide evidence of the pull request blocked by the pipeline.
+
+11. Usability and accessibility — 5 marks
+11.1 Automated browser tests
+- [ ] Include two Playwright browser tests. Provide one automated test for each selected workflow.
+- [ ] Open the task screen in each test.
+- [ ] Complete the task using test data.
+- [ ] Assert the expected confirmation. Verify that the application displays the expected confirmation after task completion.
+- [ ] Test business-rule rejection in one test. First submit a value rejected by the business rule.
+- [ ] Verify the error message. Confirm that the error explains what needs to be corrected.
+- [ ] Correct the rejected value. Submit the corrected value.
+- [ ] Verify success after correction. Assert that the application completes the task successfully.
+11.2 Keyboard navigation
+- [ ] Simulate keyboard navigation in one browser test.
+- [ ] Verify focus order. Assert that focus reaches the required fields and submit button in the expected order.
+- [ ] Verify keyboard submission. Assert that the form can be submitted using the keyboard.
+11.3 Lighthouse and axe-core
+- [ ] Run Lighthouse on each use case's key screen. Perform the checks while logged in using DevTools or Lighthouse CI with a login script.
+- [ ] Report Lighthouse accessibility results.
+- [ ] Report Lighthouse best-practices results.
+- [ ] Report Lighthouse SEO results.
+- [ ] Run a full axe-core scan. Use @axe-core/playwright.
+- [ ] Count duplicate findings once. If both Lighthouse and axe-core identify the same issue, count it only once.
+- [ ] Document every issue. For each issue, identify the affected element, user impact, and proposed fix.
+11.4 Improvement and evidence
+- [ ] Fix one screen. The screen may be part of the MIS or a team-created HTML page.
+- [ ] Rerun Lighthouse and axe-core.
+- [ ] Compare before and after. Show the results before and after the fix.
+- [ ] Submit the scripts and reports. Include the browser-test scripts, Playwright report, and Lighthouse and axe-core reports before and after the fix.
+
+12. Defensive security assessment — 6 marks
+12.1 Security scope and access control
+- [ ] Assess the team's local copy. Use synthetic data and test accounts.
+- [ ] Document the attack surface. Identify the attack surface relevant to the selected workflows.
+- [ ] Identify routes and data. Document the routes and data involved in both workflows.
+- [ ] Prepare an access matrix. Show which actions each test role should be able to perform.
+- [ ] Verify at least four access decisions using Playwright. Include decisions across the two roles.
+- [ ] Include an allowed action. Verify at least one action that should be permitted.
+- [ ] Include a denied action. Verify at least one action that should be denied.
+- [ ] Record every access check. Include role, action, expected result, observed result, and evidence.
+12.2 Passive security inspection
+- [ ] Run OWASP ZAP in passive mode. Run it while Playwright tests execute both workflows.
+- [ ] Review at least two relevant security controls. Examples in the assignment include session-cookie attributes and role checks.
+- [ ] Corroborate observations. Use source code or configuration to support the observations where possible.
+- [ ] Document the dependency audit. Run an open-source dependency audit.
+- [ ] Record checked packages and versions.
+- [ ] Report relevant observations. For each observation, identify the affected component, evidence, likely impact, and recommended correction.
+- [ ] Document verified controls with no findings. Include verified security controls even when the checks reveal no findings.
+
+13. Performance and recovery — 5 marks
+13.1 Performance workload
+- [ ] Select one operation. Choose an operation used by either selected workflow.
+- [ ] Set a response-time limit before testing.
+- [ ] Set an acceptable percentage of unexpected failures for each workload.
+- [ ] Use p95 as the response-time measure.
+- [ ] Explain why the limits suit the selected operation.
+13.2 k6 execution and results
+- [ ] Run one script with one simulated user.
+- [ ] Run the same script with at least five concurrent simulated users.
+- [ ] Run each setup twice.
+- [ ] Measure at least 60 seconds per run after the workload reaches the chosen number of users.
+- [ ] Use the same build, machine, and starting data for all runs.
+- [ ] Report p95 in milliseconds for each run.
+- [ ] Report requests completed per second for each run.
+- [ ] Report the percentage of unexpectedly failed requests for each run.
+- [ ] Compare each run with the defined limits.
+13.3 Failure and recovery
+- [ ] Automate one controlled failure-and-recovery test. Use a state-changing operation.
+- [ ] Document the failure scenario. Identify the controlled failure used in the test.
+- [ ] Verify persisted state after failure.
+- [ ] Restore the dependency.
+- [ ] Retry the operation.
+- [ ] Verify the expected final state.
+- [ ] Verify that retrying does not create duplicate records.
+- [ ] Submit the required performance evidence. Include scripts, raw output, environment details, and interpretation against the targets.
+
+14. Defect management and root cause analysis — 7 marks
+- [ ] Document defects in GitHub Issues. Identify the defects recorded during testing.
+- [ ] Record severity for each defect.
+- [ ] Record priority for each defect.
+- [ ] Record defect status.
+- [ ] Record the triage decision.
+- [ ] Perform root cause analysis for at least two major defects.
+- [ ] Include 5 Whys analysis for the major defects.
+- [ ] Include Fishbone analysis for the major defects.
+- [ ] Document corrective actions.
+- [ ] Document preventive actions.
+- [ ] Include Pareto analysis by defect category.
+- [ ] Link defect weaknesses to the risk register.
+
+15. Monitoring and test completion report — 5 marks
+15.1 Weekly monitoring
+- [ ] Include weekly progress reports against the test plan.
+- [ ] Document control actions taken in response to progress or deviations.
+- [ ] Report GQM metrics. Include defect density, requirements coverage, and reopen rate.
+- [ ] Interpret the GQM metrics in context.
+15.2 Test completion report
+- [ ] List tested items.
+- [ ] List not-tested items.
+- [ ] Document deviations.
+- [ ] Document open defects.
+- [ ] Report residual risk for each risk.
+- [ ] Provide a release or hold recommendation.
+- [ ] Make the recommendation evidence-based.
+
+16. Viva, live task and AI-use record — 20 marks
+The PDF must include the following report-related requirements:
+- [ ] Identify area ownership. State which project area each member owns.
+- [ ] Include the AI-use record. Document the AI use required by the assignment.
+- [ ] Identify each AI tool used.
+- [ ] Document the purpose of AI use.
+- [ ] Document the AI output.
+- [ ] Explain what was checked or changed.
+The assignment also requires keeping prompts and being able to explain the work during viva. These are project/integrity obligations; the PDF requirement is the AI-use record and area ownership stated above.
+
+17. Final PDF contents and finding documentation
+The assignment explicitly states that the PDF must contain:
+- [ ] Project scope. Include the selected MIS, workflows, requirements, business rules, roles, and test basis documented in Section 1.
+- [ ] Risk register. Include the product and project risks, scores, matrix, and risk-based testing mapping.
+- [ ] Traceability table. Include the RTM and requirements coverage.
+- [ ] Results for each testing activity. Document the results of every testing activity required by the assignment.
+- [ ] Area ownership. Identify the testing/project area owned by each member.
+- [ ] AI-use record. Include the required disclosure record.
+- [ ] Evidence links. Provide links to the evidence supporting the report's results.
+- [ ] Test management documents. Include the test plan, estimates, risk register, exit criteria, traceability, defect-management records, weekly progress reports, GQM metrics, and test completion report.
+- [ ] API findings. For each API finding, document root cause, severity, risk, and fix, and link it to the risk register.
+- [ ] Accessibility findings. For each accessibility finding, document root cause, severity, risk, and fix, and link it to the risk register.
+- [ ] Security findings. For each security finding, document root cause, severity, risk, and fix, and link it to the risk register.
+- [ ] Performance findings. For each performance finding, document root cause, severity, risk, and fix, and link it to the risk register.
+- [ ] Release or hold decision. End the report with a release or hold decision.
+- [ ] Three release criteria. Show actual versus target for each of the three release criteria.
+
+Final verification: What must be submitted separately?
+The assignment requires one final package per group: a PDF report and a ZIP of the Git repository.
+
+These items are required in the repository/package, rather than needing their complete source contents pasted into the PDF:
+- [ ] Upstream reference and baseline commit.
+- [ ] Reproducible setup and reset instructions.
+- [ ] Runnable scripts and test data.
+- [ ] Tool versions.
+- [ ] CI configuration.
+- [ ] Documented change.
+- [ ] Blocked pull request.
+- [ ] .git folder, preserving commit history.
+The PDF must provide the required documentation, results, and evidence links for these activities.
+Verification against the assignment
+This checklist has been checked against the assignment's:
+- Project instructions, Sections 1–6.
+- Final package and PDF requirements.
+- Marking rubric, including all 16 components and their marks.
+- AI-use and academic-integrity section, where relevant to the PDF.
+The checklist preserves the assignment's specified quantities and criteria, including the minimum requirements, test coverage, flow counts, surviving mutants, access decisions, workload repetitions, report contents, and release criteria. It does not add unrequested report sections.

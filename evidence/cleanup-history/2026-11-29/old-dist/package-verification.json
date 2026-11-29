@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "packagedHead": "db4ecb4e274d3e5ac994beb25bab062ad4377c33",
+  "zipSha256": "cb27f74dae69d913bd3f42222f66c28cd4215b3f665e8404b3e98ef7393932e2",
+  "verifiedEvidenceFiles": 653,
+  "gitHistoryPreserved": true,
+  "gitFsck": "PASS",
+  "extractedCheckoutClean": true,
+  "unitCoverageRequirement": "PASS",
+  "releaseDecision": "HOLD"
+}

@@ -1,0 +1,1973 @@
+{
+  "specVersion": "1.0.1",
+  "policy": {
+    "fixtureYear": 2026,
+    "remainingAllowance": 1,
+    "leaveTypeLimit": 10,
+    "dayStep": 0.5,
+    "note": "These policy values are installed in isolated fixtures; they are not invented server-wide constants."
+  },
+  "cases": [
+    {
+      "id": "API-GEN-0001",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "username",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "employee@team.test",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0002",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "username",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0003",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "username",
+      "partition": "malformed-email",
+      "partitions": [
+        "malformed-email"
+      ],
+      "value": "invalid",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0004",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "username",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string"
+      ],
+      "value": "",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0005",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "password",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "SQE-Test-2026!",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0006",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "password",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0007",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "password",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string",
+        "minLength--1"
+      ],
+      "value": "",
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0008",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "password",
+      "partition": "minLength-0",
+      "partitions": [
+        "minLength-0"
+      ],
+      "value": "x",
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0009",
+      "endpoint": "/login",
+      "method": "post",
+      "location": "form",
+      "field": "password",
+      "partition": "minLength-1",
+      "partitions": [
+        "minLength-1"
+      ],
+      "value": "xx",
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0010",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": 2026,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0011",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "omitted-optional",
+      "partitions": [
+        "omitted-optional"
+      ],
+      "value": null,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0012",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0013",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0014",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0015",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "minimum-at",
+      "partitions": [
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0016",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0017",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "maximum-below",
+      "partitions": [
+        "maximum-below"
+      ],
+      "value": 9998,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0018",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "maximum-at",
+      "partitions": [
+        "maximum-at"
+      ],
+      "value": 9999,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0019",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "year",
+      "partition": "maximum-above",
+      "partitions": [
+        "maximum-above"
+      ],
+      "value": 10000,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0020",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "show_full_year",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "boolean-member"
+      ],
+      "value": false,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0021",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "show_full_year",
+      "partition": "omitted-optional",
+      "partitions": [
+        "omitted-optional"
+      ],
+      "value": null,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0022",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "show_full_year",
+      "partition": "boolean-member",
+      "partitions": [
+        "boolean-member"
+      ],
+      "value": true,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0023",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "query",
+      "field": "show_full_year",
+      "partition": "non-boolean-string",
+      "partitions": [
+        "non-boolean-string"
+      ],
+      "value": "not-a-boolean",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0024",
+      "endpoint": "/calendar/",
+      "method": "get",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0025",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 0,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0026",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "omitted-optional",
+      "partitions": [
+        "omitted-optional"
+      ],
+      "value": null,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0027",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0028",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0029",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": -1,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0030",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "user",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0031",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0032",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0033",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0034",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0035",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0036",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "leave_type",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0037",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "2026-12-07",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0038",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0039",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date",
+      "partition": "invalid-calendar-date",
+      "partitions": [
+        "invalid-calendar-date"
+      ],
+      "value": "2026-02-30",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0040",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date",
+      "partition": "invalid-format",
+      "partitions": [
+        "invalid-format"
+      ],
+      "value": "not-a-date",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0041",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string"
+      ],
+      "value": "",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0042",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "2026-12-07",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0043",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0044",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date",
+      "partition": "invalid-calendar-date",
+      "partitions": [
+        "invalid-calendar-date"
+      ],
+      "value": "2026-02-30",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0045",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date",
+      "partition": "invalid-format",
+      "partitions": [
+        "invalid-format"
+      ],
+      "value": "not-a-date",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0046",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string"
+      ],
+      "value": "",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0047",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "enum-member",
+        "enum-boundary-1-0"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0048",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0049",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0050",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0051",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "enum-member",
+      "partitions": [
+        "enum-member",
+        "enum-boundary-1-1",
+        "enum-boundary-3--1"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0052",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "enum-member",
+      "partitions": [
+        "enum-member",
+        "enum-boundary-3-0"
+      ],
+      "value": 3,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0053",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "outside-enum",
+      "partitions": [
+        "outside-enum",
+        "enum-boundary-3-1"
+      ],
+      "value": 4,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0054",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "from_date_part",
+      "partition": "enum-boundary-1--1",
+      "partitions": [
+        "enum-boundary-1--1"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0055",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "enum-member",
+        "enum-boundary-1-0"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0056",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0057",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0058",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0059",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "enum-member",
+      "partitions": [
+        "enum-member",
+        "enum-boundary-1-1",
+        "enum-boundary-3--1"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0060",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "enum-member",
+      "partitions": [
+        "enum-member",
+        "enum-boundary-3-0"
+      ],
+      "value": 3,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0061",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "outside-enum",
+      "partitions": [
+        "outside-enum",
+        "enum-boundary-3-1"
+      ],
+      "value": 4,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0062",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "to_date_part",
+      "partition": "enum-boundary-1--1",
+      "partitions": [
+        "enum-boundary-1--1"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0063",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "reason",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "Synthetic generated request",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0064",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "reason",
+      "partition": "omitted-optional",
+      "partitions": [
+        "omitted-optional"
+      ],
+      "value": null,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0065",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "reason",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string"
+      ],
+      "value": "",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0066",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "redirect_back_to",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example"
+      ],
+      "value": "/calendar/?year=2026",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0067",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "redirect_back_to",
+      "partition": "omitted-optional",
+      "partitions": [
+        "omitted-optional"
+      ],
+      "value": null,
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0068",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "form",
+      "field": "redirect_back_to",
+      "partition": "empty-string",
+      "partitions": [
+        "empty-string"
+      ],
+      "value": "",
+      "valid": true,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0069",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0070",
+      "endpoint": "/requests/",
+      "method": "get",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0071",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0072",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0073",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0074",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0075",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0076",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0077",
+      "endpoint": "/requests/approve/",
+      "method": "post",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0078",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0079",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0080",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0081",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0082",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0083",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0084",
+      "endpoint": "/requests/reject/",
+      "method": "post",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0085",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0086",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0087",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0088",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0089",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0090",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0091",
+      "endpoint": "/requests/cancel/",
+      "method": "post",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0092",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0093",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0094",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0095",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0096",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0097",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "form",
+      "field": "request",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0098",
+      "endpoint": "/requests/revoke/",
+      "method": "post",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0099",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "valid-example",
+      "partitions": [
+        "valid-example",
+        "minimum-at"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "EP",
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0100",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "missing-required",
+      "partitions": [
+        "missing-required"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0101",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "non-integer",
+      "partitions": [
+        "non-integer"
+      ],
+      "value": "not-a-number",
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0102",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "fractional",
+      "partitions": [
+        "fractional"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ]
+    },
+    {
+      "id": "API-GEN-0103",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "minimum-below",
+      "partitions": [
+        "minimum-below"
+      ],
+      "value": 0,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0104",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "path",
+      "field": "leaveId",
+      "partition": "minimum-above",
+      "partitions": [
+        "minimum-above"
+      ],
+      "value": 2,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ]
+    },
+    {
+      "id": "API-GEN-0105",
+      "endpoint": "/calendar/leave-summary/{leaveId}/",
+      "method": "get",
+      "location": "cookie",
+      "field": "connect.sid",
+      "partition": "missing-session",
+      "partitions": [
+        "missing-session"
+      ],
+      "value": null,
+      "valid": false,
+      "technique": "EP",
+      "techniques": [
+        "EP"
+      ],
+      "omit": true
+    },
+    {
+      "id": "API-GEN-0106",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "remainingAllowance",
+      "partition": "limit--0.5",
+      "partitions": [
+        "limit--0.5"
+      ],
+      "value": 0.5,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 1,
+      "unit": "deducted-working-days"
+    },
+    {
+      "id": "API-GEN-0107",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "remainingAllowance",
+      "partition": "limit-0",
+      "partitions": [
+        "limit-0"
+      ],
+      "value": 1,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 1,
+      "unit": "deducted-working-days"
+    },
+    {
+      "id": "API-GEN-0108",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "remainingAllowance",
+      "partition": "limit-0.5",
+      "partitions": [
+        "limit-0.5"
+      ],
+      "value": 1.5,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 1,
+      "unit": "deducted-working-days"
+    },
+    {
+      "id": "API-GEN-0109",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "leaveTypeLimit",
+      "partition": "limit--0.5",
+      "partitions": [
+        "limit--0.5"
+      ],
+      "value": 9.5,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 10,
+      "unit": "deducted-working-days"
+    },
+    {
+      "id": "API-GEN-0110",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "leaveTypeLimit",
+      "partition": "limit-0",
+      "partitions": [
+        "limit-0"
+      ],
+      "value": 10,
+      "valid": true,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 10,
+      "unit": "deducted-working-days"
+    },
+    {
+      "id": "API-GEN-0111",
+      "endpoint": "/calendar/bookleave/",
+      "method": "post",
+      "location": "policy",
+      "field": "leaveTypeLimit",
+      "partition": "limit-0.5",
+      "partitions": [
+        "limit-0.5"
+      ],
+      "value": 10.5,
+      "valid": false,
+      "technique": "BVA",
+      "techniques": [
+        "BVA"
+      ],
+      "configuredLimit": 10,
+      "unit": "deducted-working-days"
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+PROJECT FILES GUIDE
+TimeOff.Management / SE3002 Software Quality Engineering
+Prepared: 29 November 2026
+
+This guide lists the names and purposes of files discussed in our project chat.
+All paths are relative to this application repository unless marked OUTSIDE.
+Use Ctrl+F to find a filename, tool or project area.
+AI-assisted drafting; the referenced paths were checked against the workspace.
+
+HOW TO USE THIS GUIDE
+- Source/scripts explain implementation; they are not proof a run succeeded.
+- evidence/runs/, coverage/ and playwright-report/ are working outputs that reruns
+  can overwrite. Read the recorded date, source and status.
+- Dated evidence folders preserve actual checkpoints, including failed attempts.
+  Historical results are not automatically the current qualification.
+- The main PDF and filled checklist are separate documents.
+- Assigned responsibility and user-reported effort are not independent proof of
+  authorship, individual reruns or viva readiness.
+- This guide does not perform tests or rebuild existing deliverables. A ZIP
+  contains the source/evidence snapshot present when that ZIP was generated.
+- Earlier messages referred to qualitygate.json; the preserved Sonar filename
+  used below is quality-gate.json.
+
+Entry format: path :: purpose
+
+01. SETUP, STARTUP AND COMMAND GUIDES
+===================================
+README.md :: Original application overview and upstream usage information.
+docs/SQE-SETUP.txt :: Project-specific install, synthetic accounts, start, seed and reset instructions.
+docs/SQE-IMPLEMENTATION-PLAN.txt :: Original roadmap, provisional estimates, relative schedule and assessment approach. Its planning statements retain their dated context.
+package.json :: Current npm command definitions and declared dependencies.
+package-lock.json :: Exact resolved dependency versions for reproducible npm ci and dependency assessment.
+.nvmrc :: Requested Node version.
+config/app.json :: Application settings, including synthetic-environment/email configuration.
+config/db.json :: Database environment and storage/connection settings.
+scripts/demo-db.cjs :: Creates or resets synthetic demo users, roles and pending leave data.
+scripts/verify-setup.cjs :: Verifies isolated repeated seed/reset, logins, role permissions and supervisor queue.
+scripts/sqe/verify-phase0.cjs :: Baseline clean-setup reproducibility verification.
+compose.sqe.yml :: Docker Compose assessment service configuration, including SonarQube.
+../SONARQUBE-GUIDE.txt :: OUTSIDE REPO: saved SonarQube setup/command guide in the parent SQE Project folder.
+../PLAYWRIGHT-GUIDE.txt :: OUTSIDE REPO: saved Playwright command guide in the parent SQE Project folder.
+
+02. PROJECT MANUAL, BASELINE, REQUIREMENTS AND RULES
+=================================================
+docs/sqe/assignment/SE3002-SQE-Final-Project-Fall-2026.pdf :: Preserved authoritative seven-page assignment and marking rubric.
+LICENSE :: Original application licence.
+docs/sqe/project-register.json :: Team/project details, upstream references, repository information and explicitly unprovided registration details.
+docs/sqe/baseline.txt :: Upstream URL, exact original SHA, preserved baseline tag and reproduction commands.
+docs/sqe/scope.txt :: Selected workflows, shared records, coverage scope and limitations.
+docs/sqe/requirements.csv :: FR01-FR12, workflow membership, source references and risk IDs.
+docs/sqe/business-rules.txt :: BR01 allowance/type caps, BR02 auto-approval, BR03 permissions/states and BR04 overlap/day parts.
+docs/sqe/test-basis.txt :: Source-backed expected behavior and justified assumptions, including unbounded-input limitations.
+docs/sqe/access-matrix.csv :: Role permissions, allowed/denied actions and route/data references.
+docs/sqe/state-table.csv :: Five states and four actions, with permitted/disallowed outcomes and test links.
+docs/sqe/traceability.csv :: Requirement/rule/risk/test/defect responsibility links; compare with executed dated traceability evidence.
+
+03. TEST PLAN, ESTIMATION, RISKS AND MONITORING
+============================================
+docs/sqe/test-plan.txt :: Scope, risk-based approach, roles, environment, entry/exit/suspension/resumption criteria and release targets.
+docs/sqe/estimates.csv :: Original three-point estimates, PERT values, reported actual ranges and variance.
+docs/sqe/effort.csv :: User-reported activity effort ranges; not independently measured exact hours.
+docs/sqe/effort-area-reconciliation.csv :: Maps activities to original estimation areas, including confirmed defect/RCA multiplicities.
+docs/sqe/effort-reconciliation.txt :: Explains actual-versus-estimate reconciliation, range basis and scope differences.
+docs/sqe/risk-register.csv :: Product/project risks, likelihood, impact, score, mitigation, evidence and residual risks.
+docs/sqe/risk-matrix.csv :: 5x5 likelihood-by-impact matrix and risk ID placement.
+docs/sqe/weekly/2026-11-24-phase0.txt :: Early dated setup/planning checkpoint.
+docs/sqe/weekly/2026-11-24-implementation.txt :: Dated implementation progress and control actions.
+docs/sqe/weekly/2026-11-26-completion.txt :: Historical qualification/progress checkpoint.
+docs/sqe/weekly/2026-11-29-completion.txt :: Later recorded progress and GQM interpretation.
+docs/sqe/completion-report.txt :: Tested/not-tested items, deviations, gaps, residual risk and release/HOLD reasoning.
+docs/sqe/final-submission-status.txt :: Submission state and remaining evidence/compliance limitations.
+
+04. SERVER BUSINESS LOGIC AND FULL COVERAGE
+=========================================
+app.js :: Express startup, middleware, security headers and error handling.
+bin/ :: Startup and maintenance entrypoints, including extensionless Node files.
+lib/model/ :: Business rules, domain models and persistence.
+lib/route/ :: HTTP workflow handlers and supporting operations.
+lib/middleware/ :: Session, validation, redirect and request-security support.
+lib/passport/ :: Authentication strategies and session-user serialization/restoration.
+lib/security/ :: Security helpers, including password-reset tokens.
+lib/model/db/leave.js :: Leave persistence and lifecycle/state changes.
+lib/model/mixin/user/absence_aware.js :: Allowance, type caps, overlaps, own leave and supervised leave behavior.
+lib/model/leave_request_parameters.js :: Leave-submission validation and parameter construction.
+lib/model/leave_day.js :: Leave date/day-part representation and decisions.
+lib/model/db/user.js :: User/password operations and atomic password-reset consumption.
+migrations/ :: Schema/data upgrade scripts, explicitly excluded from the requested server coverage denominator.
+vitest.config.mjs :: Own-test selection, workers, V8 coverage configuration and thresholds.
+scripts/sqe/coverage-scope.mjs :: Classifies server sources and explicit non-server/migration exclusions.
+scripts/sqe/inventory.mjs :: Generates source inventory and coverage-scope audit records.
+scripts/sqe/verify-unit-coverage.mjs :: Checks complete server inventory, passing/non-skipped units and 100% metrics; writes qualification proof.
+docs/sqe/source-inventory.csv :: Server source inventory and recorded file hashes.
+docs/sqe/coverage-scope-audit.csv :: Reasons repository files are inside or outside server coverage.
+docs/sqe/business-logic-coverage-scope.txt :: Readable coverage boundary and migration-exclusion explanation.
+docs/sqe/coverage-gaps.csv :: Earlier gap tracking; not automatically the current uncovered count.
+coverage/unit/index.html :: Openable working unit-coverage report.
+coverage/unit/coverage-summary.json :: Working per-file and total statement/branch/function/line counts.
+coverage/unit/lcov.info :: Working LCOV data used by SonarQube.
+coverage/unit/qualification.json :: Working unit count, source hashes, include/exclude rules and coverage proof.
+
+05. UNIT TESTS, MCC, MC/DC AND HAND CFG
+====================================
+tests/team/unit/rules.test.mjs :: Selected business-rule unit tests, MCC inputs, half-days, allowance/cap boundaries and overlap decisions.
+tests/team/unit/lifecycle.test.mjs :: State-action cases, invalid transitions, diagnostics and preserved state.
+tests/team/unit/mutation-regressions.test.mjs :: Stronger assertions added for previously surviving rule mutants.
+tests/team/unit/authentication.test.mjs :: Authentication and password-bound session behavior.
+tests/team/unit/security-completion.test.mjs :: CSRF and reset-token helper tests.
+tests/team/unit/security-remediation.test.mjs :: Security correction/configuration regressions.
+tests/team/unit/login-routes.test.mjs :: Login, registration, logout, session renewal and reset routes.
+tests/team/unit/startup-commands.test.mjs :: Startup, middleware, response/header and command behavior.
+tests/team/unit/server-entrypoints.test.mjs :: Extensionless server entrypoint coverage.
+tests/team/unit/http-errors.test.mjs :: Late-response/header error handling, including DEF-005 regression.
+tests/team/unit/generator.test.mjs :: Generator determinism, unique cases and changed-policy boundaries.
+tests/team/unit/ :: Other own unit suites for the complete server inventory; an additional file index is at the end.
+tests/team/migrations/migrations.test.mjs :: Separate migration tests; these do not put migrations in unit coverage.
+tests/team/helpers/harness.cjs :: Isolated synthetic SQLite app/server, roles, reset/login/request and record helpers.
+tests/team/helpers/unit-model.cjs :: Isolated model fixtures/helpers.
+tests/team/helpers/load-unit.cjs :: Native CommonJS unit loading with controlled collaborators.
+tests/team/helpers/route-unit.cjs :: Controlled request/response invocation for route unit tests.
+docs/sqe/decisions-mcc-mcdc.csv :: Condition combinations, outcomes, feasibility and linked cases; the audit records the missing BR01 combination-table gap.
+docs/sqe/mcdc-pairs.txt :: Condition meanings and MC/DC pairs.
+scripts/sqe/decisions.mjs :: Builds decision-table records; inspect generated scope before replacing reviewed tables.
+lib/model/auto_approval.js :: One production auto-approval function used for the manual/Sonar complexity comparison.
+docs/sqe/CFG.png :: User-provided CFG, moved here from its earlier root-folder location.
+docs/sqe/static-cfg.mmd :: Supporting source-level CFG representation.
+docs/sqe/sonarCube_CFG_verification.png :: Saved visual Sonar complexity comparison evidence.
+
+06. SONARQUBE AND STATIC ANALYSIS
+================================
+sonar-project.properties :: Scan properties, source paths and coverage integration.
+scripts/sqe/sonar.mjs :: Actual Sonar analysis, metrics/issues collection and quality-gate enforcement.
+docs/sqe/static-analysis.txt :: Metric meanings, manual cyclomatic calculation and exact function/file measurement instructions.
+evidence/qualification/2026-11-29-finalization/static/metrics.json :: Preserved Sonar metric values.
+evidence/qualification/2026-11-29-finalization/static/issues.json :: Recorded issue details/states; closed issues are not current open findings.
+evidence/qualification/2026-11-29-finalization/static/quality-gate.json :: Conditions, thresholds, actual values and overall gate result.
+evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json :: Actual complexity/functions measurement for auto_approval.js.
+evidence/qualification/2026-11-29-finalization/static/compute-task.json :: Sonar compute-engine processing record.
+evidence/qualification/2026-11-29-finalization/static/report-task.txt :: Submitted scanner task/project reference.
+
+07. API/INTEGRATION, EP/BVA AND GENERATED INPUTS
+=============================================
+openapi/leave-management.yaml :: Endpoint/session/form specification and fixture policy constraints; the audit identifies its current CSRF-contract gap.
+scripts/sqe/generate-api-data.mjs :: Reads OpenAPI and generates identified EP and three-point BVA cases.
+tests/team/generated/api-cases.json :: Working generated inputs consumed by API suites; recreated by data:generate and test presteps.
+tests/team/api/workflows.test.mjs :: Generated submission cases, shared-record approval/rejection, rule/state/permission/repeat checks and DB read-backs.
+tests/team/api/contract.test.mjs :: Other generated endpoint/input cases; malformed-cookie cases currently collapse to absent-cookie execution, as documented in the audit.
+tests/team/api/overlap-regression.test.mjs :: HTTP/persistence overlap and enclosure regressions.
+tests/team/api/security-completion.test.mjs :: Real missing/foreign-CSRF rejection, atomic reset and old-session invalidation checks.
+tests/team/api/session-concurrency.test.mjs :: Concurrent session/login regressions.
+tests/team/api/upload-limits.test.mjs :: Bounded multipart upload/import behavior.
+scripts/sqe/demonstrate-regeneration.mjs :: Changes two cloned policy constraints, regenerates data, installs fixture policies and checks real accepted/rejected outcomes.
+evidence/qualification/2026-11-29-checklist/api-cases.json :: Preserved generated baseline data.
+evidence/qualification/2026-11-29-checklist/generated-case-execution-map.json :: Maps generated IDs to recorded API executions/results.
+evidence/qualification/2026-11-29-checklist/generator/spec-before.yaml :: Baseline demonstration specification.
+evidence/qualification/2026-11-29-checklist/generator/spec-after.yaml :: Changed demonstration specification, not a production-wide policy change.
+evidence/qualification/2026-11-29-checklist/generator/generated-before.json :: Inputs from the baseline policy.
+evidence/qualification/2026-11-29-checklist/generator/generated-after.json :: Inputs regenerated after both policy changes.
+evidence/qualification/2026-11-29-checklist/generator/comparison.json :: Actual constraint/value changes and recorded boundary outcomes.
+evidence/qualification/2026-11-29-checklist/regeneration.log :: Captured local demonstration execution.
+
+08. USE CASES, PLAYWRIGHT, KEYBOARD AND CORRECTION
+===============================================
+docs/sqe/use-cases.txt :: Four use cases with main/alternative/exception flows, pre/postconditions and assigned demo/review owners.
+tests/team/e2e/workflows.spec.cjs :: UC01-UC04 automation. UC01-M handles keyboard focus/Enter; UC01-E1 rejects/corrects allowance input; approval/rejection loop generates UC03/UC04.
+playwright.config.cjs :: Test directory, browser selection, workers, timeouts and report destinations.
+playwright-report/index.html :: Openable local HTML report from the run that generated it.
+evidence/qualification/2026-11-29-finalization/functional/playwright-results.json :: Preserved browser statuses, case names and timings.
+evidence/qualification/2026-11-29-finalization/functional/vitest-results.json :: Preserved combined own-test execution, including API/recovery/unit/migration cases.
+evidence/assessment/2026-11-24/playwright-report/index.html :: Historical HTML browser report, not the later checkpoint.
+
+09. LIGHTHOUSE, AXE AND ACCESSIBILITY FINDINGS
+============================================
+scripts/sqe/accessibility.mjs :: Authenticated Lighthouse accessibility/best-practices/SEO plus full axe scans and a separate open-modal axe audit.
+public/css/sqe-accessibility.css :: Accessibility contrast/focus-related styling changes.
+views/partials/book_leave_modal.hbs :: Booking-form labels, controls and markup.
+views/partials/header.hbs :: Navigation/notification markup; a notification accessible-name issue remains in the preserved after scan.
+views/layouts/main.hbs :: Shared layout, asset inclusion and relevant semantic/security markup.
+docs/sqe/findings/accessibility.csv :: Historical baseline element/impact/cause/risk/proposed-fix records.
+docs/sqe/checklist-findings.csv :: Stage-labeled API/accessibility/security/performance findings; filter by domain and do not add historical/current instances as separate current defects.
+evidence/assessment/2026-11-24/runs/accessibility/before/ :: BEFORE snapshot: three screen Lighthouse HTML/JSON reports, four screen/modal axe JSON reports and summary.json.
+evidence/qualification/2026-11-29-finalization/functional/accessibility/after/ :: AFTER snapshot with corresponding files. Booking modal has axe only; approval/rejection share requests-supervisor.
+
+Accessibility report filenames inside BOTH before/after folders:
+  calendar-employee-lighthouse.html / calendar-employee-lighthouse.json
+  requests-employee-lighthouse.html / requests-employee-lighthouse.json
+  requests-supervisor-lighthouse.html / requests-supervisor-lighthouse.json
+  calendar-employee-axe.json
+  booking-modal-axe.json
+  requests-employee-axe.json
+  requests-supervisor-axe.json
+  summary.json
+
+10. DEFENSIVE SECURITY AND SOURCE-CORRELATED CONTROLS
+===================================================
+tests/team/e2e/defensive-security.spec.cjs :: Six normal UI access decisions, allowed/denied outcomes and persisted postconditions.
+tests/team/e2e/security.spec.cjs :: Four additional Playwright endpoint-role decisions following browser login.
+docs/sqe/security/access-verification.csv :: Readable expected/observed UI decisions and original dated evidence links.
+scripts/sqe/security.mjs :: Runs workflow traffic through dedicated safe/passive ZAP; collects scope, queue, observations and supplemental npm audit.
+scripts/sqe/dependency-check.mjs :: Actual strict OWASP dependency scan and execution status; scanner errors do not become a clean scan.
+docs/sqe/security/section4-assessment.txt :: Dated attack-surface/routes/data and assessment narrative; consult newer remediation for later changes.
+docs/sqe/security/controls-review.csv :: Dated expected/actual/source control review; later HTTPS/reset verification has newer evidence.
+docs/sqe/security/findings.csv :: Security causes, impact, severity, risk, recommendations and status references.
+docs/sqe/security/remediation.csv :: Per-finding corrections, evidence, remaining actions and unresolved risks.
+docs/sqe/security/finalization-2026-11-29.txt :: Correction summary, verification scope and residual limitations.
+docs/sqe/security/rerun.txt :: Defensive reproduction steps, including explicitly historical verification.
+docs/sqe/security/checked-packages.csv :: Earlier package/version inventory, not automatically the later snapshot.
+docs/sqe/security/dependency-components.csv :: Earlier dependency component inventory/context.
+docs/sqe/security/dependency-advisories.csv :: Earlier package/advisory association analysis.
+docs/sqe/security/dependency-warnings.csv :: Retained analyzer warnings.
+docs/sqe/security/passive-findings.csv :: Earlier normalized passive observations.
+docs/sqe/security/final-passive-findings.csv :: Later passive interpretation within its referenced dated scope.
+docs/sqe/security/compliance.csv :: Dated security requirement/evidence mapping.
+docs/sqe/security/Section4_Final_Verification.pdf :: Historical security verification supplement, not a new scan.
+docs/sqe/security/Section4_Final_Verification.html :: HTML counterpart of that historical supplement.
+docs/sqe/findings/security.txt :: Historical combined finding narrative; current corrections/gaps have separate newer records.
+lib/middleware/withSession.js :: Session secrets, cookies, secure deployment policy and store setup.
+lib/route/requests.js :: Decision route permissions/filtering and persisted operations.
+lib/middleware/csrf.js :: Session-CSRF validation and bounded multipart token handling.
+lib/security/password-reset.js :: Signed expiring password-reset tokens.
+lib/passport/index.js :: Authentication and password-bound session restoration.
+lib/route/login.js :: Login, registration, protected logout and password-reset routes.
+lib/middleware/session_aware_redirect.js :: Session-save-aware redirects and return-location handling.
+lib/middleware/serialize_store_writes.js :: SQLite session-write serialization.
+scripts/sqe/verify-https.cjs :: Isolated real TLS proxy/production-mode checks for certificates, cookies, HSTS/CSP/CSRF and shared-record workflow.
+docs/sqe/HTTPS-VERIFICATION.txt :: Assessment certificate generation commands and HTTPS verification scope.
+
+11. RECORDED SECURITY OUTPUTS
+============================
+evidence/qualification/2026-11-29-finalization/security/summary.json :: Recorded passive/audit status and counts.
+evidence/qualification/2026-11-29-finalization/security/zap-report.html :: Readable passive ZAP report.
+evidence/qualification/2026-11-29-finalization/security/zap-alerts.json :: Raw observations, not all established exploits.
+evidence/qualification/2026-11-29-finalization/security/zap-urls.json :: URLs observed by the proxy.
+evidence/qualification/2026-11-29-finalization/security/scope-and-activity.json :: Local scope and recorded active/spider state.
+evidence/qualification/2026-11-29-finalization/security/zap-passive-queue.json :: Passive queue-drain record.
+evidence/qualification/2026-11-29-finalization/security/mode.json :: Recorded safe proxy mode.
+evidence/qualification/2026-11-29-finalization/security/proxied-browser.log :: Workflow execution through the proxy.
+evidence/qualification/2026-11-29-finalization/security/ui-access/ :: SEC-UI-01 through SEC-UI-06 JSON records and PNG screenshots.
+evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/ :: employee.json, supervisor.json, outsider.json and secondary.json additional endpoint role results.
+evidence/qualification/2026-11-29-finalization/security/npm-audit.json :: Actual npm advisory output; denominator differs from Dependency-Check.
+evidence/qualification/2026-11-29-finalization/security/dependency-check/dependency-check-report.html :: Readable dependency assessment.
+evidence/qualification/2026-11-29-finalization/security/dependency-check/dependency-check-report.json :: Raw checked components, versions, identifiers and advisory matches.
+evidence/qualification/2026-11-29-finalization/security/dependency-check/execution.json :: Completion/error status, source/lockfile identity and counts.
+evidence/qualification/2026-11-29-finalization/security/dependency-check/execution.log :: Scanner execution/update log.
+evidence/qualification/2026-11-29-finalization/dependency-disposition.csv :: Recorded open advisory disposition, not invented risk acceptance.
+evidence/qualification/2026-11-29-checklist/checked-packages.csv :: Package/version export from the preserved later dependency assessment.
+evidence/qualification/2026-11-29-finalization/https/verification.json :: Actual scoped TLS/proxy result, not a public-cloud deployment claim.
+
+12. PERFORMANCE, K6 AND CONTROLLED RECOVERY
+=========================================
+performance/k6/leave-workload.js :: Authenticated supervisor queue workload, VUs, cookies, warm-up and p95/failure thresholds.
+scripts/sqe/performance.mjs :: Runs 1/5 VUs twice each with reset fixtures; captures environment, raw output and target comparison.
+tests/team/recovery/persistence.test.mjs :: REC-001 controlled pre-write failure, unchanged DB checks, restoration, retry, correct final ID/state and no duplicates.
+docs/sqe/findings/performance-harness.txt :: Invalid initial cookie-harness series and correction; not a product capacity result.
+evidence/qualification/2026-11-29-finalization/performance/results.json :: Four runs with VUs, repeats, p95 ms, requests/sec, unexpected failures and pass/fail.
+evidence/qualification/2026-11-29-finalization/performance/provenance.json :: Source/build, machine/runtime and file identity.
+evidence/qualification/2026-11-29-finalization/performance/execution-status.json :: Recorded series status.
+evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/ :: Raw four-run series: vu1-run1, vu1-run2, vu5-run1, vu5-run2, each containing raw.log and summary.json.
+
+13. MUTATION AND SURVIVOR PROOFS
+===============================
+stryker.config.mjs :: Mutated source ranges, runner, outputs, concurrency and mutation threshold.
+vitest.mutation.config.mjs :: Vitest configuration used by Stryker.
+scripts/sqe/custom-mutants.mjs :: Two business-rule custom operators, passing control and five mutant executions.
+scripts/sqe/analyse-mutants.mjs :: Extracts survivor information from an actual supplied report.
+scripts/sqe/equivalence-proofs.cjs :: Earlier focused checks, not a substitute for a later proof without matching scope.
+scripts/sqe/prove-survivors.cjs :: Actual ORM/date/domain checks supporting contextual-equivalence explanations.
+scripts/sqe/finalize-mutation-audit.mjs :: Matches populations/outcomes and writes reconciled proof/retest ledgers.
+docs/sqe/mutation/survivor-analysis.csv :: Original survivor classifications and reconciled outcomes.
+docs/sqe/mutation/final-survivor-review.csv :: Former final-survivor review, added assertions and remaining contextual equivalents.
+docs/sqe/mutation/original-survivors-retest.csv :: Retest/disposition of the original 33 analysed survivors.
+docs/sqe/mutation/survivor-verification.txt :: Readable recorded kills, remaining equivalence scope and limitations.
+evidence/qualification/2026-11-29-mutation/summary.json :: Dedicated mutation-audit totals.
+evidence/qualification/2026-11-29-mutation/all-mutant-dispositions.csv :: Full standard-population disposition ledger.
+evidence/qualification/2026-11-29-mutation/survivor-equivalence-proofs.json :: Supporting checks for remaining contextual equivalents.
+evidence/qualification/2026-11-29-mutation/source-integrity.json :: Source identity for that verification.
+evidence/qualification/2026-11-29-mutation/standard/mutation.json :: Raw dedicated Stryker result.
+evidence/qualification/2026-11-29-finalization/mutation/mutation.json :: Preserved hosted standard mutant statuses.
+evidence/qualification/2026-11-29-finalization/mutation/index.html :: Openable preserved mutation report.
+evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json :: Recorded custom control/mutant outcomes.
+evidence/qualification/2026-11-29-finalization/source-and-survivor-verification.json :: Hosted/runtime source and mutation-outcome matching.
+
+14. CI, PROTECTED PRS AND EVIDENCE CAPTURE
+=======================================
+.github/workflows/sqe-quality.yml :: Every-PR/main-push jobs and required aggregate gate.
+docs/sqe/repository-policy.txt :: Repository, authentic contribution and protected-integration policy.
+scripts/sqe/capture-github.py :: Captures real run/PR/issue states, visibility and branch protection using gh.
+scripts/sqe/freeze-finalization.py :: Freezes hosted artifacts and derives traceability/summary records.
+scripts/sqe/provenance.mjs :: Git/source/runtime and file-hash context for executed assessments.
+evidence/qualification/2026-11-29-finalization/github.json :: Captured PR, hosted result, actual issue state and protection/visibility.
+evidence/qualification/2026-11-29-finalization/github-before/pr-5.json :: Actual earlier blocked/failed PR5 state.
+evidence/qualification/2026-11-29-finalization/github-before/failed-before.log :: Genuine failing-before hosted log.
+evidence/qualification/2026-11-29-finalization/github-before/main-protection.json :: Required-check/admin enforcement at that checkpoint.
+evidence/qualification/2026-11-29-finalization/anonymous-public-repository.json :: Captured anonymous public-access metadata.
+evidence/qualification/2026-11-29-checklist/hosted-main.json :: Captured main CI status; distinct from a fresh detailed-artifact download.
+evidence/qualification/2026-11-29-finalization/summary.json :: Combined recorded totals and source context.
+evidence/qualification/2026-11-29-finalization/traceability.csv :: Requirement coverage derived from actual executions.
+
+15. DEFECTS, RCA, FISHBONES AND PARETO
+===================================
+docs/sqe/defects/github-issues.csv :: Five defect IDs and genuine GitHub issue links.
+docs/sqe/defects/DEF-001.txt :: Forbidden revocation reopened requests; baseline, correction and later status.
+docs/sqe/defects/DEF-002.txt :: Invalid employee-selection index behavior and correction.
+docs/sqe/defects/DEF-003.txt :: Missed enclosing-date overlap and correction.
+docs/sqe/defects/DEF-004.txt :: Hidden rejected decision and employee-history correction.
+docs/sqe/defects/DEF-005.txt :: Concurrent SQLite/late-response crash; confirmed faults distinguished from the exact unproven original race.
+docs/sqe/defects/RCA-DEF-001.txt :: Five Whys, actions and risk links for the state-integrity defect.
+docs/sqe/defects/RCA-DEF-003.txt :: Five Whys, actions and risk links for the overlap defect.
+docs/sqe/defects/fishbones.mmd :: Text-based cause/fishbone diagram source.
+docs/sqe/defects/mermaid diagram.png :: User-supplied graphical cause maps.
+docs/sqe/defects/pareto.csv :: Category/cumulative counts; not evidence of an assumed 80/20 pattern.
+docs/sqe/defects/implementation-pr.txt :: Historical fix-PR description and checkpoint.
+docs/sqe/defects/implementation-pr-ready.txt :: Prepared PR material; verify real hosted state separately.
+evidence/qualification/2026-11-29-finalization/issue-events.json :: Captured closure/reopen/lifecycle events.
+evidence/qualification/2026-11-29-finalization/gqm.json :: Recorded requirements evidence, density denominator and reopen counts.
+
+16. OWNERSHIP, AI DISCLOSURE AND VIVA
+===================================
+docs/sqe/ownership.csv :: Assigned responsibility weights/reviewers, not original authorship or measured effort.
+docs/sqe/ownership-allocation.txt :: Agreed allocation, reported activities and two-use-case demo assignments.
+docs/sqe/student-contributions.csv :: User-reported Jibran/Alishba activity participation.
+docs/sqe/ai-use.csv :: AI tool, purpose, output and checking/disclosure record.
+docs/sqe/prompts/ :: Preserved requests and assistance context, not measured test results.
+docs/sqe/viva-checklist.txt :: Owned-area explanation, selected test reruns and live-change preparation.
+.git/ :: Actual history/refs/baseline retained in the ZIP; changed author text alone does not prove participation.
+
+17. SEPARATE FILLED CHECKLIST AND AUDIT OUTPUTS
+=============================================
+docs/sqe/checklist-source.txt :: Copied user-supplied assignment checklist.
+docs/sqe/checklist-basis.json :: Per-item explanations, scope, evidence and status mapping used by the generator.
+docs/sqe/checklist-filled.txt :: Readable filled checklist with reasons and missing proof.
+docs/sqe/checklist-audit.csv :: Spreadsheet version of the 234 individually evidenced items.
+docs/sqe/CHECKLIST-AUDIT-GUIDE.txt :: Regeneration instructions and provenance limitations.
+scripts/sqe/checklist-findings.py :: Exports package/version and stage-labeled finding records from actual evidence.
+scripts/sqe/audit-checklist.py :: Validates stored source/evidence and generates checklist CSV/text/HTML.
+scripts/sqe/render-audited-report.py :: Renders main report and separate checklist; full checklist is not embedded in main PDF.
+evidence/qualification/2026-11-29-checklist/audit.json :: Audit facts/items, provenance and separate unverified manual obligations.
+evidence/qualification/2026-11-29-checklist/evidence-inventory.json :: Byte hashes/JSON-parsing inventory, not human visual review of every screenshot.
+evidence/qualification/2026-11-29-checklist/unit-results.json :: Actual local unit run captured for the audit.
+evidence/qualification/2026-11-29-checklist/unit-qualification.json :: Source/file-count/threshold qualification from that run.
+evidence/qualification/2026-11-29-checklist/unit-coverage-summary.json :: Recorded local coverage counters.
+evidence/qualification/2026-11-29-checklist/unit-coverage.log :: Captured local coverage execution.
+evidence/qualification/2026-11-29-checklist/report-verification.json :: Recorded PDF generation/page/separation/hash checks.
+evidence/qualification/2026-11-29-checklist/prior-report.pdf :: Earlier compact report retained as historical qualification pages.
+evidence/qualification/2026-11-29-checklist/prior-report.html :: Earlier HTML counterpart, not the current index.
+evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json :: Earlier delivery proof, not current regenerated-file status.
+evidence/qualification/2026-11-29-checklist/checklist-body.html :: Body used for the separate checklist.
+evidence/qualification/2026-11-29-checklist/SHA256SUMS.txt :: Hashes of this dated audit snapshot.
+
+18. MAIN PDF, SEPARATE CHECKLIST, ZIP AND PACKAGING
+================================================
+dist/Project_24i-3134_24i-3176_C.pdf :: Main report: explanations/results/diagrams/findings/management/evidence/release decision, without the full checklist.
+dist/Project_24i-3134_24i-3176_C_Checklist.pdf :: Separate filled verification checklist.
+dist/Project_24i-3134_24i-3176_C.zip :: Generated repository submission with .git and the source/evidence present at generation.
+dist/assessment-summary.json :: Recorded report metrics and actual-versus-target release criteria.
+dist/FINAL_SHA256SUMS.txt :: Recorded final deliverable hashes.
+dist/delivery-verification.json :: Recorded archive/source/report checks and local/uncommitted/published-state distinctions.
+dist/submission-verification.json :: Submission identity, report/archive checks and hashes.
+dist/SQE_TimeOff_Report_DRAFT.pdf :: Generator output copied to the officially named main PDF.
+dist/SQE_TimeOff_Report_DRAFT.html :: Current navigation index linking main PDF and separate checklist.
+dist/checklist-audit.html :: Standalone filled-checklist HTML.
+dist/SQE_TimeOff_Repository_DRAFT.zip :: GENERATED ON DEMAND: duplicate intermediate removed during cleanup. Packaging recreates it before copying the official ZIP; the official Project ZIP is retained.
+scripts/sqe/prepare-submission.py :: Official filenames, report/archive validation and submission checksums/metadata.
+scripts/sqe/package.py :: Packages tracked/nonignored working files plus .git; excludes live DBs, dependencies and caches.
+scripts/sqe/package.mjs :: Node packaging entrypoint; see package.json for the npm alias.
+scripts/sqe/final-report.mjs :: Earlier compact generator, not the current npm report entrypoint.
+scripts/sqe/report.mjs :: Older report generator retained for context.
+scripts/sqe/prepare-report.py :: Earlier appendix/record helper; may update derived traceability, so inspect before reuse.
+
+19. HISTORICAL EVIDENCE AND OTHER HELPERS
+=======================================
+evidence/runs/ :: Working results; reruns overwrite files and not all attempts are qualifying passes.
+evidence/baseline/ :: Preserved baseline material, not post-fix qualification.
+evidence/functional/ :: Preserved functional before/after defect evidence.
+evidence/assessment/ :: Earlier dated assessments, including original failures.
+evidence/security-review/2026-11-26/ :: Historical defensive raw evidence and verification sources.
+evidence/qualification/2026-11-28-runtime/ :: Earlier expanded runtime-coverage checkpoint before later security-module changes.
+evidence/qualification/2026-11-29-finalization/SHA256SUMS.txt :: Hashes for the preserved hosted-qualification snapshot.
+scripts/sqe/collect-evidence.py :: Collects actual outputs into a preserved snapshot.
+scripts/sqe/archive-unit-coverage.py :: Earlier unit-coverage archival helper.
+scripts/sqe/archive-blocker-qualification.py :: Archives dated qualification/blocker evidence.
+scripts/sqe/finalize-qualification.py :: Earlier measurement freezer; does not substitute an old pass for a missing current gate.
+scripts/sqe/finalize-records.py :: Derives indexes/findings from actual stored outputs.
+scripts/sqe/review-security.py :: Indexes actual defensive evidence and source-backed observations; no simulated scanner.
+scripts/sqe/validate-evidence.mjs :: Consistency checks for selected working evidence.
+docs/sqe/technical-blockers-2026-11-25.txt :: Historical tool/security/implementation blockers and corrections.
+docs/sqe/coverage-qualification-2026-11-25.txt :: Historical complete-coverage checkpoint and limitations.
+docs/sqe/submission-rerun.txt :: Earlier reproduction instructions within their dated source context.
+
+QUICK DEMO ROUTE
+===============
+Requirements/rules/permissions: requirements.csv, business-rules.txt, access-matrix.csv.
+Planning/risk/effort: test-plan.txt, risk-register.csv, risk-matrix.csv, estimates.csv.
+Unit/MCC/MC-DC: rules.test.mjs, lifecycle.test.mjs, decisions-mcc-mcdc.csv, mcdc-pairs.txt.
+Hand complexity: CFG.png, static-analysis.txt and auto-approval-complexity.json.
+Generated API inputs: leave-management.yaml, generate-api-data.mjs and the API suites.
+Browser/keyboard/correction: tests/team/e2e/workflows.spec.cjs.
+Accessibility: accessibility.mjs and the dated BEFORE/AFTER reports.
+Security: defensive-security.spec.cjs, security.spec.cjs, security.mjs and dependency-check.mjs.
+Load/recovery: leave-workload.js, performance.mjs, results.json and persistence.test.mjs.
+Mutation/CI: stryker.config.mjs, custom-mutants.mjs, survivor-verification.txt, sqe-quality.yml.
+Completion: completion-report.txt and the main PDF; checklist is separate.
+
+COMMAND REFERENCE
+=================
+Actual command definitions are in package.json. Run from the application folder.
+These are references; creating this guide did not execute them.
+
+  npm run test:team
+  npm run test:coverage
+  npm run data:generate
+  npm run data:demonstrate
+  npm run test:e2e
+  npm run test:accessibility
+  npm run test:mutation
+  npm run test:custom-mutants
+  npm run scan:sonar
+  npm run scan:security
+  npm run scan:dependencies
+  npm run test:performance
+  npm run report
+  python scripts/sqe/prepare-submission.py
+
+External scanner/browser/load commands need their documented prerequisites.
+The upstream t/ suites are compatibility checks, not the group's own marked tests.
+
+ADDITIONAL OWN UNIT FILES
+=========================
+These complete the per-file unit navigation; main suites are indexed above.
+tests/team/unit/administration-routes.test.mjs :: Example tested behavior: UNIT-DEPARTMENTS list and edit expose sorted departments and all 101 half-day allowance choices. See the file for all assertions.
+tests/team/unit/calendar-presentation.test.mjs :: Example tested behavior: UNIT-CALENDAR rejects absent today or schedule instead of producing an unusable calendar. See the file for all assertions.
+tests/team/unit/database-policies.test.mjs :: Example tested behavior: UNIT-SCHEDULE weekdays, ownership, setters and validation enforce the schedule contract. See the file for all assertions.
+tests/team/unit/email-notifications.test.mjs :: Example tested behavior: UNIT-EMAIL template rendering unfolds only explicit user context and separates subject from wrapped HTML. See the file for all assertions.
+tests/team/unit/holiday-audit-routes.test.mjs :: Example tested behavior: UNIT-HOLIDAYS list limits holidays to selected year and renders all twelve calendar months. See the file for all assertions.
+tests/team/unit/import-export.test.mjs :: Example tested behavior: UNIT-IMPORT validates and normalizes user data and uses default password/date policy. See the file for all assertions.
+tests/team/unit/integration-summary.test.mjs :: Example tested behavior: UNIT-SUMMARY user lookup rejects missing and foreign companies and reveals allowance only to admin or manager. See the file for all assertions.
+tests/team/unit/leave-controller.test.mjs :: Example tested behavior: UNIT-CALENDAR controller year selection and statistics expose only used leave types. See the file for all assertions.
+tests/team/unit/leave-model-edges.test.mjs :: Example tested behavior: UNIT-LEAVE days cache and every public half-day/status predicate retain exact day-part semantics. See the file for all assertions.
+tests/team/unit/middleware-services.test.mjs :: Example tested behavior: UNIT-FLASH moves prior messages once, appends arrays/scalars and preserves errors on explicit keep. See the file for all assertions.
+tests/team/unit/remaining-domain.test.mjs :: Example tested behavior: UNIT-DEPARTMENT active users, supervisor lookup, month/default/range calendar assembly and invalid ranges. See the file for all assertions.
+tests/team/unit/report-feed-routes.test.mjs :: Example tested behavior: UNIT-REPORT-ROUTE absent filters/associations use current month and empty choices; CSV retains all rows. See the file for all assertions.
+tests/team/unit/reports-collections.test.mjs :: Example tested behavior: UNIT-COLLECTION groups descending years and totals deductions; stable date ties remain together. See the file for all assertions.
+tests/team/unit/session-store.test.mjs :: Example tested behavior: UNIT-SESSION request writes never overlap and preserve store context. See the file for all assertions.
+tests/team/unit/settings-routes.test.mjs :: Example tested behavior: UNIT-SETTINGS general/authentication/API screens expose persisted configuration and complete carry-over choices. See the file for all assertions.
+tests/team/unit/team-statistics.test.mjs :: Example tested behavior: UNIT-TEAM rejects simultaneous base and range dates. See the file for all assertions.
+tests/team/unit/user-absence-queries.test.mjs :: Example tested behavior: UNIT-ABSENCE calendar shows four upcoming or twelve selected-year months and expands year query only at autumn rollover. See the file for all assertions.
+tests/team/unit/user-model.test.mjs :: Example tested behavior: UNIT-USER identity, activity dates, password checks and activation preserve explicit booleans. See the file for all assertions.
+tests/team/unit/users-routes.test.mjs :: Example tested behavior: UNIT-USERS add/import screens and sample export preserve department identity and human-readable fields. See the file for all assertions.
+tests/team/unit/validation-session.test.mjs :: Example tested behavior: UNIT-VALIDATE normalizes dates and trims input while preserving an explicit zero employee index. See the file for all assertions.
+
+COMMON OUTPUT FILENAMES AND WHAT TO OPEN
+=======================================
+*-lighthouse.html: browser-readable Lighthouse report for that named screen.
+*-lighthouse.json: machine-readable scores, audits and details for that screen.
+*-axe.json: axe violations and affected element selectors for that screen/modal.
+summary.json: the producing tool's summary; check its recorded date/scope/schema.
+raw.log / execution.log: captured execution output, including errors and warnings.
+results.json: the performance series comparison (in its performance folder).
+qualification.json: the coverage inventory/source/threshold qualification record.
+SHA256SUMS.txt: checksums for that named snapshot, not a new test result.
+
+Normal UI access record names in the recorded security/ui-access folder:
+SEC-UI-01.json / .png: employee submits own leave, allowed.
+SEC-UI-02.json / .png: supervisor submits own leave, allowed.
+SEC-UI-03.json / .png: employee lacks decision controls, original record unchanged.
+SEC-UI-04.json / .png: employee company-settings access denied.
+SEC-UI-05.json / .png: supervisor approves supervised pending leave.
+SEC-UI-06.json / .png: supervisor rejects supervised pending leave.
+JSON gives recorded observations; PNG gives the accompanying captured screen.
+
+The four performance run folders identify repetitions, not separate scripts:
+vu1-run1: first one-user workload; vu1-run2: second one-user workload.
+vu5-run1: first five-user workload; vu5-run2: second five-user workload.
+Each contains raw.log (console output) and summary.json (k6 measurements).
+
+CLEANUP RECORD - 29 NOVEMBER 2026
+================================
+The unused older scanner cache and redundant bootstrap download were removed;
+the active dependency-check13-mirror-data database is retained. Installed
+node_modules, the demo database, coverage, local Playwright HTML and all existing
+preserved evidence/source documents were kept. The scanner/test work folders
+contained regeneratable metadata; the scanner task also has a retained copy.
+The duplicate draft ZIP is intentionally absent until the next package build.
+Paths marked GENERATED ON DEMAND are expected outputs, not missing source files.
+Unique older files were preserved byte-for-byte before removing temporary copies:
+evidence/cleanup-history/2026-11-29/manifest.json :: Original paths, SHA256 values and reasons for preserving the older files.
+evidence/cleanup-history/2026-11-29/hosted-current/playwright-report/index.html :: Recovered unique HTML from the downloaded hosted artifact cache; other cached artifacts have identical preserved copies.
+evidence/cleanup-history/2026-11-29/root-logs/evidence-postfix-tests.log :: Original unique raw post-fix execution log; not a new run.
+evidence/cleanup-history/2026-11-29/old-dist/final-verification.json :: Historical verification metadata, not current delivery status.
+evidence/cleanup-history/2026-11-29/old-dist/package-verification.json :: Historical package verification metadata.
+evidence/cleanup-history/2026-11-29/old-dist/release-decision.pdf :: Superseded standalone release-decision supplement.
+.sqe/cleanup-2026-11-29.json :: Local cleanup actions and integrity verification; not an application test result.

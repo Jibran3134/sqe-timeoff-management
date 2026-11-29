@@ -1,3 +1,11 @@
+CURRENT AUDIT REFERENCE - 29 NOVEMBER 2026
+Preserved matching-source Sonar snapshot: complexity1795; duplication1.1%;
+code smells0; bugs0; vulnerabilities0; technical-debt minutes0; coverage100%.
+Source: evidence/qualification/2026-11-29-finalization/static/metrics.json.
+These are real recorded metrics, not a new scan performed by the checklist audit.
+The prior dated checkpoints below remain historical; metric definitions and
+manual function comparison still apply. One-function complexity remains2.
+
 LATEST SCANNER CHECKPOINT - 25 NOVEMBER 2026
 GitHub run45581560898 on504b3da: Sonar gate OK, coverage100%, branches100%,
 bugs0, vulnerabilities0, duplication1.1%. No thresholds or analysis scope lowered.

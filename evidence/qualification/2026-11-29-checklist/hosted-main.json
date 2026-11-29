@@ -1,0 +1,802 @@
+{
+  "conclusion": "success",
+  "headSha": "2e3dfc2b6794af67133602fadf89bcafb28bee32",
+  "jobs": [
+    {
+      "completedAt": "2026-11-29T17:23:11Z",
+      "conclusion": "success",
+      "databaseId": 141427588753,
+      "name": "All team tests",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:35Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:37Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:46Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:02Z",
+          "conclusion": "success",
+          "name": "Run npx playwright install --with-deps chromium",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:02Z",
+          "conclusion": "success",
+          "name": "Run npm run data:generate",
+          "number": 7,
+          "startedAt": "2026-11-29T17:19:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:37Z",
+          "conclusion": "success",
+          "name": "Run npm run test:team",
+          "number": 8,
+          "startedAt": "2026-11-29T17:19:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:41Z",
+          "conclusion": "success",
+          "name": "Run npm run test:e2e",
+          "number": 9,
+          "startedAt": "2026-11-29T17:21:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:05Z",
+          "conclusion": "success",
+          "name": "Run npm run test:accessibility",
+          "number": 10,
+          "startedAt": "2026-11-29T17:22:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:08Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 11,
+          "startedAt": "2026-11-29T17:23:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 21,
+          "startedAt": "2026-11-29T17:23:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 22,
+          "startedAt": "2026-11-29T17:23:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-11-29T17:23:08Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427588753"
+    },
+    {
+      "completedAt": "2026-11-29T17:19:06Z",
+      "conclusion": "success",
+      "databaseId": 141427588996,
+      "name": "Full server coverage 100 percent",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:28Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:33Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:35Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:41Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:03Z",
+          "conclusion": "success",
+          "name": "Run npm run test:coverage",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:04Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 7,
+          "startedAt": "2026-11-29T17:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 13,
+          "startedAt": "2026-11-29T17:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 14,
+          "startedAt": "2026-11-29T17:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T17:19:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427588996"
+    },
+    {
+      "completedAt": "2026-11-29T17:21:31Z",
+      "conclusion": "success",
+      "databaseId": 141427589033,
+      "name": "Passive security and dependency assessment",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:34Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:36Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:45Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:02Z",
+          "conclusion": "success",
+          "name": "Run npx playwright install --with-deps chromium",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:33Z",
+          "conclusion": "success",
+          "name": "Start a dedicated safe-assessment proxy",
+          "number": 7,
+          "startedAt": "2026-11-29T17:19:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:02Z",
+          "conclusion": "success",
+          "name": "Run npm run scan:security",
+          "number": 8,
+          "startedAt": "2026-11-29T17:19:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:04Z",
+          "conclusion": "success",
+          "name": "Restore NVD database (scanner still refreshes before assessment)",
+          "number": 9,
+          "startedAt": "2026-11-29T17:21:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:04Z",
+          "conclusion": "success",
+          "name": "Bootstrap a cold cache from the complete validated NVD database",
+          "number": 10,
+          "startedAt": "2026-11-29T17:21:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:25Z",
+          "conclusion": "success",
+          "name": "Run npm run scan:dependencies",
+          "number": 11,
+          "startedAt": "2026-11-29T17:21:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:26Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 12,
+          "startedAt": "2026-11-29T17:21:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:29Z",
+          "conclusion": "success",
+          "name": "Post Restore NVD database (scanner still refreshes before assessment)",
+          "number": 22,
+          "startedAt": "2026-11-29T17:21:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 23,
+          "startedAt": "2026-11-29T17:21:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 24,
+          "startedAt": "2026-11-29T17:21:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:29Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "startedAt": "2026-11-29T17:21:29Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427589033"
+    },
+    {
+      "completedAt": "2026-11-29T17:22:56Z",
+      "conclusion": "success",
+      "databaseId": 141427589046,
+      "name": "Mutation 90 percent and custom operators",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:36Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:37Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:44Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:21:09Z",
+          "conclusion": "success",
+          "name": "Run npm run test:mutation",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:53Z",
+          "conclusion": "success",
+          "name": "Run npm run test:custom-mutants",
+          "number": 7,
+          "startedAt": "2026-11-29T17:21:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:54Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 8,
+          "startedAt": "2026-11-29T17:22:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:54Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 15,
+          "startedAt": "2026-11-29T17:22:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:54Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-11-29T17:22:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:22:54Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-29T17:22:54Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427589046"
+    },
+    {
+      "completedAt": "2026-11-29T17:23:48Z",
+      "conclusion": "success",
+      "databaseId": 141427589082,
+      "name": "Four workloads and recovery evidence",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:30Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:36Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:37Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:47Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:46Z",
+          "conclusion": "success",
+          "name": "Run npm run test:performance",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:47Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 7,
+          "startedAt": "2026-11-29T17:23:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:47Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 13,
+          "startedAt": "2026-11-29T17:23:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:47Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 14,
+          "startedAt": "2026-11-29T17:23:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:47Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T17:23:47Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427589082"
+    },
+    {
+      "completedAt": "2026-11-29T17:18:56Z",
+      "conclusion": "success",
+      "databaseId": 141427589113,
+      "name": "Production HTTPS and proxy verification",
+      "startedAt": "2026-11-29T17:18:25Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:18:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:18:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-11-29T17:18:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:34Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:18:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:36Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 4,
+          "startedAt": "2026-11-29T17:18:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:49Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 5,
+          "startedAt": "2026-11-29T17:18:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:49Z",
+          "conclusion": "success",
+          "name": "Generate isolated assessment certificate",
+          "number": 6,
+          "startedAt": "2026-11-29T17:18:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:54Z",
+          "conclusion": "success",
+          "name": "Run node scripts/sqe/verify-https.cjs",
+          "number": 7,
+          "startedAt": "2026-11-29T17:18:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:54Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 8,
+          "startedAt": "2026-11-29T17:18:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:55Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 15,
+          "startedAt": "2026-11-29T17:18:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:55Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-11-29T17:18:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:18:55Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-29T17:18:55Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427589113"
+    },
+    {
+      "completedAt": "2026-11-29T17:20:49Z",
+      "conclusion": "success",
+      "databaseId": 141427796518,
+      "name": "SonarQube quality gate",
+      "startedAt": "2026-11-29T17:19:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:19:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:19:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:27Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "startedAt": "2026-11-29T17:19:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:30Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 3,
+          "startedAt": "2026-11-29T17:19:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:37Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 4,
+          "startedAt": "2026-11-29T17:19:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:39Z",
+          "conclusion": "success",
+          "name": "Run npm install --global npm@11.17.0",
+          "number": 5,
+          "startedAt": "2026-11-29T17:19:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:54Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 6,
+          "startedAt": "2026-11-29T17:19:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:19:54Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@v4",
+          "number": 7,
+          "startedAt": "2026-11-29T17:19:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:43Z",
+          "conclusion": "success",
+          "name": "Scan isolated Sonar service and require its quality gate",
+          "number": 8,
+          "startedAt": "2026-11-29T17:19:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:44Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 9,
+          "startedAt": "2026-11-29T17:20:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 16,
+          "startedAt": "2026-11-29T17:20:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 17,
+          "startedAt": "2026-11-29T17:20:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:47Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 18,
+          "startedAt": "2026-11-29T17:20:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:20:47Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T17:20:47Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141427796518"
+    },
+    {
+      "completedAt": "2026-11-29T17:23:53Z",
+      "conclusion": "success",
+      "databaseId": 141429177169,
+      "name": "Required SQE gate",
+      "startedAt": "2026-11-29T17:23:50Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T17:23:51Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T17:23:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:51Z",
+          "conclusion": "success",
+          "name": "Require every assessment check to succeed",
+          "number": 2,
+          "startedAt": "2026-11-29T17:23:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T17:23:51Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 3,
+          "startedAt": "2026-11-29T17:23:51Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190/job/141429177169"
+    }
+  ],
+  "startedAt": "2026-11-29T17:18:23Z",
+  "status": "completed",
+  "updatedAt": "2026-11-29T17:23:53Z",
+  "url": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190"
+}

@@ -91,7 +91,7 @@
     "scan:sonar": "node scripts/sqe/sonar.mjs",
     "scan:security": "node scripts/sqe/security.mjs",
     "scan:dependencies": "node scripts/sqe/dependency-check.mjs",
-    "report": "node scripts/sqe/final-report.mjs",
+    "report": "python scripts/sqe/checklist-findings.py && python scripts/sqe/audit-checklist.py && python scripts/sqe/render-audited-report.py",
     "package:sqe": "node scripts/sqe/package.mjs"
   },
   "allowScripts": {

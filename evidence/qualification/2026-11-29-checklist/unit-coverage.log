@@ -1,0 +1,267 @@
+
+> TimeOff.Management@1.0.0 pretest:coverage
+> node scripts/sqe/generate-api-data.mjs
+
+111 cases generated from C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\openapi\leave-management.yaml -> C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\tests\team\generated\api-cases.json
+
+> TimeOff.Management@1.0.0 test:coverage
+> vitest run tests/team/unit --coverage --coverage.reportsDirectory=coverage/unit --outputFile=evidence/runs/unit-results.json
+
+
+ RUN  v5.1.1 C:/Users/Jibran/Desktop/SQE Project/timeoff-management-application
+      Coverage enabled with v8
+
+ ✓ tests/team/unit/rules.test.mjs (64 tests) 15909ms
+   ✓ BR01 independent allowance arithmetic (17)
+     ✓ UNIT-ALLOW remaining boundary 0.5 for a one-day request 727ms
+     ✓ UNIT-ALLOW remaining boundary 1 for a one-day request 864ms
+     ✓ UNIT-ALLOW remaining boundary 1.5 for a one-day request 781ms
+     ✓ UNIT-LIMIT leave-type limit 0 is respected 865ms
+     ✓ UNIT-LIMIT leave-type limit -1 is respected 914ms
+     ✓ UNIT-LIMIT leave-type limit 1 is respected 730ms
+     ✓ UNIT-LIMIT half-day boundary 0.5 at type cap 1 763ms
+     ✓ UNIT-LIMIT half-day boundary 1 at type cap 1 1148ms
+     ✓ UNIT-LIMIT half-day boundary 1.5 at type cap 1 823ms
+     ✓ UNIT-ALLOW preserves the requested year when loading existing deductions 772ms
+     ✓ UNIT-LIMIT existing non-allowance days consume the leave-type cap 712ms
+     ✓ UNIT-LIMIT a prior-year absence must not consume this year type cap 706ms
+   ✓ working-day deduction (5)
+     ✓ UNIT-DAYS 2026-12-07 part=1 737ms
+     ✓ UNIT-DAYS 2026-12-07 part=2 715ms
+     ✓ UNIT-DAYS 2026-12-07 part=3 728ms
+     ✓ UNIT-DAYS 2026-12-12 part=1 770ms
+     ✓ UNIT-DAYS 2026-12-25 part=1 1036ms
+ ✓ tests/team/unit/lifecycle.test.mjs (29 tests) 2709ms
+ ✓ tests/team/unit/http-errors.test.mjs (4 tests) 2009ms
+   ✓ DEF-005 response error handlers delegate after headers are committed 2005ms
+ ✓ tests/team/unit/mutation-regressions.test.mjs (2 tests) 2115ms
+ ✓ tests/team/unit/settings-routes.test.mjs (40 tests) 1369ms
+   ✓ UNIT-SETTINGS LDAP event errors and unexpected initialization errors are surfaced without persisting a lockout 1013ms
+ ✓ tests/team/unit/user-model.test.mjs (10 tests) 1389ms
+   ✓ UNIT-USER identity, activity dates, password checks and activation preserve explicit booleans 833ms
+   ✓ UNIT-USER admin registration rejects duplicate email/link names and sets every initial department boss 506ms
+ ✓ tests/team/unit/security-completion.test.mjs (9 tests) 555ms
+   ✓ SEC-RESET atomic consume result 0 prevents racing replays 378ms
+node.exe : stderr | tests/team/unit/users-routes.test.mjs > UNIT-USERS add input {"end_date":"bad"} validates before 
+write
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...es before write:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js 
+Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please 
+refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.
+Arguments: 
+[0] _isAMomentObject: true, _isUTC: true, _useUTC: true, _l: undefined, _i: bad, _f: undefined, _strict: undefined, 
+_locale: [object Object]
+Error
+    at hooks.createFromInputFallback (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:319:25)
+    at configFromString (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2536:19)
+    at configFromInput (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2977:13)
+    at prepareConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2960:13)
+    at createFromConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2927:44)
+    at createLocalOrUTC (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:3021:16)
+    at hooks.createUTC [as utc] (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:105:16)
+    at get_and_validate_user_parameters (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\lib\route\users\index.js:1013:50)
+    at C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\lib\route\users\index.js:50:27
+    at tryCatcher (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\util.js:26:23)
+    at Promise._settlePromiseFromHandler (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:510:31)
+    at Promise._settlePromiseAt (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:584:18)
+    at Promise._settlePromiseAtPostResolution (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:248:10)
+    at Async._drainQueue (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\async.js:128:12)
+    at Async._drainQueues (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\async.js:133:10)
+    at Async.drainQueues [as _onImmediate] (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\async.js:15:14)
+
+ ✓ tests/team/unit/users-routes.test.mjs (44 tests) 387ms
+stderr | tests/team/unit/holiday-audit-routes.test.mjs > UNIT-HOLIDAYS list limits holidays to selected year and 
+renders all twelve calendar months
+Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js 
+Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please 
+refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.
+Arguments: 
+[0] _isAMomentObject: true, _isUTC: true, _useUTC: true, _l: undefined, _i: 2026-1, _f: undefined, _strict: undefined, 
+_locale: [object Object]
+Error
+    at hooks.createFromInputFallback (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:319:25)
+    at configFromString (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2536:19)
+    at configFromInput (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2977:13)
+    at prepareConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2960:13)
+    at createFromConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2927:44)
+    at createLocalOrUTC (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:3021:16)
+    at hooks.createUTC [as utc] (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:105:16)
+    at new CalendarMonth (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\lib\model\calendar_month.js:9:34)
+    at C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\lib\route\bankHolidays.js:41:17
+    at Array.map (<anonymous>)
+    at C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\lib\route\bankHolidays.js:41:8
+    at tryCatcher (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\util.js:26:23)
+    at Promise._settlePromiseFromHandler (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:510:31)
+    at Promise._settlePromiseAt (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:584:18)
+    at Promise._settlePromiseAtPostResolution (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\promise.js:248:10)
+    at Async._drainQueue (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\bluebird\js\main\async.js:128:12)
+
+ ✓ tests/team/unit/holiday-audit-routes.test.mjs (17 tests) 330ms
+ ✓ tests/team/unit/administration-routes.test.mjs (28 tests) 318ms
+ ✓ tests/team/unit/startup-commands.test.mjs (7 tests) 492ms
+   ✓ UNIT-STARTUP production/development middleware initializes local state and safely renders errors 402ms
+ ✓ tests/team/unit/leave-controller.test.mjs (22 tests) 290ms
+ ✓ tests/team/unit/report-feed-routes.test.mjs (16 tests) 331ms
+ ✓ tests/team/unit/integration-summary.test.mjs (3 tests) 243ms
+ ✓ tests/team/unit/login-routes.test.mjs (21 tests) 224ms
+ ✓ tests/team/unit/leave-model-edges.test.mjs (17 tests) 222ms
+stderr | tests/team/unit/user-absence-queries.test.mjs > UNIT-ABSENCE calendar shows four upcoming or twelve 
+selected-year months and expands year query only at autumn rollover
+Deprecation warning: value provided is not in a recognized RFC2822 or ISO format. moment construction falls back to js 
+Date(), which is not reliable across all browsers and versions. Non RFC2822/ISO date formats are discouraged. Please 
+refer to http://momentjs.com/guides/#/warnings/js-date/ for more info.
+Arguments: 
+[0] _isAMomentObject: true, _isUTC: true, _useUTC: true, _l: undefined, _i: 2025-1-01, _f: undefined, _strict: 
+undefined, _locale: [object Object]
+Error
+    at hooks.createFromInputFallback (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:319:25)
+    at configFromString (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2536:19)
+    at configFromInput (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2977:13)
+    at prepareConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2960:13)
+    at createFromConfig (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:2927:44)
+    at createLocalOrUTC (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:3021:16)
+    at hooks.createUTC [as utc] (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\moment\moment.js:105:16)
+    at C:\Users\Jibran\Desktop\SQE Project\timeoff-management-application\lib\model\mixin\user\absence_aware.js:29:23
+    at _$1.map (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\node_modules\underscore\underscore-node-f.cjs:1364:22)
+    at Object._get_calendar_months_to_show (C:\Users\Jibran\Desktop\SQE 
+Project\timeoff-management-application\lib\model\mixin\user\absence_aware.js:28:16)
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/tests/team/unit/user-absence-querie
+s.test.mjs?vitest=1795973264938:11:51
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:1695:35
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:2864:26
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:3402:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/
+dist/chunks/run.zBhXlcZQ.js:3397:10)
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:3381:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest
+/dist/chunks/run.zBhXlcZQ.js:3339:10)
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:3989:64
+    at run (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunk
+s/run.zBhXlcZQ.js:1400:20)
+    at limiterFn (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist
+/chunks/run.zBhXlcZQ.js:1410:59)
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:3989:38
+    at Traces.$ (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/
+traces.js:143:27)
+    at trace (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chu
+nks/index.DNcttN5a.js:8455:21)
+    at file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules/vitest/dist/chunks/run
+.zBhXlcZQ.js:3989:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async callAroundHooks (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/node_modules
+/vitest/dist/chunks/run.zBhXlcZQ.js:3703:3)
+
+ ✓ tests/team/unit/user-absence-queries.test.mjs (6 tests) 330ms
+   ✓ UNIT-ABSENCE calendar shows four upcoming or twelve selected-year months and expands year query only at autumn rollover 301ms
+ ✓ tests/team/unit/import-export.test.mjs (5 tests) 150ms
+ ✓ tests/team/unit/remaining-domain.test.mjs (11 tests) 86ms
+ ✓ tests/team/unit/database-policies.test.mjs (4 tests) 162ms
+stdout | tests/team/unit/middleware-services.test.mjs > UNIT-CARRYOVER cap=0 unused=12 persists 0 for next year
+Carried over unused allowance 2025 -> 2026 for user 4
+
+stdout | tests/team/unit/middleware-services.test.mjs > UNIT-CARRYOVER cap=5 unused=12 persists 5 for next year
+Carried over unused allowance 2025 -> 2026 for user 4
+
+stdout | tests/team/unit/middleware-services.test.mjs > UNIT-CARRYOVER cap=5 unused=2.5 persists 2.5 for next year
+Carried over unused allowance 2025 -> 2026 for user 4
+
+ ✓ tests/team/unit/middleware-services.test.mjs (10 tests) 73ms
+ ✓ tests/team/unit/session-store.test.mjs (3 tests) 45ms
+ ✓ tests/team/unit/security-remediation.test.mjs (15 tests) 47ms
+ ✓ tests/team/unit/email-notifications.test.mjs (11 tests) 53ms
+ ✓ tests/team/unit/calendar-presentation.test.mjs (5 tests) 32ms
+ ✓ tests/team/unit/team-statistics.test.mjs (8 tests) 30ms
+ ✓ tests/team/unit/reports-collections.test.mjs (11 tests) 25ms
+ ✓ tests/team/unit/server-entrypoints.test.mjs (5 tests) 16ms
+stdout | tests/team/unit/validation-session.test.mjs > UNIT-VALIDATE rejects invalid field {"from_date":""} without constructing a valid request
+Got an error Error: date needs to be defined
+
+stdout | tests/team/unit/validation-session.test.mjs > UNIT-VALIDATE rejects invalid field {"to_date":""} without constructing a valid request
+Got an error Error: date needs to be defined
+
+stdout | tests/team/unit/validation-session.test.mjs > UNIT-VALIDATE invalid normalizer results and thrown conversion errors fail closed
+Got an error Error: Invalid date format
+Got an error Error: Invalid date format
+Got an error Error: bad conversion
+Got an error Error: bad conversion
+
+stdout | tests/team/unit/validation-session.test.mjs > UNIT-SESSION configures SQL and Redis collaborators; validates Redis endpoints and propagates connection errors
+Connected to redis successfully
+
+ ✓ tests/team/unit/validation-session.test.mjs (10 tests) 20ms
+ ✓ tests/team/unit/authentication.test.mjs (7 tests) 21ms
+ ✓ tests/team/unit/generator.test.mjs (2 tests) 8ms
+
+ Test Files  31 passed (31)
+      Tests  446 passed (446)
+   Start at  22:27:10
+   Duration  40.92s (tests 87%, import 10%, worker 3%)
+
+    Isolate  31 workers spawned · ~171ms startup each (spawn + environment, per file)
+             at least ~5.13s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Users/Jibran/Desktop/SQE Project/timeoff-management-application/evidence/runs/unit-results.json
+ % Coverage report from v8
+No files with missing coverage.
+68 files fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 3696/3696 )
+Branches     : 100% ( 1336/1336 )
+Functions    : 100% ( 1114/1114 )
+Lines        : 100% ( 3543/3543 )
+================================================================================
+
+> TimeOff.Management@1.0.0 posttest:coverage
+> node scripts/sqe/verify-unit-coverage.mjs
+
+446 unit tests pass; all 68 server files have 100% statements, branches, functions and lines.
