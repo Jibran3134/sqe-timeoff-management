@@ -11,7 +11,7 @@ Supporting actions: login, calendar, history, cancel, revoke, summary and settin
 access checks. No unrelated feature rebuild. UI request history now includes
 terminal records without counting rejected/canceled days against allowance.
 
-Coverage includes all lib/**/*.js, app.js and bin/**/*.js to avoid undercounting.
+Coverage includes all lib/**/*.js, app.js and bin/**, including extensionless startup files. The current inventory contains 68 server files; migrations are excluded by the user instruction.
 source-inventory.csv lists every file and its hash. No instructor approval to
 reduce server business-logic coverage has been given. Extensionless bin/wwww is
 the startup entrypoint, tested in Phase 0; its business dependencies are included.
@@ -19,6 +19,5 @@ All four rules are tested at unit/API levels. Relevant cases cover state,
 permissions, dates, limits and overlaps; these are not counted as one isolated test.
 
 Student-owned test location: tests/team/. Upstream t/ earns no assignment marks.
-Registration, both students' details, the deadline, accepted ownership and human
-review are still pending. Running tests does not prove student authorship or that
+Names and roll numbers are confirmed. Registration and deadline details are left unprovided at the user request. Both members' review is user-reported; independent reruns and member-authored commits remain unverified. Running tests does not prove student authorship or that
 the students can explain the work in the viva.
