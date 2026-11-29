@@ -1,0 +1,2199 @@
+{
+  "facts": {
+    "recordedAt": "2026-11-29T18:13:55.598353+00:00",
+    "sourceHead": "2e3dfc2b6794af67133602fadf89bcafb28bee32",
+    "unitPassed": 446,
+    "serverFiles": 68,
+    "coverage": {
+      "lines": {
+        "total": 3543,
+        "covered": 3543,
+        "skipped": 0,
+        "pct": 100
+      },
+      "statements": {
+        "total": 3696,
+        "covered": 3696,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1114,
+        "covered": 1114,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 1336,
+        "covered": 1336,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "metrics": {
+      "coverage": "100.0",
+      "complexity": "1795",
+      "reliability_rating": "1.0",
+      "code_smells": "0",
+      "duplicated_lines_density": "1.1",
+      "security_rating": "1.0",
+      "security_hotspots": "0",
+      "sqale_index": "0",
+      "sqale_rating": "1.0",
+      "bugs": "0",
+      "branch_coverage": "100.0",
+      "cognitive_complexity": "835",
+      "ncloc": "8495",
+      "vulnerabilities": "0",
+      "line_coverage": "100.0"
+    },
+    "hostedMainRun": "https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/46288849190",
+    "generatedCases": 111,
+    "regeneratedAssertions": 12,
+    "checklistCounts": {
+      "VERIFIED": 222,
+      "PARTIAL": 12
+    },
+    "checklistItems": 234,
+    "sourceMatch": "All 68 current server files match preserved hosted source after line-ending normalization. Fresh local run checks exact local bytes.",
+    "provenance": "Local unit/regeneration outputs are fresh. Other detailed measurements are preserved reports with matching server source. Main CI status was captured separately; a later artifact download was not executed because automatic approval review reached its usage limit.",
+    "limitations": "Machine byte hashing/JSON parsing is not human visual inspection of every image, an exhaustive behavioral proof, or independent authorship evidence.",
+    "evidenceFilesByteRead": 2127,
+    "evidenceBytesRead": 257402704,
+    "unparseableJson": []
+  },
+  "items": [
+    {
+      "id": "C001",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Identify the selected MIS. State the name of the existing open-source, web-based Management Information System selected from GitHub.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C002",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Provide the upstream repository URL. Include the original GitHub repository link.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C003",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Record the software licence. State the licence under which the selected repository is distributed.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C004",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Record the exact commit hash. Identify the precise upstream version used for the project.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C005",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Describe the selected module. Identify the module containing the two workflows selected for testing.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C006",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.1 Selected MIS and repository",
+      "requirement": "Establish the test environment. State that the MIS was run locally using synthetic records.",
+      "status": "VERIFIED",
+      "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+      "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+    },
+    {
+      "id": "C007",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Describe two related workflows in one module. Explain what each workflow does in the selected MIS.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C008",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Document the starting condition of each workflow. State the system or record condition that must exist before the workflow begins.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C009",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Document the user action of each workflow. State the action performed by the user to execute the workflow.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C010",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Document the expected outcome of each workflow. State what the system should do after the user action.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C011",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Identify a shared record or value. Specify one record or value that one workflow changes and the other workflow uses.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C012",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.2 Selected workflows",
+      "requirement": "Identify shared records for both workflows. State which records each workflow reads and which records it changes.",
+      "status": "VERIFIED",
+      "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+      "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+    },
+    {
+      "id": "C013",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.3 Functional requirements",
+      "requirement": "Document at least eight functional requirements. List the requirements identified across the two selected workflows.",
+      "status": "VERIFIED",
+      "finding": "12 requirements: FR01-06 workflow A; FR07-11 workflow B; FR12 A+B. Both workflows exceed three requirements. Source and risk references are present.",
+      "evidence": "docs/sqe/requirements.csv;evidence/qualification/2026-11-29-finalization/traceability.csv"
+    },
+    {
+      "id": "C014",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.3 Functional requirements",
+      "requirement": "Meet the minimum requirement count for each workflow. Include at least three functional requirements for each workflow.",
+      "status": "VERIFIED",
+      "finding": "12 requirements: FR01-06 workflow A; FR07-11 workflow B; FR12 A+B. Both workflows exceed three requirements. Source and risk references are present.",
+      "evidence": "docs/sqe/requirements.csv;evidence/qualification/2026-11-29-finalization/traceability.csv"
+    },
+    {
+      "id": "C015",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.3 Functional requirements",
+      "requirement": "Make the requirements traceable to the selected workflows. Identify which workflow each requirement belongs to.",
+      "status": "VERIFIED",
+      "finding": "12 requirements: FR01-06 workflow A; FR07-11 workflow B; FR12 A+B. Both workflows exceed three requirements. Source and risk references are present.",
+      "evidence": "docs/sqe/requirements.csv;evidence/qualification/2026-11-29-finalization/traceability.csv"
+    },
+    {
+      "id": "C016",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Document four business rules. State the four rules governing the selected workflows.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C017",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Include a boundary or limit rule. Identify the rule that defines a boundary, threshold, or limit.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C018",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Include a Boolean-condition decision rule. Identify a rule involving at least two Boolean conditions.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C019",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Include a state-change rule. Identify a business rule governing a change of state.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C020",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Document two user roles. Identify the two roles that have different permissions.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C021",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.4 Business rules and roles",
+      "requirement": "Explain the expected behaviour. Base the expected behaviour on repository documentation or on justified assumptions recorded in the test basis.",
+      "status": "VERIFIED",
+      "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+      "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C022",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.5 Baseline and reproducibility",
+      "requirement": "Identify the baseline version saved in Git. State which version of the MIS is used as the baseline.",
+      "status": "VERIFIED",
+      "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+    },
+    {
+      "id": "C023",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.5 Baseline and reproducibility",
+      "requirement": "Document installation commands. Provide the commands needed to install the selected MIS.",
+      "status": "VERIFIED",
+      "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+    },
+    {
+      "id": "C024",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.5 Baseline and reproducibility",
+      "requirement": "Document application startup commands. Provide the commands needed to start the application.",
+      "status": "VERIFIED",
+      "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+    },
+    {
+      "id": "C025",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.5 Baseline and reproducibility",
+      "requirement": "Document test-data seeding commands. Provide the commands used to create the synthetic test records.",
+      "status": "VERIFIED",
+      "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+    },
+    {
+      "id": "C026",
+      "section": "1. System and scope — 5 marks",
+      "subsection": "1.5 Baseline and reproducibility",
+      "requirement": "Document reset commands. Provide the commands needed to reset the test environment between runs.",
+      "status": "VERIFIED",
+      "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+    },
+    {
+      "id": "C027",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report complexity. Include the complexity metric obtained from SonarQube.",
+      "status": "VERIFIED",
+      "finding": "complexity=1795: independent paths, not correctness; cognitive complexity=835 concerns nesting/understandability.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C028",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report duplication. Include the code-duplication metric.",
+      "status": "VERIFIED",
+      "finding": "duplicated_lines_density=1.1%: repeated code that can increase maintenance risk.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C029",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report code smells. Include the code-smell results.",
+      "status": "VERIFIED",
+      "finding": "code_smells=0: no active smell findings under this installed profile, not proof of perfect design.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C030",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report bugs. Include the bugs identified by SonarQube.",
+      "status": "VERIFIED",
+      "finding": "bugs=0: no active static reliability findings; not exhaustive runtime defect absence.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C031",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report vulnerabilities. Include the vulnerabilities identified by SonarQube.",
+      "status": "VERIFIED",
+      "finding": "vulnerabilities=0: no active static vulnerability findings; does not clear dependency advisories.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C032",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report coverage. Include the code-coverage result.",
+      "status": "VERIFIED",
+      "finding": "coverage=100%, branch_coverage=100%, line_coverage=100%: imported execution evidence, not assertion strength.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C033",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report technical debt. Include the technical-debt metric.",
+      "status": "VERIFIED",
+      "finding": "sqale_index=0 remediation minutes: no estimated debt from active maintainability findings; not zero total project risk.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C034",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Report ratings. Include the relevant SonarQube quality ratings.",
+      "status": "VERIFIED",
+      "finding": "Reliability/security/maintainability ratings are numeric 1.0 (best band in this snapshot); interpret under installed quality model.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C035",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.1 SonarQube analysis",
+      "requirement": "Explain the meaning of each metric. Describe what each reported metric reveals about the project's quality and risk.",
+      "status": "VERIFIED",
+      "finding": "Complexity counts paths; cognitive complexity describes nesting; duplication indicates repeated maintenance; smells/debt estimate review work; bugs/vulnerabilities are static findings; coverage measures execution; ratings summarize that model. None alone proves correctness/security.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C036",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.2 Cyclomatic complexity",
+      "requirement": "Select one business-rule function. Identify the function whose cyclomatic complexity is calculated manually.",
+      "status": "VERIFIED",
+      "finding": "auto_approval.js has one real business-rule function. User CFG has E=5,N=5,P=1, so M=E-N+2P=2. Sonar file complexity=2 and functions=1, making the comparison direct.",
+      "evidence": "lib/model/auto_approval.js;docs/sqe/CFG.png;docs/sqe/static-analysis.txt;evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json"
+    },
+    {
+      "id": "C037",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.2 Cyclomatic complexity",
+      "requirement": "Include its Control Flow Graph (CFG). Show the control-flow structure used for the calculation.",
+      "status": "VERIFIED",
+      "finding": "auto_approval.js has one real business-rule function. User CFG has E=5,N=5,P=1, so M=E-N+2P=2. Sonar file complexity=2 and functions=1, making the comparison direct.",
+      "evidence": "lib/model/auto_approval.js;docs/sqe/CFG.png;docs/sqe/static-analysis.txt;evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json"
+    },
+    {
+      "id": "C038",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.2 Cyclomatic complexity",
+      "requirement": "Show the hand calculation. Document how the cyclomatic complexity is calculated from the CFG.",
+      "status": "VERIFIED",
+      "finding": "auto_approval.js has one real business-rule function. User CFG has E=5,N=5,P=1, so M=E-N+2P=2. Sonar file complexity=2 and functions=1, making the comparison direct.",
+      "evidence": "lib/model/auto_approval.js;docs/sqe/CFG.png;docs/sqe/static-analysis.txt;evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json"
+    },
+    {
+      "id": "C039",
+      "section": "2. Static analysis and metrics — 5 marks",
+      "subsection": "2.2 Cyclomatic complexity",
+      "requirement": "Compare with SonarQube. State the manually calculated value and the corresponding SonarQube value.",
+      "status": "VERIFIED",
+      "finding": "auto_approval.js has one real business-rule function. User CFG has E=5,N=5,P=1, so M=E-N+2P=2. Sonar file complexity=2 and functions=1, making the comparison direct.",
+      "evidence": "lib/model/auto_approval.js;docs/sqe/CFG.png;docs/sqe/static-analysis.txt;evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json"
+    },
+    {
+      "id": "C040",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define the testing scope. State what will be tested within the selected workflows.",
+      "status": "VERIFIED",
+      "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+    },
+    {
+      "id": "C041",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define the testing approach by risk level. Explain how testing techniques and depth are selected according to risk.",
+      "status": "VERIFIED",
+      "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+    },
+    {
+      "id": "C042",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Identify testing roles. Document the roles and responsibilities involved in testing.",
+      "status": "VERIFIED",
+      "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+    },
+    {
+      "id": "C043",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Describe the test environment. Identify the environment used for testing.",
+      "status": "VERIFIED",
+      "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+    },
+    {
+      "id": "C044",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Describe the test data. Identify the data used in the tests.",
+      "status": "VERIFIED",
+      "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+    },
+    {
+      "id": "C045",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Provide the testing schedule. Document the planned testing activities and schedule.",
+      "status": "PARTIAL",
+      "finding": "Original provisional six-week relative roadmap exists and the 24-November initial plan references it. It is not evidence of six elapsed weeks. Current simplified test plan omits schedule details; restore/link that original proposal clearly.",
+      "evidence": "docs/SQE-IMPLEMENTATION-PLAN.txt;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C046",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define entry criteria. State the conditions required before testing begins.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C047",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define exit criteria. State the conditions required for testing to finish.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C048",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define suspension criteria. State the conditions under which testing is suspended.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C049",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Define resumption criteria. State the conditions under which suspended testing resumes.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C050",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Document testing risks. Identify the risks relevant to the testing plan.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C051",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.1 Test plan",
+      "requirement": "Keep the test plan updated. Reflect changes made during the project.",
+      "status": "VERIFIED",
+      "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+    },
+    {
+      "id": "C052",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.2 Estimation",
+      "requirement": "Provide a three-point estimate for each area. Include the three-point estimates for every testing area.",
+      "status": "VERIFIED",
+      "finding": "12 areas have optimistic/most-likely/pessimistic values and PERT (O+4M+P)/6. Original expected total is about 215.7 hours; reserve is separate.",
+      "evidence": "docs/sqe/estimates.csv;docs/sqe/effort-reconciliation.txt"
+    },
+    {
+      "id": "C053",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.2 Estimation",
+      "requirement": "Compare estimated and actual effort. At project completion, report the actual effort and compare it with the original estimates.",
+      "status": "VERIFIED",
+      "finding": "Original area PERT is compared with user-reported actual ranges and variance ranges, including five defect investigations and two major RCAs. These are retrospective user reports, not independently measured exact hours or invented timestamps.",
+      "evidence": "docs/sqe/estimates.csv;docs/sqe/effort.csv;docs/sqe/effort-area-reconciliation.csv;docs/sqe/effort-reconciliation.txt"
+    },
+    {
+      "id": "C054",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.3 Traceability",
+      "requirement": "Include a Requirements Traceability Matrix (RTM). Connect the functional requirements to the corresponding tests.",
+      "status": "VERIFIED",
+      "finding": "12/12 requirements have linked passing executed-case evidence (100% evidence presence). This is not exhaustive possible-input/behavior coverage.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/traceability.csv;evidence/qualification/2026-11-29-finalization/gqm.json"
+    },
+    {
+      "id": "C055",
+      "section": "3. Test plan, estimation and traceability — 7 marks",
+      "subsection": "3.3 Traceability",
+      "requirement": "Report requirements coverage. Show which requirements are covered by the tests.",
+      "status": "VERIFIED",
+      "finding": "12/12 requirements have linked passing executed-case evidence (100% evidence presence). This is not exhaustive possible-input/behavior coverage.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/traceability.csv;evidence/qualification/2026-11-29-finalization/gqm.json"
+    },
+    {
+      "id": "C056",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Document at least eight product risks. Identify risks related to the product being tested.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C057",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Document at least two project risks. Identify risks related to carrying out the project.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C058",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Assign likelihood scores. Score each risk's likelihood from 1 to 5.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C059",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Assign impact scores. Score each risk's impact from 1 to 5.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C060",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Calculate risk scores. Use likelihood × impact.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C061",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Include a 5 × 5 risk matrix. Represent the risk levels using the required matrix.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C062",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Map risk levels to testing techniques. Explain which techniques are selected for different risk levels.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C063",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.1 Risk register",
+      "requirement": "Map risk levels to testing depth. Explain how the depth of testing is determined by risk.",
+      "status": "VERIFIED",
+      "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+      "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+    },
+    {
+      "id": "C064",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.2 Exit criteria",
+      "requirement": "Define at least three exit criteria. Include a minimum of three criteria for deciding whether testing can finish.",
+      "status": "VERIFIED",
+      "finding": "Four measurable exit criteria: RC1 critical behavior/traceability/no major integrity defects; RC2 100% statement/branch coverage, >=90% standard and all custom kills; RC3 four runs p95<=500ms/errors<1% plus recovery; RC4 serious accessibility/security and risk disposition. RC1 addresses highest-score R01/R02/R03; RC2 addresses highest-score R03/R11. This is explicit analysis of actual register, not invented historical approval.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;dist/assessment-summary.json"
+    },
+    {
+      "id": "C065",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.2 Exit criteria",
+      "requirement": "Make every criterion measurable. The criteria must relate to functional, performance, usability, or security testing.",
+      "status": "VERIFIED",
+      "finding": "Four measurable exit criteria: RC1 critical behavior/traceability/no major integrity defects; RC2 100% statement/branch coverage, >=90% standard and all custom kills; RC3 four runs p95<=500ms/errors<1% plus recovery; RC4 serious accessibility/security and risk disposition. RC1 addresses highest-score R01/R02/R03; RC2 addresses highest-score R03/R11. This is explicit analysis of actual register, not invented historical approval.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;dist/assessment-summary.json"
+    },
+    {
+      "id": "C066",
+      "section": "4. Risk register and exit criteria — 5 marks",
+      "subsection": "4.2 Exit criteria",
+      "requirement": "Link at least two criteria to the highest risks. Identify the high-risk items addressed by these exit criteria.",
+      "status": "VERIFIED",
+      "finding": "Four measurable exit criteria: RC1 critical behavior/traceability/no major integrity defects; RC2 100% statement/branch coverage, >=90% standard and all custom kills; RC3 four runs p95<=500ms/errors<1% plus recovery; RC4 serious accessibility/security and risk disposition. RC1 addresses highest-score R01/R02/R03; RC2 addresses highest-score R03/R11. This is explicit analysis of actual register, not invented historical approval.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;dist/assessment-summary.json"
+    },
+    {
+      "id": "C067",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Report unit-testing results for server-side business logic. Document the testing performed on the business logic.",
+      "status": "VERIFIED",
+      "finding": "Fresh local run: 446 units, 68 server files; 3696/3696 statements, 1336/1336 branch outcomes, 1114/1114 functions, 3543/3543 executable lines, all 100%. No uncovered in-scope code. Migrations excluded by user instruction; client assets/templates/tooling separately classified. Actual server source hashes verified.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/unit-qualification.json;evidence/qualification/2026-11-29-checklist/unit-results.json;docs/sqe/business-logic-coverage-scope.txt;docs/sqe/coverage-scope-audit.csv"
+    },
+    {
+      "id": "C068",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Report statement coverage. Show whether 100% statement coverage has been achieved.",
+      "status": "VERIFIED",
+      "finding": "Fresh local run: 446 units, 68 server files; 3696/3696 statements, 1336/1336 branch outcomes, 1114/1114 functions, 3543/3543 executable lines, all 100%. No uncovered in-scope code. Migrations excluded by user instruction; client assets/templates/tooling separately classified. Actual server source hashes verified.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/unit-qualification.json;evidence/qualification/2026-11-29-checklist/unit-results.json;docs/sqe/business-logic-coverage-scope.txt;docs/sqe/coverage-scope-audit.csv"
+    },
+    {
+      "id": "C069",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Report branch coverage. Show whether 100% branch coverage has been achieved.",
+      "status": "VERIFIED",
+      "finding": "Fresh local run: 446 units, 68 server files; 3696/3696 statements, 1336/1336 branch outcomes, 1114/1114 functions, 3543/3543 executable lines, all 100%. No uncovered in-scope code. Migrations excluded by user instruction; client assets/templates/tooling separately classified. Actual server source hashes verified.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/unit-qualification.json;evidence/qualification/2026-11-29-checklist/unit-results.json;docs/sqe/business-logic-coverage-scope.txt;docs/sqe/coverage-scope-audit.csv"
+    },
+    {
+      "id": "C070",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Justify uncovered code. If any code remains uncovered, explain why it is uncovered.",
+      "status": "VERIFIED",
+      "finding": "Fresh local run: 446 units, 68 server files; 3696/3696 statements, 1336/1336 branch outcomes, 1114/1114 functions, 3543/3543 executable lines, all 100%. No uncovered in-scope code. Migrations excluded by user instruction; client assets/templates/tooling separately classified. Actual server source hashes verified.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/unit-qualification.json;evidence/qualification/2026-11-29-checklist/unit-results.json;docs/sqe/business-logic-coverage-scope.txt;docs/sqe/coverage-scope-audit.csv"
+    },
+    {
+      "id": "C071",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Identify the critical module. State which module is treated as critical for condition-coverage testing.",
+      "status": "VERIFIED",
+      "finding": "Critical BR02 has complete FF/FT/TF/TT MCC and MC/DC pairs FF/TF for A and FF/FT for B. BR04 lists 16 logical rows, ten feasible/six explicitly infeasible, with feasible MC/DC pairs; BR03 permission/state AND combinations are documented. This is critical-decision coverage, not complete MCC of every server function.",
+      "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+    },
+    {
+      "id": "C072",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Show complete MCC. Document complete Multiple Condition Coverage for the critical module.",
+      "status": "VERIFIED",
+      "finding": "Critical BR02 has complete FF/FT/TF/TT MCC and MC/DC pairs FF/TF for A and FF/FT for B. BR04 lists 16 logical rows, ten feasible/six explicitly infeasible, with feasible MC/DC pairs; BR03 permission/state AND combinations are documented. This is critical-decision coverage, not complete MCC of every server function.",
+      "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+    },
+    {
+      "id": "C073",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Identify MC/DC pairs from MCC tables. Show the MC/DC pairs derived from the MCC tables.",
+      "status": "VERIFIED",
+      "finding": "Critical BR02 has complete FF/FT/TF/TT MCC and MC/DC pairs FF/TF for A and FF/FT for B. BR04 lists 16 logical rows, ten feasible/six explicitly infeasible, with feasible MC/DC pairs; BR03 permission/state AND combinations are documented. This is critical-decision coverage, not complete MCC of every server function.",
+      "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+    },
+    {
+      "id": "C074",
+      "section": "5. White-box unit testing — 16 marks",
+      "subsection": "5. White-box unit testing — 16 marks",
+      "requirement": "Show coverage of all four business rules. Identify how the unit tests cover each of the four documented rules.",
+      "status": "VERIFIED",
+      "finding": "BR01 UNIT-ALLOW/UNIT-LIMIT; BR02 UNIT-AUTO; BR03 lifecycle UNIT-STATE/permission cases; BR04 UNIT-OVERLAP/UNIT-MCC-OVERLAP. These execute in the passing unit run.",
+      "evidence": "tests/team/unit/rules.test.mjs;tests/team/unit/lifecycle.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+    },
+    {
+      "id": "C075",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.1 Input testing techniques",
+      "requirement": "Apply Equivalence Partitioning to every input. Identify the valid and invalid input groups for each input.",
+      "status": "PARTIAL",
+      "finding": "111 generated cases exercise identified contract EP/BVA. However required CSRF acquisition/input is absent from the spec, and cookie cases call h.request(null,...) instead of sending the generated malformed value. Exhaustive every-input coverage is not verified. No comment-length maximum is invented; length BVA for that unbounded string is N/A.",
+      "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;tests/team/api/security-completion.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C076",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.1 Input testing techniques",
+      "requirement": "Test every identified equivalence partition. Include every valid and invalid group, using one invalid value per test.",
+      "status": "PARTIAL",
+      "finding": "111 generated cases exercise identified contract EP/BVA. However required CSRF acquisition/input is absent from the spec, and cookie cases call h.request(null,...) instead of sending the generated malformed value. Exhaustive every-input coverage is not verified. No comment-length maximum is invented; length BVA for that unbounded string is N/A.",
+      "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;tests/team/api/security-completion.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C077",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.1 Input testing techniques",
+      "requirement": "Apply three-point Boundary Value Analysis to every input. Identify the boundary values for each input.",
+      "status": "PARTIAL",
+      "finding": "111 generated cases exercise identified contract EP/BVA. However required CSRF acquisition/input is absent from the spec, and cookie cases call h.request(null,...) instead of sending the generated malformed value. Exhaustive every-input coverage is not verified. No comment-length maximum is invented; length BVA for that unbounded string is N/A.",
+      "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;tests/team/api/security-completion.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C078",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.1 Input testing techniques",
+      "requirement": "Test all three boundary positions. For every limit, test just below the limit, exactly at the limit, and just above the limit.",
+      "status": "PARTIAL",
+      "finding": "111 generated cases exercise identified contract EP/BVA. However required CSRF acquisition/input is absent from the spec, and cookie cases call h.request(null,...) instead of sending the generated malformed value. Exhaustive every-input coverage is not verified. No comment-length maximum is invented; length BVA for that unbounded string is N/A.",
+      "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;tests/team/api/security-completion.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C079",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.1 Input testing techniques",
+      "requirement": "Use generated test data. Show that API and integration tests use the generated data required by the assignment.",
+      "status": "VERIFIED",
+      "finding": "API files read generated api-cases.json. All 111 IDs map to exactly one passing API execution in the preserved team result. Named-case execution does not cure the cookie/CSRF gaps.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/generated-case-execution-map.json;tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs"
+    },
+    {
+      "id": "C080",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Report all API coverage criteria. Show the results demonstrating that all required API coverage criteria have been met.",
+      "status": "PARTIAL",
+      "finding": "Methods/routes, generated-ID execution, permissions/states and persistence are evidenced. A complete current API criterion matrix is absent; CSRF contract and malformed-cookie execution gaps prevent the all-criteria claim.",
+      "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/generated-case-execution-map.json"
+    },
+    {
+      "id": "C081",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Test business-rule rejections. Include tests for requests rejected by business rules.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C082",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Test invalid state transitions. Include tests for state changes that are not permitted.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C083",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Test repeated requests. Verify that repeated requests do not create duplicate records.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C084",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Read back shared records after success. Verify the shared records after successful operations.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C085",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Read back shared records after rejection. Verify that shared records remain correct after rejected operations.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C086",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Report endpoint weaknesses. Identify the weaknesses found in the tested endpoints.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C087",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.2 API coverage and behaviour",
+      "requirement": "Include cross-workflow checks. Verify the shared-record behaviour between the two workflows.",
+      "status": "VERIFIED",
+      "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+      "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+    },
+    {
+      "id": "C088",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.3 Decision table and state transition testing",
+      "requirement": "Prepare decision tables for applicable rules. For every business rule with two or more conditions, list the condition combinations and their expected outcomes.",
+      "status": "PARTIAL",
+      "finding": "BR02/BR03/BR04 combination tables and tests exist. BR01 has passing allowance/cap boundary tests but no applicable multi-condition decision table in the CSV; not every applicable rule table is complete.",
+      "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs"
+    },
+    {
+      "id": "C089",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.3 Decision table and state transition testing",
+      "requirement": "Test the decision-table outcomes. Include tests for the expected outcomes of the listed combinations.",
+      "status": "PARTIAL",
+      "finding": "BR02/BR03/BR04 combination tables and tests exist. BR01 has passing allowance/cap boundary tests but no applicable multi-condition decision table in the CSV; not every applicable rule table is complete.",
+      "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs"
+    },
+    {
+      "id": "C090",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.3 Decision table and state transition testing",
+      "requirement": "Test every allowed state transition. Include a test for each permitted change of state.",
+      "status": "VERIFIED",
+      "finding": "Five states x four actions =20 table cells, with normal-policy allowed transitions and disallowed actions from each state, exercised by unit/API state cases. Auto-approval/revocation policies have separate rule/use-case checks. Invalid actions preserve ID/count/status.",
+      "evidence": "docs/sqe/state-table.csv;tests/team/unit/lifecycle.test.mjs;tests/team/api/workflows.test.mjs;tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json"
+    },
+    {
+      "id": "C091",
+      "section": "6. API and integration testing — 10 marks",
+      "subsection": "6.3 Decision table and state transition testing",
+      "requirement": "Test disallowed transitions. Include at least one disallowed change from each state.",
+      "status": "VERIFIED",
+      "finding": "Five states x four actions =20 table cells, with normal-policy allowed transitions and disallowed actions from each state, exercised by unit/API state cases. Auto-approval/revocation policies have separate rule/use-case checks. Invalid actions preserve ID/count/status.",
+      "evidence": "docs/sqe/state-table.csv;tests/team/unit/lifecycle.test.mjs;tests/team/api/workflows.test.mjs;tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json"
+    },
+    {
+      "id": "C092",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Provide the OpenAPI specification. Include the specification for the selected endpoints, or use the project's existing specification if it is accurate.",
+      "status": "PARTIAL",
+      "finding": "OpenAPI3.1 specification exists for selected session/form routes, but mandatory CSRF tokens are not modeled. It is not fully accurate for current protected writes.",
+      "evidence": "openapi/leave-management.yaml;lib/middleware/csrf.js"
+    },
+    {
+      "id": "C093",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Describe the generator. Document the generator built by the team and how it reads the OpenAPI specification.",
+      "status": "VERIFIED",
+      "finding": "Own YAML-reading generator resolves shared schemas and emits deterministic EP/BVA cases; API tests consume serialized output. Baseline emits 111 distinct cases. Working generation is separate from remaining contract-completeness gaps.",
+      "evidence": "scripts/sqe/generate-api-data.mjs;tests/team/unit/generator.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json"
+    },
+    {
+      "id": "C094",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Show generated EP classes. Demonstrate that the generator produces Equivalence Partitioning classes.",
+      "status": "VERIFIED",
+      "finding": "Own YAML-reading generator resolves shared schemas and emits deterministic EP/BVA cases; API tests consume serialized output. Baseline emits 111 distinct cases. Working generation is separate from remaining contract-completeness gaps.",
+      "evidence": "scripts/sqe/generate-api-data.mjs;tests/team/unit/generator.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json"
+    },
+    {
+      "id": "C095",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Show generated BVA values. Demonstrate that the generator produces three-point Boundary Value Analysis values.",
+      "status": "VERIFIED",
+      "finding": "Own YAML-reading generator resolves shared schemas and emits deterministic EP/BVA cases; API tests consume serialized output. Baseline emits 111 distinct cases. Working generation is separate from remaining contract-completeness gaps.",
+      "evidence": "scripts/sqe/generate-api-data.mjs;tests/team/unit/generator.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json"
+    },
+    {
+      "id": "C096",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Confirm API tests use generated output. Document that the API tests use the generator's output.",
+      "status": "VERIFIED",
+      "finding": "Own YAML-reading generator resolves shared schemas and emits deterministic EP/BVA cases; API tests consume serialized output. Baseline emits 111 distinct cases. Working generation is separate from remaining contract-completeness gaps.",
+      "evidence": "scripts/sqe/generate-api-data.mjs;tests/team/unit/generator.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json"
+    },
+    {
+      "id": "C097",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Show two changed constraints. Identify the two constraints changed in the specification.",
+      "status": "VERIFIED",
+      "finding": "Fresh demo changes remainingAllowance1->2 and leaveTypeLimit10->11, saves before/after specifications/data, installs each policy in isolated DB fixtures and verifies 12 actual outcomes. Boundary sets 0.5/1/1.5 and9.5/10/10.5 become1.5/2/2.5 and10.5/11/11.5.",
+      "evidence": "scripts/sqe/demonstrate-regeneration.mjs;evidence/qualification/2026-11-29-checklist/generator/comparison.json;evidence/qualification/2026-11-29-checklist/generator/spec-before.yaml;evidence/qualification/2026-11-29-checklist/generator/spec-after.yaml;evidence/qualification/2026-11-29-checklist/regeneration.log"
+    },
+    {
+      "id": "C098",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Show regenerated test data. Document the regeneration after changing the constraints.",
+      "status": "VERIFIED",
+      "finding": "Fresh demo changes remainingAllowance1->2 and leaveTypeLimit10->11, saves before/after specifications/data, installs each policy in isolated DB fixtures and verifies 12 actual outcomes. Boundary sets 0.5/1/1.5 and9.5/10/10.5 become1.5/2/2.5 and10.5/11/11.5.",
+      "evidence": "scripts/sqe/demonstrate-regeneration.mjs;evidence/qualification/2026-11-29-checklist/generator/comparison.json;evidence/qualification/2026-11-29-checklist/generator/spec-before.yaml;evidence/qualification/2026-11-29-checklist/generator/spec-after.yaml;evidence/qualification/2026-11-29-checklist/regeneration.log"
+    },
+    {
+      "id": "C099",
+      "section": "7. Automated test-data generation — 7 marks",
+      "subsection": "7. Automated test-data generation — 7 marks",
+      "requirement": "Demonstrate the effect of the changes. Show how the changed constraints affect the generated data.",
+      "status": "VERIFIED",
+      "finding": "Fresh demo changes remainingAllowance1->2 and leaveTypeLimit10->11, saves before/after specifications/data, installs each policy in isolated DB fixtures and verifies 12 actual outcomes. Boundary sets 0.5/1/1.5 and9.5/10/10.5 become1.5/2/2.5 and10.5/11/11.5.",
+      "evidence": "scripts/sqe/demonstrate-regeneration.mjs;evidence/qualification/2026-11-29-checklist/generator/comparison.json;evidence/qualification/2026-11-29-checklist/generator/spec-before.yaml;evidence/qualification/2026-11-29-checklist/generator/spec-after.yaml;evidence/qualification/2026-11-29-checklist/regeneration.log"
+    },
+    {
+      "id": "C100",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Document two use cases per member. Include the required number of use cases for each group member.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C101",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Derive use cases from requirements. Identify the requirements from which the use cases are derived, or document use cases written by the team.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C102",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Include at least two alternative flows per use case. Describe the alternative flows for each use case.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C103",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Include at least two exception flows per use case. Describe the exception flows for each use case.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C104",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Document preconditions. State the conditions that must exist before each use case starts.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C105",
+      "section": "8. Use-case specification — 3 marks",
+      "subsection": "8. Use-case specification — 3 marks",
+      "requirement": "Document postconditions. State the conditions that must hold after each use case completes.",
+      "status": "VERIFIED",
+      "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+      "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+    },
+    {
+      "id": "C106",
+      "section": "9. Use-case test automation — 6 marks",
+      "subsection": "9. Use-case test automation — 6 marks",
+      "requirement": "Automate every use-case flow. Include Playwright automation for every alternative, exception, and main flow.",
+      "status": "VERIFIED",
+      "finding": "UC01-04 each M/A1/A2/E1/E2:20 flow cases, all passing. Ten other browser cases are separate role/UI checks, yielding30 total. Source asserts displayed results and persisted postconditions, not navigation alone.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C107",
+      "section": "9. Use-case test automation — 6 marks",
+      "subsection": "9. Use-case test automation — 6 marks",
+      "requirement": "Assert the result shown by the application. Verify the result displayed to the user during the test.",
+      "status": "VERIFIED",
+      "finding": "UC01-04 each M/A1/A2/E1/E2:20 flow cases, all passing. Ten other browser cases are separate role/UI checks, yielding30 total. Source asserts displayed results and persisted postconditions, not navigation alone.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C108",
+      "section": "9. Use-case test automation — 6 marks",
+      "subsection": "9. Use-case test automation — 6 marks",
+      "requirement": "Assert the postconditions. Verify the expected final conditions after each automated flow.",
+      "status": "VERIFIED",
+      "finding": "UC01-04 each M/A1/A2/E1/E2:20 flow cases, all passing. Ten other browser cases are separate role/UI checks, yielding30 total. Source asserts displayed results and persisted postconditions, not navigation alone.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C109",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Run mutation testing on the business-rule module. Identify the module on which mutation testing was performed.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C110",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Report the mutation score. Include the score produced by the mutation tool.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C111",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Implement at least two custom mutation operators. Base the operators on the documented business rules.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C112",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Analyse at least 15 surviving mutants. Include the required number of surviving mutants in the analysis.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C113",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Classify surviving mutants. Identify whether each analysed mutant is equivalent, represents a missing test, or has a weak assertion.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C114",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.1 Mutation testing",
+      "requirement": "Kill the killable mutants. Document the tests or assertions added or changed to kill mutants that can be killed.",
+      "status": "VERIFIED",
+      "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+    },
+    {
+      "id": "C115",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Document the GitHub Actions pipeline. State that the pipeline runs on every pull request.",
+      "status": "VERIFIED",
+      "finding": "Workflow triggers every pull request/main push. Required aggregate depends on team unit/API/recovery/migration, browser/accessibility, full coverage, Sonar, standard/custom mutation, passive/dependency security, performance and HTTPS jobs. Captured current-main run has every job successful.",
+      "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+    },
+    {
+      "id": "C116",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Include SonarQube in the pipeline.",
+      "status": "VERIFIED",
+      "finding": "Workflow triggers every pull request/main push. Required aggregate depends on team unit/API/recovery/migration, browser/accessibility, full coverage, Sonar, standard/custom mutation, passive/dependency security, performance and HTTPS jobs. Captured current-main run has every job successful.",
+      "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+    },
+    {
+      "id": "C117",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Include all tests in the pipeline.",
+      "status": "VERIFIED",
+      "finding": "Workflow triggers every pull request/main push. Required aggregate depends on team unit/API/recovery/migration, browser/accessibility, full coverage, Sonar, standard/custom mutation, passive/dependency security, performance and HTTPS jobs. Captured current-main run has every job successful.",
+      "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+    },
+    {
+      "id": "C118",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Include mutation testing in the pipeline.",
+      "status": "VERIFIED",
+      "finding": "Workflow triggers every pull request/main push. Required aggregate depends on team unit/API/recovery/migration, browser/accessibility, full coverage, Sonar, standard/custom mutation, passive/dependency security, performance and HTTPS jobs. Captured current-main run has every job successful.",
+      "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+    },
+    {
+      "id": "C119",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Document the coverage threshold. State the justified coverage threshold used by the quality gate.",
+      "status": "VERIFIED",
+      "finding": "100% statements/branches because the manual explicitly requires it; all68 server files are checked, with user-requested migration exclusion.",
+      "evidence": "vitest.config.mjs;scripts/sqe/verify-unit-coverage.mjs;evidence/qualification/2026-11-29-checklist/unit-qualification.json"
+    },
+    {
+      "id": "C120",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Document the mutation threshold. State the justified mutation threshold.",
+      "status": "VERIFIED",
+      "finding": "Stryker break>=90% is the declared minimum, detecting at least nine of ten artificial changes. Current97.72% exceeds it; all known killable survivors were addressed and five remaining have contextual-equivalence arguments. Custom control must pass and all five custom mutants must be killed.",
+      "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-verification.txt"
+    },
+    {
+      "id": "C121",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Document the SonarQube threshold. State the justified SonarQube threshold.",
+      "status": "VERIFIED",
+      "finding": "Recorded Sonar gate: overall coverage/branches100%, bugs0, vulnerabilities0, duplication<=3%, plus default new-code conditions. Strict execution/zero-static-finding gates do not waive dependency risks.",
+      "evidence": "scripts/sqe/sonar.mjs;evidence/qualification/2026-11-29-finalization/static/quality-gate.json;docs/sqe/static-analysis.txt"
+    },
+    {
+      "id": "C122",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Show merge and deployment blocking. Demonstrate that failures or results below the justified thresholds block merging and deployment.",
+      "status": "PARTIAL",
+      "finding": "Admin-enforced strict merge blocking is proven; earlier PR5 was BLOCKED with failed security/aggregate checks. No deployment workflow exists, so actual deployment blocking is not demonstrated. HTTPS verification is not a deployment-gate demonstration.",
+      "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github-before/main-protection.json"
+    },
+    {
+      "id": "C123",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Document one fix through a pull request. Show the pipeline failing before the fix and passing after the fix.",
+      "status": "VERIFIED",
+      "finding": "PR5 has actual failed-before run45585640338 and successful-after run46286641875, preserved blocked state and scanner log. PR5 merged through required checks and closed issues1/2/3/4/6; PR7 also passed gates. Other source changes accompanied the CI correction; not claimed as an isolated single-variable experiment.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github-before/failed-before.log;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json"
+    },
+    {
+      "id": "C124",
+      "section": "10. Mutation analysis and CI quality gate — 8 marks",
+      "subsection": "10.2 CI quality gate",
+      "requirement": "Include one blocked pull request. Provide evidence of the pull request blocked by the pipeline.",
+      "status": "VERIFIED",
+      "finding": "PR5 has actual failed-before run45585640338 and successful-after run46286641875, preserved blocked state and scanner log. PR5 merged through required checks and closed issues1/2/3/4/6; PR7 also passed gates. Other source changes accompanied the CI correction; not claimed as an isolated single-variable experiment.",
+      "evidence": "evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github-before/failed-before.log;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json"
+    },
+    {
+      "id": "C125",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Include two Playwright browser tests. Provide one automated test for each selected workflow.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C126",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Open the task screen in each test.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C127",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Complete the task using test data.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C128",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Assert the expected confirmation. Verify that the application displays the expected confirmation after task completion.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C129",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Test business-rule rejection in one test. First submit a value rejected by the business rule.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C130",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Verify the error message. Confirm that the error explains what needs to be corrected.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C131",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Correct the rejected value. Submit the corrected value.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C132",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.1 Automated browser tests",
+      "requirement": "Verify success after correction. Assert that the application completes the task successfully.",
+      "status": "VERIFIED",
+      "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C133",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.2 Keyboard navigation",
+      "requirement": "Simulate keyboard navigation in one browser test.",
+      "status": "VERIFIED",
+      "finding": "UC01 main uses Tab focus assertions through required fields/submit and Enter submission, then verifies display and saved record.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C134",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.2 Keyboard navigation",
+      "requirement": "Verify focus order. Assert that focus reaches the required fields and submit button in the expected order.",
+      "status": "VERIFIED",
+      "finding": "UC01 main uses Tab focus assertions through required fields/submit and Enter submission, then verifies display and saved record.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C135",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.2 Keyboard navigation",
+      "requirement": "Verify keyboard submission. Assert that the form can be submitted using the keyboard.",
+      "status": "VERIFIED",
+      "finding": "UC01 main uses Tab focus assertions through required fields/submit and Enter submission, then verifies display and saved record.",
+      "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+    },
+    {
+      "id": "C136",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Run Lighthouse on each use case's key screen. Perform the checks while logged in using DevTools or Lighthouse CI with a login script.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C137",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Report Lighthouse accessibility results.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C138",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Report Lighthouse best-practices results.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C139",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Report Lighthouse SEO results.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C140",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Run a full axe-core scan. Use @axe-core/playwright.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C141",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Count duplicate findings once. If both Lighthouse and axe-core identify the same issue, count it only once.",
+      "status": "VERIFIED",
+      "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+      "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+    },
+    {
+      "id": "C142",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.3 Lighthouse and axe-core",
+      "requirement": "Document every issue. For each issue, identify the affected element, user impact, and proposed fix.",
+      "status": "VERIFIED",
+      "finding": "Finding tables identify element, user impact, severity, source-based cause, risk and proposed fix. Current after has minor empty headers and one serious notification-name mismatch. Baseline/current observations are not summed as distinct current vulnerabilities.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/findings/accessibility.csv;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json"
+    },
+    {
+      "id": "C143",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.4 Improvement and evidence",
+      "requirement": "Fix one screen. The screen may be part of the MIS or a team-created HTML page.",
+      "status": "VERIFIED",
+      "finding": "Labels/names, contrast stylesheet and landmarks improved booking. Before/after Lighthouse/axe reports and browser scripts exist. Booking after has no serious/critical issue, but retains a minor empty header; supervisor notification name still has a serious issue. Not all screens are claimed clean.",
+      "evidence": "scripts/sqe/accessibility.mjs;public/css/sqe-accessibility.css;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/;evidence/assessment/2026-11-24/runs/accessibility/before/;tests/team/e2e/workflows.spec.cjs"
+    },
+    {
+      "id": "C144",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.4 Improvement and evidence",
+      "requirement": "Rerun Lighthouse and axe-core.",
+      "status": "VERIFIED",
+      "finding": "Labels/names, contrast stylesheet and landmarks improved booking. Before/after Lighthouse/axe reports and browser scripts exist. Booking after has no serious/critical issue, but retains a minor empty header; supervisor notification name still has a serious issue. Not all screens are claimed clean.",
+      "evidence": "scripts/sqe/accessibility.mjs;public/css/sqe-accessibility.css;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/;evidence/assessment/2026-11-24/runs/accessibility/before/;tests/team/e2e/workflows.spec.cjs"
+    },
+    {
+      "id": "C145",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.4 Improvement and evidence",
+      "requirement": "Compare before and after. Show the results before and after the fix.",
+      "status": "VERIFIED",
+      "finding": "Labels/names, contrast stylesheet and landmarks improved booking. Before/after Lighthouse/axe reports and browser scripts exist. Booking after has no serious/critical issue, but retains a minor empty header; supervisor notification name still has a serious issue. Not all screens are claimed clean.",
+      "evidence": "scripts/sqe/accessibility.mjs;public/css/sqe-accessibility.css;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/;evidence/assessment/2026-11-24/runs/accessibility/before/;tests/team/e2e/workflows.spec.cjs"
+    },
+    {
+      "id": "C146",
+      "section": "11. Usability and accessibility — 5 marks",
+      "subsection": "11.4 Improvement and evidence",
+      "requirement": "Submit the scripts and reports. Include the browser-test scripts, Playwright report, and Lighthouse and axe-core reports before and after the fix.",
+      "status": "VERIFIED",
+      "finding": "Labels/names, contrast stylesheet and landmarks improved booking. Before/after Lighthouse/axe reports and browser scripts exist. Booking after has no serious/critical issue, but retains a minor empty header; supervisor notification name still has a serious issue. Not all screens are claimed clean.",
+      "evidence": "scripts/sqe/accessibility.mjs;public/css/sqe-accessibility.css;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/;evidence/assessment/2026-11-24/runs/accessibility/before/;tests/team/e2e/workflows.spec.cjs"
+    },
+    {
+      "id": "C147",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Assess the team's local copy. Use synthetic data and test accounts.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C148",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Document the attack surface. Identify the attack surface relevant to the selected workflows.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C149",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Identify routes and data. Document the routes and data involved in both workflows.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C150",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Prepare an access matrix. Show which actions each test role should be able to perform.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C151",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Verify at least four access decisions using Playwright. Include decisions across the two roles.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C152",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Include an allowed action. Verify at least one action that should be permitted.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C153",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Include a denied action. Verify at least one action that should be denied.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C154",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.1 Security scope and access control",
+      "requirement": "Record every access check. Include role, action, expected result, observed result, and evidence.",
+      "status": "VERIFIED",
+      "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+      "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C155",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Run OWASP ZAP in passive mode. Run it while Playwright tests execute both workflows.",
+      "status": "VERIFIED",
+      "finding": "Passive ZAP safe mode observed both workflows:49 raw alerts, queue0, no active scan/spider. Permissions, cookies/session, CSRF and production-mode TLS/proxy checks are source-correlated. HTTP Secure=false observations and HTTPS Secure=true verification are different environments.",
+      "evidence": "scripts/sqe/security.mjs;lib/middleware/withSession.js;lib/middleware/csrf.js;evidence/qualification/2026-11-29-finalization/security/scope-and-activity.json;evidence/qualification/2026-11-29-finalization/https/verification.json"
+    },
+    {
+      "id": "C156",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Review at least two relevant security controls. Examples in the assignment include session-cookie attributes and role checks.",
+      "status": "VERIFIED",
+      "finding": "Passive ZAP safe mode observed both workflows:49 raw alerts, queue0, no active scan/spider. Permissions, cookies/session, CSRF and production-mode TLS/proxy checks are source-correlated. HTTP Secure=false observations and HTTPS Secure=true verification are different environments.",
+      "evidence": "scripts/sqe/security.mjs;lib/middleware/withSession.js;lib/middleware/csrf.js;evidence/qualification/2026-11-29-finalization/security/scope-and-activity.json;evidence/qualification/2026-11-29-finalization/https/verification.json"
+    },
+    {
+      "id": "C157",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Corroborate observations. Use source code or configuration to support the observations where possible.",
+      "status": "VERIFIED",
+      "finding": "Passive ZAP safe mode observed both workflows:49 raw alerts, queue0, no active scan/spider. Permissions, cookies/session, CSRF and production-mode TLS/proxy checks are source-correlated. HTTP Secure=false observations and HTTPS Secure=true verification are different environments.",
+      "evidence": "scripts/sqe/security.mjs;lib/middleware/withSession.js;lib/middleware/csrf.js;evidence/qualification/2026-11-29-finalization/security/scope-and-activity.json;evidence/qualification/2026-11-29-finalization/https/verification.json"
+    },
+    {
+      "id": "C158",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Document the dependency audit. Run an open-source dependency audit.",
+      "status": "VERIFIED",
+      "finding": "Strict preserved Dependency-Check completed:1083 dependency entries,50 flagged. Scanned identifiers/versions exported directly from actual report. Npm affected-package counts use another denominator; advisory matches are not established exploits.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/checked-packages.csv;evidence/qualification/2026-11-29-finalization/security/dependency-check/dependency-check-report.json;evidence/qualification/2026-11-29-finalization/security/npm-audit.json"
+    },
+    {
+      "id": "C159",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Record checked packages and versions.",
+      "status": "VERIFIED",
+      "finding": "Strict preserved Dependency-Check completed:1083 dependency entries,50 flagged. Scanned identifiers/versions exported directly from actual report. Npm affected-package counts use another denominator; advisory matches are not established exploits.",
+      "evidence": "evidence/qualification/2026-11-29-checklist/checked-packages.csv;evidence/qualification/2026-11-29-finalization/security/dependency-check/dependency-check-report.json;evidence/qualification/2026-11-29-finalization/security/npm-audit.json"
+    },
+    {
+      "id": "C160",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Report relevant observations. For each observation, identify the affected component, evidence, likely impact, and recommended correction.",
+      "status": "PARTIAL",
+      "finding": "Reviewed control findings have component/evidence/impact/risk/correction. Current50 flagged dependency entries are not all independently re-triaged for reachability after upgrades. Raw matches and open risk remain; no blanket acceptance.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/security/remediation.csv;evidence/qualification/2026-11-29-finalization/dependency-disposition.csv"
+    },
+    {
+      "id": "C161",
+      "section": "12. Defensive security assessment — 6 marks",
+      "subsection": "12.2 Passive security inspection",
+      "requirement": "Document verified controls with no findings. Include verified security controls even when the checks reveal no findings.",
+      "status": "VERIFIED",
+      "finding": "Verified RBAC, password hashing/TLS-option source checks and HTTPS proxy assertions are recorded even when they pass. This verifies specified controls, not every unrelated route or a public cloud deployment.",
+      "evidence": "docs/sqe/security/controls-review.csv;tests/team/unit/security-completion.test.mjs;evidence/qualification/2026-11-29-finalization/https/verification.json;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+    },
+    {
+      "id": "C162",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.1 Performance workload",
+      "requirement": "Select one operation. Choose an operation used by either selected workflow.",
+      "status": "VERIFIED",
+      "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+    },
+    {
+      "id": "C163",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.1 Performance workload",
+      "requirement": "Set a response-time limit before testing.",
+      "status": "VERIFIED",
+      "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+    },
+    {
+      "id": "C164",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.1 Performance workload",
+      "requirement": "Set an acceptable percentage of unexpected failures for each workload.",
+      "status": "VERIFIED",
+      "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+    },
+    {
+      "id": "C165",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.1 Performance workload",
+      "requirement": "Use p95 as the response-time measure.",
+      "status": "VERIFIED",
+      "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+    },
+    {
+      "id": "C166",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.1 Performance workload",
+      "requirement": "Explain why the limits suit the selected operation.",
+      "status": "VERIFIED",
+      "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+    },
+    {
+      "id": "C167",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Run one script with one simulated user.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C168",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Run the same script with at least five concurrent simulated users.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C169",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Run each setup twice.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C170",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Measure at least 60 seconds per run after the workload reaches the chosen number of users.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C171",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Use the same build, machine, and starting data for all runs.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C172",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Report p95 in milliseconds for each run.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C173",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Report requests completed per second for each run.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C174",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Report the percentage of unexpectedly failed requests for each run.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C175",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.2 k6 execution and results",
+      "requirement": "Compare each run with the defined limits.",
+      "status": "VERIFIED",
+      "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+      "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+    },
+    {
+      "id": "C176",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Automate one controlled failure-and-recovery test. Use a state-changing operation.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C177",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Document the failure scenario. Identify the controlled failure used in the test.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C178",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Verify persisted state after failure.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C179",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Restore the dependency.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C180",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Retry the operation.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C181",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Verify the expected final state.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C182",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Verify that retrying does not create duplicate records.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C183",
+      "section": "13. Performance and recovery — 5 marks",
+      "subsection": "13.3 Failure and recovery",
+      "requirement": "Submit the required performance evidence. Include scripts, raw output, environment details, and interpretation against the targets.",
+      "status": "VERIFIED",
+      "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+      "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+    },
+    {
+      "id": "C184",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Document defects in GitHub Issues. Identify the defects recorded during testing.",
+      "status": "VERIFIED",
+      "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+      "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C185",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Record severity for each defect.",
+      "status": "VERIFIED",
+      "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+      "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C186",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Record priority for each defect.",
+      "status": "VERIFIED",
+      "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+      "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C187",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Record defect status.",
+      "status": "VERIFIED",
+      "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+      "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C188",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Record the triage decision.",
+      "status": "VERIFIED",
+      "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+      "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C189",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Perform root cause analysis for at least two major defects.",
+      "status": "VERIFIED",
+      "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+      "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+    },
+    {
+      "id": "C190",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Include 5 Whys analysis for the major defects.",
+      "status": "VERIFIED",
+      "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+      "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+    },
+    {
+      "id": "C191",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Include Fishbone analysis for the major defects.",
+      "status": "VERIFIED",
+      "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+      "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+    },
+    {
+      "id": "C192",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Document corrective actions.",
+      "status": "VERIFIED",
+      "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+      "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+    },
+    {
+      "id": "C193",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Document preventive actions.",
+      "status": "VERIFIED",
+      "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+      "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+    },
+    {
+      "id": "C194",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Include Pareto analysis by defect category.",
+      "status": "VERIFIED",
+      "finding": "Pareto:five categories with one confirmed defect each, cumulative20/40/60/80/100%. This small sample does not establish an80/20 distribution. Individual defects link to R02/R04/R05/R09/R10 and requirements.",
+      "evidence": "docs/sqe/defects/pareto.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-003.txt;docs/sqe/defects/DEF-005.txt"
+    },
+    {
+      "id": "C195",
+      "section": "14. Defect management and root cause analysis — 7 marks",
+      "subsection": "14. Defect management and root cause analysis — 7 marks",
+      "requirement": "Link defect weaknesses to the risk register.",
+      "status": "VERIFIED",
+      "finding": "Pareto:five categories with one confirmed defect each, cumulative20/40/60/80/100%. This small sample does not establish an80/20 distribution. Individual defects link to R02/R04/R05/R09/R10 and requirements.",
+      "evidence": "docs/sqe/defects/pareto.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-003.txt;docs/sqe/defects/DEF-005.txt"
+    },
+    {
+      "id": "C196",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.1 Weekly monitoring",
+      "requirement": "Include weekly progress reports against the test plan.",
+      "status": "VERIFIED",
+      "finding": "Real checkpoints24/26/29November are within the same week, not fictional elapsed weeks. GQM:12/12 requirements have passing evidence;5 defects/8495 Sonar NCloc=0.589 perKLoC; reopen0/5=0% in captured event history. This is evidence/lifecycle coverage, not exhaustive correctness or independently proved student authorship.",
+      "evidence": "docs/sqe/weekly/2026-11-24-implementation.txt;docs/sqe/weekly/2026-11-26-completion.txt;docs/sqe/weekly/2026-11-29-completion.txt;evidence/qualification/2026-11-29-finalization/gqm.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C197",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.1 Weekly monitoring",
+      "requirement": "Document control actions taken in response to progress or deviations.",
+      "status": "VERIFIED",
+      "finding": "Real checkpoints24/26/29November are within the same week, not fictional elapsed weeks. GQM:12/12 requirements have passing evidence;5 defects/8495 Sonar NCloc=0.589 perKLoC; reopen0/5=0% in captured event history. This is evidence/lifecycle coverage, not exhaustive correctness or independently proved student authorship.",
+      "evidence": "docs/sqe/weekly/2026-11-24-implementation.txt;docs/sqe/weekly/2026-11-26-completion.txt;docs/sqe/weekly/2026-11-29-completion.txt;evidence/qualification/2026-11-29-finalization/gqm.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C198",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.1 Weekly monitoring",
+      "requirement": "Report GQM metrics. Include defect density, requirements coverage, and reopen rate.",
+      "status": "VERIFIED",
+      "finding": "Real checkpoints24/26/29November are within the same week, not fictional elapsed weeks. GQM:12/12 requirements have passing evidence;5 defects/8495 Sonar NCloc=0.589 perKLoC; reopen0/5=0% in captured event history. This is evidence/lifecycle coverage, not exhaustive correctness or independently proved student authorship.",
+      "evidence": "docs/sqe/weekly/2026-11-24-implementation.txt;docs/sqe/weekly/2026-11-26-completion.txt;docs/sqe/weekly/2026-11-29-completion.txt;evidence/qualification/2026-11-29-finalization/gqm.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C199",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.1 Weekly monitoring",
+      "requirement": "Interpret the GQM metrics in context.",
+      "status": "VERIFIED",
+      "finding": "Real checkpoints24/26/29November are within the same week, not fictional elapsed weeks. GQM:12/12 requirements have passing evidence;5 defects/8495 Sonar NCloc=0.589 perKLoC; reopen0/5=0% in captured event history. This is evidence/lifecycle coverage, not exhaustive correctness or independently proved student authorship.",
+      "evidence": "docs/sqe/weekly/2026-11-24-implementation.txt;docs/sqe/weekly/2026-11-26-completion.txt;docs/sqe/weekly/2026-11-29-completion.txt;evidence/qualification/2026-11-29-finalization/gqm.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+    },
+    {
+      "id": "C200",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "List tested items.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C201",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "List not-tested items.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C202",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "Document deviations.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C203",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "Document open defects.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C204",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "Report residual risk for each risk.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C205",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "Provide a release or hold recommendation.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C206",
+      "section": "15. Monitoring and test completion report — 5 marks",
+      "subsection": "15.2 Test completion report",
+      "requirement": "Make the recommendation evidence-based.",
+      "status": "VERIFIED",
+      "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+      "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+    },
+    {
+      "id": "C207",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Identify area ownership. State which project area each member owns.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C208",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Include the AI-use record. Document the AI use required by the assignment.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C209",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Identify each AI tool used.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C210",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Document the purpose of AI use.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C211",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Document the AI output.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C212",
+      "section": "16. Viva, live task and AI-use record — 20 marks",
+      "subsection": "16. Viva, live task and AI-use record — 20 marks",
+      "requirement": "Explain what was checked or changed.",
+      "status": "VERIFIED",
+      "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+      "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+    },
+    {
+      "id": "C213",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Project scope. Include the selected MIS, workflows, requirements, business rules, roles, and test basis documented in Section 1.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C214",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Risk register. Include the product and project risks, scores, matrix, and risk-based testing mapping.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C215",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Traceability table. Include the RTM and requirements coverage.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C216",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Results for each testing activity. Document the results of every testing activity required by the assignment.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C217",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Area ownership. Identify the testing/project area owned by each member.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C218",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "AI-use record. Include the required disclosure record.",
+      "status": "VERIFIED",
+      "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+      "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+    },
+    {
+      "id": "C219",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Evidence links. Provide links to the evidence supporting the report's results.",
+      "status": "VERIFIED",
+      "finding": "Sources use actual repository paths. Existing unchanged committed evidence links to immutable GitHub blobs. Newly generated local artifacts are labeled local/package-relative, not falsely published URLs. CI/PR links are genuine.",
+      "evidence": "docs/sqe/checklist-audit.csv;evidence/qualification/2026-11-29-checklist/audit.json;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+    },
+    {
+      "id": "C220",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Test management documents. Include the test plan, estimates, risk register, exit criteria, traceability, defect-management records, weekly progress reports, GQM metrics, and test completion report.",
+      "status": "VERIFIED",
+      "finding": "Report contains plan, estimates/reported ranges, risks/exit criteria, traceability, defect/triage/RCA/Pareto, actual progress/GQM and completion records. Current schedule omission remains partial at C045.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/estimates.csv;docs/sqe/completion-report.txt;docs/sqe/weekly/2026-11-29-completion.txt"
+    },
+    {
+      "id": "C221",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "API findings. For each API finding, document root cause, severity, risk, and fix, and link it to the risk register.",
+      "status": "VERIFIED",
+      "finding": "API/accessibility tables list cause, severity, impact/risk and implemented or proposed fix, with evidence. Current contract/test gaps and serious accessible-name mismatch are OPEN; no invented correction result.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/findings/accessibility.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C222",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Accessibility findings. For each accessibility finding, document root cause, severity, risk, and fix, and link it to the risk register.",
+      "status": "VERIFIED",
+      "finding": "API/accessibility tables list cause, severity, impact/risk and implemented or proposed fix, with evidence. Current contract/test gaps and serious accessible-name mismatch are OPEN; no invented correction result.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/findings/accessibility.csv;docs/sqe/test-basis.txt"
+    },
+    {
+      "id": "C223",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Security findings. For each security finding, document root cause, severity, risk, and fix, and link it to the risk register.",
+      "status": "PARTIAL",
+      "finding": "Reviewed security findings have required fields. Complete current dependency reachability/source-cause analysis is not evidenced for every flagged entry. Raw matches remain observations and further analysis is partial.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/security/remediation.csv;evidence/qualification/2026-11-29-finalization/dependency-disposition.csv"
+    },
+    {
+      "id": "C224",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Performance findings. For each performance finding, document root cause, severity, risk, and fix, and link it to the risk register.",
+      "status": "VERIFIED",
+      "finding": "Historical session crash is Major/P1, confirmed error-handling faults, scoped fix and R09/R10 links. Exact underlying original race remains hypothesis. Initial invalid-cookie load series is a separate harness finding, not capacity failure. Current four-run series passes.",
+      "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/defects/DEF-005.txt;docs/sqe/findings/performance-harness.txt;evidence/qualification/2026-11-29-finalization/performance/results.json"
+    },
+    {
+      "id": "C225",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Release or hold decision. End the report with a release or hold decision.",
+      "status": "VERIFIED",
+      "finding": "PDF ends with HOLD and actual-versus-target RC1-RC4 (four exceeds minimum three). Functional/coverage/load targets pass; remaining serious accessibility, legacy dependency and academic evidence gaps are not silently accepted.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/completion-report.txt;dist/assessment-summary.json"
+    },
+    {
+      "id": "C226",
+      "section": "17. Final PDF contents and finding documentation",
+      "subsection": "17. Final PDF contents and finding documentation",
+      "requirement": "Three release criteria. Show actual versus target for each of the three release criteria.",
+      "status": "VERIFIED",
+      "finding": "PDF ends with HOLD and actual-versus-target RC1-RC4 (four exceeds minimum three). Functional/coverage/load targets pass; remaining serious accessibility, legacy dependency and academic evidence gaps are not silently accepted.",
+      "evidence": "docs/sqe/test-plan.txt;docs/sqe/completion-report.txt;dist/assessment-summary.json"
+    },
+    {
+      "id": "C227",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Upstream reference and baseline commit.",
+      "status": "VERIFIED",
+      "finding": "ZIP retains original baseline/history, setup/reset instructions, runnable own tests/scripts and reproducible generator/seed data. npm run data:generate recreates generated cases. Migration tests are separate from server coverage.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;package.json;tests/team/;scripts/sqe/generate-api-data.mjs"
+    },
+    {
+      "id": "C228",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Reproducible setup and reset instructions.",
+      "status": "VERIFIED",
+      "finding": "ZIP retains original baseline/history, setup/reset instructions, runnable own tests/scripts and reproducible generator/seed data. npm run data:generate recreates generated cases. Migration tests are separate from server coverage.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;package.json;tests/team/;scripts/sqe/generate-api-data.mjs"
+    },
+    {
+      "id": "C229",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Runnable scripts and test data.",
+      "status": "VERIFIED",
+      "finding": "ZIP retains original baseline/history, setup/reset instructions, runnable own tests/scripts and reproducible generator/seed data. npm run data:generate recreates generated cases. Migration tests are separate from server coverage.",
+      "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;package.json;tests/team/;scripts/sqe/generate-api-data.mjs"
+    },
+    {
+      "id": "C230",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Tool versions.",
+      "status": "VERIFIED",
+      "finding": "Node/npm targets recorded in package.json/plan; package-lock records exact dependency versions; scanners/load tools use immutable container digests. Digest identities are not relabeled as invented semantic versions.",
+      "evidence": "package.json;package-lock.json;.github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-checklist/checked-packages.csv"
+    },
+    {
+      "id": "C231",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "CI configuration.",
+      "status": "VERIFIED",
+      "finding": "CI source, documented PR5 change and actual previously blocked PR5 evidence are included, with real failed checks retained beside genuine successful qualification.",
+      "evidence": ".github/workflows/sqe-quality.yml;docs/sqe/defects/DEF-001.txt;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github.json"
+    },
+    {
+      "id": "C232",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Documented change.",
+      "status": "VERIFIED",
+      "finding": "CI source, documented PR5 change and actual previously blocked PR5 evidence are included, with real failed checks retained beside genuine successful qualification.",
+      "evidence": ".github/workflows/sqe-quality.yml;docs/sqe/defects/DEF-001.txt;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github.json"
+    },
+    {
+      "id": "C233",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": "Blocked pull request.",
+      "status": "VERIFIED",
+      "finding": "CI source, documented PR5 change and actual previously blocked PR5 evidence are included, with real failed checks retained beside genuine successful qualification.",
+      "evidence": ".github/workflows/sqe-quality.yml;docs/sqe/defects/DEF-001.txt;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github.json"
+    },
+    {
+      "id": "C234",
+      "section": "Final package",
+      "subsection": "Final package",
+      "requirement": ".git folder, preserving commit history.",
+      "status": "VERIFIED",
+      "finding": "Packaging retains .git and baseline. Prior delivery validation proves CRC/Git fsck/source equivalence. New audit outputs are packaged locally with real working-tree status; no fabricated Alishba commits.",
+      "evidence": "scripts/sqe/package.py;evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json;dist/submission-verification.json;docs/sqe/checklist-filled.txt"
+    }
+  ],
+  "manualObligations": [
+    {
+      "id": "M01",
+      "status": "UNVERIFIED",
+      "requirement": "Registration within five days",
+      "finding": "Registration URL/evidence, announcement date and deadline were left unprovided at user request."
+    },
+    {
+      "id": "M02",
+      "status": "UNVERIFIED",
+      "requirement": "Every member commits their own work",
+      "finding": "User-reported participation is recorded. Authentic individual Alishba project commits are not independently evidenced. No random or name-swapped participation commits were created."
+    },
+    {
+      "id": "M03",
+      "status": "NOT YET VERIFIED",
+      "requirement": "Individual rerun, explanation and live viva change",
+      "finding": "Review is user-confirmed; individual reruns, genuine commits and future viva performance cannot be certified by this audit."
+    }
+  ]
+}

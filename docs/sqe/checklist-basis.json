@@ -1,0 +1,520 @@
+[
+  {
+    "first": 1,
+    "last": 6,
+    "status": "VERIFIED",
+    "finding": "TimeOff.Management, leave-management module; upstream https://github.com/timeoff-management/timeoff-management-application; MIT; original baseline 5b1c1be08038e606bdd6ac5337c937847af1aa11. Local SQLite uses synthetic users/records, not real employees.",
+    "evidence": "docs/sqe/baseline.txt;docs/sqe/scope.txt;LICENSE;scripts/demo-db.cjs"
+  },
+  {
+    "first": 7,
+    "last": 12,
+    "status": "VERIFIED",
+    "finding": "A starts with authenticated employee and valid policy/fixture: submit type/dates/day parts/comment; accept one pending or auto-approved Leave, reject without new row. B starts with that same supervised pending Leave: approve/reject original ID and persist state/approver. Both read user/company/type/schedules; A creates Leave/Comment, B updates Leave, employee history reads the decision.",
+    "evidence": "docs/sqe/scope.txt;docs/sqe/use-cases.txt;tests/team/api/workflows.test.mjs"
+  },
+  {
+    "first": 13,
+    "last": 15,
+    "status": "VERIFIED",
+    "finding": "12 requirements: FR01-06 workflow A; FR07-11 workflow B; FR12 A+B. Both workflows exceed three requirements. Source and risk references are present.",
+    "evidence": "docs/sqe/requirements.csv;evidence/qualification/2026-11-29-finalization/traceability.csv"
+  },
+  {
+    "first": 16,
+    "last": 21,
+    "status": "VERIFIED",
+    "finding": "Four rules: BR01 allowance/type caps with half-days; BR02 employee OR leave-type auto-approval; BR03 actor permission AND permitted state; BR04 active overlap/day-part compatibility. Employee and supervisor permissions differ. A01-A09 distinguish source behavior from justified assumptions.",
+    "evidence": "docs/sqe/business-rules.txt;docs/sqe/access-matrix.csv;docs/sqe/test-basis.txt"
+  },
+  {
+    "first": 22,
+    "last": 26,
+    "status": "VERIFIED",
+    "finding": "Baseline tag sqe-upstream-baseline is retained. Install npm ci; seed npm run db:seed; start npm start; stop app before npm run db:reset. npm run test:setup checks isolated reproducible seed/login/reset.",
+    "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;scripts/verify-setup.cjs"
+  },
+  {
+    "first": 27,
+    "last": 27,
+    "status": "VERIFIED",
+    "finding": "complexity=1795: independent paths, not correctness; cognitive complexity=835 concerns nesting/understandability.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 28,
+    "last": 28,
+    "status": "VERIFIED",
+    "finding": "duplicated_lines_density=1.1%: repeated code that can increase maintenance risk.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 29,
+    "last": 29,
+    "status": "VERIFIED",
+    "finding": "code_smells=0: no active smell findings under this installed profile, not proof of perfect design.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 30,
+    "last": 30,
+    "status": "VERIFIED",
+    "finding": "bugs=0: no active static reliability findings; not exhaustive runtime defect absence.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 31,
+    "last": 31,
+    "status": "VERIFIED",
+    "finding": "vulnerabilities=0: no active static vulnerability findings; does not clear dependency advisories.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 32,
+    "last": 32,
+    "status": "VERIFIED",
+    "finding": "coverage=100%, branch_coverage=100%, line_coverage=100%: imported execution evidence, not assertion strength.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 33,
+    "last": 33,
+    "status": "VERIFIED",
+    "finding": "sqale_index=0 remediation minutes: no estimated debt from active maintainability findings; not zero total project risk.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 34,
+    "last": 34,
+    "status": "VERIFIED",
+    "finding": "Reliability/security/maintainability ratings are numeric 1.0 (best band in this snapshot); interpret under installed quality model.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 35,
+    "last": 35,
+    "status": "VERIFIED",
+    "finding": "Complexity counts paths; cognitive complexity describes nesting; duplication indicates repeated maintenance; smells/debt estimate review work; bugs/vulnerabilities are static findings; coverage measures execution; ratings summarize that model. None alone proves correctness/security.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/static/metrics.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 36,
+    "last": 39,
+    "status": "VERIFIED",
+    "finding": "auto_approval.js has one real business-rule function. User CFG has E=5,N=5,P=1, so M=E-N+2P=2. Sonar file complexity=2 and functions=1, making the comparison direct.",
+    "evidence": "lib/model/auto_approval.js;docs/sqe/CFG.png;docs/sqe/static-analysis.txt;evidence/qualification/2026-11-29-finalization/static/auto-approval-complexity.json"
+  },
+  {
+    "first": 40,
+    "last": 44,
+    "status": "VERIFIED",
+    "finding": "Scope FR01-FR12/BR01-BR04; critical risks use exhaustive applicable state/decision/boundary, persisted permission/concurrency/recovery and mutation checks; high/medium retain required EP/BVA/workflows. Isolated Node/SQLite synthetic fixtures; local Windows and hosted Linux are distinct environments. Assigned responsibility and reported participation are distinguished.",
+    "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/student-contributions.csv;evidence/qualification/2026-11-29-finalization/performance/provenance.json"
+  },
+  {
+    "first": 45,
+    "last": 45,
+    "status": "PARTIAL",
+    "finding": "Original provisional six-week relative roadmap exists and the 24-November initial plan references it. It is not evidence of six elapsed weeks. Current simplified test plan omits schedule details; restore/link that original proposal clearly.",
+    "evidence": "docs/SQE-IMPLEMENTATION-PLAN.txt;docs/sqe/test-plan.txt"
+  },
+  {
+    "first": 46,
+    "last": 51,
+    "status": "VERIFIED",
+    "finding": "29-November plan states entry (source/tools/fixtures), suspension (server/tool/data/evidence failure), resumption (repair and smoke check), risks and measurable RC1-RC4 exit conditions, with updated completion checkpoint.",
+    "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;docs/sqe/completion-report.txt"
+  },
+  {
+    "first": 52,
+    "last": 52,
+    "status": "VERIFIED",
+    "finding": "12 areas have optimistic/most-likely/pessimistic values and PERT (O+4M+P)/6. Original expected total is about 215.7 hours; reserve is separate.",
+    "evidence": "docs/sqe/estimates.csv;docs/sqe/effort-reconciliation.txt"
+  },
+  {
+    "first": 53,
+    "last": 53,
+    "status": "VERIFIED",
+    "finding": "Original area PERT is compared with user-reported actual ranges and variance ranges, including five defect investigations and two major RCAs. These are retrospective user reports, not independently measured exact hours or invented timestamps.",
+    "evidence": "docs/sqe/estimates.csv;docs/sqe/effort.csv;docs/sqe/effort-area-reconciliation.csv;docs/sqe/effort-reconciliation.txt"
+  },
+  {
+    "first": 54,
+    "last": 55,
+    "status": "VERIFIED",
+    "finding": "12/12 requirements have linked passing executed-case evidence (100% evidence presence). This is not exhaustive possible-input/behavior coverage.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/traceability.csv;evidence/qualification/2026-11-29-finalization/gqm.json"
+  },
+  {
+    "first": 56,
+    "last": 63,
+    "status": "VERIFIED",
+    "finding": "10 product and 3 project risks. Likelihood and impact use 1..5; every score was recomputed as their product. Matrix is 5x5. Critical risks drive exhaustive applicable decisions/states/boundaries, role/persistence/concurrency and mutation; other risks retain mandatory techniques and workflow depth.",
+    "evidence": "docs/sqe/risk-register.csv;docs/sqe/risk-matrix.csv;docs/sqe/test-plan.txt"
+  },
+  {
+    "first": 64,
+    "last": 66,
+    "status": "VERIFIED",
+    "finding": "Four measurable exit criteria: RC1 critical behavior/traceability/no major integrity defects; RC2 100% statement/branch coverage, >=90% standard and all custom kills; RC3 four runs p95<=500ms/errors<1% plus recovery; RC4 serious accessibility/security and risk disposition. RC1 addresses highest-score R01/R02/R03; RC2 addresses highest-score R03/R11. This is explicit analysis of actual register, not invented historical approval.",
+    "evidence": "docs/sqe/test-plan.txt;docs/sqe/risk-register.csv;dist/assessment-summary.json"
+  },
+  {
+    "first": 67,
+    "last": 70,
+    "status": "VERIFIED",
+    "finding": "Fresh local run: 446 units, 68 server files; 3696/3696 statements, 1336/1336 branch outcomes, 1114/1114 functions, 3543/3543 executable lines, all 100%. No uncovered in-scope code. Migrations excluded by user instruction; client assets/templates/tooling separately classified. Actual server source hashes verified.",
+    "evidence": "evidence/qualification/2026-11-29-checklist/unit-qualification.json;evidence/qualification/2026-11-29-checklist/unit-results.json;docs/sqe/business-logic-coverage-scope.txt;docs/sqe/coverage-scope-audit.csv"
+  },
+  {
+    "first": 71,
+    "last": 73,
+    "status": "VERIFIED",
+    "finding": "Critical BR02 has complete FF/FT/TF/TT MCC and MC/DC pairs FF/TF for A and FF/FT for B. BR04 lists 16 logical rows, ten feasible/six explicitly infeasible, with feasible MC/DC pairs; BR03 permission/state AND combinations are documented. This is critical-decision coverage, not complete MCC of every server function.",
+    "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+  },
+  {
+    "first": 74,
+    "last": 74,
+    "status": "VERIFIED",
+    "finding": "BR01 UNIT-ALLOW/UNIT-LIMIT; BR02 UNIT-AUTO; BR03 lifecycle UNIT-STATE/permission cases; BR04 UNIT-OVERLAP/UNIT-MCC-OVERLAP. These execute in the passing unit run.",
+    "evidence": "tests/team/unit/rules.test.mjs;tests/team/unit/lifecycle.test.mjs;evidence/qualification/2026-11-29-checklist/unit-results.json"
+  },
+  {
+    "first": 75,
+    "last": 78,
+    "status": "PARTIAL",
+    "finding": "111 generated cases exercise identified contract EP/BVA. However required CSRF acquisition/input is absent from the spec, and cookie cases call h.request(null,...) instead of sending the generated malformed value. Exhaustive every-input coverage is not verified. No comment-length maximum is invented; length BVA for that unbounded string is N/A.",
+    "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;tests/team/api/security-completion.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json;docs/sqe/checklist-findings.csv"
+  },
+  {
+    "first": 79,
+    "last": 79,
+    "status": "VERIFIED",
+    "finding": "API files read generated api-cases.json. All 111 IDs map to exactly one passing API execution in the preserved team result. Named-case execution does not cure the cookie/CSRF gaps.",
+    "evidence": "evidence/qualification/2026-11-29-checklist/generated-case-execution-map.json;tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs"
+  },
+  {
+    "first": 80,
+    "last": 80,
+    "status": "PARTIAL",
+    "finding": "Methods/routes, generated-ID execution, permissions/states and persistence are evidenced. A complete current API criterion matrix is absent; CSRF contract and malformed-cookie execution gaps prevent the all-criteria claim.",
+    "evidence": "openapi/leave-management.yaml;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/generated-case-execution-map.json"
+  },
+  {
+    "first": 81,
+    "last": 87,
+    "status": "VERIFIED",
+    "finding": "Passing API cases cover rule rejection, invalid states, repeated/stale decisions, success/rejection read-backs and cross-workflow identity. API-FLOW asserts original ID, employee/type/dates/day-parts/comment, approver and unchanged count on repeats. HTTP200 error/coercion weaknesses are documented separately.",
+    "evidence": "tests/team/api/workflows.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;docs/sqe/checklist-findings.csv"
+  },
+  {
+    "first": 88,
+    "last": 89,
+    "status": "PARTIAL",
+    "finding": "BR02/BR03/BR04 combination tables and tests exist. BR01 has passing allowance/cap boundary tests but no applicable multi-condition decision table in the CSV; not every applicable rule table is complete.",
+    "evidence": "docs/sqe/decisions-mcc-mcdc.csv;docs/sqe/mcdc-pairs.txt;tests/team/unit/rules.test.mjs"
+  },
+  {
+    "first": 90,
+    "last": 91,
+    "status": "VERIFIED",
+    "finding": "Five states x four actions =20 table cells, with normal-policy allowed transitions and disallowed actions from each state, exercised by unit/API state cases. Auto-approval/revocation policies have separate rule/use-case checks. Invalid actions preserve ID/count/status.",
+    "evidence": "docs/sqe/state-table.csv;tests/team/unit/lifecycle.test.mjs;tests/team/api/workflows.test.mjs;tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json"
+  },
+  {
+    "first": 92,
+    "last": 92,
+    "status": "PARTIAL",
+    "finding": "OpenAPI3.1 specification exists for selected session/form routes, but mandatory CSRF tokens are not modeled. It is not fully accurate for current protected writes.",
+    "evidence": "openapi/leave-management.yaml;lib/middleware/csrf.js"
+  },
+  {
+    "first": 93,
+    "last": 96,
+    "status": "VERIFIED",
+    "finding": "Own YAML-reading generator resolves shared schemas and emits deterministic EP/BVA cases; API tests consume serialized output. Baseline emits 111 distinct cases. Working generation is separate from remaining contract-completeness gaps.",
+    "evidence": "scripts/sqe/generate-api-data.mjs;tests/team/unit/generator.test.mjs;tests/team/api/contract.test.mjs;evidence/qualification/2026-11-29-checklist/api-cases.json"
+  },
+  {
+    "first": 97,
+    "last": 99,
+    "status": "VERIFIED",
+    "finding": "Fresh demo changes remainingAllowance1->2 and leaveTypeLimit10->11, saves before/after specifications/data, installs each policy in isolated DB fixtures and verifies 12 actual outcomes. Boundary sets 0.5/1/1.5 and9.5/10/10.5 become1.5/2/2.5 and10.5/11/11.5.",
+    "evidence": "scripts/sqe/demonstrate-regeneration.mjs;evidence/qualification/2026-11-29-checklist/generator/comparison.json;evidence/qualification/2026-11-29-checklist/generator/spec-before.yaml;evidence/qualification/2026-11-29-checklist/generator/spec-after.yaml;evidence/qualification/2026-11-29-checklist/regeneration.log"
+  },
+  {
+    "first": 100,
+    "last": 105,
+    "status": "VERIFIED",
+    "finding": "Four use cases, each pre/postconditions, main, two alternatives and two exceptions. Existing allocated demo ownership is Jibran UC01/UC03 and Alishba UC02/UC04; current owner labels corrected to that allocation, not historical authorship. FR links: UC01 FR01-06; UC02 FR11-12; UC03 FR07/08/10/12; UC04 FR07/09/10/12.",
+    "evidence": "docs/sqe/use-cases.txt;docs/sqe/ownership-allocation.txt;docs/sqe/requirements.csv"
+  },
+  {
+    "first": 106,
+    "last": 108,
+    "status": "VERIFIED",
+    "finding": "UC01-04 each M/A1/A2/E1/E2:20 flow cases, all passing. Ten other browser cases are separate role/UI checks, yielding30 total. Source asserts displayed results and persisted postconditions, not navigation alone.",
+    "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+  },
+  {
+    "first": 109,
+    "last": 114,
+    "status": "VERIFIED",
+    "finding": "Stryker:219 mutants,214 killed,5 survived,97.72%. Two custom operators produce five mutants, all killed after passing unmodified control. Initial33-survivor analysis exceeds15. Remaining five have explicitly scoped contextual-equivalence evidence. Raw statuses/population were not edited; no timeout is presented as a proven kill.",
+    "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-analysis.csv;docs/sqe/mutation/final-survivor-review.csv;docs/sqe/mutation/survivor-verification.txt;evidence/qualification/2026-11-29-finalization/mutation/mutation.json;evidence/qualification/2026-11-29-finalization/mutation/custom/summary.json"
+  },
+  {
+    "first": 115,
+    "last": 118,
+    "status": "VERIFIED",
+    "finding": "Workflow triggers every pull request/main push. Required aggregate depends on team unit/API/recovery/migration, browser/accessibility, full coverage, Sonar, standard/custom mutation, passive/dependency security, performance and HTTPS jobs. Captured current-main run has every job successful.",
+    "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+  },
+  {
+    "first": 119,
+    "last": 119,
+    "status": "VERIFIED",
+    "finding": "100% statements/branches because the manual explicitly requires it; all68 server files are checked, with user-requested migration exclusion.",
+    "evidence": "vitest.config.mjs;scripts/sqe/verify-unit-coverage.mjs;evidence/qualification/2026-11-29-checklist/unit-qualification.json"
+  },
+  {
+    "first": 120,
+    "last": 120,
+    "status": "VERIFIED",
+    "finding": "Stryker break>=90% is the declared minimum, detecting at least nine of ten artificial changes. Current97.72% exceeds it; all known killable survivors were addressed and five remaining have contextual-equivalence arguments. Custom control must pass and all five custom mutants must be killed.",
+    "evidence": "stryker.config.mjs;scripts/sqe/custom-mutants.mjs;docs/sqe/mutation/survivor-verification.txt"
+  },
+  {
+    "first": 121,
+    "last": 121,
+    "status": "VERIFIED",
+    "finding": "Recorded Sonar gate: overall coverage/branches100%, bugs0, vulnerabilities0, duplication<=3%, plus default new-code conditions. Strict execution/zero-static-finding gates do not waive dependency risks.",
+    "evidence": "scripts/sqe/sonar.mjs;evidence/qualification/2026-11-29-finalization/static/quality-gate.json;docs/sqe/static-analysis.txt"
+  },
+  {
+    "first": 122,
+    "last": 122,
+    "status": "PARTIAL",
+    "finding": "Admin-enforced strict merge blocking is proven; earlier PR5 was BLOCKED with failed security/aggregate checks. No deployment workflow exists, so actual deployment blocking is not demonstrated. HTTPS verification is not a deployment-gate demonstration.",
+    "evidence": ".github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github-before/main-protection.json"
+  },
+  {
+    "first": 123,
+    "last": 124,
+    "status": "VERIFIED",
+    "finding": "PR5 has actual failed-before run45585640338 and successful-after run46286641875, preserved blocked state and scanner log. PR5 merged through required checks and closed issues1/2/3/4/6; PR7 also passed gates. Other source changes accompanied the CI correction; not claimed as an isolated single-variable experiment.",
+    "evidence": "evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github-before/failed-before.log;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json"
+  },
+  {
+    "first": 125,
+    "last": 132,
+    "status": "VERIFIED",
+    "finding": "UC01 booking and UC03/04 supervisor flows open screens, enter synthetic data and assert confirmation plus saved state. UC01-E1 first rejects full-day leave with half-day remaining, verifies explanatory error, corrects to morning half-day and verifies success.",
+    "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+  },
+  {
+    "first": 133,
+    "last": 135,
+    "status": "VERIFIED",
+    "finding": "UC01 main uses Tab focus assertions through required fields/submit and Enter submission, then verifies display and saved record.",
+    "evidence": "tests/team/e2e/workflows.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/playwright-results.json"
+  },
+  {
+    "first": 136,
+    "last": 141,
+    "status": "VERIFIED",
+    "finding": "Authenticated Lighthouse/full axe cover employee calendar/requests and supervisor requests; modal separately axe-audited. After Lighthouse accessibility0.95, best-practices1.00, SEO0.91 on three screens. Original baseline retained. Lighthouse corroboration is not added as another axe issue.",
+    "evidence": "scripts/sqe/accessibility.mjs;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json;evidence/assessment/2026-11-24/runs/accessibility/before/summary.json"
+  },
+  {
+    "first": 142,
+    "last": 142,
+    "status": "VERIFIED",
+    "finding": "Finding tables identify element, user impact, severity, source-based cause, risk and proposed fix. Current after has minor empty headers and one serious notification-name mismatch. Baseline/current observations are not summed as distinct current vulnerabilities.",
+    "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/findings/accessibility.csv;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/summary.json"
+  },
+  {
+    "first": 143,
+    "last": 146,
+    "status": "VERIFIED",
+    "finding": "Labels/names, contrast stylesheet and landmarks improved booking. Before/after Lighthouse/axe reports and browser scripts exist. Booking after has no serious/critical issue, but retains a minor empty header; supervisor notification name still has a serious issue. Not all screens are claimed clean.",
+    "evidence": "scripts/sqe/accessibility.mjs;public/css/sqe-accessibility.css;evidence/qualification/2026-11-29-finalization/functional/accessibility/after/;evidence/assessment/2026-11-24/runs/accessibility/before/;tests/team/e2e/workflows.spec.cjs"
+  },
+  {
+    "first": 147,
+    "last": 154,
+    "status": "VERIFIED",
+    "finding": "Synthetic local fixtures; attack surface includes login, booking, requests/decisions, summary and shared Leave/Comment data. Matrix, four SEC-ROLE decisions (allow supervisor/secondary; deny employee/outsider), and six normal UI records retain expected/actual states and evidence.",
+    "evidence": "docs/sqe/security/section4-assessment.txt;docs/sqe/access-matrix.csv;tests/team/e2e/security.spec.cjs;evidence/qualification/2026-11-29-finalization/functional/security/role-decisions/;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+  },
+  {
+    "first": 155,
+    "last": 157,
+    "status": "VERIFIED",
+    "finding": "Passive ZAP safe mode observed both workflows:49 raw alerts, queue0, no active scan/spider. Permissions, cookies/session, CSRF and production-mode TLS/proxy checks are source-correlated. HTTP Secure=false observations and HTTPS Secure=true verification are different environments.",
+    "evidence": "scripts/sqe/security.mjs;lib/middleware/withSession.js;lib/middleware/csrf.js;evidence/qualification/2026-11-29-finalization/security/scope-and-activity.json;evidence/qualification/2026-11-29-finalization/https/verification.json"
+  },
+  {
+    "first": 158,
+    "last": 159,
+    "status": "VERIFIED",
+    "finding": "Strict preserved Dependency-Check completed:1083 dependency entries,50 flagged. Scanned identifiers/versions exported directly from actual report. Npm affected-package counts use another denominator; advisory matches are not established exploits.",
+    "evidence": "evidence/qualification/2026-11-29-checklist/checked-packages.csv;evidence/qualification/2026-11-29-finalization/security/dependency-check/dependency-check-report.json;evidence/qualification/2026-11-29-finalization/security/npm-audit.json"
+  },
+  {
+    "first": 160,
+    "last": 160,
+    "status": "PARTIAL",
+    "finding": "Reviewed control findings have component/evidence/impact/risk/correction. Current50 flagged dependency entries are not all independently re-triaged for reachability after upgrades. Raw matches and open risk remain; no blanket acceptance.",
+    "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/security/remediation.csv;evidence/qualification/2026-11-29-finalization/dependency-disposition.csv"
+  },
+  {
+    "first": 161,
+    "last": 161,
+    "status": "VERIFIED",
+    "finding": "Verified RBAC, password hashing/TLS-option source checks and HTTPS proxy assertions are recorded even when they pass. This verifies specified controls, not every unrelated route or a public cloud deployment.",
+    "evidence": "docs/sqe/security/controls-review.csv;tests/team/unit/security-completion.test.mjs;evidence/qualification/2026-11-29-finalization/https/verification.json;evidence/qualification/2026-11-29-finalization/security/ui-access/"
+  },
+  {
+    "first": 162,
+    "last": 166,
+    "status": "VERIFIED",
+    "finding": "Operation: authenticated supervisor queue GET /requests/. Original targets p95<=500ms and unexpected failures<1%, suitable for local interactive queue review; five-second warm-up excluded. These are selected-environment benchmark targets, not an Internet production SLA.",
+    "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;docs/SQE-IMPLEMENTATION-PLAN.txt"
+  },
+  {
+    "first": 167,
+    "last": 175,
+    "status": "VERIFIED",
+    "finding": "Same script/build/machine/fixture;1VU and5VU each twice,60 steady seconds after5-second warm-up. Preserved p95ms:36.85,32.67,37.32,38.04; unexpected errors0% each. Exact requests/sec and environment are in results.json. Fixture:25 added employees,100 historical and10 pending records; isolated reset per run.",
+    "evidence": "performance/k6/leave-workload.js;scripts/sqe/performance.mjs;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-finalization/performance/provenance.json;evidence/qualification/2026-11-29-finalization/performance/series-2026-11-29T16-55-15-523Z/"
+  },
+  {
+    "first": 176,
+    "last": 183,
+    "status": "VERIFIED",
+    "finding": "REC-001 replaces pre-write Leave.update with controlled failure, verifies error/unchanged row/count, restores update, retries same ID to approved, then repeats and checks no duplicate. One controlled scenario, not arbitrary outage tolerance. Scripts, raw load/environment data and interpretation against targets are retained.",
+    "evidence": "tests/team/recovery/persistence.test.mjs;evidence/qualification/2026-11-29-finalization/functional/vitest-results.json;evidence/qualification/2026-11-29-finalization/performance/"
+  },
+  {
+    "first": 184,
+    "last": 188,
+    "status": "VERIFIED",
+    "finding": "Five product defects are issues1/2/3/4/6 with severity/priority labels, baseline triage and actual closed events after PR5; no captured reopen events. Scanner advisories are not additional confirmed product defects.",
+    "evidence": "docs/sqe/defects/github-issues.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-005.txt;evidence/qualification/2026-11-29-finalization/github.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+  },
+  {
+    "first": 189,
+    "last": 193,
+    "status": "VERIFIED",
+    "finding": "Major DEF-001/DEF-003 have five Whys, source-backed faults, corrective/preventive actions, risk/requirement links and fishbone diagrams. Deeper process explanations are causal analysis, not independently observed developer intent.",
+    "evidence": "docs/sqe/defects/RCA-DEF-001.txt;docs/sqe/defects/RCA-DEF-003.txt;docs/sqe/defects/fishbones.mmd;docs/sqe/defects/mermaid diagram.png"
+  },
+  {
+    "first": 194,
+    "last": 195,
+    "status": "VERIFIED",
+    "finding": "Pareto:five categories with one confirmed defect each, cumulative20/40/60/80/100%. This small sample does not establish an80/20 distribution. Individual defects link to R02/R04/R05/R09/R10 and requirements.",
+    "evidence": "docs/sqe/defects/pareto.csv;docs/sqe/defects/DEF-001.txt;docs/sqe/defects/DEF-003.txt;docs/sqe/defects/DEF-005.txt"
+  },
+  {
+    "first": 196,
+    "last": 199,
+    "status": "VERIFIED",
+    "finding": "Real checkpoints24/26/29November are within the same week, not fictional elapsed weeks. GQM:12/12 requirements have passing evidence;5 defects/8495 Sonar NCloc=0.589 perKLoC; reopen0/5=0% in captured event history. This is evidence/lifecycle coverage, not exhaustive correctness or independently proved student authorship.",
+    "evidence": "docs/sqe/weekly/2026-11-24-implementation.txt;docs/sqe/weekly/2026-11-26-completion.txt;docs/sqe/weekly/2026-11-29-completion.txt;evidence/qualification/2026-11-29-finalization/gqm.json;evidence/qualification/2026-11-29-finalization/issue-events.json"
+  },
+  {
+    "first": 200,
+    "last": 206,
+    "status": "VERIFIED",
+    "finding": "Completion lists tested/not-tested items, failed attempts/deviations, closed product issues, open legacy advisories, and residual likelihood/impact perR01-R13. Evidence-based decision is HOLD;100% execution coverage does not approve production security or academic readiness.",
+    "evidence": "docs/sqe/completion-report.txt;docs/sqe/final-submission-status.txt;docs/sqe/risk-register.csv"
+  },
+  {
+    "first": 207,
+    "last": 212,
+    "status": "VERIFIED",
+    "finding": "Area allocation and41 user-reported activities are documented:22Jibran/19Alishba, not measured equal effort. Codex tool/purpose/output/checks and prompts are disclosed. Review is user-confirmed; authentic separate commits, independent reruns and viva performance remain unverified. No manufactured participation commits.",
+    "evidence": "docs/sqe/student-contributions.csv;docs/sqe/ownership.csv;docs/sqe/ai-use.csv;docs/sqe/prompts/"
+  },
+  {
+    "first": 213,
+    "last": 218,
+    "status": "VERIFIED",
+    "finding": "The regenerated main PDF contains scope/baseline/rules/roles/test basis, risks/matrix, executed RTM, measured results, ownership/AI records and evidence links. The filled verification checklist is a separate document; incomplete testing claims remain PARTIAL.",
+    "evidence": "docs/sqe/checklist-filled.txt;docs/sqe/checklist-audit.csv;docs/sqe/requirements.csv;docs/sqe/risk-register.csv;docs/sqe/ai-use.csv"
+  },
+  {
+    "first": 219,
+    "last": 219,
+    "status": "VERIFIED",
+    "finding": "Sources use actual repository paths. Existing unchanged committed evidence links to immutable GitHub blobs. Newly generated local artifacts are labeled local/package-relative, not falsely published URLs. CI/PR links are genuine.",
+    "evidence": "docs/sqe/checklist-audit.csv;evidence/qualification/2026-11-29-checklist/audit.json;evidence/qualification/2026-11-29-checklist/hosted-main.json"
+  },
+  {
+    "first": 220,
+    "last": 220,
+    "status": "VERIFIED",
+    "finding": "Report contains plan, estimates/reported ranges, risks/exit criteria, traceability, defect/triage/RCA/Pareto, actual progress/GQM and completion records. Current schedule omission remains partial at C045.",
+    "evidence": "docs/sqe/test-plan.txt;docs/sqe/estimates.csv;docs/sqe/completion-report.txt;docs/sqe/weekly/2026-11-29-completion.txt"
+  },
+  {
+    "first": 221,
+    "last": 222,
+    "status": "VERIFIED",
+    "finding": "API/accessibility tables list cause, severity, impact/risk and implemented or proposed fix, with evidence. Current contract/test gaps and serious accessible-name mismatch are OPEN; no invented correction result.",
+    "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/findings/accessibility.csv;docs/sqe/test-basis.txt"
+  },
+  {
+    "first": 223,
+    "last": 223,
+    "status": "PARTIAL",
+    "finding": "Reviewed security findings have required fields. Complete current dependency reachability/source-cause analysis is not evidenced for every flagged entry. Raw matches remain observations and further analysis is partial.",
+    "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/security/remediation.csv;evidence/qualification/2026-11-29-finalization/dependency-disposition.csv"
+  },
+  {
+    "first": 224,
+    "last": 224,
+    "status": "VERIFIED",
+    "finding": "Historical session crash is Major/P1, confirmed error-handling faults, scoped fix and R09/R10 links. Exact underlying original race remains hypothesis. Initial invalid-cookie load series is a separate harness finding, not capacity failure. Current four-run series passes.",
+    "evidence": "docs/sqe/checklist-findings.csv;docs/sqe/defects/DEF-005.txt;docs/sqe/findings/performance-harness.txt;evidence/qualification/2026-11-29-finalization/performance/results.json"
+  },
+  {
+    "first": 225,
+    "last": 226,
+    "status": "VERIFIED",
+    "finding": "PDF ends with HOLD and actual-versus-target RC1-RC4 (four exceeds minimum three). Functional/coverage/load targets pass; remaining serious accessibility, legacy dependency and academic evidence gaps are not silently accepted.",
+    "evidence": "docs/sqe/test-plan.txt;docs/sqe/completion-report.txt;dist/assessment-summary.json"
+  },
+  {
+    "first": 227,
+    "last": 229,
+    "status": "VERIFIED",
+    "finding": "ZIP retains original baseline/history, setup/reset instructions, runnable own tests/scripts and reproducible generator/seed data. npm run data:generate recreates generated cases. Migration tests are separate from server coverage.",
+    "evidence": "docs/sqe/baseline.txt;docs/SQE-SETUP.txt;package.json;tests/team/;scripts/sqe/generate-api-data.mjs"
+  },
+  {
+    "first": 230,
+    "last": 230,
+    "status": "VERIFIED",
+    "finding": "Node/npm targets recorded in package.json/plan; package-lock records exact dependency versions; scanners/load tools use immutable container digests. Digest identities are not relabeled as invented semantic versions.",
+    "evidence": "package.json;package-lock.json;.github/workflows/sqe-quality.yml;evidence/qualification/2026-11-29-finalization/performance/results.json;evidence/qualification/2026-11-29-checklist/checked-packages.csv"
+  },
+  {
+    "first": 231,
+    "last": 233,
+    "status": "VERIFIED",
+    "finding": "CI source, documented PR5 change and actual previously blocked PR5 evidence are included, with real failed checks retained beside genuine successful qualification.",
+    "evidence": ".github/workflows/sqe-quality.yml;docs/sqe/defects/DEF-001.txt;evidence/qualification/2026-11-29-finalization/github-before/pr-5.json;evidence/qualification/2026-11-29-finalization/github.json"
+  },
+  {
+    "first": 234,
+    "last": 234,
+    "status": "VERIFIED",
+    "finding": "Packaging retains .git and baseline. Prior delivery validation proves CRC/Git fsck/source equivalence. New audit outputs are packaged locally with real working-tree status; no fabricated Alishba commits.",
+    "evidence": "scripts/sqe/package.py;evidence/qualification/2026-11-29-checklist/prior-delivery-verification.json;dist/submission-verification.json;docs/sqe/checklist-filled.txt"
+  }
+]

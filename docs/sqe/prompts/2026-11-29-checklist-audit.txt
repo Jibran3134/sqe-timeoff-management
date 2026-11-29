@@ -1,0 +1,21 @@
+USER REQUEST (verbatim)
+ye checklist filled ho kuch be fabricated na ho sari evidence files read kr ky or output generate kr ky phr unky acc add kro
+Also make some commits from Alishba-egr's account
+FOLLOW-UP (verbatim)
+I have alishba's github loggedin. I just need you to do any commits from her account such that her participation is also shown
+continue
+
+WORK RECORD
+Codex audited checklist/source/evidence, produced fresh local unit and regenerated
+policy outputs, marked documented gaps partial, and generated updated artifacts.
+No random/name-swapped participation commits were manufactured. Reported student
+participation is distinct from independent Git authorship/viva proof.
+Latest-main CI status was captured. A later attempt to download its artifacts was
+not executed because automatic approval review reached its usage limit. The audit
+uses already verified preserved detailed artifacts and explicitly labels them.
+
+FORMAT CORRECTION
+User asked why the checklist was embedded in the report, then confirmed removing
+it. The main report now keeps results, explanations, diagrams, findings and
+evidence links; the filled checklist remains a separate PDF. ZIP regenerated.
+No new application test/scanner measurements are claimed for this format edit.

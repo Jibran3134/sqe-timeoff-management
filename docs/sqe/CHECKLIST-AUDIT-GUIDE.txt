@@ -1,0 +1,29 @@
+CHECKLIST AUDIT / REPORT REGENERATION
+Read checklist-filled.txt (human readable) or checklist-audit.csv (spreadsheet).
+234 original boxes:222 verified for stated scope;12 partial. M01-M03 are
+separate original-manual registration/individual integrity/viva obligations.
+A tick is evidence presence, not proof of zero defects or an awarded mark.
+
+From the application folder:
+npm run report
+python scripts/sqe/prepare-submission.py
+
+The report command uses Python/PyMuPDF already used by the packaging tools.
+It validates preserved fresh local unit/regeneration outputs and server hashes,
+exports package/finding tables, and renders the main report and a separate checklist PDF.
+The main report does not embed the checklist items.
+It does not secretly start new hosted/browser/scanner assessments. Prior report
+is preserved in evidence/qualification/2026-11-29-checklist/prior-report.pdf.
+The renderer uses local PDF composition; no external network is required.
+
+For new testing evidence, run the actual test/generation commands first and
+refresh the copied results deliberately; do not edit raw results into passing data.
+The current new outputs include446 local units/68 files and12 actual regenerated
+policy cases. Other detailed results are clearly linked preserved measurements.
+A later attempt to download current-main artifacts was not executed because
+automatic approval review reached its usage limit. Captured main CI status and
+already verified local artifacts remain available, with provenance distinctions.
+
+Current report/audit changes are local and uncommitted. No artificial Alishba
+commits were created. The ZIP preserves genuine existing Git history and includes
+this working snapshot; historical commits are not proof of new audit authorship.

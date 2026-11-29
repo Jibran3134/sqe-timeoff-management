@@ -1,0 +1,167 @@
+{
+  "changedConstraints": [
+    "remainingAllowance: 1 -> 2",
+    "leaveTypeLimit: 10 -> 11"
+  ],
+  "changes": [
+    {
+      "id": "API-GEN-0106",
+      "field": "remainingAllowance",
+      "before": 0.5,
+      "after": 1.5
+    },
+    {
+      "id": "API-GEN-0107",
+      "field": "remainingAllowance",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "id": "API-GEN-0108",
+      "field": "remainingAllowance",
+      "before": 1.5,
+      "after": 2.5
+    },
+    {
+      "id": "API-GEN-0109",
+      "field": "leaveTypeLimit",
+      "before": 9.5,
+      "after": 10.5
+    },
+    {
+      "id": "API-GEN-0110",
+      "field": "leaveTypeLimit",
+      "before": 10,
+      "after": 11
+    },
+    {
+      "id": "API-GEN-0111",
+      "field": "leaveTypeLimit",
+      "before": 10.5,
+      "after": 11.5
+    }
+  ],
+  "results": [
+    {
+      "label": "before",
+      "id": "API-GEN-0106",
+      "field": "remainingAllowance",
+      "configuredLimit": 1,
+      "value": 0.5,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "before",
+      "id": "API-GEN-0107",
+      "field": "remainingAllowance",
+      "configuredLimit": 1,
+      "value": 1,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "before",
+      "id": "API-GEN-0108",
+      "field": "remainingAllowance",
+      "configuredLimit": 1,
+      "value": 1.5,
+      "accepted": false,
+      "expectedAccepted": false,
+      "passed": true
+    },
+    {
+      "label": "before",
+      "id": "API-GEN-0109",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 10,
+      "value": 9.5,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "before",
+      "id": "API-GEN-0110",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 10,
+      "value": 10,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "before",
+      "id": "API-GEN-0111",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 10,
+      "value": 10.5,
+      "accepted": false,
+      "expectedAccepted": false,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0106",
+      "field": "remainingAllowance",
+      "configuredLimit": 2,
+      "value": 1.5,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0107",
+      "field": "remainingAllowance",
+      "configuredLimit": 2,
+      "value": 2,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0108",
+      "field": "remainingAllowance",
+      "configuredLimit": 2,
+      "value": 2.5,
+      "accepted": false,
+      "expectedAccepted": false,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0109",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 11,
+      "value": 10.5,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0110",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 11,
+      "value": 11,
+      "accepted": true,
+      "expectedAccepted": true,
+      "passed": true
+    },
+    {
+      "label": "after",
+      "id": "API-GEN-0111",
+      "field": "leaveTypeLimit",
+      "configuredLimit": 11,
+      "value": 11.5,
+      "accepted": false,
+      "expectedAccepted": false,
+      "passed": true
+    }
+  ],
+  "implementationChange": "Fixture policy values installed in database; server code and checked-in contract unchanged"
+}

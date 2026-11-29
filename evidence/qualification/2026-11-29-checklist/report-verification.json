@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "renderer": "PyMuPDF Story/local PDF composition; no fresh browser/network run",
+  "reportPages": 37,
+  "checklistPages": 31,
+  "standaloneChecklistHasAll234Items": true,
+  "checklistEmbeddedInMainReport": false,
+  "finalDecision": "HOLD",
+  "checklistPdf": "Project_24i-3134_24i-3176_C_Checklist.pdf",
+  "reportSha256": "738c893935fa3918fdc51b8a6811cd76a212b00c7a2cd276110ca40022aa1618",
+  "checklistSha256": "d56bce3ee41ef72559d2c8d531d15b78630e1ea937b23f5fada8593ff6a3ed1a"
+}
