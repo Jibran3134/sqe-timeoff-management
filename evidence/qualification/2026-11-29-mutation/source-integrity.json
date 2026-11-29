@@ -1,0 +1,42 @@
+{
+  "previousMutatedSourceMatchesCurrentAfterLineEndingNormalization": true,
+  "sourceHashes": {
+    "lib/model/auto_approval.js": "524c94c36dcb7390d9cc05a824c2b409bdd0160b28d297f0f044055a0ba83489",
+    "lib/model/db/leave.js": "7098715541cdfc1851fa80b134906e206c4289fc59afff6be3dbd8ac60df924f",
+    "lib/model/leave_day.js": "3325986a89a34e25a18317e11eb3c24ee0cf5e7831118f72c9f29fa37acdb2a4",
+    "lib/model/leave_request_parameters.js": "a18184d4f61a92222faa433e7f9612452ee074c4a3e8ae690df5eb4beff0c9c9",
+    "lib/model/mixin/user/absence_aware.js": "c1f75985b4d07a021c55545a35a428383ebecfa771b3e8bdfc136fdf33aa57e0"
+  },
+  "testHashes": {
+    "tests/team/unit/administration-routes.test.mjs": "14f9aae651809e25bf81b7277845cc554117d304e92c4e20944c8c1b99439bcb",
+    "tests/team/unit/authentication.test.mjs": "e93b026c3528e08954667bee527935fc607c8da0cdac1d9b4503669a37d44d5a",
+    "tests/team/unit/calendar-presentation.test.mjs": "4614ca894d394a8d23ad7dc8575c0d201f2156fc4096a85b213488bdb3fd3435",
+    "tests/team/unit/database-policies.test.mjs": "4aff1a644f34deb848b9a90257cf724af54c9b0ecbfb3ac6efe37ca185a57be6",
+    "tests/team/unit/email-notifications.test.mjs": "d6d5987e0d3da9f5ce2310293e9d6a3bdb092b42db5c250cb6c801aceed8de76",
+    "tests/team/unit/generator.test.mjs": "d88e791e3a7e60de01cb1047af0d66f101fb5a40357674c104d578a484d5d267",
+    "tests/team/unit/holiday-audit-routes.test.mjs": "7c5d0931ffb63e12e84d9213e6d67d5aaf9f33d19adeb6b56a79af5e1efee7ea",
+    "tests/team/unit/http-errors.test.mjs": "06f7b3395b3c965fd9ea7aba5c20b2c808028ee199b6b82e8b5a54204e65510b",
+    "tests/team/unit/import-export.test.mjs": "2a278246a6d270cab9555d1bccfcb04b4ebe7b4e377f78a0d66ad4a289ab3487",
+    "tests/team/unit/integration-summary.test.mjs": "335916fbc9c9f7c1fcaa5f98ba013e4c1cc17aff85bf3ed4b73a2cc4ebb5538e",
+    "tests/team/unit/leave-controller.test.mjs": "a4d68f74d174dd6b21549c57240df8dac55cfb72247b40472514e99f3f5a82ab",
+    "tests/team/unit/leave-model-edges.test.mjs": "a992ab1ebe2e51e0116cac5af410845854c122ebba1157ec8722dc013e9565e4",
+    "tests/team/unit/lifecycle.test.mjs": "b89e9e8e7587d172d30126777360112ba98f7bc1f831375da239a295fa6fe058",
+    "tests/team/unit/login-routes.test.mjs": "273f7a89bf4118bd189996983b7b69a89ea5020f7bc11dcf4ca8951f37a06108",
+    "tests/team/unit/middleware-services.test.mjs": "298c336560f012ebbdb3822490dca7bacabef50071e9c0e6e7e1ec0336d1e95b",
+    "tests/team/unit/mutation-regressions.test.mjs": "882e3ca7520f898c2f0213782dce63ae343bca7a2af00f15e49cc0f38693b0b3",
+    "tests/team/unit/remaining-domain.test.mjs": "c2677b6b9312cf653fbd819c05fbeacf1165699a68b4e63bb0b903a98179b732",
+    "tests/team/unit/report-feed-routes.test.mjs": "1ef7f01b5190e0d51dd7a806ab9b4bc3a473d128b065612b4c263417352b5657",
+    "tests/team/unit/reports-collections.test.mjs": "019c1a90c6169b94c6bb2a630dd00372e106a36ec3df5897bb9cf92edad0fea2",
+    "tests/team/unit/rules.test.mjs": "28d0c7146ee3cd581cc89688ef5cb9d506c331e37c1d64fe3606b883385a9c3e",
+    "tests/team/unit/security-remediation.test.mjs": "79284959374fa61e375a5d0a010c289236c5e08baa6971fa6f0fec294ab0726b",
+    "tests/team/unit/server-entrypoints.test.mjs": "0cab37c7a0675925d8afbf34914af5a7f854548a74db620cb070727f39faa23e",
+    "tests/team/unit/session-store.test.mjs": "d6146709ef20f7be94dd5ef9740af0cdb1bdcb2ac0a0d87467d629c8b61d2d00",
+    "tests/team/unit/settings-routes.test.mjs": "9be093dc775043a903c6b5fec113bb027c1567da91165343cb5f45a89cac92c5",
+    "tests/team/unit/startup-commands.test.mjs": "f733ff3dd06d2d0f8ace2db95a9cee9ac24c088aa604110d3997a2d96e8662e3",
+    "tests/team/unit/team-statistics.test.mjs": "fe7982ba1076645510fa6f68c34166245ca643a5d8b95f0ff487243baa967537",
+    "tests/team/unit/user-absence-queries.test.mjs": "f97a21f94eecf48774fc5de2cf52c7cf5537c72b8a7949286db5f010f5dd493d",
+    "tests/team/unit/user-model.test.mjs": "e51d003d4d526051c475c46ae7e2d15c50c7a4c603dd6af9d2b97ea63a1d16f2",
+    "tests/team/unit/users-routes.test.mjs": "002649add94af79e7d29e3407c136906932bffbb3c6eaca8b7cc01509d883dc8",
+    "tests/team/unit/validation-session.test.mjs": "9178216fe72dcdd6b084f18781f02b9494e2e007cfea469904cc5f100d3a30a5"
+  }
+}

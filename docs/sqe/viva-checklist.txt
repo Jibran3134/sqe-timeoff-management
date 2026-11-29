@@ -6,7 +6,8 @@ INDIVIDUAL VALIDATION — MUST BE PERFORMED BY THE STUDENTS
    rejection postcondition and why a status-only check is insufficient.
 3. Explain allowance from active records, half-day boundaries, index-vs-user-ID,
    five-state lifecycle and approved revocation stored as rejected.
-4. Draw the actual CFG; calculate M=2 and compare Sonar's one-function/file result.
+4. Show updated CFG.png: N=5/E=5/P=1 gives M=2, matching Sonar
+   complexity=2/functions=1. Explain short-circuit OR. See static-analysis.txt.
    Explain full MCC and independent MC/DC pairs, including infeasible combinations.
 5. Change annual allowance and type limit in OpenAPI exercise; predict generated
    below/at/above data and acceptance; install fixture policy, regenerate, rerun.

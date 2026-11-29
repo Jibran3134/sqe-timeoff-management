@@ -13,28 +13,28 @@ statement/branch/function/line covered count to equal its total. Hashes and exac
 source commit are recorded in coverage/unit/qualification.json.
 
 TEST DESIGN
-Own tests load the ORIGINAL CommonJS implementation, temporarily substituting
-explicit collaborators. No production source is generated/replaced during tests,
-no counters are edited, and no uncovered line or file is excluded. The isolated
-ORM fixture captures real model definitions and executes their business methods;
-query predicates and persisted-field arguments are asserted. Real SQLite/API,
-browser and preserved upstream regressions provide separate integration checks.
-SMTP, LDAP, Selenium and external services are in-memory collaborators; these
-tests do not send real emails, browse search engines or remove real accounts.
+Team tests load the ORIGINAL CommonJS source and temporarily replace selected
+dependencies with controlled test collaborators. Tests do not generate or replace
+production source, edit coverage counters, or exclude uncovered files or lines.
+An isolated ORM fixture captures the real model definitions and runs their business
+methods; tests check query conditions and saved fields. Separate integration checks
+use real SQLite/API behavior, browsers and preserved upstream regressions. SMTP,
+LDAP, Selenium and other external services are simulated in memory. Tests do not
+send real email, browse search engines or delete real accounts.
 
-Coverage spans calendar merging/rendering, proration/accrual/allowance limits,
+Coverage includes calendar merging/rendering, proration/accrual/allowance limits,
 all leave states and day parts, workflow controllers, account lifecycle/reset,
 primary/secondary supervisors, imports/exports, reports, feeds, authorization,
 session storage, bootstrap, middleware and the conservatively included CLI files.
 Success, rejection and dependency-error outcomes are asserted, not just invoked.
 
 MAPPING CORRECTION
-The default Vite module runner was remapping native required CommonJS source as
-a transformed representation. Diagnostics showed impossible uncovered module
-export/return statements and implicit false branches despite asserted outcomes.
-Vitest's documented native mode (experimental.viteModuleRunner=false) removes
-that mismatch. The V8 provider, source inventory and required thresholds are
-unchanged. Both genuine remaining branches were then tested; the full gate passes.
+Vite's default module runner transformed the native CommonJS source used by
+require(). Diagnostics then reported uncovered exports, return statements and
+false branches even though tests had checked the outcomes. Vitest's documented
+native mode (experimental.viteModuleRunner=false) fixes this mismatch. The V8
+provider, source inventory and required thresholds are unchanged. Tests then
+covered both real remaining branches, and the full gate passed.
 Reference: https://vitest.dev/guide/common-errors.html
 Native runner: https://vitest.dev/config/experimental#experimental-vitemodulerunner
 Focused diagnostic reports are NOT qualification runs. Only the complete unit
@@ -54,7 +54,7 @@ BEHAVIOR FIXES EXPOSED BY EDGE TESTS
 - Invalid leave dates produce the intended domain error instead of an accidental
   tagged-template TypeError; invalid error arguments format the Joi error itself.
 
-REDUNDANCY/UNREACHABILITY REVIEW
+REDUNDANT AND UNREACHABLE CODE REVIEW
 No ignored branch annotations or waiver were used. Removed code consisted of:
 unused private schedule half-day constants; a constant-true search-script guard;
 an already-validated calendar args check; a map-entry condition in an else where

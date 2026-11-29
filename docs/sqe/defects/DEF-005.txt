@@ -1,18 +1,20 @@
 DEF-005: Concurrent SQLite login/session handling can terminate the server
 Severity: Major. Priority: P1. Risks: R09/R10. Source build: 4867109.
-Workload: same fixture/build/machine, two 1-VU runs then two 5-VU runs, authenticated
-supervisor request queue. First three passed (p95 ~53/52/102ms, zero failures).
+Workload: same fixture, build and machine; two 1-VU runs followed by two 5-VU
+runs against the authenticated supervisor request queue. The first three passed
+(p95 ~53/52/102ms, zero failures).
 Observed fourth: concurrent login followed by unhandled ERR_HTTP_HEADERS_SENT in
 Express/Handlebars response sending; server process exits. k6 continued and its
 fourth summary records failed connection attempts. This is not a successful test.
-Evidence: performance-server-crash/ snapshot, server execution log, fourth summary;
-focused error-handler/session-save regression captured before the correction.
-Confirmed source weaknesses: error middleware renders after headers already sent;
-session-aware redirect ignores session-save errors. The old SQLite session store
-also uses concurrent findOrCreate transactions for session writes.
+Evidence: performance-server-crash/ snapshot, server execution log and fourth
+summary; focused error-handler/session-save regression captured before the fix.
+Confirmed source weaknesses: error handling tries to render after response headers
+were sent; the session-aware redirect ignores session-save errors. The old SQLite
+session store also runs concurrent findOrCreate transactions for session writes.
 Low-level trigger: likely concurrent session-write/response race; exact original
 transaction error was not logged, so that hypothesis is not presented as proven.
-Correction: delegate late errors, forward session-save errors rather than send a
-second response, and serialize SQLite session writes. Redis path remains unchanged.
+Correction: pass late errors to the next handler, forward session-save errors
+instead of sending a second response, and run SQLite session writes one at a time.
+The Redis path is unchanged.
 Validation: focused guards plus concurrent login burst, followed by an entirely
 new four-run same-build series at the unchanged 500ms/<1% targets.

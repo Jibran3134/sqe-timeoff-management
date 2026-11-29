@@ -1,0 +1,18 @@
+{
+  "standard/mutation.json": "16bd2e1d3b038a45812940f5b85e51a3a5dc756d372fcd47a3eeb1e2fcd0e773",
+  "standard/index.html": "cb14ff5611751c7146e58ad3e0f9df5081fde779735387eafe9bd40b6e84b555",
+  "standard-run.log": "3c90f7b97f5d740010a482e247d1c632960d93febdbe7fb4b9e71eea7b94ddfe",
+  "source-integrity.json": "d2ffe6643042dbfca93bd7940f7f79cf8b7ba69b2346bcf8dab0f49a5db11e14",
+  "survivor-equivalence-proofs.json": "7670e6e50ba82f67b14070bbb01da0179da9e269c296f625b624fa02ad437870",
+  "final-survivor-review.csv": "ff60eee6025825cde5868f88689c59593cf9e851545a041a67a44a4fe2fc571e",
+  "original-survivors-retest.csv": "55743a1429c27f324f39b79f884ad1ca87825198021ae54b850ece717c8a1173",
+  "all-mutant-dispositions.csv": "33838679c843689d7491b5c00913f0a601fe29d5e24c9ada879275108d520705",
+  "summary.json": "ad71179fc3d8e2a5072288acbaa76f713ae3804e224fe67d5e090e945270cb14",
+  "verification.txt": "8b8853c3167fc111168c695417dd06c545ea7fc53ca5aa874b7e6255e4dd051f",
+  "provenance.json": "ff7ba55433ea64e13d744558c6106129ab73313abee04d62b0fc9b829098d4c7",
+  "coverage-qualification.json": "8c81de9cdc4f607ee6b94dbb75b60e6087e6211abed2bf108e483752371db243",
+  "coverage-summary.json": "a040b18304d353c0ae6bb3b781dce5f09819132c5b3493f2bbf95eee79b96a39",
+  "unit-results.json": "88c868a392a06ed03ec6a14924f5d91fb14d35c712372b27116fd905e615b863",
+  "coverage-run.log": "d0bbe6fd29898e9f9ec81ae68a991e822283e216873a51417e089aa5240a8296",
+  "initial-analysis-reconciled.csv": "d1fb2af9eff2c149d6669ef7f08155058c5882b1d99bb0f1568216f5897c2e1f"
+}

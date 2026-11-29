@@ -1,0 +1,8 @@
+{{> header }}
+<h1>Log out</h1>
+<p>Confirm that you want to end this session.</p>
+<form action="/logout" method="post">
+  {{> csrf_token }}
+  <button type="submit" class="btn btn-primary">Log out</button>
+</form>
+{{> footer }}

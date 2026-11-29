@@ -1,13 +1,13 @@
 flowchart LR
-  subgraph DEF001[DEF-001 forbidden revocation]
-    A[Methods: no complete state table] --> E[Terminal leave reopened]
-    B[Code: existence check mistaken for state guard] --> E
-    C[Data: direct or stale request reaches hidden action] --> E
-    D[Controls: no regression/required gate] --> E
+  subgraph DEF003[DEF-003: Overlapping leave dates were accepted]
+    F[Tests: did not check when one date range covers another] --> J[Overlapping leave was saved]
+    G[Code: checked only the start or end date] --> J
+    H[Dates: an existing request covered the new dates] --> J
+    I[Checks: no required tests for all overlap cases] --> J
   end
-  subgraph DEF003[DEF-003 missed overlap]
-    F[Methods: endpoint tests omit enclosure partition] --> J[Conflicting inner leave saved]
-    G[Code: start OR end membership] --> J
-    H[Data: enclosing and multiple candidate intervals] --> J
-    I[Controls: no interval matrix regression] --> J
+  subgraph DEF001[DEF-001: A closed leave request could be reopened]
+    A[Tests: not every status and action was tested] --> E[Canceled or rejected leave was reopened]
+    B[Code: did not check the request status] --> E
+    C[Request: user could send an old or hidden request] --> E
+    D[Checks: no required test for blocked actions] --> E
   end

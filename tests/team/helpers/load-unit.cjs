@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'../../..');
 module.exports=function loadUnit(file,substitutes={}){
   const target=path.join(root,file), previous=require.cache[target], original=Module._load;
   const entries=new Map(Object.entries(substitutes).map(([name,value])=>[
-    /^(lib|config|bin|t)\//.test(name)?path.join(root,name):name,value]));
+    /^(lib|config|bin|t)\//.test(name)||name==='app.js'?path.join(root,name):name,value]));
   delete require.cache[target];
   try{
     Module._load=function(request,parent,...rest){

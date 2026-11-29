@@ -1,15 +1,19 @@
-DEF-001: Non-approved leave can enter revocation
+DEF-001: Revoke can reopen unapproved leave
 Severity: Major. Priority: P1. Risk: R02. Requirements: FR11/FR12, BR03.
-Baseline: 96a921b plus uncommitted team harness; production source unchanged.
-Synthetic fixture: authenticated employee, own Leave in pending/rejected/canceled state.
+Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.
+Test setup: authenticated employee and their own Leave in pending, rejected or
+canceled state.
 Action: POST /requests/revoke/ with that Leave ID.
-Expected basis: approved-only revocation, corroborated by the UI's action availability;
-canceled/rejected terminality is an explicit test-basis assumption.
+Expected: only approved leave can be revoked, consistent with the UI. Treating
+canceled/rejected states as final is an explicit test-basis assumption.
 Observed: states 1/3/5 become state 4; original row is incorrectly reopened.
 Evidence: evidence/functional/before/baseline-tests.json, API-STATE revoke cases.
-Root cause: route checks ownership/existence, not source state; model reloads and
-saves the next status without an allowed-current-state guard or atomic comparison.
-Correction: enforce approved-only transition at the persistence boundary and route;
-use conditional update against the original status so stale/repeated transitions fail.
-Prevention: full five-state/action table plus model-level forbidden-transition tests.
-Status at capture: reproducible; fix not yet applied. GitHub issue URL recorded separately.
+Root cause: the route checks ownership and whether the record exists, but not its
+current state. The model reloads and saves the next status without checking whether
+the current status allows that change.
+Correction: allow the transition only from approved state in both the route and
+database save. Update only if the stored status still matches, so stale or repeated
+requests fail.
+Prevention: test all five states against each action, including forbidden changes
+at the model level.
+Status at capture: reproducible; fix not yet applied. GitHub issue URL is recorded separately.

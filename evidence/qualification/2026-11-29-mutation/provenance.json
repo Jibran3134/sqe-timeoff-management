@@ -1,0 +1,24 @@
+{
+  "assessmentDate": "2026-11-29",
+  "recordedAt": "2026-11-29T16:10:35.052Z",
+  "node": "v24.19.0",
+  "stryker": "10.1.1",
+  "vitest": "5.1.1",
+  "gitHead": "728eb85f9b2a08253ad13e305193dc6d39ecefd7",
+  "workingTreeStatus": "M docs/sqe/RUNBOOK.txt\r\n M docs/sqe/baseline.txt\r\n M docs/sqe/business-rules.txt\r\n M docs/sqe/completion-report.txt\r\n M docs/sqe/coverage-qualification-2026-11-25.txt\r\n M docs/sqe/defects/DEF-001.txt\r\n M docs/sqe/defects/DEF-002.txt\r\n M docs/sqe/defects/DEF-003.txt\r\n M docs/sqe/defects/DEF-004.txt\r\n M docs/sqe/defects/DEF-005.txt\r\n M docs/sqe/defects/RCA-DEF-001.txt\r\n M docs/sqe/defects/RCA-DEF-003.txt\r\n M docs/sqe/defects/fishbones.mmd\r\n M docs/sqe/effort.csv\r\n M docs/sqe/estimates.csv\r\n M docs/sqe/final-submission-status.txt\r\n M docs/sqe/mcdc-pairs.txt\r\n M docs/sqe/project-register.json\r\n M docs/sqe/repository-policy.txt\r\n M docs/sqe/risk-matrix.csv\r\n M docs/sqe/risk-register.csv\r\n M docs/sqe/scope.txt\r\n M docs/sqe/source-inventory.csv\r\n M docs/sqe/static-analysis.txt\r\n M docs/sqe/test-basis.txt\r\n M docs/sqe/test-plan.txt\r\n M docs/sqe/traceability.csv\r\n M docs/sqe/use-cases.txt\r\n M docs/sqe/viva-checklist.txt\r\n M docs/sqe/weekly/2026-11-24-implementation.txt\r\n M docs/sqe/weekly/2026-11-24-phase0.txt\r\n M docs/sqe/weekly/2026-11-26-completion.txt\r\n M playwright.config.cjs\r\n M scripts/sqe/custom-mutants.mjs\r\n M scripts/sqe/demonstrate-regeneration.mjs\r\n M scripts/sqe/generate-api-data.mjs\r\n M scripts/sqe/inventory.mjs\r\n M scripts/sqe/prepare-report.py\r\n M scripts/sqe/report.mjs\r\n M scripts/sqe/verify-unit-coverage.mjs\r\n M stryker.config.mjs\r\n M tests/team/api/workflows.test.mjs\r\n M tests/team/e2e/workflows.spec.cjs\r\n M tests/team/helpers/load-unit.cjs\r\n M tests/team/unit/lifecycle.test.mjs\r\n M tests/team/unit/rules.test.mjs\r\n M views/calendar.hbs\r\n M views/partials/user_requests.hbs\r\n M vitest.config.mjs\r\n?? docs/sqe/CFG.png\r\n?? docs/sqe/business-logic-coverage-scope.txt\r\n?? docs/sqe/coverage-scope-audit.csv\r\n?? \"docs/sqe/defects/mermaid diagram.png\"\r\n?? docs/sqe/ownership-allocation.txt\r\n?? docs/sqe/ownership.csv\r\n?? docs/sqe/sonarCube_CFG_verification.png\r\n?? docs/sqe/student-contributions.csv\r\n?? evidence/qualification/2026-11-28-runtime/\r\n?? evidence/qualification/2026-11-29-mutation/\r\n?? scripts/sqe/coverage-scope.mjs\r\n?? scripts/sqe/finalize-mutation-audit.mjs\r\n?? scripts/sqe/prove-survivors.cjs\r\n?? tests/team/migrations/\r\n?? tests/team/unit/mutation-regressions.test.mjs\r\n?? tests/team/unit/server-entrypoints.test.mjs",
+  "commands": [
+    "npx vitest run tests/team/unit/rules.test.mjs tests/team/unit/lifecycle.test.mjs tests/team/unit/mutation-regressions.test.mjs",
+    "npx stryker run .sqe/final-mutation-audit.config.mjs",
+    "node scripts/sqe/prove-survivors.cjs"
+  ],
+  "configHashes": {
+    "stryker.config.mjs": "0bcaafbc11b09b410b62c06c8017b1eb3277d732c78397584a9ccd1b71b11ac9",
+    "vitest.mutation.config.mjs": "b3c206a97f5b300114d6454de1094cab2b768c3f5c2d5368a0b9304115948ce6",
+    ".sqe/final-mutation-audit.config.mjs": "c4f6cf7e979250cfb2ca8bab6c70f6535ff8b4cc0ce04d8d75ad38037f74e6b0"
+  },
+  "verificationScripts": {
+    "scripts/sqe/prove-survivors.cjs": "6c2b97491f15e389ffb0c199a458a16c78c647e05c04576e67f4902c7f9db757",
+    "scripts/sqe/finalize-mutation-audit.mjs": "710c3f18f32b02d8977e5671f9cecda70a6f6f1535be725586f4eda50a4f09d3"
+  },
+  "coverageCommand": "npm run test:coverage"
+}

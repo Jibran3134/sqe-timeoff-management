@@ -1,14 +1,33 @@
-5 WHYS — FORBIDDEN REVOCATION
-1. Why did canceled/rejected requests reopen? Revoke saved state 4.
-2. Why was that write allowed? Route validated actor/record existence, not status.
-3. Why did the model not reject it? It reloaded and assigned next state unconditionally.
-4. Why was this missed? UI hid Revoke on forbidden states; ordinary happy-path
-   navigation did not exercise a direct/stale request against those records.
-5. Why no preventive detection? No explicit state/action matrix regression or
-   required team quality gate accompanied the baseline.
-Root cause: missing domain source-state invariant at the persistence boundary.
-Corrective: approved-only route guard and conditional old-status SQL transition.
-Preventive: every state x action; direct model guards; stale decision and recovery
-assertions; required PR gate. Owner proposed Jibran; human review pending.
-Risk R02, FR11/FR12, BR03, issue #1. Before/after raw tests are separate evidence.
-Fishbone: fishbones.mmd. Do not infer that all ORM race/creation issues are solved.
+ROOT CAUSE - DEF-001: A CLOSED REQUEST COULD BE REOPENED
+
+5 WHYS
+1. Why did a canceled or rejected request reopen?
+   The system changed its status when someone tried to revoke it.
+2. Why did the system allow that change?
+   It checked that the user and request existed, but not that the request's
+   status allowed revoking it.
+3. Why was the status not checked when saving?
+   The database update changed the status without checking its old status.
+4. Why did testing not find this?
+   The screen hid the revoke option, and tests did not try sending the request
+   directly or using an old request.
+5. Why were those tests missing?
+   The team had no required test list for every status and action.
+
+ROOT CAUSE
+The system did not check that a request was in the right status before changing
+it. This check also needs to happen when saving the change.
+
+FIX
+Only allow revoking requests with an allowed status. Make the database update
+check the old status too.
+
+PREVENTION
+Test every request status with every action. Also test direct and repeated
+requests, and keep these tests in the required code review checks.
+
+Related risk: R02. Requirements: FR11 and FR12. Rule: BR03. GitHub issue: #1.
+The before-fix and after-fix test results are saved separately.
+See fishbones.mmd for the fishbone diagram.
+This fix does not prove that all database race problems are solved.
+Proposed owner: Jibran. Human review is still pending.

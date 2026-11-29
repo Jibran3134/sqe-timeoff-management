@@ -1,13 +1,29 @@
-5 WHYS — ENCLOSING OVERLAP MISSED
-1. Why was a duplicate inner absence saved? Overlap query returned zero candidates.
-2. Why zero when dates intersected? Existing endpoints both lay outside the new span.
-3. Why use endpoint membership? Interval intersection was represented incompletely.
-4. Why did tests miss it? Same-day repeated booking exercises equality, not enclosure.
-5. Why no systematic protection? No interval EP/BVA and multiple-candidate matrix
-   was tied to a required team regression gate in the upstream baseline.
-Root cause: incomplete interval predicate plus checking only the first candidate.
-Corrective: proper interval intersection and require all intersecting records to fit.
-Preventive: enclosing/covered/equal/touching/complementary/third-conflict cases and
-persisted state/count assertions; mutation review of overlap predicates.
-Risk R04/R05, FR05, BR04, issue #3. Proposed owner Jibran; human review pending.
-Fishbone: fishbones.mmd. Concurrent new requests remain a separate risk to assess.
+ROOT CAUSE - DEF-003: AN OVERLAPPING REQUEST WAS ACCEPTED
+
+5 WHYS
+1. Why did the system accept leave dates that overlapped?
+   The overlap check did not find the existing request.
+2. Why did it not find the request?
+   The existing request started before, and ended after, the new dates.
+3. Why was that case missed?
+   The check only looked for an existing start or end date inside the new dates.
+4. Why did tests not find the problem?
+   Tests checked repeated dates, but not when one request covered another.
+5. Why was that test missing?
+   There was no required test list for different ways date ranges can overlap.
+
+ROOT CAUSE
+The date check did not cover all ways two date ranges can overlap.
+
+FIX
+Check whether the two date ranges overlap at any point. Check all matching
+requests, not just the first one.
+
+PREVENTION
+Test when dates are the same, touch, overlap, or one range covers another.
+Also check that the database has the correct saved requests afterward.
+
+Related risks: R04 and R05. Requirement: FR05. Rule: BR04. GitHub issue: #3.
+See fishbones.mmd for the fishbone diagram.
+New requests arriving at the same time are a separate risk to test.
+Proposed owner: Jibran. Human review is still pending.

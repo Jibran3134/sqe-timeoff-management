@@ -302,3 +302,14 @@ $(document).ready(function() {
     return false;
   });
 });
+
+$(document).on('submit', 'form[data-confirm]', function(event) {
+  if (!window.confirm($(this).attr('data-confirm'))) event.preventDefault();
+});
+
+$(function() {
+  $('[data-progress-percent]').each(function() {
+    var percent = Number($(this).attr('data-progress-percent'));
+    if (Number.isFinite(percent)) this.style.width = Math.max(0, Math.min(100, percent)) + '%';
+  });
+});

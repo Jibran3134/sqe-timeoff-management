@@ -66,9 +66,19 @@ async function createHarness() {
     return state.form({to_date:end.toISOString().slice(0,10),
       ...(days===0.5?{from_date_part:'2',to_date_part:'2'}:days%1?{to_date_part:'2'}:{}),...overrides});
   };
+  state.csrf = async cookie => {
+    const page=await fetch(base+'/login',{headers:cookie?{cookie}:{}});
+    const html=await page.text();
+    const token=/name="_csrf" value="([^"]+)"/.exec(html)?.[1];
+    assert(token,'CSRF form token missing');
+    const responseCookie=page.headers.getSetCookie().map(value=>value.split(';')[0]).join('; ');
+    return {token,cookie:responseCookie||cookie};
+  };
   state.login = async role => {
+    const initial=await state.csrf();
     const response = await fetch(base + '/login', {method: 'POST',
-      body: new URLSearchParams({username: state.users[role].email, password}), redirect: 'manual'});
+      headers:{cookie:initial.cookie},
+      body: new URLSearchParams({username: state.users[role].email, password,_csrf:initial.token}), redirect: 'manual'});
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('location'), '/');
     const cookie = response.headers.getSetCookie().map(value => value.split(';')[0]).join('; ');
@@ -76,6 +86,10 @@ async function createHarness() {
     return cookie;
   };
   state.request = async (cookie, endpoint, form) => {
+    if(form&&(cookie||['/login','/register','/forgot-password/','/reset-password/'].includes(endpoint))){
+      const csrf=await state.csrf(cookie);cookie=csrf.cookie;
+      form={...form,_csrf:csrf.token};
+    }
     const response = await fetch(base + endpoint, {method: form ? 'POST' : 'GET',
       headers: cookie ? {cookie} : {}, body: form ? new URLSearchParams(form) : undefined, redirect: 'manual'});
     const location = response.headers.get('location');

@@ -27,9 +27,9 @@ if trace_file.exists():
                 executed_test_names='; '.join(r['executedTestNames']),executed_tests=r['linkedTests'],passed=r['passed'],
                 failed=r['failed'],status=r['status'],defects=defects.get(r['id'],''),
                 implementation_pr='https://github.com/Jibran3134/sqe-timeoff-management/pull/5',
-                owner_validation='Codex-assisted implementation; Jibran and member 2 human acceptance pending'))
+                owner_validation=('Assigned lead: ' + ('Muhammad Jibran' if int(r['id'][2:]) <= 6 else 'Alishba Nasir') + '; Codex-assisted implementation; personal validation pending')))
         writer.writerows(preserved)
-for name in ['requirements', 'risk-register', 'risk-matrix', 'estimates', 'access-matrix',
+for name in ['student-contributions', 'ownership', 'requirements', 'risk-register', 'risk-matrix', 'estimates', 'access-matrix',
              'state-table', 'decisions-mcc-mcdc', 'traceability', 'defects/pareto',
              'defects/github-issues', 'effort', 'ai-use', 'security/findings',
              'security/remediation', 'security/access-verification', 'security/compliance', 'security/final-passive-findings']:
@@ -38,11 +38,11 @@ for name in ['requirements', 'risk-register', 'risk-matrix', 'estimates', 'acces
         with file.open(encoding='utf-8-sig', newline='') as stream:
             rows = list(csv.reader(stream))
         if name=='traceability':
-            selected=['requirement','business_rules','risk_ids','executed_tests','passed','failed','status','defects']
+            selected=['requirement','business_rules','risk_ids','executed_tests','passed','failed','status','defects','owner_validation']
             indexes=[rows[0].index(field) for field in selected]
             rows=[[row[i] for i in indexes] for row in rows]
         tables.append(dict(title='Record: ' + name, headers=rows[0], rows=rows[1:]))
-for name in ['scope', 'business-rules', 'test-basis', 'test-plan', 'use-cases',
+for name in ['ownership-allocation', 'scope', 'business-rules', 'test-basis', 'test-plan', 'use-cases',
              'mcdc-pairs', 'static-analysis', 'defects/RCA-DEF-001', 'defects/RCA-DEF-003',
              'defects/DEF-005', 'findings/security', 'completion-report', 'coverage-qualification-2026-11-25', 'viva-checklist']:
     file = root / 'docs/sqe' / (name + '.txt')

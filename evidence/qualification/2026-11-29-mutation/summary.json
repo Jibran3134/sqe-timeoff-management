@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-11-29T16:19:40.149Z",
+  "standardMutants": 219,
+  "killed": 214,
+  "survived": 5,
+  "rawMutationScore": 97.71689497716895,
+  "threshold": 90,
+  "previousFinalSurvivors": 11,
+  "previouslySurvivingNowKilled": 6,
+  "contextuallyEquivalentSurvivors": 5,
+  "unexplainedSurvivors": 0,
+  "uncoveredMutants": 0,
+  "initialSurvivorsAnalyzed": 33,
+  "initialSurvivorsNowKilled": 31,
+  "testsInMutationBaseline": 436,
+  "productionSourceChanged": false,
+  "mutationTargetsOrThresholdsReduced": false,
+  "conclusion": "All non-equivalent mutants in the unchanged configured mutation population were killed; remaining survivors have explicit contextual equivalence reasoning and supporting checks.",
+  "limitation": "Scoped to this mutation population, installed dependencies and declared valid input model. Not a proof of every possible defect, universal equivalence or 100% raw mutation score."
+}

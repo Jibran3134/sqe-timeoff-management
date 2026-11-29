@@ -1,0 +1,42 @@
+activity_id,area,activity,contributor
+1,Application selection,"Repository, licence and suitability review",Muhammad Jibran
+2,Local setup,"Installation, configuration and startup",Muhammad Jibran
+3,Synthetic data,"Synthetic account seeding, role checks and reset behavior",Alishba Nasir
+4,Workflow scope,Connected workflow and shared-record definition,Alishba Nasir
+5,Requirements,Functional requirements review and behavior mapping,Alishba Nasir
+6,Business rules,"Allowance, auto-approval, state and overlap rule review",Alishba Nasir
+7,Permissions and states,Access matrix and state-transition review,Alishba Nasir
+8,Test plan,"Scope, environment, responsibilities and criteria review",Muhammad Jibran
+9,Estimation and effort,Three-point estimates and effort-record review,Muhammad Jibran
+10,Risk analysis,"Likelihood, impact, testing depth and residual-risk review",Muhammad Jibran
+11,Traceability,Requirement-to-risk/test/result/defect mapping,Muhammad Jibran
+12,SonarQube,"SonarQube setup, scan and metric/gate interpretation",Muhammad Jibran
+13,Manual CFG,"Function inspection, CFG drawing and complexity comparison",Muhammad Jibran
+14,Unit testing,"Unit-test/assertion review, execution and failure investigation",Muhammad Jibran
+15,Coverage audit,"Source inventory, exclusions and coverage verification",Alishba Nasir
+16,MCC and MC/DC,Condition combinations and independent-effect pair review,Alishba Nasir
+17,API/integration tests,"Input, permission, duplicate, overlap and cross-workflow test review/execution",Muhammad Jibran
+18,OpenAPI specification,"Endpoint, form, authentication and constraint review",Muhammad Jibran
+19,Data generation,Generated EP/BVA review and two-constraint regeneration exercise,Alishba Nasir
+20,Use-case specifications,"Main, alternative and exception flow review",Muhammad Jibran
+21,Browser automation,Playwright execution and browser/database assertion review,Muhammad Jibran
+22,Usability,Keyboard and rejected-input correction tasks,Alishba Nasir
+23,Accessibility,Lighthouse/axe findings and before/after review,Alishba Nasir
+24,Security permissions,Allowed and denied role-decision review/verification,Muhammad Jibran
+25,Passive security assessment,"Attack surface, passive ZAP and session/cookie control review",Alishba Nasir
+26,Dependency assessment,"Dependency advisory, impact and correction review",Muhammad Jibran
+27,Performance,Workload execution and p95/throughput/error interpretation,Muhammad Jibran
+28,Recovery,"Controlled write-failure, unchanged-state and retry review",Alishba Nasir
+29,Standard mutation,Stryker results and mutant-outcome review,Alishba Nasir
+30,Survivor analysis,Surviving-mutant classification and assertion review,Alishba Nasir
+31,Custom mutation,"Two custom operators, control and emitted-mutant review",Alishba Nasir
+32,CI and quality gates,"Workflow, thresholds, run results and blocked-PR review",Muhammad Jibran
+33,Defect investigation,Documented defect reproduction and regression investigation,Muhammad Jibran
+34,Root-cause analysis,"5 Whys, fishbone and corrective/preventive action review",Alishba Nasir
+35,Pareto analysis,Category counts and cumulative-percentage review,Alishba Nasir
+36,Progress and GQM,"Plan/progress, control actions and GQM metric review",Muhammad Jibran
+37,Completion and release,"Tested/not-tested areas, deviations, risks and HOLD review",Muhammad Jibran
+38,Report and packaging,PDF/evidence/ZIP/filename/Git-history review,Alishba Nasir
+39,Reproducibility,Extracted-package install/setup and selected-test verification,Muhammad Jibran
+40,AI disclosure,Assistance record and personal review/change disclosure,Muhammad Jibran
+41,Viva preparation,Test explanation and live rule/specification-change rehearsal,Alishba Nasir

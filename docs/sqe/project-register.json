@@ -14,19 +14,138 @@
       "displayName": "Jibran",
       "confirmedFullName": "Muhammad Jibran",
       "rollNumber": "24i-3134",
-      "ownershipAccepted": false
+      "ownershipAccepted": false,
+      "assignedOwnershipPercent": 50,
+      "assignedAreas": [
+        "Static analysis and manual CFG",
+        "Full-server unit coverage and MCC/MC/DC",
+        "Standard/custom mutation and survivor analysis",
+        "GitHub Actions and protected quality gates"
+      ],
+      "assignedUseCases": [
+        "UC01",
+        "UC03"
+      ],
+      "reportedActivityIds": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        20,
+        21,
+        24,
+        26,
+        27,
+        32,
+        33,
+        36,
+        37,
+        39,
+        40
+      ],
+      "reportedActivityAreas": [
+        "Application selection",
+        "Local setup",
+        "Test plan",
+        "Estimation and effort",
+        "Risk analysis",
+        "Traceability",
+        "SonarQube",
+        "Manual CFG",
+        "Unit testing",
+        "API/integration tests",
+        "OpenAPI specification",
+        "Use-case specifications",
+        "Browser automation",
+        "Security permissions",
+        "Dependency assessment",
+        "Performance",
+        "CI and quality gates",
+        "Defect investigation",
+        "Progress and GQM",
+        "Completion and release",
+        "Reproducibility",
+        "AI disclosure"
+      ],
+      "reviewConfirmedByUser": true,
+      "reviewReportedOn": "2026-11-29",
+      "reviewReportedBy": "Muhammad Jibran"
     },
     {
       "displayName": "Alishba Nasir",
       "confirmedFullName": "Alishba Nasir",
       "rollNumber": "24i-3176",
-      "ownershipAccepted": false
+      "ownershipAccepted": false,
+      "assignedOwnershipPercent": 50,
+      "assignedAreas": [
+        "OpenAPI, generated data and API/integration tests",
+        "Playwright browser automation",
+        "Usability and accessibility",
+        "Defensive security and dependency review",
+        "Performance measurement"
+      ],
+      "assignedUseCases": [
+        "UC02",
+        "UC04"
+      ],
+      "reportedActivityIds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        16,
+        19,
+        22,
+        23,
+        25,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        38,
+        41
+      ],
+      "reportedActivityAreas": [
+        "Synthetic data",
+        "Workflow scope",
+        "Requirements",
+        "Business rules",
+        "Permissions and states",
+        "Coverage audit",
+        "MCC and MC/DC",
+        "Data generation",
+        "Usability",
+        "Accessibility",
+        "Passive security assessment",
+        "Recovery",
+        "Standard mutation",
+        "Survivor analysis",
+        "Custom mutation",
+        "Root-cause analysis",
+        "Pareto analysis",
+        "Report and packaging",
+        "Viva preparation"
+      ],
+      "reviewConfirmedByUser": true,
+      "reviewReportedOn": "2026-11-29",
+      "reviewReportedBy": "Muhammad Jibran"
     }
   ],
   "section": "C",
   "announcementDate": null,
   "registration": {
-    "status": "unverified",
+    "status": "left_unprovided_at_user_request",
     "sheetUrl": null,
     "evidence": null
   },
@@ -48,5 +167,28 @@
   "phase0Status": "local_work_verified_external_details_pending",
   "verificationManifest": "evidence/phase0/verified-setup-e5ab04b/manifest.json",
   "submissionPdfFilename": "Project_24i-3134_24i-3176_C.pdf",
-  "submissionZipFilename": "Project_24i-3134_24i-3176_C.zip"
+  "submissionZipFilename": "Project_24i-3134_24i-3176_C.zip",
+  "ownershipAllocation": {
+    "assignedOn": "2026-11-28",
+    "basis": "User-requested equal responsibility allocation; not retrospective authorship or measured effort",
+    "record": "docs/sqe/ownership.csv",
+    "sharedResponsibilities": [
+      "Setup",
+      "Test management",
+      "Recovery",
+      "Defect review",
+      "Final submission"
+    ],
+    "memberValidation": "Both members reviewed their work, confirmed by Jibran on 2026-11-29; personal reruns and separate commits are not independently verified"
+  },
+  "studentContributionRecord": {
+    "record": "docs/sqe/student-contributions.csv",
+    "reportedBy": "Muhammad Jibran",
+    "reportedOn": "2026-11-29",
+    "basis": "User-reported activity participation; not independent authorship verification",
+    "actualDatesAndHours": "Actual dates/exact measured hours not provided; user adopted planning-duration ranges on 2026-11-29",
+    "durationBasis": "User-confirmed retrospective ranges; five defect investigations and two major RCAs included",
+    "effortReconciliation": "docs/sqe/effort-reconciliation.txt"
+  },
+  "academicDetailsDisposition": "User requested leaving registration/date fields unprovided on 2026-11-29; not claimed complete"
 }

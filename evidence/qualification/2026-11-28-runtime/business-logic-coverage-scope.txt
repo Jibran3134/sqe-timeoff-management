@@ -1,0 +1,80 @@
+SERVER BUSINESS-LOGIC COVERAGE AUDIT - 28 NOVEMBER 2026
+
+REQUIREMENT AND BOUNDARY
+The brief requires full server-side business-logic statement/branch coverage.
+Current coverage conservatively includes all server application, domain,
+persistence, authorization, transport and support code in lib/, app.js and bin/.
+Both extensionless Node startup files are included. No individual business-rule
+file in these runtime folders is excluded. Expected inventory: 66 files.
+
+Database migrations are explicitly OUTSIDE the coverage denominator at the
+user's instruction on 28 November 2026. This is a declared scope boundary, not
+an instructor waiver or a claim of migration coverage. The 37 supplementary
+migration tests live in tests/team/migrations/ and are excluded from the unit-only
+command by its tests/team/unit selection. They remain part of test:team.
+
+HOW COMPLETENESS WAS REVIEWED
+Reviewed app.js and bin entrypoints, the lib/ module tree, runtime require paths,
+package commands, configuration, migration code and application browser scripts.
+Domain calculations, allowance, auto-approval, overlap, state transitions,
+permissions, imports/exports, reports, calendars and persistence reside in lib/.
+The carry-over command in bin/ delegates to lib/model/calculateCarryOverAllowance.
+No additional production-server business-rule implementation was identified in
+the reviewed folders outside the stated runtime scope.
+
+Client code (public/js/global.js, departments.js, bank_holidays.js and
+settings_general.js) performs date/form, display, navigation and notification
+handling. The server enforces business decisions in lib/. Client code, vendor
+assets and templates are outside the SERVER unit metric and tested separately
+through browser flows where applicable. This does not claim 100% client coverage.
+
+EXCLUSION CLASSIFICATIONS
+config/: JSON configuration consumed by tested server modules.
+views/, public/, scss/: presentation, browser scripts and third-party assets.
+scripts/: assessment, synthetic fixtures, scanners, generators and packaging.
+tests/, t/, performance/: tests, fixtures and workloads, not production rules.
+docs/, .github/: documentation and CI, not runtime MIS business logic.
+node_modules/: third-party dependency implementations, not application source.
+evidence/, coverage/, dist/, .sqe/: reports, frozen snapshots, cache and credentials.
+Top-level runner configurations and other metadata are also outside production.
+
+REPRODUCTION AND PROOF
+  npm run inventory
+  npm run test:coverage
+
+inventory creates source-inventory.csv (all included runtime files with hashes)
+and coverage-scope-audit.csv (file classifications and exclusion explanations).
+Unrecognized executable files outside classified folders, unexpected runtime
+source extensions and source symlinks cause the audit to fail for review.
+
+verify-unit-coverage.mjs compares actual report files with the source inventory,
+requires every file to be present, every statement/branch/function/line covered,
+all unit tests passing and no skipped unit tests. The qualification JSON records
+source hashes, Git HEAD and working-tree status; it does not pretend an edited
+working tree is a clean commit. Source line/branch totals are instrumentation
+metrics, not a count of business rules or a guarantee of behavioral correctness.
+
+The former 64-file inventory missed bin/wwww and bin/wwww_cluster because it
+selected only .js filenames. Those files contain startup/cluster handling and are
+now explicitly tested for port selection, DB-before-listen order and worker restart
+policy. Actual source is loaded with substituted collaborators; it is not rewritten
+or replaced with a tested copy. No runtime application changes were needed.
+
+SONAR AND FROZEN RECORDS
+coverage/unit/qualification.json and coverage/unit/lcov.info contain the current
+runtime result. SonarQube has its own executable-line and supported-language file
+counting rules; do not equate its line totals with Vitest statements or physical
+source lines. A previous dashboard is not evidence of the expanded run.
+Historical evidence and packaged PDFs/ZIPs are retained unchanged. This scope
+update does not turn their original 64-file measurements into 66-file runs.
+
+LIMITS
+Completeness is supported by the reviewed application structure and explicit
+inventory, not a mathematical proof that every possible rule is correct.
+EP/BVA, MCC/MC/DC, state/role integration tests and mutation remain separate
+behavioral evidence. Release/submission HOLD is unchanged by coverage alone.
+
+MEASURED RUNTIME RESULT
+429/429 runtime unit tests passed on 28 November 2026. All 66 files: statements
+3619/3619, branches 1261/1261, functions 1099/1099, lines 3486/3486 (100%).
+Frozen qualification: evidence/qualification/2026-11-28-runtime/.

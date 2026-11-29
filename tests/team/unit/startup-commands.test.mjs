@@ -16,6 +16,9 @@ it('UNIT-STARTUP production/development middleware initializes local state and s
     const response={set:vi.fn()},advance=vi.fn();
     app._router.stack.find(l=>l.handle.name==='securityHeaders').handle({},response,advance);
     expect(response.set).toHaveBeenCalledWith(expect.objectContaining({'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}));
+    const tlsResponse={locals:{},set:vi.fn()};
+    app._router.stack.find(l=>l.handle.name==='securityHeaders').handle({secure:true},tlsResponse,vi.fn());
+    if(env==='production')expect(tlsResponse.set).toHaveBeenCalledWith('Strict-Transport-Security','max-age=31536000');
     app._router.stack.find(l=>l.handle.name==='privateResponsePolicy').handle({},response,advance);
     expect(response.set).toHaveBeenCalledWith('Cache-Control','no-store');expect(advance).toHaveBeenCalledTimes(2);
     const ordinary=handlers.filter(fn=>fn.length===3),errors=handlers.filter(fn=>fn.length===4);

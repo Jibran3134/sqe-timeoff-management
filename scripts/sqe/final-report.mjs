@@ -1,0 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {chromium} from '@playwright/test';
+const root=process.env.SQE_FINAL_OUTPUT||'evidence/qualification/2026-11-29-finalization';
+const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
+const e=value=>String(value??'unprovided').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const table=(headers,rows)=>`<table><thead><tr>${headers.map(h=>`<th>${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const section=(title,body)=>`<section><h2>${e(title)}</h2>${body}</section>`;
+const pre=file=>`<pre>${e(fs.readFileSync(file,'utf8'))}</pre>`;
+const project=JSON.parse(fs.readFileSync('docs/sqe/project-register.json','utf8'));
+const summary=read('summary.json'),ci=read('github.json'),unit=read('unit-coverage/coverage-summary.json').total;
+const team=read('functional/vitest-results.json'),browser=read('functional/playwright-results.json');
+const sonar=read('static/metrics.json'),gate=read('static/quality-gate.json');
+const dep=read('security/dependency-check/execution.json'),security=read('security/summary.json');
+const perf=read('performance/results.json'),https=read('https/verification.json');
+const mutation=read('mutation/mutation.json'),custom=read('mutation/custom/summary.json');
+const mutants=Object.values(mutation.files).flatMap(f=>f.mutants);
+const denominator=mutants.filter(m=>!['CompileError','Ignored'].includes(m.status)).length;
+const score=100*mutants.filter(m=>['Killed','Timeout'].includes(m.status)).length/denominator;
+const criticalIssues=ci.issues.filter(i=>i.state!=='CLOSED');
+const allCoverage=['statements','branches','functions','lines'].every(k=>unit[k].pct===100);
+const release=[
+ ['RC1 functional integrity','All critical tests pass; major defects closed',`${team.numPassedTests}/${team.numTotalTests}; ${criticalIssues.length} tracked defects open`,team.numFailedTests===0&&criticalIssues.length===0?'PASS':'HOLD'],
+ ['RC2 unit assurance','100% statements/branches; mutation >=90%',`${unit.statements.pct}% statements; ${unit.branches.pct}% branches; ${score.toFixed(2)}% mutation`,allCoverage&&score>=90?'PASS':'HOLD'],
+ ['RC3 performance/recovery','Four p95 <=500ms; errors <1%; recovery verified',perf.results.map(r=>`${r.id}: ${r.p95Milliseconds.toFixed(2)}ms / ${r.unexpectedFailurePercent}%`).join('; '),perf.results.length===4&&perf.results.every(r=>r.passed)?'Measured load targets PASS; recovery evidence attached':'HOLD'],
+ ['RC4 usability/security','Browser/permissions/accessibility pass; no unresolved high-risk security exposure',`${browser.stats.expected} browser cases; ${browser.stats.unexpected} unexpected; Sonar ${gate.projectStatus.status}; dependency scan ${dep.status}`,'HOLD: residual legacy dependency risk; public deployment not assessed']
+];
+const sections=[];
+sections.push(section('Current results',table(['Check','Measured result'],[
+ ['Source under hosted assessment',ci.run.headSha],['Hosted aggregate',`${ci.run.conclusion}; ${ci.run.url}`],
+ ['Protected implementation PR',`${ci.pr.state}; ${ci.pr.url}`],['Public repository',`${ci.repository.visibility}; ${ci.repository.url}`],
+ ['Team tests',`${team.numPassedTests}/${team.numTotalTests}; failed ${team.numFailedTests}`],
+ ['Unit coverage',`${summary.unitPassed} tests; ${summary.serverFiles} server files; statements ${unit.statements.pct}%, branches ${unit.branches.pct}%, functions ${unit.functions.pct}%, lines ${unit.lines.pct}%`],
+ ['Coverage denominator',`${unit.statements.total} statements; ${unit.branches.total} branch outcomes; ${unit.lines.total} executable lines; migrations excluded`],
+ ['Browser flows',`${browser.stats.expected} passed; ${browser.stats.unexpected} unexpected; ${browser.stats.skipped} skipped`],
+ ['Mutation',`${mutants.length} mutants; ${score.toFixed(2)}%; ${JSON.stringify(custom)}`],
+ ['HTTPS/proxy',https.status||https.result||'See raw verification'],
+ ['Dependency assessment',`${dep.dependencies} checked; ${dep.vulnerableDependencies} flagged entries; ${dep.status}`]
+ ])));
+sections.push(section('Requirements and assessed scope','<p>Two connected workflows: an employee submits leave, then an authorized supervisor approves or rejects that same stored record. The project documents 12 functional requirements, four business rules, distinct role permissions, decision combinations and state transitions. The requirement baseline is preserved in the appendices. Coverage includes the complete classified server inventory, including extensionless server entry points, and excludes database migrations. Sonar executable-line counts differ from source lines, statements and V8 branch outcomes.</p>'));
+sections.push(section('Reproduction and test techniques','<p>Use npm ci, npm run db:seed, npm start and npm run db:reset. Run npm run test:team, npm run test:coverage, npm run test:e2e, npm run test:accessibility, npm run test:mutation and npm run test:custom-mutants. Sonar instructions are in SONARQUBE-GUIDE.txt in the workspace; browser commands are in PLAYWRIGHT-GUIDE.txt. Own tests reside in tests/team; upstream tests are not claimed for marks. API tests consume generated OpenAPI EP and three-point boundary cases, read back success/rejection records and check duplicate prevention. Generator constraint demonstrations, MCC/MC/DC pairs, decision tables and state/action cases are preserved as evidence. Each of the four use cases has a main flow, two alternatives and two exceptions; every flow is automated.</p>'));
+sections.push(section('Static analysis and hand-calculated complexity',table(['Sonar metric','Value'],sonar.component.measures.map(m=>[m.metric,m.value]))+'<p>The user-supplied graph has five nodes, five edges and one connected component: M=E-N+2P=5-5+2=2. This matches Sonar complexity 2 for the single function in auto_approval.js. Coverage percentages demonstrate execution, not proof that every possible behavior is correct.</p>'+`<img alt="User supplied CFG" src="data:image/png;base64,${fs.readFileSync('docs/sqe/CFG.png').toString('base64')}"/>`));
+sections.push(section('Mutation and survivor evidence','<p>Standard mutation and two custom operators assess the selected business-rule module. Initial and final survivor classifications are preserved with raw reports; remaining mutants must be explained individually rather than silently removed. The 29 November dedicated survivor proof reported 219 mutants, 214 killed and five contextually equivalent survivors, with no unexplained killable survivor. The hosted run above is a separate fresh execution and its actual score is used for the release criterion. The selected-module mutation score does not establish mutation adequacy for all server modules.</p>'));
+sections.push(section('Security corrections and limitations',pre('docs/sqe/security/finalization-2026-11-29.txt')+'<p>Passive ZAP mode: '+e(security.zapMode)+'. Scanner findings and dependency inventory are retained under the dated evidence directory. Flagged dependencies are not automatically confirmed exploitable vulnerabilities. No legacy risk acceptance is invented.</p>'));
+sections.push(section('Performance and recovery',table(['Run','VUs','Steady seconds','p95 ms','Requests/s','Failure %','Pass'],perf.results.map(r=>[r.id,r.vus,r.steadySeconds,r.p95Milliseconds,r.requestsPerSecond,r.unexpectedFailurePercent,r.passed]))+'<p>Each target load runs twice with at least 60 seconds of measurement after warm-up. Controlled recovery injects a pre-write outage, verifies unchanged stored state, restores the dependency and retries to one final record. See the preserved performance/recovery evidence for its separate assertions.</p>'));
+sections.push(section('Contributions, estimates and academic evidence','<p>Jibran reported 22 checklist activities and Alishba 19; the earlier assigned responsibility plan was 50/50. Both reviewed their work according to Jibran’s confirmation. Review does not establish independently witnessed reruns or separate-member commits. Actual effort is recorded as user-adopted retrospective ranges equal to the expected ranges, with five defect investigations and two major RCAs. Original area-level PERT estimates are reconciled separately. Registration URL, announcement date and deadline remain unprovided at the user’s request; compliance is not claimed. Codex assistance and prompts remain disclosed.</p>'));
+const csvFiles=['requirements','business-rules','test-plan','access-matrix','state-table','decisions-mcc-mcdc','risk-register','risk-matrix','estimates','effort','effort-area-reconciliation','effort-reconciliation','student-contributions','ownership','traceability','mutation/final-survivor-review','mutation/original-survivors-retest','mutation/survivor-verification','defects/DEF-001','defects/DEF-002','defects/DEF-003','defects/DEF-004','defects/DEF-005','defects/RCA-DEF-001','defects/RCA-DEF-003','security/remediation','ai-use'];
+for(const name of csvFiles){const base='docs/sqe/'+name;const file=[base+'.csv',base+'.txt'].find(f=>fs.existsSync(f));if(file)sections.push(section('Record: '+name,pre(file)));}
+sections.push(section('Final release decision: HOLD',table(['Criterion','Target','Actual','Decision'],release)+'<p>The report and repository ZIP are technical submission artifacts. Residual security risks and missing academic evidence remain explicit. This conclusion does not claim a public cloud deployment or independent individual viva readiness. The ZIP retains .git history and excludes live databases, credentials and build caches.</p>'));
+const html=`<!doctype html><html lang="en"><meta charset="utf-8"><title>SQE final assessment</title><style>@page{size:A4;margin:16mm}body{font:11px/1.5 Arial;color:#182331}h1{font-size:25px}h2{font-size:17px}section{margin-top:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:8px/1.4 Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:9px;overflow-wrap:anywhere}th,td{border:1px solid #ccd5df;padding:5px;text-align:left}tr{break-inside:avoid}img{max-width:100%;max-height:460px}</style><h1>Software Quality Engineering</h1><p>TimeOff.Management | Muhammad Jibran (24i-3134), Alishba Nasir (24i-3176) | Section C</p><p>Finalized 29 November 2026 | Release HOLD | AI assistance disclosed</p><p><a href="${e(ci.repository.url)}">Public team repository</a> | <a href="${e(ci.pr.url)}">Implementation PR</a> | <a href="${e(ci.run.url)}">Hosted CI evidence</a></p>${sections.join('')}</html>`;
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/SQE_TimeOff_Report_DRAFT.html',html);
+fs.writeFileSync('dist/assessment-summary.json',JSON.stringify({...summary,releaseCriteria:release,releaseDecision:'HOLD'},null,2));
+const chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
+const b=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||(fs.existsSync(chrome)?chrome:undefined),headless:true});
+try{const page=await b.newPage();await page.setContent(html,{waitUntil:'load'});await page.pdf({path:'dist/SQE_TimeOff_Report_DRAFT.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});}finally{await b.close();}
+console.log('Generated report from '+root+'; remaining blockers are explicitly HOLD.');

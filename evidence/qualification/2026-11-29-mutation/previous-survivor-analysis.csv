@@ -1,0 +1,37 @@
+id,file,line,operator,replacement,category,analysis,retestStatus
+3,lib/model/db/leave.js,316,BlockStatement,{},weak assertion,Missing-actor checks accepted a generic TypeError mentioning by_user; assert the intended diagnosed Error message.,Killed
+2,lib/model/db/leave.js,316,ConditionalExpression,false,weak assertion,Missing-actor checks accepted a generic TypeError mentioning by_user; assert the intended diagnosed Error message.,Killed
+16,lib/model/db/leave.js,338,BlockStatement,{},weak assertion,Missing-actor checks accepted a generic TypeError mentioning by_user; assert the intended diagnosed Error message.,Killed
+15,lib/model/db/leave.js,338,ConditionalExpression,false,weak assertion,Missing-actor checks accepted a generic TypeError mentioning by_user; assert the intended diagnosed Error message.,Killed
+41,lib/model/db/leave.js,386,ConditionalExpression,false,equivalent for declared state contract,Cancellation repeats the pending-only check in _promise_transition_to; removing the outer guard still rejects every forbidden state atomically. An internal diagnostic literal is not a public outcome.,Survived
+42,lib/model/db/leave.js,386,BlockStatement,{},equivalent for declared state contract,Cancellation repeats the pending-only check in _promise_transition_to; removing the outer guard still rejects every forbidden state atomically. An internal diagnostic literal is not a public outcome.,Survived
+44,lib/model/db/leave.js,387,StringLiteral,"""""",equivalent for declared state contract,Cancellation repeats the pending-only check in _promise_transition_to; removing the outer guard still rejects every forbidden state atomically. An internal diagnostic literal is not a public outcome.,Survived
+53,lib/model/db/leave.js,395,StringLiteral,"""""",equivalent for declared state contract,Changed internal diagnostic string preserves rejection and persisted state; route exposes its own generic error message.,Survived
+55,lib/model/db/leave.js,398,ConditionalExpression,true,weak assertion,Tests used the same old/new supervisor ID; add a secondary-supervisor decision and assert approverId. Always assigning undefined may remain equivalent because Sequelize omits undefined updates.,Survived
+56,lib/model/db/leave.js,398,ConditionalExpression,false,weak assertion,Tests used the same old/new supervisor ID; add a secondary-supervisor decision and assert approverId. Always assigning undefined may remain equivalent because Sequelize omits undefined updates.,Killed
+57,lib/model/db/leave.js,398,EqualityOperator,args.approverId === undefined,weak assertion,Tests used the same old/new supervisor ID; add a secondary-supervisor decision and assert approverId. Always assigning undefined may remain equivalent because Sequelize omits undefined updates.,Killed
+76,lib/model/leave_day.js,22,ArrayDeclaration,[],missing test,Constructor mandatory-input validation untested; add one omitted argument per case with diagnosed error assertion.,Killed
+81,lib/model/leave_day.js,23,BlockStatement,{},missing test,Constructor mandatory-input validation untested; add one omitted argument per case with diagnosed error assertion.,Killed
+84,lib/model/leave_day.js,24,ConditionalExpression,false,missing test,Constructor mandatory-input validation untested; add one omitted argument per case with diagnosed error assertion.,Killed
+190,lib/model/mixin/user/absence_aware.js,625,ObjectLiteral,{},missing test,All fixtures used current year; add an exhausted next-year allowance to expose default-year reload.,Killed
+195,lib/model/mixin/user/absence_aware.js,633,StringLiteral,"""""",equivalent within documented date domain,Empty Moment format defaults to ISO; the lenient YYYY parser reads the same year. See equivalence-proofs.json and installed source behavior.,Survived
+203,lib/model/mixin/user/absence_aware.js,654,BlockStatement,{},missing test,Per-type limit path lacked unit cases; add bounded and nonpositive-limit cases independent of annual allowance.,Killed
+205,lib/model/mixin/user/absence_aware.js,657,ConditionalExpression,false,missing test,Per-type limit path lacked unit cases; add bounded and nonpositive-limit cases independent of annual allowance.,Killed
+206,lib/model/mixin/user/absence_aware.js,657,LogicalOperator,"// There is a limit for current type
+leave_type.limit
+// ... and lemit is bigger than zero
+|| leave_type.limit > 0",missing test,Per-type limit path lacked unit cases; add bounded and nonpositive-limit cases independent of annual allowance.,Killed
+122,lib/model/leave_request_parameters.js,20,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Survived
+132,lib/model/leave_request_parameters.js,32,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+137,lib/model/leave_request_parameters.js,33,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+138,lib/model/leave_request_parameters.js,33,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+143,lib/model/leave_request_parameters.js,45,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+144,lib/model/leave_request_parameters.js,45,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+145,lib/model/leave_request_parameters.js,45,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+147,lib/model/leave_request_parameters.js,46,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+148,lib/model/leave_request_parameters.js,46,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+149,lib/model/leave_request_parameters.js,46,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+166,lib/model/leave_request_parameters.js,65,ConditionalExpression,true,missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+182,lib/model/leave_request_parameters.js,89,LogicalOperator,"this._does_fit_with_point(leave_day, 'from_date') && this._does_fit_with_point(leave_day, 'to_date')",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+183,lib/model/leave_request_parameters.js,89,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed
+184,lib/model/leave_request_parameters.js,91,StringLiteral,"""""",missing test,Inspect argument-to-field mapping and all helper methods; add exact field identity and constructor contract cases.,Killed

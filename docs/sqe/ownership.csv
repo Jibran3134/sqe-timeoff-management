@@ -1,0 +1,11 @@
+area,assigned_lead,allocated_responsibility_percent,reviewer,status
+Static analysis and manual CFG,Muhammad Jibran,15,Alishba Nasir,Assigned 2026-11-28; personal validation pending
+Full-server unit coverage and MCC/MC/DC,Muhammad Jibran,20,Alishba Nasir,Assigned 2026-11-28; personal validation pending
+Standard/custom mutation and survivor analysis,Muhammad Jibran,10,Alishba Nasir,Assigned 2026-11-28; personal validation pending
+GitHub Actions and protected quality gates,Muhammad Jibran,5,Alishba Nasir,Assigned 2026-11-28; personal validation pending
+"OpenAPI, generated data and API/integration tests",Alishba Nasir,20,Muhammad Jibran,Assigned 2026-11-28; personal validation pending
+Playwright browser automation,Alishba Nasir,10,Muhammad Jibran,Assigned 2026-11-28; personal validation pending
+Usability and accessibility,Alishba Nasir,5,Muhammad Jibran,Assigned 2026-11-28; personal validation pending
+Defensive security and dependency review,Alishba Nasir,10,Muhammad Jibran,Assigned 2026-11-28; personal validation pending
+Performance measurement,Alishba Nasir,5,Muhammad Jibran,Assigned 2026-11-28; personal validation pending
+"Setup, test management, recovery, defect review and final submission",Muhammad Jibran and Alishba Nasir,0,Both members,"Shared equally; included in the overall 50/50 allocation, not additional weight"

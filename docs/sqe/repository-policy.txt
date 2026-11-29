@@ -8,9 +8,9 @@ The Phase0 snapshot below is historical, not the current control state.
 
 REPOSITORY, OWNERSHIP AND DEFECT CONTROLS
 
-Current: origin points to the private team repository
-https://github.com/Jibran3134/sqe-timeoff-management ; upstream is preserved as
-fetch reference with disabled push URL. Work branch: sqe/phase-0-baseline.
+Current: origin points to the team's private repository:
+https://github.com/Jibran3134/sqe-timeoff-management. Upstream is kept for fetching
+and has a disabled push URL. Work branch: sqe/phase-0-baseline.
 GitHub owner Jibran3134 is authenticated and has ADMIN permission. Required-check
 enforcement remains pending the tool/pipeline phases. Student details are pending.
 
@@ -23,17 +23,17 @@ REMOTE SETUP CHECKLIST
 4. Publish the branch/baseline tag only to the confirmed team destination.
 5. Use a public team GitHub link for final submission as required by the brief.
 6. Verify actual host permissions and branch protection, then save evidence.
-The repository was created private under the authenticated account after no matching
-SQE/TimeOff destination was found. Its history is published in Phase 0; public
-visibility is deferred to final-submission content review. No teammate access or
-invitation is invented; ask for their actual account before configuring access.
+The repository was created as private under the authenticated account after no
+matching SQE/TimeOff destination was found. Its history was published in Phase 0.
+Public visibility waits for a final-submission content review. No teammate access
+or invitation is assumed; get their account details before setting up access.
 
 OWNERSHIP
-The configured local Git identity is Muhammad Jibran. Automated/AI-assisted edits
-are disclosed in ai-use.csv; this identity is not proof of independent human work.
-The second member must make genuine contributions using their own account. Proposed
-areas in the roadmap are unaccepted until reviewed by the members; do not invent
-commits, reviews, effort or contribution allocation. Both explain all work in viva.
+The local Git identity is Muhammad Jibran. AI-assisted edits are disclosed in
+ai-use.csv; the identity does not prove independent human work. The second member
+must contribute using their own account. Proposed work areas are not accepted until
+the members review them. Do not invent commits, reviews, hours or contribution
+shares. Both members must explain all work in the viva.
 
 BRANCH AND REVIEW POLICY
   Phase 0 branch: sqe/phase-0-baseline.
@@ -50,7 +50,7 @@ REQUIRED HOST SETTINGS TO APPLY/VERIFY WHEN AVAILABLE
   - Deployment, if any, depends on those same checks. Deployment is not required.
   - No continue-on-error, '|| true', silently skipped required tests or lowered
     coverage/mutation/Sonar thresholds to turn a failure into success.
-These checks are future Phase 1–5 work. No GitHub Actions gate exists yet.
+These checks belong to future Phases 1–5. No GitHub Actions gate exists yet.
 
 PROJECT ISSUE LABELS (ACTUAL CONFIGURATION IN evidence/phase0/github/labels.json)
   type:defect, type:task; severity:critical, severity:major, severity:minor;

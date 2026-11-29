@@ -91,7 +91,7 @@ jobs:
   quality-gate:
     name: Required SQE gate
     if: always()
-    needs: [functional, coverage, mutation, sonar, security, performance]
+    needs: [functional, coverage, mutation, sonar, security, performance, https]
     runs-on: ubuntu-latest
     steps:
       - name: Require every assessment check to succeed
@@ -147,3 +147,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: performance-evidence, path: evidence/runs/performance/}
+  https:
+    name: Production HTTPS and proxy verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - name: Generate isolated assessment certificate
+        run: |
+          mkdir -p .sqe/tls
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout .sqe/tls/key.pem -out .sqe/tls/cert.pem -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+      - run: node scripts/sqe/verify-https.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: https-evidence, path: evidence/runs/https/}

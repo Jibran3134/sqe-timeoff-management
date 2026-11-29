@@ -1,0 +1,12 @@
+{
+  "business-logic-coverage-scope.txt": "490072b4ba1151a1644e4ab0779d50824eec0701fa3085c9d6012897640c06bf",
+  "coverage-final.json": "91b2fc238517f38a3a5c9969f332b2b3ea1d647ec73bb295f44f22653671a989",
+  "coverage-runtime-2026-11-28.log": "d4405bf00b757408fd3b8ea62484b49aef755e36c29837e243340474a684076d",
+  "coverage-scope-audit.csv": "def9e6c110ed4896e363f89320e597de78a66cc03f00c839759f9f4ea631e097",
+  "coverage-summary.json": "a040b18304d353c0ae6bb3b781dce5f09819132c5b3493f2bbf95eee79b96a39",
+  "lcov.info": "5d4ce42dcbc65976edc6dff6342315c11fd173dca9aa01b64d9b4565c16213ae",
+  "qualification.json": "9c6b102e41a4a14af8c4acc7ed263f40498ff8d15b6d560d575738829be409aa",
+  "source-inventory.csv": "c8a28774d06cfce0778a4f9108adab101ab2c2ff115a7e70e61533fcd597c8ed",
+  "summary.json": "70b93a3ab2c9ce0c0d8874e95cc605769440d2a073da24e3b10e3d19303c83a3",
+  "unit-results.json": "76f2f0d1e2e1756601415c72416544fe8fcfdd27ceadff11d6acc71f076c8722"
+}

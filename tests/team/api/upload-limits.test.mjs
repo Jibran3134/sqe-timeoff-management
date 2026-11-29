@@ -7,7 +7,8 @@ afterAll(async()=>{await h?.close();});
 it('API-UPLOAD real multipart import accepts a small CSV and rejects oversized file/field data before database writes',async()=>{
   const cookie=await h.login('admin');
   const submit=async(file,field)=>{
-    const body=new FormData();body.set('users_import',new Blob([file],{type:'text/csv'}),'users.csv');
+    const csrf=await h.csrf(cookie);
+    const body=new FormData();body.set('_csrf',csrf.token);body.set('users_import',new Blob([file],{type:'text/csv'}),'users.csv');
     if(field)body.set('description',field);
     const response=await fetch(h.base+'/users/import/',{method:'POST',headers:{cookie},body,redirect:'manual'});
     expect(response.status).toBe(302);expect(response.headers.get('location')).toBe('/users/import/');

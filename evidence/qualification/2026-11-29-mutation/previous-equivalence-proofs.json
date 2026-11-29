@@ -1,0 +1,64 @@
+{
+  "scope": "Supported positive 1..9999 calendar years and integer leave-type limits; inspect installed Moment behavior",
+  "momentVersion": "2.29.1",
+  "yearFormatResults": [
+    {
+      "date": "0001-01-01",
+      "normal": "0001",
+      "mutated": "0001-01-01T00:00:00Z",
+      "parsedNormal": 1,
+      "parsedMutated": 1
+    },
+    {
+      "date": "2024-02-29",
+      "normal": "2024",
+      "mutated": "2024-02-29T00:00:00Z",
+      "parsedNormal": 2024,
+      "parsedMutated": 2024
+    },
+    {
+      "date": "2026-12-07",
+      "normal": "2026",
+      "mutated": "2026-12-07T00:00:00Z",
+      "parsedNormal": 2026,
+      "parsedMutated": 2026
+    },
+    {
+      "date": "2027-01-01",
+      "normal": "2027",
+      "mutated": "2027-01-01T00:00:00Z",
+      "parsedNormal": 2027,
+      "parsedMutated": 2027
+    },
+    {
+      "date": "9999-12-31",
+      "normal": "9999",
+      "mutated": "9999-12-31T00:00:00Z",
+      "parsedNormal": 9999,
+      "parsedMutated": 9999
+    }
+  ],
+  "limitResults": [
+    {
+      "limit": -1,
+      "original": false,
+      "mutated": false
+    },
+    {
+      "limit": 0,
+      "original": false,
+      "mutated": false
+    },
+    {
+      "limit": 1,
+      "original": true,
+      "mutated": true
+    },
+    {
+      "limit": 10,
+      "original": true,
+      "mutated": true
+    }
+  ],
+  "notes": "Sample proofs corroborate source reasoning; they do not prove every unrelated mutation equivalent."
+}

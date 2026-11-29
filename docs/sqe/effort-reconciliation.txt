@@ -1,0 +1,13 @@
+AREA ESTIMATE VERSUS REPORTED ACTUAL EFFORT - 29 NOVEMBER 2026
+The original three-point estimates are retained. Actual effort is reconciled
+from the user-confirmed activity ranges, not invented exact hours or timestamps.
+Each activity is assigned to one estimation area in effort-area-reconciliation.csv.
+Activity 33 is multiplied by five documented defect investigations; activity 34
+by two documented major-defect RCAs, explicitly confirmed by the user. Other
+activities are counted once. Ranges remain ranges; no midpoint is asserted.
+Variance is actual-range minus PERT estimate, in hours. These reported student
+review/validation activities differ from a from-scratch development estimate;
+variance must be interpreted with that scope difference and disclosed AI help.
+Both members' review was confirmed by Jibran; independent rerun dates/commits
+are not invented. Registration and deadline fields were left unprovided at the
+user's instruction. The evidence does not establish registration compliance.

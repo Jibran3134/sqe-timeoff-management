@@ -1,33 +1,36 @@
 TEST BASIS AND ASSUMPTIONS
 
-Authoritative assignment: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf, 7 pages.
-Upstream README/source/licence and exact baseline identify actual system behavior.
-requirements.csv/source-inventory.csv give source references. Do not count an
-observed bug as correct merely because the unmodified source currently permits it.
+The 7-page assignment/SE3002-SQE-Final-Project-Fall-2026.pdf is authoritative.
+The upstream README, source, licence and exact baseline describe the system.
+requirements.csv and source-inventory.csv list source references. Do not treat
+existing behavior as correct just because the original source allows it.
 
-A01 Approved-only revocation: UI offers Revoke for approved leave, not canceled or
-rejected requests. Treat pending/rejected/canceled revocation as forbidden. Defect
-DEF-001 demonstrated the contrary behavior and state/action regressions fixed it.
-A02 Explicit employee selection: absent user field means self; supplied invalid
-managed-list index must reject. Silent fallback is unintended data misattribution.
-Field is an index, not userId. DEF-002 preserves self booking when omitted.
-A03 Any active date/day-part conflict blocks a request, including full enclosure
-and multiple intersecting records. DEF-003 closes the missed containment case.
-A04 Employee must see the supervisor's rejection. Existing Rejected template branch
-corroborates the intended display, but active-only lookup hid it. DEF-004 fixes it.
+A01 Approved-only revocation: the UI offers Revoke for approved leave, not for
+canceled or rejected requests. Revoking pending, rejected or canceled leave is
+forbidden. DEF-001 showed the original code allowed this; state/action regression
+tests cover the fix.
+A02 Explicit employee selection: if the user field is absent, use the signed-in
+employee. Reject an invalid supplied index in the managed-user list rather than
+silently assigning the request to someone else. The field is an index, not a
+userId. DEF-002 keeps self-booking when the field is omitted.
+A03 Any active date or day-part conflict blocks a request, including full
+enclosure and multiple overlapping records. DEF-003 fixes the missed enclosure.
+A04 Employees must see a supervisor's rejection. The existing Rejected template
+branch supports this expected behavior, but the active-only lookup hid it.
+DEF-004 fixes that lookup.
 A05 No participant study is required; usability tasks/keyboard/correction are
 automated with synthetic accounts, as the brief specifies.
-A06 Calendar query bounds in the draft OpenAPI express intended display inputs;
-the legacy read route may fall back/render instead of reject invalid values.
+A06 Calendar query bounds in the draft OpenAPI describe intended display inputs.
+The legacy read route may show a fallback instead of rejecting invalid values.
 Unknown routes and summary lookup errors can return 200. These are documented
-HTTP contract weaknesses; successful status alone is never a write oracle.
+HTTP contract weaknesses; a successful status alone does not prove a write worked.
 A07 There is no claimed comment-length maximum. EP covers present/empty/omitted;
 length BVA is N/A until an actual enforced bound exists. Policy regeneration uses
 two real database fixture limits (annual and leave-type), not invented constraints.
 A08 Dates/scenario working calendars are fixed, including a synthetic 2026-12-25
 holiday. Fixed year 2026 is explicitly selected; noncurrent-year tests exercise 2027.
-A09 Real source + full server coverage, not copied/reimplemented business logic,
-is measured. Any remaining uncovered code is an open qualification gap; no waiver.
+A09 Coverage measures the real source and all server code, not copied or re-created
+business logic. Any uncovered code remains an open qualification gap; no waiver.
 
 Technical references consulted for implementation:
 https://main.vitest.dev/guide/coverage.html

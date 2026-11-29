@@ -1,0 +1,125 @@
+SERVER CODE COVERAGE - SIMPLE GUIDE
+Date: 28 November 2026
+
+
+WHAT IS INCLUDED
+The project brief requires tests to cover all server-side business logic.
+Coverage measures which parts of the code were run by tests.
+
+The coverage check includes 66 server files from:
+- lib/
+- app.js
+- bin/
+
+This includes both Node.js startup files in bin/ that do not have a .js ending.
+No server business-rule file in these folders is left out.
+
+Database migration files are excluded from this coverage count, as requested on
+28 November 2026. This is a declared project boundary, not a waiver from the
+instructor and not a claim that migrations have full coverage.
+
+There are 37 extra tests for migrations in tests/team/migrations/. They do not
+run in the unit-only command, which selects tests/team/unit/. They do run in
+test:team.
+
+
+HOW THE INCLUDED FILES WERE CHOSEN
+The review checked app.js, the bin/ startup files, the lib/ folder, and how the
+server loads its code. It also checked the test commands, settings, migration
+code, and browser scripts.
+
+The server's rules and data handling are in lib/. These include allowance
+calculations, automatic approval, date overlaps, leave status changes, user
+permissions, imports and exports, reports, calendars, and database storage.
+The carry-over command in bin/ uses the calculation in
+lib/model/calculateCarryOverAllowance.
+
+The review did not find other server business rules outside these folders.
+
+
+WHAT IS NOT INCLUDED
+- Database migration files are outside the coverage count.
+- public/js/ contains browser-side code for forms, dates, screens, and
+  notifications. It is tested in browser tests where applicable, but 100%
+  browser-code coverage is not claimed.
+- views/, public/, and scss/ contain screens, browser code, styles, or third-
+  party assets.
+- config/ contains settings used by the server.
+- scripts/ contains test and assessment tools, sample data, scanners, generators,
+  and packaging tools.
+- tests/, t/, and performance/ contain tests and test data, not application
+  business rules.
+- docs/ and .github/ contain documents and automated-check settings.
+- node_modules/ contains third-party packages.
+- evidence/, coverage/, dist/, and .sqe/ contain reports, saved results, caches,
+  or credentials.
+- Top-level test-runner settings and other project metadata are also excluded.
+
+
+HOW TO REPEAT THE CHECK
+Run these commands:
+
+  npm run inventory
+  npm run test:coverage
+
+The inventory command creates:
+- source-inventory.csv: the included server files and their file fingerprints.
+- coverage-scope-audit.csv: file groups and reasons they are included or left out.
+
+The audit stops for review if it finds an unknown runnable file, an unexpected
+server-code file type, or a symbolic link to source code.
+
+The coverage verification checks that:
+- Every file in the inventory has a coverage report.
+- Every statement, decision branch, function, and line is covered by a test.
+- All unit tests pass.
+- No unit tests are skipped.
+
+The saved qualification record contains file fingerprints, the Git commit ID,
+and whether there were uncommitted changes. It does not claim that changed files
+were part of a clean commit.
+
+
+WHY THE INVENTORY NOW HAS 66 FILES
+An earlier list had 64 files because it only found files ending in .js. It
+missed bin/wwww and bin/wwww_cluster, which have no .js ending.
+
+Tests now check those startup files for port selection, starting the database
+before the server listens, and restarting a worker. Tests load the real source
+and replace selected connected parts with test helpers; they do not test a
+rewritten copy. No application source changes were needed for this coverage work.
+
+
+HOW TO READ THE RESULTS
+The coverage report is saved in coverage/unit/qualification.json and
+coverage/unit/lcov.info.
+
+SonarQube counts code differently from Vitest. Do not compare Sonar's line
+numbers directly with Vitest statement counts or the number of physical lines.
+An older dashboard is not proof of the newer 66-file test run.
+
+Older reports and packaged PDFs/ZIPs are kept as they were. The new 66-file
+result does not change old reports that measured 64 files.
+
+
+WHAT COVERAGE DOES NOT PROVE
+Reviewing the code and listing every included file supports the coverage claim,
+but cannot prove that every possible rule is correct.
+
+Other tests check behavior, such as input boundaries, decisions, leave states,
+user permissions, and whether tests catch deliberate code changes. These are
+separate from code coverage.
+
+Passing coverage alone does not change the project's HOLD recommendation.
+
+
+LATEST MEASURED RESULT
+On 28 November 2026:
+- 429 of 429 unit tests passed.
+- All 66 server files were covered.
+- Statements: 3619 of 3619 (100%).
+- Decision branches: 1261 of 1261 (100%).
+- Functions: 1099 of 1099 (100%).
+- Lines: 3486 of 3486 (100%).
+
+Saved test evidence: evidence/qualification/2026-11-28-runtime/

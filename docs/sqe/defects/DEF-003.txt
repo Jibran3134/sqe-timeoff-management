@@ -1,15 +1,16 @@
-DEF-003: Existing enclosing leave fails to block a duplicate inner booking
+DEF-003: Existing leave does not block a request inside its date range
 Severity: Major. Priority: P1. Risk: R04/R05. Requirements: FR05, BR04.
-Baseline: 96a921b plus uncommitted team harness; production source unchanged.
-Precondition: approved employee leave 2026-12-07 through 2026-12-11.
+Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.
+Test setup: approved employee leave from 2026-12-07 through 2026-12-11.
 Action: same employee requests 2026-12-09, all day.
 Expected: overlap rejected, one original row remains approved.
-Observed: a second Leave row is inserted; the overlap lookup omits the enclosing row.
+Observed: a second Leave row is inserted; the overlap lookup misses the enclosing row.
 Evidence: evidence/functional/before/baseline-overlap.json, DEF-003 regression.
-Root cause: existing start OR end must lie in the requested interval; this excludes
-an existing interval whose two endpoints surround the new request. Only the first
-candidate is checked, which also risks missing another conflict at a shared boundary.
-Correction: interval intersection query (existing.start <= requested.end AND
-existing.end >= requested.start), then require every candidate to fit day parts.
-Prevention: enclosure, covering, touching boundary and multiple-overlap regressions.
+Root cause: the query requires the existing start or end date to fall inside the
+requested range. It misses an existing range that surrounds the new request. It
+also checks only the first match, so it may miss another conflict on a shared date.
+Correction: find every overlap with (existing.start <= requested.end AND
+existing.end >= requested.start), then check day parts for every match.
+Prevention: add regressions for enclosed and covering ranges, touching dates and
+multiple overlaps.
 Status at capture: reproduced independently before any source change.

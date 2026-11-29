@@ -1,45 +1,80 @@
-WEEKLY MONITORING — SECOND ACTUAL ENTRY IN THE SAME WEEK
-Week commencing 23 November 2026. Work date 24 November, Asia/Karachi.
-Do not present these two entries as two elapsed weeks of student work.
+WEEKLY PROGRESS REPORT - 24 NOVEMBER 2026
+Week starting: 23 November 2026
+This is the second report from the same week, not a second week of work.
 
-Progress against roadmap: automation/code/docs for phases 1–7 now implemented;
-qualification is HOLD, not completed. Source baseline and exact tagged builds
-remain preserved. API inventory additionally captured show_full_year query input.
-Actual outcomes: see qualification ledger/summary and raw reports; no estimated
-pass counts replace recorded runs. Standard mutation improved through meaningful
-assertions, not a threshold reduction. Four initial defects plus the load-exposed
-session crash were reported with real before evidence and corrective work.
 
-GQM
-Requirements coverage: traceability.csv counts unique executed test evidence per
-FR; PASS presence is distinct from exhaustive behavior/branch coverage.
-Defect density: use validated unique GitHub defects / measured declared server
-KLOC and name the denominator. Initial four/five findings are not eight separate
-defects merely because multiple tests failed. Incomplete full-server testing makes
-low density inconclusive. Scanner hypotheses are excluded from that numerator.
-Reopen rate: no fabricated lifecycle decisions. Record actual issue retest/close/
-reopen counts from GitHub; use N/A if no accepted retest denominator is available.
-Actual student hours: not supplied; do not compare assistant elapsed minutes with
-the 215.7-hour PERT estimate as though they were student effort.
+PROGRESS
+Work for project phases 1-7 has been added to the code, tests, and documents.
+The project is not fully qualified yet, so the status remains HOLD.
+The original source version and test builds have been saved.
 
-MEASURED CHECKPOINT
-245/245 team tests, including 96/96 unit tests; 24/24 browser cases; 12/12
-requirements have linked passing evidence (presence only). Five unique verified
-defects / 8.367 server KLOC (Sonar ncloc=8367) = 0.598 defects/KLOC. This numerator
-excludes scanner hypotheses and harness errors, and the denominator is the full
-declared server scope. No accepted issue-close/reopen denominator: reopen rate N/A.
-Full-server unit statements 30.31 percent and branches 15.59 percent, target100.
-Selected-source standard mutation 94.98 percent, target90; all five custom mutants
-killed after a passing unmodified control. Qualified local load p95 52.7/63.8/
-266.3/139.6ms with zero unexpected failures; each run 60 measured steady seconds.
-Booking modal after-fix has zero serious/critical axe findings in settled state.
-CI discovered datepicker input synchronization, isolated-copy contract omission,
-Linux container output permission and audit-animation timing issues. These are
-tooling corrections, not extra product defects. Preserve actual failing attempts
-and retests. Sonar gate fails and NVD qualification remains blocked.
+The API review also recorded the show_full_year input.
+See the qualification ledger, summary, and raw reports for measured results.
+The mutation score improved because useful checks were added; the target was not
+lowered.
 
-Control actions: retain 100% unit coverage gate and expose file-level gaps (R11);
-retain blocked PR and service gate (R13); preserve failed load attempts and rerun
-same build/data at the original limits after real fixes (R09/R10); request local
-NVD key/feed rather than fabricate scan data (R07). Group/registration/deadline and
-genuine individual ownership remain open (R12). Human review is still required.
+Five real defects were recorded: four initial defects and one found during load
+testing. Evidence from before the fixes and the corrective work was saved.
+
+
+GQM - HOW WE MEASURE PROGRESS
+GQM means Goal, Question, Metric. We set a goal, ask a question, and use
+measurements to see how we are doing.
+
+Goal: Check test coverage, defect levels, and project effort honestly.
+
+Requirements question:
+The traceability file counts unique test evidence for each requirement.
+A passing result shows that some evidence exists; it does not mean every possible
+case or code path was tested.
+
+Defect question:
+Five different defects were confirmed in about 8,367 lines of server code. That
+is 0.598 defects per 1,000 lines. Failed test runs and scanner warnings are not
+counted as defects. A low count does not prove that testing found every defect.
+
+Reopened-defect question:
+There is no count of defects that were closed and then reopened, so the reopen
+rate cannot be calculated.
+
+Student-effort question:
+Actual student hours were not provided. Assistant run time is not counted as
+student effort and is not compared with the 215.7-hour estimate.
+
+
+TEST RESULTS AT THIS CHECKPOINT
+- Team tests: 245 passed out of 245.
+- Unit tests: 96 passed out of 96; these are included in the team total.
+- Browser tests: 24 passed out of 24.
+- All 12 requirements have at least one linked passing result.
+- Tests covered 30.31% of server code statements; target: 100%.
+- Tests covered 15.59% of server decision paths; target: 100%.
+- Mutation score: 94.98%; target: 90%. This checks whether tests catch small,
+  deliberate code changes.
+- Tests caught all 5 deliberate code changes; the unchanged control test passed.
+- In four load runs, 95% of responses took 52.7, 63.8, 266.3, and 139.6 ms or
+  less, respectively.
+- Each load run measured 60 steady seconds and had no unexpected failures.
+- The fixed booking window had no serious or critical accessibility findings.
+
+Automatic code checks found several test and setup problems:
+- Date-picker input synchronization.
+- A missing contract check in an isolated copy.
+- Linux container output-folder permissions.
+- Animation timing during an audit.
+
+These were test or setup problems, not additional application defects.
+Failed runs and their retests have been kept.
+The Sonar code-quality check failed. The check against the NVD vulnerability
+database is still blocked.
+
+
+NEXT ACTIONS
+- Keep the 100% code coverage target and show which files are not fully tested
+  (R11).
+- Do not merge the code changes until required checks pass (R13).
+- Keep failed load results and rerun the same build and data after fixes (R09/R10).
+- Request access to the NVD vulnerability database; do not make up scan results
+  (R07).
+- Complete group, registration, deadline, and individual ownership details (R12).
+- Have a person review the results.

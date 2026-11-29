@@ -1,0 +1,42 @@
+activity_id,area,contributor,count_multiplier,basis
+1,Baseline/repository/setup,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+2,Baseline/repository/setup,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+3,Baseline/repository/setup,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+4,Scope/test management,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+5,Scope/test management,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+6,Scope/test management,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+7,Scope/test management,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+8,Scope/test management,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+9,Scope/test management,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+10,Scope/test management,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+11,Scope/test management,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+36,Scope/test management,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+12,Static analysis/CFG,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+13,Static analysis/CFG,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+32,Harness/tool/CI foundation,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+14,Full business-logic unit suite,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+15,Full business-logic unit suite,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+16,Full business-logic unit suite,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+17,OpenAPI/generator/API,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+18,OpenAPI/generator/API,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+19,OpenAPI/generator/API,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+20,Use cases/Playwright,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+21,Use cases/Playwright,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+29,Mutation/defect-fix/CI proof,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+30,Mutation/defect-fix/CI proof,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+31,Mutation/defect-fix/CI proof,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+33,Mutation/defect-fix/CI proof,Muhammad Jibran,5,User confirmed five defect investigations and two RCAs; other activities counted once
+34,Mutation/defect-fix/CI proof,Alishba Nasir,2,User confirmed five defect investigations and two RCAs; other activities counted once
+35,Mutation/defect-fix/CI proof,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+22,Accessibility,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+23,Accessibility,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+24,Security,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+25,Security,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+26,Security,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+27,Performance/recovery,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+28,Performance/recovery,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+37,Final package/viva,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+38,Final package/viva,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once
+39,Final package/viva,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+40,Final package/viva,Muhammad Jibran,1,User confirmed five defect investigations and two RCAs; other activities counted once
+41,Final package/viva,Alishba Nasir,1,User confirmed five defect investigations and two RCAs; other activities counted once

@@ -1,7 +1,7 @@
 CURRENT SOURCE / FINAL SUBMISSION
 Use submission-rerun.txt for the latest post-remediation source. It qualifies
-all30 browser cases through safe ZAP and prepares the official group filenames.
-The older26-November Section4 verifier targets its original pre-remediation
+all 30 browser cases through safe ZAP and prepares the official group filenames.
+The older 26-November Section 4 verifier targets its original pre-remediation
 snapshot; do not use its no-source-change assertion against intentional fixes.
 Raw historical evidence is preserved. Current risk disposition: security/remediation.csv.
 
@@ -22,13 +22,14 @@ SMTP must use an implicit TLS endpoint with a valid certificate (normally465).
   npm run test:mutation
   npm run test:custom-mutants
 
-test:team regenerates and consumes serialized OpenAPI data. test:coverage is
-UNIT-ONLY full-server coverage; aggregate includes API/integration/recovery. Both
-retain the 100% statement/branch threshold and currently fail coverage rather
-than claiming completion. Upstream npm run test:upstream is compatibility only.
-Vitest API/recovery fixtures and Playwright fixtures own temporary SQLite files;
-they never use the interactive demo DB. Tests clear native CommonJS model/Passport
-caches between spec files so a reused worker cannot retain a closed database.
+test:team regenerates and uses saved OpenAPI data. test:coverage runs unit tests
+only and checks full-server coverage; aggregate also includes API, integration
+and recovery tests. Both keep the 100% statement/branch threshold and fail when
+coverage is short; they do not report an incomplete result as a pass. Upstream
+npm run test:upstream checks compatibility only. API/recovery and Playwright tests
+use their own temporary SQLite files, never the interactive demo database. Tests
+clear native CommonJS model/Passport caches between spec files so a reused worker
+does not retain a closed database.
 
 Browser: locally uses installed Chrome; Linux CI installs Playwright Chromium.
 Set PLAYWRIGHT_CHROMIUM_EXECUTABLE if an explicit browser path is required.
@@ -50,7 +51,7 @@ LOCAL SERVICES (Docker engine required)
   npm run scan:sonar
   npm run scan:security
   docker compose -f compose.sqe.yml stop
-Fresh clones create an isolated Sonar service. Local service credentials are
+Fresh clones create a separate Sonar service. Local service credentials are
 generated into ignored .sqe/sonar-auth.json; never commit/copy that file. A token
 from a different server cannot be reused after replacing its data. The original
 execution used owned containers sqe-sonarqube and sqe-zap; do not run another
@@ -65,7 +66,7 @@ It runs the pinned OWASP Dependency-Check image against package-lock.json and
 uses ignored .sqe/dependency-check13-mirror-data and the complete OWASP-maintained
 NVD JSON2.0 feed mirror. No API key is required. CI restores its database cache
 and bootstraps a missing database from the checksum-pinned complete snapshot
-listed in nvd-cache-bootstrap.json. Updates remain enabled;90minutes is the
+listed in nvd-cache-bootstrap.json. Updates remain enabled; 90 minutes is the
 maximum scan timeout rather than a replacement for successful qualification. A signal,
 refresh/CVE processing error, absent JSON report or empty inventory fails the
 check. Never treat stale cached data after a failed update as a qualified scan.
@@ -92,13 +93,14 @@ credentials, caches, node_modules and SQLite files. Preserve the exact applicati
 source SHA/hash manifest; later report commits do not retroactively rewrite a run.
 Do not publish/merge/deploy by bypassing the required gate.
 
-SECTION4 DEFENSIVE ASSESSMENT - 26 NOVEMBER CURRENT RECORD
+SECTION 4 DEFENSIVE ASSESSMENT - 26 NOVEMBER CURRENT RECORD
 See security/section4-assessment.txt for the completed/failed/pending checklist
 and security/rerun.txt for exact PowerShell commands with new output directories.
-Six normal UI role cases supplement historical four endpoint checks.26 selected
-workflow/UI cases passed through locally scoped safe/passive-only ZAP;31 existing
-security-control unit cases passed. Fresh Dependency-Check13 completed1078/58;
-212 advisory associations are reviewed. Actual HTML/JSON reports and a checksum
+Six normal UI role cases supplement the four historical endpoint checks. The 26
+selected workflow/UI cases passed through locally scoped safe/passive-only ZAP;
+31 existing security-control unit cases passed. Dependency-Check 13 completed
+with 1078 dependency entries and 58 flagged entries; 212 advisory associations
+were reviewed. Actual HTML/JSON reports and a checksum
 manifest are under evidence/security-review/2026-11-26/. Derived indexes:
   python scripts/sqe/review-security.py
 This command validates/indexes measured evidence; it does not rerun the scanners.
@@ -106,15 +108,15 @@ No production code/library changes, external-target tests, active scans or explo
 claims are implied. Open controls and dependency corrections retain HOLD.
 
 VIVA
-Every member must independently review/rerun and explain their genuine work.
-Do not treat generated docs, AI assistance or another member's commits as proof
-of individual contribution. Follow viva-checklist.txt and preserve all prompts.
+Every member must review, rerun and explain their own work. Generated documents,
+AI assistance and another member's commits do not prove individual contribution.
+Follow viva-checklist.txt and preserve all prompts.
 EVIDENCE AND DRAFT DELIVERABLES (24 NOVEMBER IMPLEMENTATION)
-25-November update: npm run test:coverage now PASSES at100 percent statements,
-branches, functions and lines across all64 server files (407 unit tests).
+25-November update: npm run test:coverage now PASSES at 100 percent for statements,
+branches, functions and lines across all 64 server files (407 unit tests).
 Its post-check verifies every source file is present and fully covered; no scope
 exclusions or threshold reduction. See coverage-qualification-2026-11-25.txt.
-Full regression:556 team tests,24 browser cases and61 upstream units pass.
+Full regression: 556 team tests, 24 browser cases and 61 upstream units pass.
 The following 24-November totals are historical, preserved for comparison:
 Local final checks: 245 team tests (including 96 unit tests), 24 browser cases,
 five custom mutants killed with passing control, selected-source standard mutation

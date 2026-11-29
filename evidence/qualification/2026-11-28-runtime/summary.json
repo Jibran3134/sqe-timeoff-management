@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "assessmentDate": "2026-11-28",
+  "sourceFiles": 66,
+  "runtimeUnitTestsPassed": 429,
+  "migrationFilesInCoverage": 0,
+  "migrationTests": "37 supplementary checks, outside runtime unit-only selection; focused run passed before relocation",
+  "totals": {
+    "lines": {
+      "total": 3486,
+      "covered": 3486,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3619,
+      "covered": 3619,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1099,
+      "covered": 1099,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1261,
+      "covered": 1261,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "scope": "All runtime server source in lib/, app.js and bin/, including extensionless startup files; database migrations explicitly excluded by user",
+  "coverageInputs": {
+    "vitest.config.mjs": "dd186f525771dde1c782c6ff5b5cfc81217d9c3c1ef7269635bb34d66653165f",
+    "scripts/sqe/coverage-scope.mjs": "b00e84e6c185c91052d0fcf403212127b1e5ad921837b87c8b9f44f0a5fdc252",
+    "scripts/sqe/inventory.mjs": "28de19c1fda16d00183528a72a3a9fd42c1293aee4f395494128afaec13b7f1e",
+    "scripts/sqe/verify-unit-coverage.mjs": "5d8e69d8cea1408c6a49625674d945f53e565f3e88952f3b28e896f2367c4e37",
+    "tests/team/helpers/load-unit.cjs": "91bf3d63d46d4de2602e14a1344e68abd6e539dce266a30e9623695c0b104c22",
+    "tests/team/unit/server-entrypoints.test.mjs": "0cab37c7a0675925d8afbf34914af5a7f854548a74db620cb070727f39faa23e",
+    "tests/team/migrations/migrations.test.mjs": "f7e89af0aef4c40c683fa8489cf60fbcc18a172bb807ba0bad3b16cb2970c13b"
+  },
+  "sourceCommit": "728eb85f9b2a08253ad13e305193dc6d39ecefd7",
+  "workingTreeStatus": "M docs/sqe/completion-report.txt\n M docs/sqe/final-submission-status.txt\n M docs/sqe/project-register.json\n M docs/sqe/risk-register.csv\n M docs/sqe/source-inventory.csv\n M docs/sqe/test-plan.txt\n M docs/sqe/traceability.csv\n M docs/sqe/use-cases.txt\n M scripts/sqe/inventory.mjs\n M scripts/sqe/prepare-report.py\n M scripts/sqe/report.mjs\n M scripts/sqe/verify-unit-coverage.mjs\n M tests/team/helpers/load-unit.cjs\n M views/calendar.hbs\n M views/partials/user_requests.hbs\n M vitest.config.mjs\n?? docs/sqe/business-logic-coverage-scope.txt\n?? docs/sqe/coverage-scope-audit.csv\n?? docs/sqe/ownership-allocation.txt\n?? docs/sqe/ownership.csv\n?? scripts/sqe/coverage-scope.mjs\n?? tests/team/migrations/\n?? tests/team/unit/server-entrypoints.test.mjs",
+  "sonar": "Not rerun for this scope update",
+  "releaseDecision": "HOLD unchanged; runtime coverage qualification only"
+}

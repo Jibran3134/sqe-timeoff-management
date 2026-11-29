@@ -7,7 +7,9 @@ export const options={vus:Number(__ENV.VUS||1),duration:'65s',noCookiesReset:tru
   steady_request_duration:['p(95)<=500'],steady_unexpected_failures:['rate<0.01']},summaryTrendStats:['avg','min','med','max','p(95)']};
 export default function(){
   if(__ITER===0){
-    const response=http.post(__ENV.BASE_URL+'/login',{username:'supervisor@team.test',password:'SQE-Test-2026!'},{redirects:0});
+    const login=http.get(__ENV.BASE_URL+'/login');
+    const token=login.html().find('input[name="_csrf"]').attr('value');
+    const response=http.post(__ENV.BASE_URL+'/login',{username:'supervisor@team.test',password:'SQE-Test-2026!',_csrf:token},{redirects:0});
     if(response.status!==302||response.headers.Location!=='/'||!response.cookies['connect.sid'])throw new Error('VU could not authenticate');
   }
   const response=http.get(__ENV.BASE_URL+'/requests/',{redirects:0});

@@ -1,29 +1,65 @@
-WEEKLY CONTROL ENTRY -26 NOVEMBER2026
-Week commencing23 November2026. This is another actual entry in the same week,
-not a claim of an additional elapsed week of student effort.
+WEEKLY PROGRESS REPORT - 26 NOVEMBER 2026
+Week starting: 23 November 2026
+This is another report from the same week, not a new week of student work.
 
-Plan vs actual: completed remaining defensive assessment/verification, implemented
-local security/CI ownership corrections, reran full local gates and prepared the
-submission process. Hosted integration/publication blocked pending explicit
-source/evidence export authorization. Registration and individual records pending.
 
-Actual local evidence: 574 team;424 units;64 files/100%
-all coverage metrics;30 browser cases;30 proxied cases (26 UI and4 endpoint decisions);Sonar OK;fresh dependency
-scan1078/58;custom control/all5 mutants;four passing load runs and recovery.
-Full standard mutation score94.98% is reused with identical
-selected source verified, not invented as a new run. All raw attempts retained.
+PROGRESS AGAINST PLAN
+The team completed more security checks, fixed local security and CI setup
+problems, reran local tests, and prepared submission materials.
 
-GQM:12/12 functional requirements have executed passing evidence (presence,
-not exhaustive inputs). Validated defect numerator5,declared current server
-NCloc=8413; density=0.594defects/KLOC. Scanner associations excluded.
-Accepted closed/reopened retest denominator not supplied; reopen rate N/A.
+The work could not be published or integrated on GitHub because permission to
+share the source and evidence was not approved. Registration and individual
+student records are still missing.
 
-Estimate vs actual: planning PERT215.7 student person-hours plus reserve53.9.
-Actual student person-hours remain N/A; assistant wall time is not substituted.
-Names/rolls/SectionC confirmed; actual accepted ownership still pending.
 
-Control actions: preserve100/90/Sonar gates; request explicit upload authorization;
-verify corrected Linux CI before protected merge; retest/close real issues through
-that merge; obtain registration/deadline/effort/ownership; package fresh evidence
-with honest HOLD and verify extracted source. Retain residual R07/R10 risks rather
-than lowering scores simply because scanners ran successfully.
+LOCAL TEST RESULTS
+- Team tests: 574 passed.
+- Unit tests: 424 passed.
+- Tests covered every statement, decision, function, and line in 64 server files.
+- Browser tests: 30 passed.
+- Tests run through a proxy: 30 passed (26 screen cases and 4 API decisions).
+- Sonar code-quality scan passed.
+- Dependency scan checked 1078 entries and flagged 58.
+- All 5 custom mutants were caught; the custom control test passed.
+- Four load runs passed, and recovery testing passed.
+
+The 94.98% score for how well tests catch deliberate code changes comes from an
+earlier run. The source code is confirmed to be the same, but this was not a new
+run of that test.
+All test attempts, including failed ones, are saved.
+
+
+GQM - HOW WE MEASURE PROGRESS
+GQM means Goal, Question, Metric. We set a goal, ask a question, and use
+measurements to see how we are doing.
+
+Goal: Check requirement tests, confirmed defects, and reopened issues.
+
+- All 12 requirements have at least one passing test result. This does not mean
+  every possible case was tested.
+- Five confirmed defects were found across 8413 server lines:
+  0.594 defects per thousand lines.
+- Scanner warnings are not counted as confirmed defects.
+- There is no count of issues that were closed and then reopened, so the reopen
+  rate cannot be calculated.
+
+
+ESTIMATE AND ACTUAL EFFORT
+The three-point time estimate is 215.7 student hours, plus a 53.9-hour reserve.
+Actual student hours are not available. Assistant working time is not used as a
+replacement.
+
+Names, student numbers, and Section C are confirmed.
+
+
+NEXT ACTIONS
+- Keep the targets: 100% code coverage, at least 90% mutation score, and a
+  passing Sonar code-quality check.
+- Request permission before uploading source or evidence.
+- Check the fixed Linux automatic-test setup before merging through required
+  GitHub checks.
+- Rerun and close real issues through the normal merge process.
+- Obtain registration, deadline, effort, and ownership details.
+- Prepare fresh submission evidence and keep the recommendation as HOLD.
+- Verify the final files after extracting them.
+- Keep risks R07 and R10 visible. Do not lower them only because scans passed.

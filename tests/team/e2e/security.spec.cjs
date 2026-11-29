@@ -8,7 +8,8 @@ for(const role of ['employee','supervisor','outsider','secondary'])test(`SEC-ROL
   const leave=await h.leave();await page.goto(h.browserBase+'/login');
   await page.locator('#email_inp').fill(h.users[role].email);await page.locator('#pass_inp').fill(h.password);
   await Promise.all([page.waitForURL('**/calendar/'),page.locator('#submit_login').click()]);
-  const response=await page.context().request.post(h.browserBase+'/requests/approve/',{form:{request:String(leave.id)}});
+  const csrf=await page.locator('input[name="_csrf"]').first().inputValue();
+  const response=await page.context().request.post(h.browserBase+'/requests/approve/',{form:{request:String(leave.id),_csrf:csrf}});
   expect(response.ok()).toBeTruthy();await leave.reload();
   const allowed=['supervisor','secondary'].includes(role);
   expect(leave.status).toBe(allowed?2:1);expect(await h.db.Leave.count()).toBe(1);
