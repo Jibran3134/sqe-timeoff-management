@@ -1,0 +1,80 @@
+WEEKLY PROGRESS REPORT - 24 NOVEMBER 2026
+Week starting: 23 November 2026
+This is the second report from the same week, not a second week of work.
+
+
+PROGRESS
+Work for project phases 1-7 has been added to the code, tests, and documents.
+The project is not fully qualified yet, so the status remains HOLD.
+The original source version and test builds have been saved.
+
+The API review also recorded the show_full_year input.
+See the qualification ledger, summary, and raw reports for measured results.
+The mutation score improved because useful checks were added; the target was not
+lowered.
+
+Five real defects were recorded: four initial defects and one found during load
+testing. Evidence from before the fixes and the corrective work was saved.
+
+
+GQM - HOW WE MEASURE PROGRESS
+GQM means Goal, Question, Metric. We set a goal, ask a question, and use
+measurements to see how we are doing.
+
+Goal: Check test coverage, defect levels, and project effort honestly.
+
+Requirements question:
+The traceability file counts unique test evidence for each requirement.
+A passing result shows that some evidence exists; it does not mean every possible
+case or code path was tested.
+
+Defect question:
+Five different defects were confirmed in about 8,367 lines of server code. That
+is 0.598 defects per 1,000 lines. Failed test runs and scanner warnings are not
+counted as defects. A low count does not prove that testing found every defect.
+
+Reopened-defect question:
+There is no count of defects that were closed and then reopened, so the reopen
+rate cannot be calculated.
+
+Student-effort question:
+Actual student hours were not provided. Assistant run time is not counted as
+student effort and is not compared with the 215.7-hour estimate.
+
+
+TEST RESULTS AT THIS CHECKPOINT
+- Team tests: 245 passed out of 245.
+- Unit tests: 96 passed out of 96; these are included in the team total.
+- Browser tests: 24 passed out of 24.
+- All 12 requirements have at least one linked passing result.
+- Tests covered 30.31% of server code statements; target: 100%.
+- Tests covered 15.59% of server decision paths; target: 100%.
+- Mutation score: 94.98%; target: 90%. This checks whether tests catch small,
+  deliberate code changes.
+- Tests caught all 5 deliberate code changes; the unchanged control test passed.
+- In four load runs, 95% of responses took 52.7, 63.8, 266.3, and 139.6 ms or
+  less, respectively.
+- Each load run measured 60 steady seconds and had no unexpected failures.
+- The fixed booking window had no serious or critical accessibility findings.
+
+Automatic code checks found several test and setup problems:
+- Date-picker input synchronization.
+- A missing contract check in an isolated copy.
+- Linux container output-folder permissions.
+- Animation timing during an audit.
+
+These were test or setup problems, not additional application defects.
+Failed runs and their retests have been kept.
+The Sonar code-quality check failed. The check against the NVD vulnerability
+database is still blocked.
+
+
+NEXT ACTIONS
+- Keep the 100% code coverage target and show which files are not fully tested
+  (R11).
+- Do not merge the code changes until required checks pass (R13).
+- Keep failed load results and rerun the same build and data after fixes (R09/R10).
+- Request access to the NVD vulnerability database; do not make up scan results
+  (R07).
+- Complete group, registration, deadline, and individual ownership details (R12).
+- Have a person review the results.

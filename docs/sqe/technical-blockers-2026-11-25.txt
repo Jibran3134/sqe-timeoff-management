@@ -1,0 +1,53 @@
+TECHNICAL BLOCKER REMEDIATION - 25 NOVEMBER 2026
+
+Original evidence: GitHub run45567887888 at db4ecb4.
+Sonar coverage/branch coverage were100%; bugs31 and vulnerabilities4 failed
+unchanged full-project thresholds. Security job timed out during a cold NVD REST
+update without an API key. This was an incomplete assessment, not a clean scan.
+
+Corrections:
+- Rename the31 Bluebird imports that shadowed the built-in Promise. Bluebird APIs
+  and all workflow behavior remain in use; no analysis suppression or exclusion.
+- Password storage uses versioned per-password random salts and scrypt
+  N32768/r8/p3,32-byte output; verification uses timingSafeEqual. Existing MD5
+  accounts fail closed and must request a password reset before signing in.
+  Reset tokens use HMAC-SHA256 over the stored credential, so they still change
+  when a password changes and support the reset of legacy accounts. Existing
+  reset links issued by the old implementation must be requested again.
+- CSV parser is upgraded from Formidable1.0.17 (which ignores maxFileSize)
+  to3.5.4. The handler consumes the modern file-array/filepath API. A real
+  authenticated multipart regression accepts a small CSV, then proves oversized
+  file and field rejection with unchanged database counts. Limits are2MiB/64KiB.
+- SMTP uses Nodemailer's direct options with secure=true,requireTLS=true and
+  certificate verification. Deployments must configure an implicit TLS SMTP
+  endpoint (normally465); plaintext SMTP is no longer supported.
+- Express x-powered-by is disabled. Unit assertions cover these settings and
+  salted verification, wrong passwords and rejected legacy credentials.
+- Dependency-Check uses the OWASP-maintained complete NVD JSON2.0 yearly/modified feeds,
+  refreshes before analysis, and records incremental output even if interrupted.
+  CI caches its database and allows90minutes for a cold bootstrap. Report presence and populated dependency inventory are mandatory; signal exits,
+  update errors and CVE processing failures fail closed. No NVD years
+  are omitted; no vulnerability suppressions or disabled update are introduced.
+  Documentation: https://dependency-check.github.io/DependencyCheck/data/mirrornvd.html
+
+Local Sonar confirmation on da828ae: quality gate OK; bugs0, vulnerabilities0;
+coverage100%,branch coverage100%,duplication1.1%. Full unit coverage still passes.
+The official NVD feed timed out and yielded CVE processing errors, so the documented
+OWASP-maintained API-derived mirror is used with a fresh independent database.
+Final strict local Dependency-Check13.0.0 assessment on504b3da: COMPLETED,
+exit0,updateFailed=false;1078 dependencies,58 vulnerable dependencies. Exact
+package-lock SHA256:6d9da9cf5c3a5e622733fe08d81a438e59e20cece85ed816757e83103393950e.
+NVD mirror last modified2026-11-24T20:51:54Z. Raw reports retain all findings;
+completion is not a clean bill of health or a claim of exploitability.
+Final-build GitHub Sonar/coverage/functional/mutation/performance jobs pass;
+security/aggregate run45581560898 remains in progress at this checkpoint.
+Do not infer dependency safety from completion: findings require triage, and the
+existing dependency/secret/deployment residual risks remain in the HOLD decision.
+
+CI COLD START CORRECTION
+The complete validated NVD database is packaged as a private repository cache
+artifact. Its SHA256 is pinned in the workflow and nvd-cache-bootstrap.json.
+It contains only public vulnerability metadata, not an application database or
+credentials. A cold runner restores it only when no cached database exists;
+normal feed freshness checks and strict failure handling remain enabled.
+This avoids repeating the long full-history import on each fresh runner.

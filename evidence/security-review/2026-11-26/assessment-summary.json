@@ -1,0 +1,36 @@
+{
+  "clientDate": "2026-11-26",
+  "generatedAt": "2026-11-26T17:41:26.671529+00:00",
+  "assessedSourceCommit": "c46eedf390d19e697abffddbdb1db898318c6916",
+  "lockfileSha256": "6d9da9cf5c3a5e622733fe08d81a438e59e20cece85ed816757e83103393950e",
+  "productionSourceChanged": false,
+  "sourceChangesSinceCommit": [],
+  "normalUiAccessChecksPassed": 6,
+  "proxiedUiTestsPassed": 26,
+  "controlUnitTestsPassed": 31,
+  "zapSafeMode": true,
+  "activeScans": 0,
+  "spiders": 0,
+  "passiveQueueRemaining": 0,
+  "rawPassiveAlerts": 112,
+  "deduplicatedLocalObservations": 39,
+  "dependencyScanStatus": "COMPLETED",
+  "checkedDependencyEntries": 1078,
+  "flaggedDependencyEntries": 58,
+  "advisoryAssociations": 212,
+  "dependencyAnalyzerWarnings": 63,
+  "dependencyPriorityCounts": {
+    "P2": 31,
+    "P1": 27
+  },
+  "section4Assessment": "COMPLETE_WITH_FINDINGS",
+  "securityReleaseDecision": "HOLD",
+  "limitations": [
+    "No active scanning or exploitation performed",
+    "No production or external systems tested",
+    "Review is not a penetration test or proof of absence of vulnerabilities",
+    "Dependency advisories remain unremediated; no owner acceptance is fabricated",
+    "HTTPS/proxy/cookie deployment behavior requires a separate configured deployment retest",
+    "Both students must independently validate AI-assisted work"
+  ]
+}

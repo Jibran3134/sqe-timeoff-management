@@ -1,0 +1,1 @@
+This is the actual strict26-November Dependency-Check report from the earlier local qualification, copied byte-for-byte. The input package-lock.json SHA256 is unchanged; no dependency version was upgraded. This copy is not a second scanner execution or a hosted Linux qualification.

@@ -1,0 +1,4 @@
+{
+  "timestamp": "2026-11-24T09:45:20.142Z",
+  "error": "Error: Sonar /api/users/change_password: 400 {\"result\":\"Password must contain at least one uppercase character\"}\n    at api (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/scripts/sqe/sonar.mjs:16:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///C:/Users/Jibran/Desktop/SQE%20Project/timeoff-management-application/scripts/sqe/sonar.mjs:30:5)"
+}

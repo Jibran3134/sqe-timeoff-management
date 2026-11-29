@@ -1,78 +1,187 @@
-INITIAL LIVING TEST PLAN — PHASE 0
-Date/version: 24 November 2026 / 0.1
-Detailed roadmap: ../SQE-IMPLEMENTATION-PLAN.txt.
-Assignment source: assignment/SE3002-SQE-Final-Project-Fall-2026.pdf.
-Status: initial plan, pending member review and Phase 1 test-basis/source inventory.
+TEST PLAN - SIMPLE VERSION
+Date / version: 24 November 2026 / 0.2
 
-SCOPE AND BASIS
-MIS module: leave management. Workflow A submits a request; workflow B approves/
-rejects that SAME record. Supporting cancel/revoke cover lifecycle; login/calendar
-support access and visibility. Requirements FR01–FR12 and rules BR01–BR04 are
-drafted in the roadmap; Phase 1 will create source-linked requirements/test basis.
-Functional scope exclusions do not reduce the brief's ALL server-side business-
-logic statement/branch coverage requirement. Inventory/exclusions remain pending.
+PURPOSE
+This test plan explains how the leave-management application will be tested.
 
-APPROACH BY RISK
-Critical risks R01–R05/R07: exhaustive applicable decision/state/boundary classes,
-negative permissions, persisted assertions, concurrency/recovery and mutation.
-High/medium risks: all identified EP/BVA plus workflow integration and automated
-usability/security/performance checks. Mandatory rubric checks apply at every tier.
-Upstream tests are compatibility evidence only; new team tests go in tests/team/.
 
-ENVIRONMENT AND DATA
-Node 24.19.0, npm 11.17.0, direct sqlite3 5.1.7, Sass 1.97.3; CommonJS/Express/
-Sequelize baseline. Windows local baseline; exact platform in run manifests.
-Demo: db.sqe.sqlite, three synthetic roles, fixed 2026 dates, Asia/Karachi timezone,
-email sending disabled. Unit/API/browser workers will use isolated scenario DBs;
-test harness design is Phase 1–2, not the interactive demo database.
-Browser tooling, Vitest coverage, Stryker, Sonar, ZAP, OWASP Dependency-Check,
-Lighthouse/axe and k6 compatibility/version capture are future feasibility work.
+WHAT WILL BE TESTED
+The main features are:
+- Employees submit leave requests.
+- Managers approve or reject leave requests.
+- Employees cancel or revoke leave requests.
+- Users can log in and view the calendar.
+- The system protects users with correct permissions.
 
-OWNERS AND SCHEDULE
-Main implementer: Jibran; second member/accepted ownership pending. Proposed pair
-ownership and six-week relative roadmap are in the implementation plan. No actual
-deadline has been supplied. PERT estimate 215.7 person-hours +25% reserve ~=270.
-Actual student effort is recorded only when supplied; assistant elapsed time is
-separate and must not be counted as student person-hours.
+Requirements FR01-FR12 and rules BR01-BR04 are the testing basis.
 
-ENTRY
-Phase 0: upstream SHA/licence present, local setup repeatable, synthetic data only.
-Later suites: reviewed requirement/rule, isolated fixture and working toolchain.
-Do not classify unavailable infrastructure as a product assertion failure.
+Features outside this scope do not reduce the requirement to test all server-side
+business logic.
 
-SUSPENSION / RESUMPTION
-Suspend the affected suite if server/DB/tool unavailable, data corrupt, isolation
-broken or evidence unreliable. Preserve failure and work on independent tasks.
-Resume after cause fixed, setup smoke passes and last valid result is identified.
 
-EXIT / RELEASE TARGETS (PLANNED, NOT MEASURED YET)
-RC1: 100% required critical functional cases pass; all FRs traced; zero open
-critical/major authorization/allowance/state-integrity defects [R01–R05].
-RC2: 100% statements/branches across full server business-logic inventory;
-complete critical MCC/MC/DC; standard mutation >=90%, all non-equivalent custom
-mutants killed [R02,R03,R11]. Freeze justified gate details after feasibility.
-RC3: each 1/5+ VU workload repeated twice with >=60 seconds steady state meets
-p95 <=500ms and unexpected failures <1%; recovery has no partial/duplicate writes
-[R04,R09]. Freeze dataset/workload/limits before measurement.
-RC4: task/keyboard/correction checks pass; improved screen has no unresolved
-critical/serious axe finding; role checks pass; no unresolved verified high/critical
-workflow security finding [R01,R07,R08,R10]. Residual advisory risk explained.
-Unmet mandatory work/criteria produces HOLD and a documented remediation plan.
+TESTING APPROACH
+Risks decide how much testing is needed.
+
+Critical risks R01-R05 and R07:
+- Test every relevant decision and action.
+- Test valid and invalid values.
+- Test date boundaries and state changes.
+- Test permissions and database results.
+- Test repeated requests and recovery.
+
+High and medium risks:
+- Test normal, alternative, and incorrect cases.
+- Test boundary values.
+- Test complete workflows.
+- Test usability, accessibility, security, and performance.
+
+All tests must meet the assignment requirements, even for low-risk areas.
+
+Upstream tests are only used as compatibility evidence. New team tests must be
+created in the tests/team/ folder.
+
+
+TEST ENVIRONMENT AND DATA
+- Node.js 24.19.0
+- npm 11.17.0
+- SQLite database: db.sqe.sqlite
+- Windows local environment
+- Time zone: Asia/Karachi
+- Fake users and fake employee roles
+- Fixed test dates in 2026
+- Real email sending is disabled
+- Each test suite uses an isolated test database when needed
+
+Browser, API, unit, security, performance, and mutation tools may be used. Their
+actual versions and results must be recorded.
+
+
+TEAM ROLES
+Muhammad Jibran (50%):
+- Unit tests
+- Server code coverage
+- State and logic testing
+- Mutation testing
+- CI testing
+
+Alishba Nasir (50%):
+- API tests
+- Browser tests
+- Accessibility tests
+- Security tests
+- Performance tests
+
+Both members share setup, recovery testing, test management, defect review, and
+the final submission.
+
+
+START CONDITIONS
+Testing can begin when:
+- The source code and licence are available.
+- The setup process works repeatedly.
+- The test database and tools work.
+- Test requirements and fixtures are reviewed.
+- Only synthetic or fake data is used.
+- The test environment is isolated and reliable.
+
+
+STOP CONDITIONS
+Stop the affected tests if:
+- The server or database is unavailable.
+- A required tool does not work.
+- Test data is damaged.
+- Tests can interfere with each other.
+- The evidence is incomplete or unreliable.
+
+Record the failure and continue work on tests that do not depend on the problem.
+
+
+RESUME CONDITIONS
+Resume testing after:
+- The problem is fixed.
+- A basic setup test passes.
+- The test environment is reliable again.
+- The last valid test result is identified.
+
+
+EXIT AND RELEASE CONDITIONS
+Testing is complete only when all four conditions below are met.
+
+RC1 - Functional correctness:
+- 100% of critical functional tests pass.
+- Every requirement has traceability evidence.
+- No open critical or major defects remain for permissions, allowances, or
+  leave-state integrity.
+
+RC2 - Code coverage and mutation testing:
+- Server business logic has 100% statement and branch coverage.
+- Critical MCC and MC/DC cases are complete.
+- Mutation score is at least 90%.
+- All custom mutants must be killed.
+
+RC3 - Performance and recovery:
+- Repeated each 1-user and 5-user workload twice.
+- Run every workload steadily for at least 60 seconds.
+- p95 response time must be 500 ms or less.
+- Unexpected failure rate must be below 1%.
+- Recovery must not create duplicate or partial database writes.
+
+RC4 - Usability and security:
+- Task, keyboard, and correction tests pass.
+- No unresolved critical or serious accessibility problem remains.
+- No unresolved critical or high workflow security problem remains.
+- Residual dependency risks must be documented honestly.
+
+If these conditions are not met, the result is HOLD. The team must provide a
+clear repair plan or formally document which risks are accepted.
+
 
 TRACEABILITY AND REPORTING
-Phase 1 creates requirements.csv, business-rules.txt, test-basis.txt and traceability.csv.
-Link FR/BR -> risk -> unique executable test -> result/evidence -> defect/PR -> owner.
-Each case counted once within its level. Four use cases for a pair, each main +
->=2 alternative +>=2 exception flows, all automated (at least 20 flow cases).
-Weekly: planned vs actual, control actions, risk changes, defect density with LOC
-scope, requirements execution/PASS coverage, reopen rate with counts/N/A for zero
-denominators. Start now; do not reconstruct fictional weekly progress at the end.
+Every requirement or rule must connect to:
+- Its related risk.
+- One or more executable tests.
+- The test result.
+- Evidence files or logs.
+- Any related defect or pull request.
+- The team member responsible.
 
-DEFECT AND EVIDENCE MANAGEMENT
-Use GitHub defect template/triage lifecycle when the team remote exists.
-Two genuine major-defect RCAs require 5 Whys and fishbone, actions and risk links.
-The historical canceled-to-revocation defect remains a candidate until reproduced
-on the direct-dependency baseline. Do not count it as a new verified issue yet.
-Keep raw logs/source SHA/environment/hash manifest. AI log + prompts preserved.
-Completion report states tested/not tested, deviations, open defects, residual risk
-per risk and actual/target release/HOLD recommendation. Final ZIP includes .git.
+Each test is counted once at its correct test level.
+
+The team provides a weekly report showing:
+- Planned work and completed work.
+- Defects and defect changes.
+- Risk changes.
+- Control actions.
+- Defect density.
+- Requirements coverage.
+- Defect reopen rate.
+
+
+DEFECT MANAGEMENT
+Defects are recorded in GitHub Issues with:
+- Severity.
+- Priority.
+- Status.
+- Triage decision.
+- Responsible team member.
+
+At least two major defects require:
+- A 5 Whys analysis.
+- A fishbone diagram.
+- Corrective actions.
+- Preventive actions.
+- A link to the relevant risk and requirement.
+
+Defect categories are summarized in a Pareto chart.
+
+
+TEST COMPLETION REPORT
+The final report must show:
+- What was tested.
+- What was not tested.
+- Deviations from this plan.
+- Open defects.
+- Remaining risk for every risk in the register.
+- The final release or HOLD recommendation.
+
+The report must use real evidence and must not hide failures or open problems.

@@ -1,0 +1,87 @@
+STUDENT CONTRIBUTION UPDATE - 29 NOVEMBER 2026
+Jibran reports activities 8, 9 and 10 in addition to his earlier list.
+Jibran: 22 activities; Alishba: 19 activities. Activity counts are not effort shares.
+The earlier duration ranges have been adopted by the user as estimates; no
+midpoints or exact measured hours are invented. Actual work dates remain unknown.
+Activities 33/34 are estimated PER DEFECT / PER MAJOR DEFECT, not total hours.
+See student-contributions.csv and effort.csv for the current allocation/ranges.
+Original authorship, Git history and AI-assistance records remain unchanged.
+
+Muhammad Jibran:
+1. Application selection
+2. Local setup
+8. Test plan
+9. Estimation and effort
+10. Risk analysis
+11. Traceability
+12. SonarQube
+13. Manual CFG
+14. Unit testing
+17. API/integration tests
+18. OpenAPI specification
+20. Use-case specifications
+21. Browser automation
+24. Security permissions
+26. Dependency assessment
+27. Performance
+32. CI and quality gates
+33. Defect investigation
+36. Progress and GQM
+37. Completion and release
+39. Reproducibility
+40. AI disclosure
+
+Alishba Nasir:
+3. Synthetic data
+4. Workflow scope
+5. Requirements
+6. Business rules
+7. Permissions and states
+15. Coverage audit
+16. MCC and MC/DC
+19. Data generation
+22. Usability
+23. Accessibility
+25. Passive security assessment
+28. Recovery
+29. Standard mutation
+30. Survivor analysis
+31. Custom mutation
+34. Root-cause analysis
+35. Pareto analysis
+38. Report and packaging
+41. Viva preparation
+
+EARLIER PROSPECTIVE RESPONSIBILITY PLAN (not the latest contribution record)
+EQUAL RESPONSIBILITY ALLOCATION - 28 NOVEMBER 2026
+Muhammad Jibran (24i-3134): 50%. Alishba Nasir (24i-3176): 50%.
+
+This assigns current responsibility for review, maintenance, demonstration and
+follow-up work. Percentages are an agreed allocation, not measured past hours
+or a claim of equal historical code authorship. Existing commits, AI records,
+frozen evidence and recorded contributions retain their original attribution.
+Each member must review and rerun assigned work and record genuine contributions.
+Individual acceptance/validation remains pending until actually performed.
+
+JIBRAN: static analysis/CFG; full-server unit coverage; MCC/MC/DC; mutation,
+custom operators and survivor analysis; GitHub Actions and required gates.
+Use cases: UC01 request leave and UC03 approve request.
+Requirement coordination: FR01-FR06, with Alishba reviewing API behavior.
+
+ALISHBA: OpenAPI and data generation; API/integration testing; Playwright;
+usability/accessibility; defensive security/dependency review; performance.
+Use cases: UC02 manage own request and UC04 reject request.
+Requirement coordination: FR07-FR12, with Jibran reviewing state/unit behavior.
+Alishba leads browser tooling; each member owns their two use-case explanations.
+
+SHARED EQUALLY: setup; requirements and test basis; planning/estimation; risk
+reviews; traceability; recovery; defect RCA/fishbone/Pareto; progress monitoring;
+AI disclosure; report/submission; viva preparation and cross-review.
+These shared duties are included in the 50/50 allocation, not extra percentages.
+
+Validation: Jibran reruns selected unit/coverage/mutation checks and reviews CI.
+Alishba regenerates API data and reruns selected API/browser/security/load checks.
+Both explain preconditions, assertions, persisted state, residual risk and HOLD.
+Do not record acceptance, actual hours or commits on behalf of either member.
+The weights in ownership.csv are responsibility weights, not workload estimates.
+The packaged PDF/ZIP and frozen evidence remain their historical snapshots.

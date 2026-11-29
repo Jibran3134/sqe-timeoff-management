@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph DEF003[DEF-003: Overlapping leave dates were accepted]
+    F[Tests: did not check when one date range covers another] --> J[Overlapping leave was saved]
+    G[Code: checked only the start or end date] --> J
+    H[Dates: an existing request covered the new dates] --> J
+    I[Checks: no required tests for all overlap cases] --> J
+  end
+  subgraph DEF001[DEF-001: A closed leave request could be reopened]
+    A[Tests: not every status and action was tested] --> E[Canceled or rejected leave was reopened]
+    B[Code: did not check the request status] --> E
+    C[Request: user could send an old or hidden request] --> E
+    D[Checks: no required test for blocked actions] --> E
+  end

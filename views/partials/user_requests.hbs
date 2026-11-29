@@ -2,7 +2,7 @@
 <div class="row">
   {{# unless leaves}}
   <div class="col-md-12 text-muted">
-    There are no leave requests yet.
+    You have not submitted any leave requests yet. Requests awaiting your decision are listed on the <a href="/requests/">Requests page</a>.
   </div>
   {{else}}
 
@@ -36,21 +36,23 @@
           {{# if this.is_approved_leave }}
           {{# unless this.is_pended_revoke_leave}}
           <form method="post" action="/requests/revoke/">
+      {{> csrf_token }}
             <input type="hidden" value="{{this.id}}" name="request">
             <button type="submit" class="pull-right btn btn-default btn-xs revoke-btn single-click" title="Revoke leave request. Subject of approval."><i class="fa fa-trash"></i> Revoke</button>
           </form>
           {{/unless}}
           {{else}}
-            {{#if_equal this.userId ../logged_user.id }}
+            {{#if this.is_new_leave}}{{#if_equal this.userId ../logged_user.id }}
             <form method="post" action='/requests/cancel/'>
+      {{> csrf_token }}
               <input type="hidden" value="{{this.id}}" name="request">
               <button type="submit" class="pull-right btn btn-default btn-xs revoke-btn single-click" title="Cancel leave request" value="cancel"><i class="fa fa-trash"></i> Cancel</button>
             </form>
-            {{/if_equal}}
+            {{/if_equal}}{{/if}}
           {{/if}}
         </td>
         <td>{{this.comment.comment}}</td>
-        <td><span class="pull-right leave-request-row-status">{{#if this.is_new_leave }}Pending{{else}}{{#if this.is_approved_leave}}Approved{{else}}Rejected{{/if}}{{/if}}</span></td>
+        <td><span class="pull-right leave-request-row-status">{{#if this.is_new_leave }}Pending{{else}}{{#if this.is_pended_revoke_leave}}Pending revocation{{else}}{{#if this.is_approved_leave}}Approved{{else}}{{#if this.is_canceled_leave}}Canceled{{else}}Rejected{{/if}}{{/if}}{{/if}}{{/if}}</span></td>
       </tr>
 
       {{/ each }}

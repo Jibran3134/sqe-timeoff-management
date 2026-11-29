@@ -1,0 +1,277 @@
+{
+  "clientDate": "2026-11-26",
+  "verifiedAt": "2026-11-26T17:55:30.734132+00:00",
+  "originalBriefSha256": "540710da9da238d661b7e2d777233dd2e4cbf02855b94c0702bdfdcf8467142a",
+  "assessedSourceCommit": "c46eedf390d19e697abffddbdb1db898318c6916",
+  "checkedOriginalManifestEntries": 80,
+  "rawArtifactChanges": 0,
+  "existingSourceFilesUnchanged": 140,
+  "documentationChangesSinceOriginalManifest": [
+    {
+      "path": "docs/sqe/ai-use.csv",
+      "originalSha256": "ea622566d9195fb1cb4a5fa4d23bb36741d080d8c398e6dde6578515cd1f0f58",
+      "currentSha256": "f1445029c2e3e969adb1d27664f87125e7a28f85737b985ae020f3a412d3f289",
+      "preservedOriginal": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/ai-use.csv"
+    },
+    {
+      "path": "docs/sqe/completion-report.txt",
+      "originalSha256": "28e60a5921f8a16bca89ab2d2ac2ee9321c19354bf1acb7653df49afca130349",
+      "currentSha256": "bdce7e940e9e90a7341021defbe261abfd6785c5b7e614c1d1924092719888cf",
+      "preservedOriginal": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/completion-report.txt"
+    },
+    {
+      "path": "docs/sqe/security/rerun.txt",
+      "originalSha256": "406e7ca275362f3fa8652ae7d9c392c0161f7f0ab0349833719a64b9d5bfd96c",
+      "currentSha256": "4a888f8d961e46c837fdd6374ab31da30126fc1825cf64d790337a8e8c7907e4",
+      "preservedOriginal": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/rerun.txt"
+    },
+    {
+      "path": "docs/sqe/security/section4-assessment.txt",
+      "originalSha256": "c4f2431167aa587799e8a7b9e315dac2a4e90f30d87984cc1df3e4d0b3bd00ce",
+      "currentSha256": "fc66ba62565993a9c2943dcc9924d300ed8bd45663b4001d6cdcd02476ae5c1c",
+      "preservedOriginal": "evidence/security-review/2026-11-26/final-verification/documentation-before/docs/sqe/security/section4-assessment.txt"
+    }
+  ],
+  "counts": {
+    "checkedScannerEntries": 1078,
+    "uniqueFlaggedPackageNames": 50,
+    "uniqueFlaggedPackageVersionPairs": 58,
+    "packageAdvisoryAssociations": 212,
+    "uniqueAdvisoryIdentifiers": 201
+  },
+  "checks": [
+    {
+      "check": "Original supplied assignment PDF hash",
+      "passed": true
+    },
+    {
+      "check": "Original Section4 page4, six-mark rubric page6 and AI rules page7 inspected",
+      "passed": true
+    },
+    {
+      "check": "Application, tests, configuration, dependency and existing script bytes unchanged during final verification",
+      "passed": true
+    },
+    {
+      "check": "Only declared documentation changed: docs/sqe/ai-use.csv",
+      "passed": true
+    },
+    {
+      "check": "Only declared documentation changed: docs/sqe/completion-report.txt",
+      "passed": true
+    },
+    {
+      "check": "Only declared documentation changed: docs/sqe/security/rerun.txt",
+      "passed": true
+    },
+    {
+      "check": "Only declared documentation changed: docs/sqe/security/section4-assessment.txt",
+      "passed": true
+    },
+    {
+      "check": "All80 original-manifest items checked; source/raw reports unchanged",
+      "passed": true
+    },
+    {
+      "check": "Safe/passive-only local context and drained queue",
+      "passed": true
+    },
+    {
+      "check": "No active scan/spider invocation or recorded runs",
+      "passed": true
+    },
+    {
+      "check": "26 passed proxied cases, zero failures/skips/global errors",
+      "passed": true
+    },
+    {
+      "check": "20 workflow cases and six access cases actually present in raw results",
+      "passed": true
+    },
+    {
+      "check": "Every raw case result is passed",
+      "passed": true
+    },
+    {
+      "check": "Captured local workflow URL A-booking",
+      "passed": true
+    },
+    {
+      "check": "Captured local workflow URL B-queue",
+      "passed": true
+    },
+    {
+      "check": "Captured local workflow URL B-approve",
+      "passed": true
+    },
+    {
+      "check": "Captured local workflow URL B-reject",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-01 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-02 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-03 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-04 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-05 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "SEC-UI-06 expected/observed, passed raw record and real PNG",
+      "passed": true
+    },
+    {
+      "check": "Six decisions span both main roles, allowed and denied",
+      "passed": true
+    },
+    {
+      "check": "All112 ZAP alerts belong to local target, external font requests not assessed",
+      "passed": true
+    },
+    {
+      "check": "39 observations match actual deduplicated alert keys",
+      "passed": true
+    },
+    {
+      "check": "findings all required finding fields and valid risk IDs",
+      "passed": true
+    },
+    {
+      "check": "passive-findings all required finding fields and valid risk IDs",
+      "passed": true
+    },
+    {
+      "check": "dependency-advisories all required finding fields and valid risk IDs",
+      "passed": true
+    },
+    {
+      "check": "Fresh Dependency-Check13 completed without update error and matches lockfile",
+      "passed": true
+    },
+    {
+      "check": "Exact count distinction1078 /50 /58 /212 /201",
+      "passed": true
+    },
+    {
+      "check": "Flagged pairs and advisory associations match raw scanner, not manufactured rows",
+      "passed": true
+    },
+    {
+      "check": "Every flagged component has actual locked context and proposed correction",
+      "passed": true
+    },
+    {
+      "check": "31 existing control unit tests passed",
+      "passed": true
+    },
+    {
+      "check": "At least two source-correlated control reviews exist",
+      "passed": true
+    },
+    {
+      "check": "Section4 AI implementation and final verification disclosed with complete prompt file",
+      "passed": true
+    },
+    {
+      "check": "Actual PDF supplement includes every finding and all six access IDs",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-01",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-02",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-03",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-04",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-05",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-06",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-07",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-08",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-09",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-10",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-11",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-12",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-13",
+      "passed": true
+    },
+    {
+      "check": "Evidence paths exist for S4-14",
+      "passed": true
+    }
+  ],
+  "checkCount": 51,
+  "passedChecks": 51,
+  "workflows": {
+    "A-booking": [
+      "http://host.docker.internal:51690/calendar/bookleave/",
+      "http://host.docker.internal:61035/calendar/bookleave/"
+    ],
+    "B-queue": [
+      "http://host.docker.internal:51690/requests/",
+      "http://host.docker.internal:61035/requests/"
+    ],
+    "B-approve": [
+      "http://host.docker.internal:51690/requests/approve/",
+      "http://host.docker.internal:61035/requests/approve/"
+    ],
+    "B-reject": [
+      "http://host.docker.internal:51690/requests/reject/",
+      "http://host.docker.internal:61035/requests/reject/"
+    ]
+  },
+  "section4Assessment": "COMPLETE_WITH_FINDINGS",
+  "releaseDecision": "HOLD",
+  "pending": [
+    "Student review/rerun and individual explanation",
+    "Finding corrections and authorized residual-risk decisions",
+    "Consolidate current Section4 supplement into final group PDF/ZIP"
+  ],
+  "authenticityLimit": "Content and hashes are internally consistent; this is not independent authentication or a guarantee of no fabrication",
+  "supplementPdfPages": 26
+}

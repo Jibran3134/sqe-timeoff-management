@@ -1,0 +1,1922 @@
+{
+  "total": 37,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 37
+  },
+  "effortTotal": 390,
+  "issues": [
+    {
+      "key": "01c34c49-91c1-4dc1-b323-390fbe3f6180",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/db/leave.js",
+      "project": "sqe-timeoff-management",
+      "line": 7,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2026-11-24T09:46:36+0000",
+      "updateDate": "2026-11-24T10:44:51+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a4a4508e-8bb2-4305-9205-22137832f572",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/mixin/user/absence_aware.js",
+      "project": "sqe-timeoff-management",
+      "line": 14,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 14,
+        "endLine": 14,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2026-11-24T09:46:36+0000",
+      "updateDate": "2026-11-24T10:44:51+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c43856a0-4ea2-4adf-adb6-a3400fa1f72c",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/calendar.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2026-11-24T09:46:36+0000",
+      "updateDate": "2026-11-24T10:44:51+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "872277c9-56e2-4161-b5e2-fc776ba75529",
+      "rule": "javascript:S1763",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/calendar.js",
+      "project": "sqe-timeoff-management",
+      "line": 347,
+      "hash": "befd61d4f4715cda3faf56164bab228b",
+      "textRange": {
+        "startLine": 347,
+        "endLine": 347,
+        "startOffset": 2,
+        "endOffset": 74
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Unreachable code.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "cwe",
+        "unused"
+      ],
+      "creationDate": "2026-11-24T09:46:36+0000",
+      "updateDate": "2026-11-24T10:44:51+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": true,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8144a091-dd3e-4b1d-bce2-6270b808b8f0",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/requests.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2026-11-24T09:46:36+0000",
+      "updateDate": "2026-11-24T10:44:51+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3caf145d-3903-441b-be0d-34efbe7b07b2",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/bankHolidays.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2019-12-10T06:52:34+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5d0a42e1-2a85-4069-a00f-0e8e96563e08",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/users/summary.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "af1424ecf1a2a9e6b7adbc3deee0876a",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2019-10-05T19:26:49+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b1415917-004c-4c0f-acb1-a0c50e90b45e",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/calculateCarryOverAllowance.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "af1424ecf1a2a9e6b7adbc3deee0876a",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@pavlo-macbookpro.local",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2019-01-03T07:13:41+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c4c430e1-13db-464b-b541-06fe029e7052",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/Report.js",
+      "project": "sqe-timeoff-management",
+      "line": 5,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@pavlo-macbookpro.local",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-12-09T18:23:16+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "afaa8c3d-acdb-42a5-a885-cd84d79086d9",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/integration_api.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@pavlo-macbookpro.local",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-11-21T07:32:06+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d64d8563-a4fd-4fdd-b52c-a7f60a0bbed2",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/db/company.js",
+      "project": "sqe-timeoff-management",
+      "line": 4,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@pavlo-macbookpro.local",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-11-19T19:52:47+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c686e288-e085-41a1-b4cd-bb5fa768dae7",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/passport/getCompanyAdminByToken.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "af1424ecf1a2a9e6b7adbc3deee0876a",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@pavlo-macbookpro.local",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-11-19T18:36:15+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "90436728-c257-4cfc-9564-1e86030524a2",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/leave/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 5,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-06-19T05:02:59+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4e6d1d9e-a482-44c3-be4a-3a9028e4530f",
+      "rule": "javascript:S6958",
+      "severity": "CRITICAL",
+      "component": "sqe-timeoff-management:lib/model/leave/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 44,
+      "hash": "1a5fdd8e827f892e2f8c0a9c0b8547de",
+      "textRange": {
+        "startLine": 44,
+        "endLine": 44,
+        "startOffset": 21,
+        "endOffset": 73
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Literal should not be used as tag function.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [],
+      "creationDate": "2018-06-19T05:02:59+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b50e16e2-28c6-4aca-b716-d57a1677058d",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/company/remover.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-06-03T07:27:01+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "713c175e-7b2c-498a-a655-f0c92b59944f",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/company/exporter/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-05-23T11:51:20+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "29b81189-ad8d-44a7-bb62-22bfbd3bff81",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/company/exporter/summary.js",
+      "project": "sqe-timeoff-management",
+      "line": 5,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-05-23T11:51:20+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "427adce7-060a-47cc-b95a-490d79bd0f2c",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/user_allowance.js",
+      "project": "sqe-timeoff-management",
+      "line": 15,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 15,
+        "endLine": 15,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-03-27T06:21:27+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ecd4c5d3-5dbb-4a54-922d-276b96752d46",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/reports.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-01-27T12:28:22+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "51c23c41-ae41-4191-9d7e-bd09c0f5e5b8",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/user_importer.js",
+      "project": "sqe-timeoff-management",
+      "line": 7,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2018-01-19T07:26:02+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "43c4663a-1ef5-4c3d-9594-113ee5e9ff77",
+      "rule": "javascript:S5693",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/users/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 125,
+      "hash": "a38b7c9f7b0bc02fa13949875d6269ea",
+      "textRange": {
+        "startLine": 125,
+        "endLine": 125,
+        "startOffset": 11,
+        "endOffset": 40
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure the content length limit is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ],
+      "creationDate": "2018-01-17T15:04:09+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d8d84adb-5d90-4339-9173-663bd12c7157",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/leave_collection.js",
+      "project": "sqe-timeoff-management",
+      "line": 5,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2017-12-22T12:03:05+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "418f5b46-739b-4411-bbb4-3f513bf28030",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:bin/fetch_user_stat.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2017-12-21T16:04:20+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d323b0b0-dd6c-4dd6-bfa3-c2d7a98852d4",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/departments.js",
+      "project": "sqe-timeoff-management",
+      "line": 9,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2017-06-30T13:29:07+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d0d8c756-f676-4dd0-a10c-918e2ccb5efd",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/db/schedule.js",
+      "project": "sqe-timeoff-management",
+      "line": 5,
+      "hash": "3fcf47c4ab8a9d2ec61370691d9cb97d",
+      "textRange": {
+        "startLine": 5,
+        "endLine": 5,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2017-04-22T09:08:31+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "66e4d5e8-1488-4c06-95df-36dd1fcd4974",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/passport/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 15,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 15,
+        "endLine": 15,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2016-03-28T22:02:59+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "4dd2b65c-1a16-4949-949b-46202f9fca08",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/mixin/user/company_aware.js",
+      "project": "sqe-timeoff-management",
+      "line": 14,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 14,
+        "endLine": 14,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-12-07T17:45:04+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d4b4fba9-d966-434a-9de6-36a87e676865",
+      "rule": "javascript:S4790",
+      "severity": "CRITICAL",
+      "component": "sqe-timeoff-management:lib/model/db/user.js",
+      "project": "sqe-timeoff-management",
+      "line": 422,
+      "hash": "3b1576304bbc4c54296c2a5390437946",
+      "textRange": {
+        "startLine": 422,
+        "endLine": 423,
+        "startOffset": 13,
+        "endOffset": 19
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2015-11-23T11:51:31+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a05aaac4-51f2-428e-bc30-3fdfe74f8115",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/login.js",
+      "project": "sqe-timeoff-management",
+      "line": 17,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 17,
+        "endLine": 17,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-10-12T21:30:58+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8f970ae2-695f-48df-96e5-1985caac1de0",
+      "rule": "javascript:S5332",
+      "severity": "MINOR",
+      "component": "sqe-timeoff-management:lib/email.js",
+      "project": "sqe-timeoff-management",
+      "line": 95,
+      "hash": "a9e5c0759d0e918795a5d6d09d7ff207",
+      "textRange": {
+        "startLine": 95,
+        "endLine": 95,
+        "startOffset": 20,
+        "endOffset": 46
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "pavlo@fairfx.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2015-10-04T17:58:31+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "73a1cb9d-c0a4-4d6f-b0e9-0d557944a1a9",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/team_view.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@fairfx.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-09-23T16:13:52+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "739607d2-859f-41cc-8697-47d48b5f9873",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/feed.js",
+      "project": "sqe-timeoff-management",
+      "line": 9,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 9,
+        "endLine": 9,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@fairfx.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-09-08T06:38:58+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a16212e7-6564-474c-a032-ded469a774ff",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/db/department.js",
+      "project": "sqe-timeoff-management",
+      "line": 6,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 6,
+        "endLine": 6,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavlo@fairfx.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-08-15T06:05:31+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "782659e4-ac06-4f45-a6c0-133b3955abf4",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/model/db/user.js",
+      "project": "sqe-timeoff-management",
+      "line": 7,
+      "hash": "830ecdaf9d7fad77260f927ea2cf1a8e",
+      "textRange": {
+        "startLine": 7,
+        "endLine": 7,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-05-04T13:42:03+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "371ebe1f-130e-49df-ac06-1c31ac883fd1",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/users/index.js",
+      "project": "sqe-timeoff-management",
+      "line": 8,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-04-25T13:42:56+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "5e7ef226-a390-4e67-bc1f-b27923b3ec6a",
+      "rule": "javascript:S2137",
+      "severity": "MAJOR",
+      "component": "sqe-timeoff-management:lib/route/settings.js",
+      "project": "sqe-timeoff-management",
+      "line": 11,
+      "hash": "dd3dae4f305160c85dc1748e100fd9e9",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 2,
+        "endOffset": 9
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Do not use \"Promise\" to declare a variable - use another name.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "pitfall"
+      ],
+      "creationDate": "2015-04-19T06:57:45+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "BUG",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "8ca464e3-596e-49c2-b0d0-1b5b025efe29",
+      "rule": "javascript:S5689",
+      "severity": "MINOR",
+      "component": "sqe-timeoff-management:app.js",
+      "project": "sqe-timeoff-management",
+      "line": 11,
+      "hash": "ff897dc07760e39d2b7d73bd547b92e7",
+      "textRange": {
+        "startLine": 11,
+        "endLine": 11,
+        "startOffset": 4,
+        "endOffset": 7
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "pavel.vodopyan@gmail.com",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ],
+      "creationDate": "2015-03-28T21:17:51+0000",
+      "updateDate": "2026-11-24T09:46:36+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "sqe-timeoff-management:lib/model/mixin/user/company_aware.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "company_aware.js",
+      "longName": "lib/model/mixin/user/company_aware.js",
+      "path": "lib/model/mixin/user/company_aware.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/users/index.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "lib/route/users/index.js",
+      "path": "lib/route/users/index.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/company/exporter/index.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "lib/model/company/exporter/index.js",
+      "path": "lib/model/company/exporter/index.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/passport/getCompanyAdminByToken.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "getCompanyAdminByToken.js",
+      "longName": "lib/passport/getCompanyAdminByToken.js",
+      "path": "lib/passport/getCompanyAdminByToken.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/login.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "login.js",
+      "longName": "lib/route/login.js",
+      "path": "lib/route/login.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/db/company.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "company.js",
+      "longName": "lib/model/db/company.js",
+      "path": "lib/model/db/company.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/user_importer.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "user_importer.js",
+      "longName": "lib/model/user_importer.js",
+      "path": "lib/model/user_importer.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/integration_api.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "integration_api.js",
+      "longName": "lib/route/integration_api.js",
+      "path": "lib/route/integration_api.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/Report.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Report.js",
+      "longName": "lib/model/Report.js",
+      "path": "lib/model/Report.js"
+    },
+    {
+      "key": "sqe-timeoff-management:app.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "app.js",
+      "longName": "app.js",
+      "path": "app.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/feed.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "feed.js",
+      "longName": "lib/route/feed.js",
+      "path": "lib/route/feed.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/passport/index.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "lib/passport/index.js",
+      "path": "lib/passport/index.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/settings.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "settings.js",
+      "longName": "lib/route/settings.js",
+      "path": "lib/route/settings.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/calendar.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "calendar.js",
+      "longName": "lib/route/calendar.js",
+      "path": "lib/route/calendar.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/reports.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "reports.js",
+      "longName": "lib/route/reports.js",
+      "path": "lib/route/reports.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/departments.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "departments.js",
+      "longName": "lib/route/departments.js",
+      "path": "lib/route/departments.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/company/remover.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "remover.js",
+      "longName": "lib/model/company/remover.js",
+      "path": "lib/model/company/remover.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/leave/index.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "index.js",
+      "longName": "lib/model/leave/index.js",
+      "path": "lib/model/leave/index.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/db/leave.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "leave.js",
+      "longName": "lib/model/db/leave.js",
+      "path": "lib/model/db/leave.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/team_view.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "team_view.js",
+      "longName": "lib/model/team_view.js",
+      "path": "lib/model/team_view.js"
+    },
+    {
+      "key": "sqe-timeoff-management",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "SQE TimeOff.Management",
+      "longName": "SQE TimeOff.Management"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/email.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "email.js",
+      "longName": "lib/email.js",
+      "path": "lib/email.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/calculateCarryOverAllowance.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "calculateCarryOverAllowance.js",
+      "longName": "lib/model/calculateCarryOverAllowance.js",
+      "path": "lib/model/calculateCarryOverAllowance.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/requests.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "requests.js",
+      "longName": "lib/route/requests.js",
+      "path": "lib/route/requests.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/db/user.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "user.js",
+      "longName": "lib/model/db/user.js",
+      "path": "lib/model/db/user.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/company/exporter/summary.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "summary.js",
+      "longName": "lib/model/company/exporter/summary.js",
+      "path": "lib/model/company/exporter/summary.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/db/department.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "department.js",
+      "longName": "lib/model/db/department.js",
+      "path": "lib/model/db/department.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/leave_collection.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "leave_collection.js",
+      "longName": "lib/model/leave_collection.js",
+      "path": "lib/model/leave_collection.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/mixin/user/absence_aware.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "absence_aware.js",
+      "longName": "lib/model/mixin/user/absence_aware.js",
+      "path": "lib/model/mixin/user/absence_aware.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/user_allowance.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "user_allowance.js",
+      "longName": "lib/model/user_allowance.js",
+      "path": "lib/model/user_allowance.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/model/db/schedule.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "schedule.js",
+      "longName": "lib/model/db/schedule.js",
+      "path": "lib/model/db/schedule.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/bankHolidays.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "bankHolidays.js",
+      "longName": "lib/route/bankHolidays.js",
+      "path": "lib/route/bankHolidays.js"
+    },
+    {
+      "key": "sqe-timeoff-management:bin/fetch_user_stat.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "fetch_user_stat.js",
+      "longName": "bin/fetch_user_stat.js",
+      "path": "bin/fetch_user_stat.js"
+    },
+    {
+      "key": "sqe-timeoff-management:lib/route/users/summary.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "summary.js",
+      "longName": "lib/route/users/summary.js",
+      "path": "lib/route/users/summary.js"
+    }
+  ],
+  "facets": []
+}

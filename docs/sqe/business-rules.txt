@@ -1,0 +1,28 @@
+BR01: Leave may use up to the remaining allowance; using the exact remaining
+amount is allowed. Half-day amounts are supported. A positive leave-type cap
+also limits use; zero or negative caps are disabled by the source condition.
+Pending, approved and pending-revocation leave count as active. Rejected and
+canceled leave deduct zero. Unit and generated API tests check values below,
+at and above the limit, including a noncurrent year.
+
+BR02: Skip approval when either the employee or leave type has auto-approval
+enabled. The four MCC rows and MC/DC pairs are in decisions-mcc-mcdc.csv. The
+production rule is in lib/model/auto_approval.js; database code calls it. This
+separation makes Sonar's function and file complexity comparable and does not
+reduce the coverage scope.
+
+BR03: Check the actor's permission and the current state before changing a record.
+State numbers: 1=pending; 2=approved; 3=rejected (also approved revocation);
+4=pending revocation; 5=canceled. See state-table.csv. The SQL update also checks
+the old status, so an outdated model cannot overwrite a completed decision.
+Treating rejected and canceled states as final is an assumption supported by the
+available UI actions.
+
+BR04: Two date ranges overlap when existing.start < requested.end+1 day AND
+existing.end >= requested.start. Every overlapping active record must allow
+compatible day parts; one compatible record must not hide another conflict.
+Full days conflict. Opposite half-days on a shared date can fit. After accepted
+and rejected cases, check all affected IDs, counts and statuses.
+
+Business tests cover these rules and related code. The assignment's 100% unit
+coverage requirement still applies to all other server business logic.

@@ -1,0 +1,57 @@
+LATEST SCANNER CHECKPOINT - 25 NOVEMBER 2026
+GitHub run45581560898 on504b3da: Sonar gate OK, coverage100%, branches100%,
+bugs0, vulnerabilities0, duplication1.1%. No thresholds or analysis scope lowered.
+Earlier findings and measurements remain historical evidence. See the blocker
+qualification record and its frozen before/after reports for source IDs.
+
+METRIC INTERPRETATION AND MANUAL CFG
+Real Sonar data: evidence/runs/static/metrics.json and quality-gate.json; final
+collected copy is linked from the evidence manifest. Record exact source/LCOV
+provenance: aggregate coverage and unit-only coverage are different measurements.
+
+Complexity counts independent control-flow paths; it does not show whether code is
+correct. Cognitive complexity reflects nesting and ease of understanding.
+Duplication measures repeated code. Code smells and maintainability debt point to
+work for review. Static bug and vulnerability findings need review; they do not
+prove a runtime attack. Coverage shows which code and branches ran, not whether
+assertions were strong. Mutation tests show whether assertions detect changes.
+Sonar ratings use its installed quality model and must be read with the raw
+findings. A zero smell count does not prove overall maintainability or security.
+Record query page limits.
+
+MANUAL FUNCTION
+lib/model/auto_approval.js contains one actual production function; DB code delegates
+to it. The user-supplied diagram is docs/sqe/CFG.png (moved from workspace root on
+28 November 2026). Use this PNG as the diagram in the report.
+
+MANUAL CALCULATION FROM UPDATED CFG.png
+The diagram was updated by the user on 28 November 2026.
+Treat True/False labels as edge labels, not extra nodes. Numbered nodes N=5.
+Edges: 1->2, 2->3, 2->4, 3->5, 4->5: E=5. P=1.
+M=E-N+2P=5-5+2=2.
+
+COMPARISON WITH THE ACTUAL SOURCE AND SONAR
+The source directly returns employee.is_auto_approve() || leaveType.is_auto_approve().
+When the employee setting is true, return true without evaluating the leave type.
+Otherwise evaluate and return leaveType.is_auto_approve() directly. Its return
+value is not a second decision node in this source-level graph.
+Sonar reports complexity=2 and functions=1 (verified via local API 28 November).
+The updated diagram's manual complexity 2 matches Sonar's value 2.
+static-cfg.mmd remains a supporting equivalent source-level representation.
+MCC and MC/DC still exercise both Boolean inputs even though the CFG has only
+one short-circuit decision. Use CFG.png as the report's primary diagram.
+
+HOW TO VIEW THE EXACT SONAR MEASUREMENT
+Open the project > Measures (or Reporting > Measures) > Complexity > Cyclomatic
+Complexity, then navigate lib/model/auto_approval.js. Alternatively use:
+http://localhost:9000/component_measures?id=sqe-timeoff-management%3Alib%2Fmodel%2Fauto_approval.js&metric=complexity&view=list
+This file has exactly one function, so the file complexity=2 is directly
+comparable to that function. Do not use the whole-project complexity total.
+Raw authenticated API endpoint (can also open in the logged-in browser):
+http://localhost:9000/api/measures/component?component=sqe-timeoff-management%3Alib%2Fmodel%2Fauto_approval.js&metricKeys=complexity,functions
+The latest saved scan result is evidence/runs/sonar-gate-20261128-185104/static/
+auto-approval-complexity.json. Functions=1, complexity=2.
+
+The gate applies coverage=100 and branch coverage=100 over the project plus zero
+bugs/vulnerabilities and <=3% duplication. Analysis can finish successfully while
+this gate fails. A failing gate is a qualification result, not a scanner outage.

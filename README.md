@@ -19,6 +19,11 @@ verification evidence, initial project controls and outstanding registration det
 Team repository: [Jibran3134/sqe-timeoff-management](https://github.com/Jibran3134/sqe-timeoff-management)
 (currently private; final submission requires public visibility).
 
+Run the assessment with [the SQE runbook](docs/sqe/RUNBOOK.txt). Team automation,
+real findings, full coverage gaps and the release/HOLD decision are recorded
+separately from upstream compatibility tests. Required quality gates must pass
+before the implementation PR can merge.
+
 <a href="https://travis-ci.org/timeoff-management/timeoff-management-application"><img align="right" src="https://travis-ci.org/timeoff-management/timeoff-management-application.svg?branch=master" alt="Build status" /></a>
 
 ## Features

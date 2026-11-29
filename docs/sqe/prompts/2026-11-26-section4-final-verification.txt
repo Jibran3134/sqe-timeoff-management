@@ -1,0 +1,98 @@
+EXACT USER PROMPT - FINAL SECTION4 VERIFICATION
+
+Perform a final verification of Section 4 against the original SQE final project PDF and marking rubric.
+
+Ensure that:
+
+- Every mandatory requirement is mapped to actual evidence and relevant file paths.
+- All six access checks have documented expected and observed results.
+- Both selected workflows are covered by the passive ZAP assessment.
+- All security findings include root cause, severity, evidence, impact, associated risk and recommended correction.
+- Dependency findings distinguish unique affected packages from advisory associations.
+- All tests and assessments can be reproduced using documented commands.
+- The HOLD release decision is justified against the defined release criteria.
+- The AI-use record is complete.
+- No evidence or results are fabricated.
+
+Do not modify the application code or upgrade dependencies at this stage. Identify any missing rubric requirements and complete the required documentation.
+
+Finally, provide a requirement-by-requirement compliance table with evidence file paths and completion status.
+
+EXACT USER PROMPT - SECTION4 IMPLEMENTATION (PRECEDING REQUEST)
+
+Continue and complete the remaining Section 4: Defensive Security Assessment of my SE3002 Software Quality Engineering semester project.
+
+This is an authorized academic security assessment of our locally running open-source Management Information System (MIS), using synthetic data and test accounts.
+
+First, inspect the existing repository, project documentation, test scripts, previous progress and generated reports. Identify which security assessment requirements have already been completed and implement only the remaining requirements.
+
+Follow these requirements exactly:
+
+**1. Access Matrix and Role Verification**
+
+- Identify the routes, actions and data involved in both selected workflows.
+- Create an access matrix for the two selected user roles.
+- Implement at least four automated access verification checks using Playwright across both roles.
+- Include at least one allowed and one denied action.
+- Verify permissions through normal application interactions.
+- Record the role, action, expected result, actual result and evidence for every check.
+
+**2. OWASP ZAP Passive Security Assessment**
+
+- Configure OWASP ZAP in passive scanning mode only.
+- Run the existing Playwright tests for both selected workflows through the ZAP proxy.
+- Generate and save the passive scan report.
+- Analyze relevant security observations.
+
+**3. Security Controls Review**
+
+- Review at least two relevant security controls, preferably session cookie attributes and role-based access control.
+- Verify observations using existing source code and configuration.
+- Document whether each control behaves as expected.
+
+**4. Dependency Security Audit**
+
+- Use OWASP Dependency-Check or pip-audit, whichever is appropriate for the project's technology stack.
+- Record the packages and versions checked.
+- Document relevant dependency findings and recommended corrections.
+
+**5. Documentation and Evidence**\
+For each security finding, document:
+
+- Affected component
+- Evidence
+- Root cause
+- Severity
+- Likely impact
+- Associated risk in the risk register
+- Recommended correction
+
+If no vulnerabilities are found, document the successfully verified security controls with evidence.
+
+**6. Execution and Completion**
+
+- Create all remaining necessary test scripts and configuration files.
+- Execute the tests and generate actual reports.
+- Preserve existing working functionality and completed project components.
+- Keep team-authored tests separate from upstream tests.
+- Update the relevant project documentation, traceability matrix and risk register.
+- Update the AI-use record.
+- Provide reproducible commands for rerunning the security assessment.
+- Provide a final checklist showing completed, failed and pending requirements.
+
+**Scope restrictions**
+
+- Test only our locally running application.
+- Use synthetic records and designated test accounts.
+- Use passive inspection, source review and normal application actions only.
+- Do not perform active vulnerability scanning, exploitation, brute-force testing or security-control bypassing.
+- Do not test external or production systems.
+- Do not fabricate reports, screenshots, test results or evidence.
+- If any requirement cannot be completed, document the actual blocker.
+
+Proceed with implementation and execution rather than merely providing an overview or recommendations. Follow the existing project structure and complete the remaining defensive security assessment according to the university project requirements.
+
+DISCLOSURE
+Earlier prompts are captured in2026-11-26-defensive-security.txt; its long request
+was a summary. The two complete request texts above supply the missing capture.
+AI-generated work remains subject to independent student review and explanation.

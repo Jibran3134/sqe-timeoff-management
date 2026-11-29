@@ -1,0 +1,574 @@
+{
+  "timestamp": "2026-11-24T09:50:50.865Z",
+  "stage": "before",
+  "screens": [
+    {
+      "id": "calendar-employee",
+      "role": "employee",
+      "path": "/calendar/?year=2026",
+      "useCases": [
+        "UC01"
+      ],
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".navbar-brand"
+            ],
+            [
+              "a[href$=\"calendar/\"]"
+            ],
+            [
+              "a[href$=\"teamview/\"]"
+            ],
+            [
+              "#me_menu"
+            ],
+            [
+              ".main-row_header.hidden-xs.row > .col-md-12"
+            ],
+            [
+              "dl > .text-muted"
+            ],
+            [
+              "a[href=\"mailto:supervisor@team.test\"]"
+            ],
+            [
+              "a[href=\"mailto:secondary@team.test\"]"
+            ],
+            [
+              "dd:nth-child(4) > .pull-right > a"
+            ],
+            [
+              ".main-row_header.row:nth-child(8) > .col-md-12"
+            ],
+            [
+              ".main-row_header.row:nth-child(12) > p"
+            ],
+            [
+              ".leave-details-summary-trigger[data-leave-id=\"1\"][href=\"#\"]"
+            ],
+            [
+              "a[href$=\"timeoff.management\"]"
+            ]
+          ]
+        },
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#header-notification-dropdown > .dropdown-toggle[data-toggle=\"dropdown\"][role=\"button\"]"
+            ],
+            [
+              "a[data-placement=\"right\"]"
+            ],
+            [
+              "a[target=\"_blank\"]:nth-child(1)"
+            ],
+            [
+              "a[href$=\"FreeTimeOffApp\"]"
+            ],
+            [
+              "a:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              ".row:nth-child(3)"
+            ],
+            [
+              ".main-row_header.hidden-xs.row"
+            ],
+            [
+              ".row:nth-child(6)"
+            ],
+            [
+              ".main-row_header.row:nth-child(8)"
+            ],
+            [
+              ".row:nth-child(9)"
+            ],
+            [
+              ".clearfix"
+            ],
+            [
+              ".main-row_header.row:nth-child(12)"
+            ],
+            [
+              ".table > thead"
+            ],
+            [
+              "td[data-tom-leave-dates=\"1\"]"
+            ],
+            [
+              ".leave-request-row > td:nth-child(2)"
+            ],
+            [
+              ".leave-request-row > td:nth-child(3)"
+            ],
+            [
+              ".user-request-table-approver"
+            ],
+            [
+              ".leave-request-row > td:nth-child(7)"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.77,
+        "best-practices": 0.81,
+        "seo": 0.91
+      }
+    },
+    {
+      "id": "booking-modal",
+      "role": "employee",
+      "useCases": [
+        "UC01"
+      ],
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".navbar-brand"
+            ],
+            [
+              "a[href$=\"calendar/\"]"
+            ],
+            [
+              "a[href$=\"teamview/\"]"
+            ],
+            [
+              "#me_menu"
+            ],
+            [
+              ".main-row_header.hidden-xs.row > .col-md-12"
+            ],
+            [
+              "dl > .text-muted"
+            ],
+            [
+              "a[href=\"mailto:supervisor@team.test\"]"
+            ],
+            [
+              "a[href=\"mailto:secondary@team.test\"]"
+            ],
+            [
+              "dd:nth-child(4) > .pull-right > a"
+            ],
+            [
+              ".main-row_header.row:nth-child(8) > .col-md-12"
+            ],
+            [
+              ".main-row_header.row:nth-child(12) > p"
+            ],
+            [
+              ".leave-details-summary-trigger[data-leave-id=\"1\"][href=\"#\"]"
+            ],
+            [
+              ".btn-success"
+            ],
+            [
+              "a[href$=\"timeoff.management\"]"
+            ]
+          ]
+        },
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "#exampleModalLabel"
+            ]
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": [
+            [
+              "#leave_reason"
+            ]
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#header-notification-dropdown > .dropdown-toggle[data-toggle=\"dropdown\"][role=\"button\"]"
+            ],
+            [
+              "a[data-placement=\"right\"]"
+            ],
+            [
+              "a[target=\"_blank\"]:nth-child(1)"
+            ],
+            [
+              "a[href$=\"FreeTimeOffApp\"]"
+            ],
+            [
+              "a:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              ".row:nth-child(3)"
+            ],
+            [
+              ".main-row_header.hidden-xs.row"
+            ],
+            [
+              ".row:nth-child(6)"
+            ],
+            [
+              ".main-row_header.row:nth-child(8)"
+            ],
+            [
+              ".row:nth-child(9)"
+            ],
+            [
+              ".clearfix"
+            ],
+            [
+              ".main-row_header.row:nth-child(12)"
+            ],
+            [
+              ".table > thead"
+            ],
+            [
+              "td[data-tom-leave-dates=\"1\"]"
+            ],
+            [
+              ".leave-request-row > td:nth-child(2)"
+            ],
+            [
+              ".leave-request-row > td:nth-child(3)"
+            ],
+            [
+              ".user-request-table-approver"
+            ],
+            [
+              ".leave-request-row > td:nth-child(7)"
+            ]
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "nodes": [
+            [
+              "select[name=\"from_date_part\"]"
+            ],
+            [
+              "select[name=\"to_date_part\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "requests-employee",
+      "role": "employee",
+      "path": "/requests/",
+      "useCases": [
+        "UC02"
+      ],
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".navbar-brand"
+            ],
+            [
+              "a[href$=\"calendar/\"]"
+            ],
+            [
+              "a[href$=\"teamview/\"]"
+            ],
+            [
+              "#me_menu"
+            ],
+            [
+              ".main-row_header.row:nth-child(3) > .col-md-12"
+            ],
+            [
+              ".text-muted.col-md-12"
+            ],
+            [
+              ".main-row_header.row:nth-child(6) > .col-md-12"
+            ],
+            [
+              ".leave-details-summary-trigger"
+            ],
+            [
+              "a[href$=\"timeoff.management\"]"
+            ]
+          ]
+        },
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th:nth-child(5)"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#header-notification-dropdown > .dropdown-toggle[data-toggle=\"dropdown\"][role=\"button\"]"
+            ],
+            [
+              "a[target=\"_blank\"]:nth-child(1)"
+            ],
+            [
+              "a[href$=\"FreeTimeOffApp\"]"
+            ],
+            [
+              "a:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              ".main-row_header.row:nth-child(3)"
+            ],
+            [
+              ".row:nth-child(4)"
+            ],
+            [
+              ".main-row_header.row:nth-child(6)"
+            ],
+            [
+              "h2"
+            ],
+            [
+              "thead"
+            ],
+            [
+              "td[data-tom-leave-dates=\"1\"]"
+            ],
+            [
+              "td:nth-child(2)"
+            ],
+            [
+              "td:nth-child(3)"
+            ],
+            [
+              ".user-request-table-approver"
+            ],
+            [
+              "td:nth-child(7)"
+            ],
+            [
+              ".container > p"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.66,
+        "best-practices": 0.81,
+        "seo": 0.82
+      }
+    },
+    {
+      "id": "requests-supervisor",
+      "role": "supervisor",
+      "path": "/requests/",
+      "useCases": [
+        "UC03",
+        "UC04"
+      ],
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".navbar-brand"
+            ],
+            [
+              "a[href$=\"calendar/\"]"
+            ],
+            [
+              "a[href$=\"teamview/\"]"
+            ],
+            [
+              "#me_menu"
+            ],
+            [
+              ".main-row_header.row:nth-child(3) > .col-md-12"
+            ],
+            [
+              ".leave-details-summary-trigger"
+            ],
+            [
+              ".btn-warning"
+            ],
+            [
+              "input[value=\"Approve\"]"
+            ],
+            [
+              ".main-row_header.row:nth-child(6) > .col-md-12"
+            ],
+            [
+              "a[href$=\"timeoff.management\"]"
+            ]
+          ]
+        },
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": [
+            [
+              "th[colspan=\"2\"]"
+            ]
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "html"
+            ]
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[target=\"_blank\"]:nth-child(1)"
+            ],
+            [
+              "a[href$=\"FreeTimeOffApp\"]"
+            ],
+            [
+              "a:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "nodes": [
+            [
+              "h1"
+            ],
+            [
+              ".main-row_header.row:nth-child(3)"
+            ],
+            [
+              "thead"
+            ],
+            [
+              "td:nth-child(1)"
+            ],
+            [
+              "td:nth-child(2)"
+            ],
+            [
+              ".date_of_request"
+            ],
+            [
+              "td[data-tom-leave-dates=\"1\"]"
+            ],
+            [
+              "td:nth-child(5)"
+            ],
+            [
+              "td[data-vpp=\"days_used\"]"
+            ],
+            [
+              ".main-row_header.row:nth-child(6)"
+            ]
+          ]
+        }
+      ],
+      "lighthouse": {
+        "accessibility": 0.76,
+        "best-practices": 0.81,
+        "seo": 0.91
+      }
+    }
+  ]
+}

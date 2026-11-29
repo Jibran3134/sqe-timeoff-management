@@ -1,0 +1,731 @@
+{
+  "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+  "checkedAt": "2026-11-24T10:59:30.493Z",
+  "allRecordedInputsUnchanged": true,
+  "checks": [
+    {
+      "file": "app.js",
+      "unchanged": true
+    },
+    {
+      "file": "config/app.json",
+      "unchanged": true
+    },
+    {
+      "file": "config/db.json",
+      "unchanged": true
+    },
+    {
+      "file": "config/localisation.json",
+      "unchanged": true
+    },
+    {
+      "file": "lib/config.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/email.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/error/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/middleware/ensure_user_is_admin.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/middleware/flash_messages.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/middleware/serialize_store_writes.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/middleware/session_aware_redirect.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/middleware/withSession.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/Report.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/audit.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/auto_approval.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/calculateCarryOverAllowance.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/calendar_month.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/comment.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/company/exporter/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/company/exporter/summary.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/company/remover.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/audit.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/bank_holiday.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/comment.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/company.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/department.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/department_supervisor.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/email_audit.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/leave.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/leave_type.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/schedule.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/user.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/user_allowance_adjustment.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/db/user_feed.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/leave/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/leave_collection.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/leave_day.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/leave_request_parameters.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/mixin/user/company_aware.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/team_view.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/user_allowance.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/model/user_importer.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/passport/getCompanyAdminByToken.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/passport/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/api/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/audit.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/bankHolidays.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/calendar.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/dashboard.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/departments.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/feed.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/integration_api.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/login.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/reports.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/requests.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/settings.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/users/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/users/summary.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/utils/pager.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/route/validator/leave_request.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/util/index.js",
+      "unchanged": true
+    },
+    {
+      "file": "lib/view/helpers.js",
+      "unchanged": true
+    },
+    {
+      "file": "package-lock.json",
+      "unchanged": true
+    },
+    {
+      "file": "package.json",
+      "unchanged": true
+    },
+    {
+      "file": "playwright.config.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/__pycache__/finalize-records.cpython-314.pyc",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/__pycache__/package.cpython-314.pyc",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/accessibility.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/analyse-mutants.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/custom-mutants.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/decisions.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/demonstrate-regeneration.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/dependency-check.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/equivalence-proofs.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/finalize-records.py",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/generate-api-data.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/inventory.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/package.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/package.py",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/performance.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/provenance.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/report.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/security.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/sonar.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "scripts/sqe/verify-phase0.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "stryker.config.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/api/contract.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/api/overlap-regression.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/api/session-concurrency.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/api/workflows.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/e2e/security.spec.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/e2e/workflows.spec.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/generated/api-cases.json",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/helpers/harness.cjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/recovery/persistence.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/unit/http-errors.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/unit/lifecycle.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/unit/rules.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "tests/team/unit/session-store.test.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "views/audit/emails.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/bankHolidays.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/calendar.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/dashboard.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/department/available_supervisors.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/department_details.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/departments_bulk_update.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/departments_overview.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/add_new_user.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/confirm_registration.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/foobar.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/forgot_password.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_cancel_to_requestor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_cancel_to_supervisor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_decision_to_requestor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_decision_to_supervisor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_requestor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_requestor_autoapprove.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_supervisor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_supervisor_autoapprove.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_to_requestor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_to_requestor_autoapprove.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_to_supervisor.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/leave_request_to_supervisor_autoapprove.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/registration_complete.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/reset_password.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/email/wrapper.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/error.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/feeds_list.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/forgot_password.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/general_settings.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/index.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/layouts/main.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/leave/popup_leave_details.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/login.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/not_found.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/add_new_bank_holiday_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/add_new_department_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/add_new_leave_type_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/book_leave_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/calendar_cell.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/department_details/general.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/department_details/supervisers_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/email/leave_comments.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/email/link.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/email/requester_allowance.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/footer.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/header.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/leave_dates.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/leave_request_detail.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/options_for_color_picker.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/pager.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/remove_company_modal.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/reports/date_range_pretty.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/schedule_widget.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/show_flash_messages.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/team_view_url_parameters.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/absences.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/allowance_breakdown.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/breadcrumb.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/calendar.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/general.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_details/schedule.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_requests.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/partials/user_requests_grouped.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/register.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/report/allowancebytime.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/report/index.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/report/leaves.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/requests.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/reset_password.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/settings_company_authentication.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/settings_company_integration_api.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/team_view.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/user/popup_user_details.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/user_add.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/user_details.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/users.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "views/users_import.hbs",
+      "unchanged": true
+    },
+    {
+      "file": "vitest.config.mjs",
+      "unchanged": true
+    }
+  ]
+}

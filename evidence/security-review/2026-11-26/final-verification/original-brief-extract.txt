@@ -1,0 +1,388 @@
+PAGE 1
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+1 
+Software Quality Engineering Final Project 
+Automated testing of an open source management information system 
+Groups of two to three students  •  120 marks  •  One final submission 
+1  Select an MIS and define the test scope 
+You are required to select an existing open-source, web-based Management Information System (MIS) from 
+GitHub. Run it locally with synthetic records and choose two related workflows in one module. For each workflow, 
+list its starting condition, user action, and expected outcome. Identify one record or value that one workflow 
+changes and the other uses. Register it in your section’s tab of the shared Google Sheet within 5 days of the 
+announcement. 
+• 
+Choose a repository with a usable browser interface, an HTTP API for the selected workflows, persistent 
+storage, and source code you can test. Record the upstream URL, licence, and exact commit hash. 
+• 
+Identify at least eight functional requirements across the workflows, with at least three per workflow. 
+Document four business rules and two user roles with different permissions. Your rules must include a 
+boundary or limit, a decision with at least two Boolean conditions, and a rule governing a change of state. 
+• 
+State the expected behaviour using repository documentation or a justified assumption recorded in your test 
+basis. Identify which shared records each workflow reads or changes. 
+• 
+Save the baseline version in Git. Document the commands for installation, starting the application, seeding test 
+data, and resetting it between runs. 
+Registration rules: 
+• 
+One repository per group within a section: first come, first served. 
+• 
+Same repository as a group in another section: allowed, but you must make sure there is no plagiarism 
+between the two groups. This will be checked. 
+• 
+The ERPNext example may not be selected. 
+• 
+Upstream tests earn no marks. Keep your own tests in a separate folder (e.g. tests/team/). 
+Example project 
+ERPNext is a large open-source enterprise system. A group could select its Inventory module and test stock receipt 
+and stock dispatch. (Illustration only; may not be selected.) Repository link: 
+https://github.com/frappe/erpnext 
+Workflow 
+Expected result in the test environment 
+Receive stock 
+Start with zero keyboards. Submit a receipt for 10. 
+Verify the receipt and the stock balance of 10. 
+Dispatch stock 
+Dispatch four keyboards. Verify the dispatch record 
+and the new balance of six. With negative stock 
+disabled, try to dispatch seven more. Verify the 
+rejection and confirm the balance is still six. 
+ 
+ 
+
+
+PAGE 2
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+2 
+2  Plan and automate functional tests 
+Run SonarQube on the project. Report the relevant metrics (complexity, duplication, code smells, bugs, 
+vulnerabilities, coverage, technical debt, ratings) and explain what each shows. Hand-calculate cyclomatic 
+complexity for one business-rule function from its CFG and compare it with SonarQube. 
+Test plan and test management 
+• 
+Test plan: scope, approach by risk level, roles, environment, test data, schedule, 
+entry/exit/suspension/resumption criteria, risks. Keep it updated. 
+• 
+Estimation: three-point estimate per area; compare with actual effort at the end. 
+• 
+Risk register: at least 8 product and 2 project risks, likelihood × impact (1–5) on a 5 × 5 matrix. Risk level 
+decides technique and depth. 
+• 
+Exit criteria: at least 3, measurable (functional, performance, usability or security); at least 2 tied to the highest 
+risks. 
+• 
+Traceability matrix with requirements coverage. 
+• 
+Defects: GitHub Issues with severity, priority, status and triage decision. Root cause analysis (5 Whys + 
+fishbone) for at least 2 major defects, with corrective and preventive actions. Pareto by category. 
+• 
+Weekly progress report against the plan, with control actions and GQM metrics (defect density, requirements 
+coverage, reopen rate). 
+• 
+Test completion report: tested / not tested, deviations, open defects, residual risk per risk, release or hold 
+recommendation. 
+Test level 
+Expected coverage and assertions 
+Unit 
+100% statement and branch coverage of all server-side 
+business logic; justify any uncovered code. Critical 
+module: complete MCC, then MC/DC pairs from the 
+MCC tables. Cover all four business rules. 
+API and integration 
+EP and 3-point BVA on every input, using generated 
+data. Meet all API coverage criteria. Include rule 
+rejections, invalid transitions and repeated requests 
+(no duplicates). Read back shared records after success 
+and rejection. Report endpoint weaknesses. 
+Browser end to end (use case testing) 
+Two use cases per member, from the documentation 
+or written by you, each with at least 2 alternative and 
+2 exception flows. Automate every flow in Playwright; 
+assert the result shown and the postconditions. 
+Apply each technique wherever it fits the selected workflows, not just once. For equivalence partitioning, test every 
+valid and invalid input group you identify, with one invalid value per test. For boundary value analysis, test just 
+below, exactly at, and just above every limit. For decision table testing, list the condition combinations for every 
+rule with two or more conditions and test their expected outcomes. For state transition testing, test every allowed 
+change of state and at least one disallowed change from each state. Count each executable case once within its test 
+level. 
+Automated test data generation 
+• 
+Write an OpenAPI spec for your endpoints (or use the project’s, if accurate). 
+• 
+Build a generator that reads the spec and produces EP classes and 3-point BVA values. API tests must use its 
+output. 
+• 
+Change two constraints, regenerate and show the effect. Expect an updated spec in the viva. 
+
+
+PAGE 3
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+3 
+Mutation and CI quality gate 
+• 
+Run a mutation tool on the business-rule module and report the score. Add at least 2 custom mutation 
+operators based on your business rules. Analyse at least 15 surviving mutants (equivalent, missing test or weak 
+assertion) and kill the killable ones. 
+• 
+GitHub Actions on every pull request: SonarQube, all tests and mutation. Block merge and deployment on 
+failures or below the coverage, mutation and Sonar thresholds you justify. No escape hatches (continue-on-
+error, || true). Make one documented fix through a pull request (fails before, passes after), and include one 
+pull request the pipeline blocked. 
+Open source tools 
+Activity 
+Tools 
+Unit and coverage 
+pytest and coverage.py for Python, Vitest for JavaScript 
+or TypeScript, or JUnit and JaCoCo for Java 
+Static analysis 
+SonarQube 
+Mutation 
+mutmut or Cosmic Ray (Python), Stryker (JavaScript or 
+TypeScript), or PIT (Java) 
+API test data generation 
+An OpenAPI specification and your own generator 
+script 
+Usability and accessibility 
+Google Lighthouse, and axe-core with @axe-
+core/playwright 
+API and integration 
+pytest with Requests, or the project language’s open-
+source test framework 
+Browser and CI 
+Playwright with Chromium for browser tests and 
+GitHub Actions for CI 
+ 
+ 
+
+
+PAGE 4
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+4 
+3  Evaluate usability and accessibility 
+For this section, run automated usability and accessibility checks. Test scripts perform the tasks using test accounts. 
+No participants or manual walkthroughs are required. 
+• 
+Write two automated browser tests with Playwright, one for each workflow. In each test, open the task screen, 
+complete the task with test data, and assert that the application displays the expected confirmation. In one 
+test, first submit a value that the business rule rejects. Verify that the error explains what to correct, then 
+correct the value and verify success. 
+• 
+In one of the two tests, use Playwright to simulate keyboard navigation through the form. Assert that focus 
+reaches the required fields and submit button in the expected order and that the keyboard can submit the 
+form. 
+• 
+Run Lighthouse (accessibility, best practices, SEO) on each use case’s key screen (DevTools while logged in, or 
+Lighthouse CI with a login script), plus a full axe-core scan via @axe-core/playwright. Count an issue found by 
+both tools once. For each issue: element, user impact, proposed fix. 
+Fix one screen (in the MIS or as your own HTML page), rerun both tools and compare before and after. 
+Submit the scripts, the Playwright report, and the Lighthouse and axe-core reports (before and after). The two 
+browser tests may count toward the use case tests. 
+4  Conduct a defensive security assessment 
+Assess security on your team’s local copy using synthetic data and test accounts. For the penetration-testing 
+component, document the attack surface and validate security controls through passive inspection, source review, 
+and normal application actions. 
+• 
+Identify the routes and data involved in both workflows. Build a small access matrix showing which actions 
+each test role should be able to perform. Use Playwright to automatically verify at least four access decisions 
+across the two roles. Include at least one allowed and one denied action. Record the role, action, expected 
+result, observed result, and evidence for each check. 
+• 
+Use OWASP ZAP in passive mode while the Playwright tests run both workflows. Review at least two security 
+controls relevant to the chosen MIS, such as session cookie attributes and role checks. Use the source or 
+configuration to corroborate observations where possible. 
+• 
+Run an open-source dependency audit and record which packages and versions were checked. For each 
+relevant observation, report the affected component, evidence, likely impact, and a recommended correction. 
+A documented set of verified controls also earns credit when checks reveal no findings. 
+Tools. Use OWASP ZAP Passive Scanner, OWASP Dependency-Check or pip-audit as appropriate to the stack, and 
+Playwright for repeatable role checks through the application. 
+ 
+ 
+
+
+PAGE 5
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+5 
+5  Measure performance and recovery 
+• 
+Select one operation used by either workflow. Before testing, set a response-time limit and an acceptable 
+percentage of unexpected failures for each workload. Use p95 as the response-time measure. If p95 is 500 
+milliseconds, about 95 out of every 100 measured requests finished within half a second. For example, a team 
+could require p95 to be at most 500 milliseconds and fewer than 1 in 100 requests to fail unexpectedly. Explain 
+why your limits suit your operation. 
+• 
+Use Grafana k6 OSS to run one script with one simulated user, then with at least five simulated users running 
+at the same time. Run each setup twice and measure at least 60 seconds per run after the workload reaches 
+the chosen number of users. Use the same build, machine, and starting data. For each run, report p95 in 
+milliseconds, requests completed per second, and the percentage of requests that failed unexpectedly. 
+Compare the results with your limits. 
+• 
+Automate one controlled failure-and-recovery test for a state-changing operation. For example, use a test 
+double to simulate a dependency becoming unavailable before a write completes. Verify the persisted state 
+after the failure, restore the dependency, retry, and assert the expected final state without duplicate records. 
+Tools. Use k6 OSS for workloads and your API or integration test runner for recovery. Submit the scripts, raw 
+output, environment details, and an interpretation against your targets. 
+6  Submit one final package 
+One submission per group: the PDF report and a zip of your Git repository (public GitHub link in the report). The 
+repository must include the upstream reference and baseline commit, reproducible setup and reset instructions, 
+runnable scripts and test data, tool versions, CI configuration, the documented change and the blocked pull 
+request. The PDF must contain the scope, risk register, traceability table, results for each testing activity, area 
+ownership, the AI-use record, and evidence links. End with a release or hold decision and show actual versus target 
+for each of your three release criteria. 
+• 
+File names: Project_RollNumber1_RollNumber2_RollNumber3_Section.zip and .pdf (e.g. Project_23I-0001_23I-
+0002_23I-0003_A.zip). Pairs leave out the third roll number. 
+• 
+Include the .git folder in the zip so the commit history is kept. 
+• 
+The PDF must also include the test management documents and, for each API, accessibility, security and 
+performance finding: root cause, severity, risk and fix, linked to the risk register. 
+• 
+Every member commits their own work; commit history is checked in the viva. 
+Use free, open-source tools. Each member owns at least one area and is examined on it: (1) static analysis, white-
+box, mutation, CI; (2) API testing and data generation; (3) use cases, usability, accessibility, security, performance. 
+Pairs split area 3. Test management is shared. 
+Viva 
+• 
+Each member reruns a selected test and explains its assertions. 
+• 
+Live task: you get a business-rule change or an updated API spec. Predict which tests and pipeline gate will fail, 
+make the change, show the result. 
+• 
+The viva checks every component. If you cannot answer a question on a component (e.g. the risk register), your 
+marks for that component are deducted, possibly to zero. 
+• 
+Viva outcomes are final. “We did it but forgot” is not grounds for review. 
+Marking rubric 
+ 
+
+
+PAGE 6
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+6 
+Component 
+Marks 
+CLO 
+Evidence assessed 
+System and scope 
+5 
+CLO3 
+Registered repository, reproducible baseline, and two related 
+workflows with requirements, business rules and a defensible 
+test basis analysed from the documentation. 
+Static analysis and metrics 
+5 
+CLO3 
+SonarQube metrics reported and analysed for what they 
+reveal about quality and risk; hand-calculated cyclomatic 
+complexity compared with the tool. 
+Test plan, estimation and 
+traceability 
+7 
+CLO3 
+Complete test plan with justified scope, approach and criteria; 
+three-point estimates compared with actual effort; 
+traceability matrix and requirements coverage. 
+Risk register and exit criteria 
+5 
+CLO3 
+Product and project risks scored and mapped to techniques 
+and depth; measurable exit criteria tied to the highest risks. 
+White-box unit testing 
+16 
+CLO2 
+100% statement and branch coverage of server-side business 
+logic, with any uncovered code defended; complete MCC and 
+MC/DC pairs identified from MCC on the critical module. 
+API and integration testing 
+10 
+CLO2 
+EP and 3-point BVA on all inputs, all API coverage criteria met, 
+and cross-workflow checks. 
+Automated test data 
+generation 
+7 
+CLO2 
+OpenAPI specification, working generator, and correct 
+regeneration for a changed specification. 
+Use case specification 
+3 
+CLO3 
+Use cases derived from the requirements, with complete 
+alternative and exception flows, preconditions and 
+postconditions. 
+Use case test automation 
+6 
+CLO2 
+Automated tests for every flow, with postcondition checks. 
+Mutation analysis and CI 
+quality gate 
+8 
+CLO3 
+Mutation score, custom operators, surviving-mutant analysis, 
+gate thresholds justified from the evidence, and a correctly 
+blocked pull request. 
+Usability and accessibility 
+evaluation 
+5 
+CLO3 
+Lighthouse and axe-core findings interpreted and prioritised; 
+improvements made and verified by before-and-after 
+comparison; automated task and keyboard tests. 
+Defensive security 
+6 
+CLO2 
+Access decisions, passive and dependency evidence. 
+Performance and recovery 
+5 
+CLO2 
+Comparable load runs and verified recovery state. 
+Defect management and 
+root cause analysis 
+7 
+CLO3 
+Defects logged with severity, priority, lifecycle and triage; root 
+cause analysis with corrective and preventive actions; Pareto 
+analysis; weaknesses linked to the risk register. 
+Monitoring and test 
+completion report 
+5 
+CLO3 
+Weekly progress against plan with control actions; GQM 
+metrics read in context; completion report with residual risk 
+and an evidence-based release or hold recommendation. 
+Viva, live task and AI-use 
+record 
+20 
+CLO1 
+Individual explanation of the owned area, the live task, and 
+responsible, disclosed use of generative AI. 
+Total 
+120 
+ 
+ 
+Viva rule: any component can be reduced or set to zero if you cannot explain it in the viva. 
+Group size 
+Maximum three members per group. Do not ask for four-member groups. 
+
+
+PAGE 7
+SE3002  /  SOFTWARE QUALITY ENGINEERING 
+7 
+7  AI use and plagiarism 
+Academic integrity is graded strictly. 
+• 
+AI tools are allowed only if you check every output and disclose it in an AI-use record (tool, purpose, output, 
+what you checked or changed). Keep your prompts. 
+• 
+You are responsible for everything you submit. Anything you cannot explain in the viva is treated as not your 
+work. 
+• 
+Not allowed: undisclosed AI use; fabricated or edited evidence (reports, pipeline runs, screenshots); copying 
+from other groups, sections, upstream or online sources; sharing work; outside help. 
+• 
+Submissions are compared across all groups and sections, against upstream and online sources, and against 
+commit history. 
+• 
+Penalty: zero for the affected component, and possibly zero for the whole project and referral under university 
+policy. The whole group is responsible. 

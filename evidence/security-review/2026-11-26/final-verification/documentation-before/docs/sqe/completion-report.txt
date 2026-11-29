@@ -1,0 +1,119 @@
+CURRENT SECTION4 CHECKPOINT - 26 NOVEMBER 2026
+Defensive assessment COMPLETE WITH FINDINGS. Six normal UI access cases and all26
+proxied workflow/UI cases pass;31 existing security-control unit cases pass.
+Safe/local-scope ZAP:112 raw alerts,39 deduplicated observations; queue0,active0,
+spider0. Fresh strict Dependency-Check13:1078 entries,58 flagged,212 associations
+triaged, updateFailed=false, exit0. All63 analyzer warnings remain visible.
+Source-correlated controls/findings, risk/traceability/AI records and reproduction
+commands are in security/section4-assessment.txt and security/*.csv.
+Raw evidence and hashes: evidence/security-review/2026-11-26/.
+Production source/config/lockfile unchanged. No scoped exploitation or active scan.
+Security review is now performed; security corrections/owner acceptance and
+actual HTTPS/proxy deployment retests remain pending. Overall release stays HOLD.
+Final draft PDF/ZIP must be regenerated from the eventual approved final state;
+this assessment does not relabel old packaged reports as current.
+
+PREVIOUS TECHNICAL BLOCKER CHECKPOINT - 25 NOVEMBER 2026
+Both requested scanner blockers pass on the corrected source504b3da locally.
+GitHub confirms Sonar OK,bugs0,vulnerabilities0,coverage100%,branches100%.
+Strict Dependency-Check13 completes on the exact lockfile with no update errors:
+1078 dependencies assessed;58 with scanner findings. Raw findings are retained.
+The independent GitHub security/aggregate job is still running at this checkpoint.
+Current CI functional557/557, browser24/24, unit407/407 across64 server files,
+mutation>=90% plus custom control/all5 mutants, four workloads and recovery pass.
+A real multipart regression verifies valid import and oversized file/field denial
+with unchanged database counts. Upstream61 unit cases also pass locally.
+Migration: old MD5 users must reset passwords; SMTP needs verified implicit TLS.
+Release remains HOLD for dependency/deployment risk review, protected merge,
+registration/group/submission details and individual student validation.
+See technical-blockers-2026-11-25.txt for corrections and actual provenance.
+
+HISTORICAL COVERAGE AND IMPLEMENTATION CHECKPOINTS
+TEST COMPLETION STATUS — TECHNICAL IMPLEMENTATION, RELEASE HOLD
+PREVIOUS COVERAGE CHECKPOINT: 25 NOVEMBER 2026
+The mandatory full-server unit coverage target is now achieved locally:
+407/407 unit tests; 64/64 server files; statements3553/3553 and branches1222/1222.
+Functions1085/1085 and lines3429/3429 also100 percent. Required thresholds and
+complete include list remain unchanged. Native CommonJS mapping is documented in
+coverage-qualification-2026-11-25.txt; zero uncovered entries in coverage-gaps.csv.
+All556 team tests and all24 browser cases pass; upstream compatibility61 passes.
+The previous load/security/static snapshots below remain historical evidence;
+current mutation and GitHub qualification results must be read from their actual
+retest records. Security/NVD/static/submission requirements remain open. HOLD.
+
+HISTORICAL CHECKPOINT (SUPERSEDED FOR UNIT COVERAGE ONLY)
+Date: 24 November 2026 (Asia/Karachi). This file does not assert academic completion.
+Live measured totals and release table are generated in dist/assessment-summary.json
+and SQE_TimeOff_Report_DRAFT.pdf. Raw evidence is collected with hashes/source IDs.
+
+IMPLEMENTED AND EXECUTED
+Phase 1: source-backed scope, 12 FRs, four rules, roles, state/access matrices,
+64-file conservative server source inventory, risk/estimate plan, actual Sonar
+metrics and one-function hand CFG comparison (M=2; Sonar complexity=2/functions=1).
+Phase 2: isolated synthetic SQLite fixtures, real session HTTP harness, real form
+OpenAPI, own EP/BVA generator, initial CI and actual pre-fix failure preservation.
+Phase 3: independent Vitest unit/generated API/integration/state/recovery tests;
+all five source states x four actions, all four rules, MCC and feasible MC/DC pairs.
+Unit-only full-server coverage is measured separately from aggregate test coverage.
+Phase 4: four use cases x main/two alternatives/two exceptions; twenty genuine UI
+flows, keyboard focus/Enter, rejected-value correction, persisted postconditions;
+four additional allowed/denied role cases are not double-counted as flows.
+Phase 5: Stryker plus two custom operators/five emitted mutants and control;
+33 actual initial survivors analyzed; raw score improved 65.58 ->87.44 ->89.95
+->94.98% without lowering the 90% threshold. Main is protected, including admins;
+PR #5 is genuinely blocked. Defect fixes retain before/after failing/passing tests.
+Phase 6: real authenticated Lighthouse/full axe before/after; actual form/link/
+contrast/landmark fixes; improved booking screen zero serious/critical findings;
+safe-mode passive ZAP, four access decisions, cookie/source review, fresh npm audit;
+fixed-build four-run k6 automation and controlled before-write recovery test.
+Phase 7: report/traceability/findings/package generation, two major-defect RCAs,
+fishbones/Pareto, honest monitoring/AI/prompt records and viva checklist.
+
+VERIFIED DEFECTS AND DEVIATIONS
+#1 forbidden revocation, #2 invalid index fallback, #3 enclosing overlap missed,
+#4 rejected history hidden; later #6 concurrent session/late-response crash.
+The first four pass independent regressions after fixes. #6 has two failing-before
+guards and six passing focused error/session tests plus concurrent-login coverage.
+Final load-series outcome must be read from its actual four-run JSON; prior cookie
+harness error and real server-crash series remain separate preserved evidence.
+Initial harness/viewport/cache/API-host problems are not fabricated product defects.
+
+MANDATORY OPEN QUALIFICATION ITEMS
+Measured local checkpoint: 245 team tests pass (96 unit tests are a subset),
+24 browser cases pass, 111 deduplicated generated cases and twelve constraint-
+change assertions pass. Selected-source mutation 94.98 percent; custom control
+passes and all five mutants killed. Qualified local load p95 52.7/63.8/266.3/
+139.6ms, all four with zero unexpected failures; before-write recovery passes.
+Exact totals and hashes are in validation-ledger.json and the collected manifest.
+Full-server unit statements 30.31 percent / branches 15.59 percent. Fifty-six
+source files retain statement or branch gaps. Keep required threshold100 enforced.
+Clean clone afc3aa8 passed install/seed-repeat/setup/upstream61/startup/reset/reseed.
+Later source changes affect assessment tooling/UI tests/reporting, not production
+logic. GitHub retests distinguish portable test/tool fixes from product defects.
+
+1. Unit statement/branch coverage remains far below 100% for the full server
+   inventory. coverage-gaps.csv lists every uncovered file/line/branch count. No
+   instructor scope waiver is assumed and no failing threshold is disabled.
+2. Sonar finishes analysis but its required quality gate fails on coverage and
+   remaining findings. Static/security findings still require human triage/fixes.
+3. Live OWASP Dependency-Check cannot complete without valid NVD API data/key.
+   npm audit is supplemental; no successful NVD-backed report is invented.
+4. The entire protected fix PR is not green/mergeable yet, even when functional
+   regressions and mutation pass. Do not bypass/merge/deploy around the gate.
+5. Registration, announcement/deadline, section, both roll numbers, confirmed
+   identities, actual student effort and genuine accepted member ownership remain
+   unprovided. Public final repository visibility and official filenames pending.
+6. Both students must check/reproduce/understand AI-assisted work, make genuine
+   contributions and rehearse the viva. No second-member commits/reviews are faked.
+
+RISK / RELEASE INTERPRETATION
+Critical leave integrity paths now have strong evidence, but that does not replace
+coverage of all other server business logic. New/reopened risks remain visible.
+Residual risk is not reduced solely because a tool produced a report. Performance
+targets are evaluated run-by-run; failed/invalid attempts remain labelled and are
+never silently overwritten as passing data. Security advisory counts are not
+exploitation claims. Other screens may still have accessibility findings.
+
+Actual vs target for RC1–RC4 is in the PDF/JSON. Recommendation: HOLD until mandatory
+gaps close or are explicitly reviewed/accepted according to the assignment. This
+is a runnable technical draft with authentic evidence, not a 120-mark guarantee.

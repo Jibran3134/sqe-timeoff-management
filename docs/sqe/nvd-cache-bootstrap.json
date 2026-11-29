@@ -1,0 +1,18 @@
+{
+  "release": "sqe-nvd-cache-2026-11-25",
+  "asset": "dependency-check13-nvd-2026-11-25.tar.gz",
+  "sha256": "c7c3b85bba1627a83554b894f14c566db37ff7f3eae30eac68628792efe4594d",
+  "bytes": 163082924,
+  "scannerVersion": "13.0.0",
+  "fullNvdHistory": true,
+  "feedLastModified": "2026-11-24T20:51:54Z",
+  "qualifiedLocalCommit": "504b3dac898fc064e55e52dc277e6d4eb63c65f0",
+  "normalUpdatesEnabled": true,
+  "contents": [
+    "jsrepository.json",
+    "jsrepository.json.properties",
+    "odc.mv.db",
+    "publishedSuppressions.xml",
+    "publishedSuppressions.xml.properties"
+  ]
+}

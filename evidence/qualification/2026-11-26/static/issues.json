@@ -1,0 +1,125 @@
+{
+  "total": 2,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 2
+  },
+  "effortTotal": 60,
+  "issues": [
+    {
+      "key": "99847467-b905-4f22-9261-e50a3d1c85fe",
+      "rule": "javascript:S5332",
+      "severity": "MINOR",
+      "component": "sqe-timeoff-management:lib/middleware/session_aware_redirect.js",
+      "project": "sqe-timeoff-management",
+      "hash": "efc71739517b3a0d9e4d792aec9e06b5",
+      "textRange": {
+        "startLine": 24,
+        "endLine": 24,
+        "startOffset": 79,
+        "endOffset": 104
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-11-26T18:15:27+0000",
+      "updateDate": "2026-11-26T18:20:54+0000",
+      "closeDate": "2026-11-26T18:20:54+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d4e467b0-7d0c-483b-aab8-45dd9c3ef9dc",
+      "rule": "javascript:S5332",
+      "severity": "MINOR",
+      "component": "sqe-timeoff-management:lib/middleware/session_aware_redirect.js",
+      "project": "sqe-timeoff-management",
+      "hash": "efc71739517b3a0d9e4d792aec9e06b5",
+      "textRange": {
+        "startLine": 24,
+        "endLine": 24,
+        "startOffset": 41,
+        "endOffset": 66
+      },
+      "flows": [],
+      "resolution": "FIXED",
+      "status": "CLOSED",
+      "message": "Using http protocol is insecure. Use https instead.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2026-11-26T18:15:27+0000",
+      "updateDate": "2026-11-26T18:20:54+0000",
+      "closeDate": "2026-11-26T18:20:54+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "FIXED",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "components": [
+    {
+      "key": "sqe-timeoff-management:lib/middleware/session_aware_redirect.js",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "session_aware_redirect.js",
+      "longName": "lib/middleware/session_aware_redirect.js",
+      "path": "lib/middleware/session_aware_redirect.js"
+    },
+    {
+      "key": "sqe-timeoff-management",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "SQE TimeOff.Management",
+      "longName": "SQE TimeOff.Management"
+    }
+  ],
+  "facets": []
+}

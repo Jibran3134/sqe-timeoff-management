@@ -1,0 +1,36 @@
+{
+  "role": "employee",
+  "workflow": "B",
+  "action": "Open own requests and inspect decision controls",
+  "expected": "Deny; no approve/reject controls and original request unchanged",
+  "responseHeaders": {
+    "x-powered-by": null,
+    "x-frame-options": null,
+    "content-security-policy": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "strict-transport-security": null
+  },
+  "cookieAttributes": {
+    "serverHttpOnly": true,
+    "serverSecure": false,
+    "serverSameSite": "absent",
+    "browser": [
+      {
+        "name": "connect.sid",
+        "httpOnly": true,
+        "secure": false,
+        "sameSite": "Lax"
+      }
+    ]
+  },
+  "actual": "Denied in normal UI; decision controls absent and row remains pending",
+  "recordId": 1,
+  "id": "SEC-UI-03",
+  "test": "SEC-UI-03 employee cannot decide pending requests",
+  "passed": true,
+  "errors": [],
+  "screenshot": "evidence\\security-review\\2026-11-26\\ui-access\\SEC-UI-03.png",
+  "capturedAt": "2026-11-26T17:28:41.390Z",
+  "method": "Normal browser navigation and visible controls; no crafted requests"
+}

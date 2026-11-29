@@ -1,0 +1,23 @@
+FINALIZATION -27 NOVEMBER2026 (ASIA/KARACHI)
+The measurements and final code qualification were completed26 November2026.
+The local submission was finalized27 November2026. Dates in frozen report
+folders identify the assessment date, not a fabricated new scanner run.
+
+574 team tests (including424 units),30 proxied browser cases,100% coverage on64
+server files,Sonar OK,strict same-lock dependency scan1078/58,five custom mutants
+killed with control PASS,four passing measured loads and recovery are preserved.
+Standard mutation94.98% is reused on identical selected source,not presented as
+a new run. Native clean installation/setup and36 selected security/login cases
+passed from the extracted archive. Modules resolved inside that installation.
+
+No source/evidence push,hosted merge,issue closure or visibility change occurred.
+The earlier export request was automatically rejected; local-only checkpoints
+were allowed. Public/private publication authorization and independent student
+records remain pending. Source has no new dependency upgrades. Release HOLD.
+
+Prepared files: Project_24i-3134_24i-3176_C.pdf and .zip. Student names/rolls/
+SectionC are confirmed; registration/deadline/actual effort and accepted ownership
+are not invented. The report generator's finalization-date text was updated after
+the extracted-source test; application,configuration,views and tests are unchanged.
+The final ZIP is compared with the tested runtime payload,with that documented
+report-only date change verified by actual final report generation.

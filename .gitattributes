@@ -2,3 +2,7 @@
 evidence/baseline/** -text
 evidence/phase0/** -text
 docs/sqe/assignment/*.pdf -text
+evidence/functional/** -text
+evidence/assessment/** -text
+evidence/security-review/** -text
+evidence/qualification/** -text

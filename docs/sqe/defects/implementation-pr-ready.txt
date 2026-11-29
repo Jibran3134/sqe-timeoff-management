@@ -1,0 +1,26 @@
+Complete SQE qualification and correct dependency-cache permissions
+
+The hosted dependency assessment exits13 because the scanner cannot acquire its
+H2 update lock on the runner-owned cache. Run the container as the POSIX runner's
+UID/GID; retain full NVD refresh, strict failure handling and all required gates.
+
+Complete the Section4 evidence and harden session signing/cookies, authentication
+session renewal, framing/MIME/referrer/cache policy, registration policy and
+relative-only redirects. Preserve before-fix reports and document residual risks.
+
+Validation: final actual counts, source hashes, scanner reports and four-run
+performance results are in evidence/qualification/2026-11-26-final/summary.json.
+Full-server statement/branch/function/line thresholds remain100%; standard
+selected-source mutation threshold90% remains enforced. Current group details:
+Muhammad Jibran24i-3134,Alishba Nasir24i-3176,SectionC. Actual student effort and
+independent validation remain pending; implementation is AI-assisted/disclosed.
+
+Closes #1
+Closes #2
+Closes #3
+Closes #4
+Closes #6
+
+This file is prepared locally. It has NOT been sent as a GitHub message/PR edit.
+Do not merge until the actual required hosted checks pass. Do not bypass branch
+protection or close issues merely because a local report says PASS.

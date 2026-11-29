@@ -1,0 +1,79 @@
+CURRENT LOCAL SUBMISSION REPRODUCTION -POWERSHELL
+Group: Muhammad Jibran24i-3134 / Alishba Nasir24i-3176 / SectionC.
+Run from the application repository root. Node24.19.0/npm11.17.0,Python3 with
+PyMuPDF,local Chrome/Playwright Chromium and Docker Desktop are prerequisites.
+The historical Section4 verifier targets the pre-remediation snapshot only;
+it is not a current-source qualification gate. Use the commands here instead.
+
+Do not overwrite frozen evidence. Choose an unused qualification directory and
+dedicated proxy/container name; substitute it consistently below:
+  $qualificationDir = 'evidence/qualification/local-rerun-1'
+  if (Test-Path -LiteralPath $qualificationDir) { throw 'Use a new output directory' }
+  New-Item -ItemType Directory -Path $qualificationDir | Out-Null
+  New-Item -ItemType Directory -Path .sqe -Force | Out-Null
+  npm ci --offline=false --prefer-offline --no-audit --no-fund
+  npm run test:setup
+  docker compose -f compose.sqe.yml up -d sonar
+
+Capture actual logs using these names (PowerShell UTF16 and UTF8 are supported):
+  npm run test:coverage > .sqe/final-coverage-qualified.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Coverage failed' }
+  npm run test:team > .sqe/final-team.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Team tests failed' }
+  npm run test:upstream > .sqe/final-upstream.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Upstream compatibility failed' }
+
+Start a fresh safe-assessment proxy on an unused port (8094 shown):
+  docker run --detach --name sqe-rerun-zap --publish 127.0.0.1:8094:8080 --add-host host.docker.internal:host-gateway ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config 'api.addrs.addr.name=.*' -config api.addrs.addr.regex=true -config autoupdate.checkOnStart=false
+  $env:SQE_ZAP_PROXY = 'http://127.0.0.1:8094'
+  $env:SQE_SECURITY_OUTPUT = "$qualificationDir/passive"
+  $env:SQE_SKIP_SUPPLEMENTAL_NPM_AUDIT = '1'
+  $env:SQE_SECURITY_ALL_BROWSER_TESTS = '1'
+  node scripts/sqe/security.mjs > .sqe/final-passive.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Passive/browser assessment failed' }
+This runs30 cases:20 workflow UI flows,6 normal UI access checks,4 existing
+session-authenticated endpoint role checks. Denied decisions must stay denied;
+no control is disabled. ZAP remains safe/passive/local-scope only.
+
+  $env:SQE_DEPENDENCY_OUTPUT = "$qualificationDir/dependency-check"
+  node scripts/sqe/dependency-check.mjs > .sqe/final-dependencies.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Dependency assessment failed' }
+  $env:SQE_SONAR_OUTPUT = "$qualificationDir/static"
+  node scripts/sqe/sonar.mjs > .sqe/final-sonar-qualified.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Sonar gate failed' }
+Wait for the local Sonar system status to be UP if a cold initialization takes
+longer than the scanner readiness window. Preserve any actual failed attempt.
+
+  npm run test:custom-mutants > .sqe/final-custom-mutants.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Custom mutation failed' }
+  npm run test:accessibility > .sqe/final-accessibility.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Accessibility qualification failed' }
+  npm run test:mutation
+Run standard mutation for a newly changed selected business-rule module. The
+captured submission reuses a measured94.98% report only after exact comparison of
+all selected mutated source. It does not invent a new standard mutation run.
+
+Stop scanners before measuring, clear only temporary shell variables and run
+the four isolated workloads. Do not modify source during the measured series:
+  docker stop sqe-rerun-zap
+  docker compose -f compose.sqe.yml stop sonar
+  Remove-Item Env:SQE_ZAP_PROXY,Env:SQE_SECURITY_OUTPUT,Env:SQE_SECURITY_ALL_BROWSER_TESTS,Env:SQE_SKIP_SUPPLEMENTAL_NPM_AUDIT -ErrorAction SilentlyContinue
+  npm run test:performance > .sqe/final-performance.log 2>&1
+  if ($LASTEXITCODE -ne 0) { throw 'Workload qualification failed' }
+
+Freeze actual results; a missing/failed gate is an error, not a historical pass:
+  python scripts/sqe/finalize-qualification.py --output-dir $qualificationDir
+  $env:SQE_FINAL_OUTPUT = $qualificationDir
+  npm run report
+  python scripts/sqe/prepare-submission.py
+
+Outputs: dist/Project_24i-3134_24i-3176_C.pdf and .zip plus FINAL_SHA256SUMS.txt.
+The package retains.git and source/evidence, excludes.node_modules/live databases/
+credentials/cache. Extract to a new workspace directory, run git log/tag checks,
+npm ci, npm run test:setup and selected team unit/browser tests. Do not reset a
+database in another project. Students must perform their own independent review.
+
+The captured package remains HOLD. Push/publication/protected merge are distinct
+external actions requiring explicit authorization; no gate bypass is permitted.
+Registration/deadline/student effort and accepted individual ownership are not
+generated by these commands.

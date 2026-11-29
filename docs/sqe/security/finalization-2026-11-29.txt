@@ -1,0 +1,30 @@
+SECURITY CORRECTIONS AND REMAINING RISK - 29 NOVEMBER 2026
+
+Implemented: synchronizer CSRF tokens on unsafe session-authenticated requests,
+including bounded multipart imports; signed password reset tokens expire in
+15 minutes and an atomic password-hash compare-and-update permits one consumer;
+Passport 0.7 supports callback logout and session rotation; password-bound
+sessions reject old credentials after reset. Logout requires a protected POST.
+CSP restricts scripts to self, a per-response nonce and the declared analytics
+origin; styles are self/Google fonts and inline style attributes are denied.
+HSTS is sent only on trusted secure production requests.
+
+A real HTTPS reverse proxy was exercised against the production-mode application
+with a temporary SQLite fixture. The client verifies the explicitly trusted
+assessment certificate, with no TLS bypass. Login, employee submission, same-row
+supervisor approval, raw Secure/HttpOnly/SameSite cookies, HSTS and CSRF rejection
+are asserted by scripts/sqe/verify-https.cjs. This verifies an isolated local
+production deployment; it does not claim any existing public cloud deployment.
+The unrelated connected Railway project was not changed.
+
+Compatible dependencies updated: Express/session/body parser/cookie parser,
+debug, Passport; vendored jQuery 3.7.1 and Bootstrap 3.4.1 match installed files.
+Residual dependency findings require disposition: Sequelize 3, legacy mail/CSV/
+validation/build chains and Bootstrap 3 cannot all be upgraded safely by changing
+version strings. The fresh audit records actual advisories, not exploit proofs.
+No risk acceptance is invented; production release remains HOLD while verified
+high-risk reachable findings or unaccepted legacy dependency risks remain.
+
+Registration URL, announcement date and deadline are left unprovided at the
+user's request. Both students' review confirmation and the five-defect/two-RCA
+effort scope are recorded as user reports, not independent academic evidence.

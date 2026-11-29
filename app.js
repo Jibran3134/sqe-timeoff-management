@@ -6,9 +6,27 @@ var logger       = require('morgan');
 var cookieParser = require('cookie-parser');
 var bodyParser   = require('body-parser');
 var moment       = require('moment');
+const crypto = require('node:crypto');
 const createSessionMiddleware = require('./lib/middleware/withSession');
 
 var app = express();
+app.disable('x-powered-by');
+// Only explicitly configured proxy networks may supply HTTPS forwarding state.
+app.set('trust proxy', process.env.TRUST_PROXY_CIDRS || false);
+app.use(function securityHeaders(req, res, next) {
+  res.locals = res.locals || {};
+  res.locals.csp_nonce = crypto.randomBytes(24).toString('base64');
+  res.set({
+    'X-Frame-Options': 'DENY',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'nonce-"+res.locals.csp_nonce+"' https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  });
+  if (process.env.NODE_ENV === 'production' && req.secure) {
+    res.set('Strict-Transport-Security', 'max-age=31536000');
+  }
+  next();
+});
 
 // View engine setup
 var handlebars = require('express-handlebars')
@@ -43,6 +61,11 @@ app.use(createSessionMiddleware({
 }))
 app.use(passport.initialize());
 app.use(passport.session());
+app.use(require('./lib/middleware/csrf'));
+app.use(function privateResponsePolicy(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 
 
@@ -160,6 +183,7 @@ app.use(function(req, res, next) {
 // will print stacktrace
 if (app.get('env') === 'development') {
     app.use(function(err, req, res, next) {
+        if (res.headersSent) return next(err);
         res.status(err.status || 500);
         res.render('error', {
             message: err.message,
@@ -171,6 +195,7 @@ if (app.get('env') === 'development') {
 // production error handler
 // no stacktraces leaked to user
 app.use(function(err, req, res, next) {
+    if (res.headersSent) return next(err);
     res.status(err.status || 500);
     res.render('error', {
         message: err.message,

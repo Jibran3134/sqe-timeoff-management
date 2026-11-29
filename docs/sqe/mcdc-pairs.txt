@@ -1,0 +1,57 @@
+MC/DC TEST CASES - SIMPLE GUIDE
+
+MC/DC means testing each condition to show that it can change a decision's
+result by itself. A and B show whether each condition is false (F) or true (T).
+
+
+BR02 - AUTOMATIC APPROVAL
+The system automatically approves leave if either setting is on:
+- A = automatic approval is on for the employee.
+- B = automatic approval is on for the leave type.
+
+To show that A can change the result, compare FF with TF.
+To show that B can change the result, compare FF with FT.
+All four combinations were tested.
+
+
+BR04 - OVERLAPPING DATES AND HALF DAYS
+- A = both requests include the same date.
+- B = the existing request is a half day.
+- C = the new request is a half day.
+- D = the requests use different parts of the day.
+
+The test pairs are:
+- A: 0111 and 1111
+- B: 1011 and 1111
+- C: 1101 and 1111
+- D: 1110 and 1111
+
+Each pair changes one condition while keeping the others the same. All pairs
+were tested with real date and half-day data.
+
+There are 16 possible combinations on paper. Only 10 can happen under the
+application's real half-day rules. The other six break those rules, so they are
+listed in the CSV but are not tested using fake or impossible data.
+
+
+BR03 - PERMISSION AND CURRENT STATE
+The action is allowed only when the user has permission AND the request is in
+the right state.
+- A = the user has permission.
+- B = the request is in the right state.
+
+For an AND decision, changing A while B is false does not change the result.
+Instead, use FT and TT to show that A can change the result.
+Use TF and TT to show that B can change the result.
+All four combinations were tested.
+
+Tests check both the route's permission check and the model's state check. There
+are also direct tests of the model.
+
+
+BR01 - ALLOWANCE LIMITS
+Tests check values below, at, and above the annual allowance and leave-type
+limit, using half-day amounts.
+
+Additional tests check that a zero or negative leave-type limit is treated as
+disabled, and that only a positive limit is enforced.

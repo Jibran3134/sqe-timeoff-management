@@ -1,0 +1,65 @@
+WEEKLY PROGRESS REPORT - 26 NOVEMBER 2026
+Week starting: 23 November 2026
+This is another report from the same week, not a new week of student work.
+
+
+PROGRESS AGAINST PLAN
+The team completed more security checks, fixed local security and CI setup
+problems, reran local tests, and prepared submission materials.
+
+The work could not be published or integrated on GitHub because permission to
+share the source and evidence was not approved. Registration and individual
+student records are still missing.
+
+
+LOCAL TEST RESULTS
+- Team tests: 574 passed.
+- Unit tests: 424 passed.
+- Tests covered every statement, decision, function, and line in 64 server files.
+- Browser tests: 30 passed.
+- Tests run through a proxy: 30 passed (26 screen cases and 4 API decisions).
+- Sonar code-quality scan passed.
+- Dependency scan checked 1078 entries and flagged 58.
+- All 5 custom mutants were caught; the custom control test passed.
+- Four load runs passed, and recovery testing passed.
+
+The 94.98% score for how well tests catch deliberate code changes comes from an
+earlier run. The source code is confirmed to be the same, but this was not a new
+run of that test.
+All test attempts, including failed ones, are saved.
+
+
+GQM - HOW WE MEASURE PROGRESS
+GQM means Goal, Question, Metric. We set a goal, ask a question, and use
+measurements to see how we are doing.
+
+Goal: Check requirement tests, confirmed defects, and reopened issues.
+
+- All 12 requirements have at least one passing test result. This does not mean
+  every possible case was tested.
+- Five confirmed defects were found across 8413 server lines:
+  0.594 defects per thousand lines.
+- Scanner warnings are not counted as confirmed defects.
+- There is no count of issues that were closed and then reopened, so the reopen
+  rate cannot be calculated.
+
+
+ESTIMATE AND ACTUAL EFFORT
+The three-point time estimate is 215.7 student hours, plus a 53.9-hour reserve.
+Actual student hours are not available. Assistant working time is not used as a
+replacement.
+
+Names, student numbers, and Section C are confirmed.
+
+
+NEXT ACTIONS
+- Keep the targets: 100% code coverage, at least 90% mutation score, and a
+  passing Sonar code-quality check.
+- Request permission before uploading source or evidence.
+- Check the fixed Linux automatic-test setup before merging through required
+  GitHub checks.
+- Rerun and close real issues through the normal merge process.
+- Obtain registration, deadline, effort, and ownership details.
+- Prepare fresh submission evidence and keep the recommendation as HOLD.
+- Verify the final files after extracting them.
+- Keep risks R07 and R10 visible. Do not lower them only because scans passed.

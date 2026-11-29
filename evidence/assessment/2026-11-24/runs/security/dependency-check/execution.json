@@ -1,0 +1,19 @@
+﻿{
+    "containerName":  "sqe-dependency-check-live",
+    "tool":  "OWASP Dependency-Check",
+    "state":  {
+                  "Status":  "exited",
+                  "Running":  false,
+                  "Paused":  false,
+                  "Restarting":  false,
+                  "OOMKilled":  false,
+                  "Dead":  false,
+                  "Pid":  0,
+                  "ExitCode":  13,
+                  "Error":  "",
+                  "StartedAt":  "2026-11-24T10:11:47.382848241Z",
+                  "FinishedAt":  "2026-11-24T10:11:54.766079293Z"
+              },
+    "analysisComplete":  false,
+    "reason":  "NVD API key/data unavailable; see preserved dependency-check-live.log"
+}

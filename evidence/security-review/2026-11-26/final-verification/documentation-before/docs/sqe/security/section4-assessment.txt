@@ -1,0 +1,176 @@
+SECTION 4 - DEFENSIVE SECURITY ASSESSMENT
+Review date: 26 November 2026 (Asia/Karachi)
+Assessment source: c46eedf390d19e697abffddbdb1db898318c6916 plus the recorded
+Section4 test/tooling changes. Application lib/, app.js, bin/, package-lock.json
+and checked-in configuration were not modified by this assessment.
+Lock SHA256: 6d9da9cf5c3a5e622733fe08d81a438e59e20cece85ed816757e83103393950e
+
+DECISION AND SCOPE
+Section4 assessment is completed with documented findings when the evidence
+checks in assessment-summary.json pass. This is separate from a safe-production
+release decision: HOLD remains appropriate until open risks are remediated or
+explicitly accepted by the authorized project owner. No acceptance is fabricated.
+Measured result: six UI access checks,26 proxied cases,31 control unit tests;
+112 raw passive alerts ->39 deduplicated local observations;1078 dependency
+entries checked,58 flagged entries and212 package/advisory associations triaged.
+There are27 P1 runtime-family entries and31 P2 tooling/conditional entries.
+Exact counts are in evidence/security-review/2026-11-26/assessment-summary.json.
+
+Only the local synthetic SQLite harness and designated @team.test accounts were
+used. No external/production target, active scan, spider, brute-force attempt,
+crafted attack payload or security-control bypass is part of this Section4 run.
+Existing endpoint-role evidence is historical; the six new required access checks
+use actual visible forms, buttons, navigation and persisted postconditions.
+Source concerns are labelled as source observations, not as successful exploits.
+Exploratory work predating this restricted request is excluded from this evidence.
+
+WHAT ALREADY EXISTED / WHAT WAS REMAINING
+Existing: workflow access matrix; four Playwright endpoint role checks; safe-mode
+ZAP JSON and drained queue; cookie/source observations; successful 25-November
+Dependency-Check13 report matching the same lockfile; initial security findings.
+Remaining: visible-UI verification across both workflows and main roles; explicit
+local scan scope/activity evidence and saved HTML report; application-specific
+dependency/alert triage; complete finding fields; current traceability/risk/AI
+records and an honest Section4 checklist. Those gaps are filled by this work.
+No unrelated application migration or completed test component was replaced.
+
+1. ACCESS MATRIX / AUTOMATED VERIFICATION
+Main roles: employee and ordinary non-admin department supervisor. Secondary and
+unrelated supervisor checks remain useful historical extensions, not substitutes
+for the two selected roles. Company administration is an additional privilege.
+
+Workflow A: GET /calendar/ shows booking controls; POST /calendar/bookleave/
+accepts type/date/day-part/reason and an optional index into manageable users.
+It reads company policy, leave types and active records; saves Leave plus comment;
+checks same employee/company, allowance, limits and overlap. Employee books self;
+supervisor can book self or permitted managed users. An index is not a user ID.
+
+Workflow B: GET /requests/ lists own history and supervised pending decisions.
+POST /requests/approve/ and /requests/reject/ accept request ID; source filters
+the supervised-user queue and allowable source state, then updates that same
+Leave's status/approver. Employee has no decision controls. Cancel/revoke use
+distinct ownership/current-state rules. No hidden action is forged by new tests.
+See ../access-matrix.csv for routes/data and source links.
+
+New checks in tests/team/e2e/defensive-security.spec.cjs:
+SEC-UI-01 employee submits own valid leave: allowed, one own pending record.
+SEC-UI-02 supervisor submits own valid leave: allowed, one own pending record.
+SEC-UI-03 employee opens requests: decision controls absent, record unchanged.
+SEC-UI-04 employee navigates settings: denied/redirected, company unchanged.
+SEC-UI-05 supervisor clicks approve: same supervised record approved.
+SEC-UI-06 supervisor clicks reject: same supervised record rejected.
+All six pass. access-verification.csv records expected/actual/role/action and
+JSON/screenshot links. Each test checks visible result plus persisted state.
+Absence of a UI control alone is not claimed to prove endpoint authorization;
+the source filters and earlier four endpoint checks provide separate evidence.
+
+2. ZAP PASSIVE ASSESSMENT
+Pinned ZAP image: ghcr.io/zaproxy/zaproxy@sha256:
+9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+Dedicated loopback-bound proxy, safe mode before Playwright starts; passive
+scanner enabled and scanOnlyInScope=true. Context includes only
+^http://host\.docker\.internal:[0-9]+/.* (Docker's route to the local harness).
+The scoped host uses fresh temporary databases and ephemeral local ports.
+External font assets requested by the legacy page are outside this context and
+are not security-assessment targets; local-only alert analysis enforces this.
+
+All20 existing workflow flows plus six new UI access cases passed through ZAP:
+26 passed, zero failed/skipped. Booking, approval and rejection URLs are required
+in captured traffic. Passive queue=0, active scans=0 and spiders=0 are asserted.
+The API call ledger shows configuration/views/report retrieval, no scan action.
+Actual reports: passive/zap-report.html, zap-alerts.json, zap-urls.json,
+zap-passive-queue.json, mode.json, scope-and-activity.json and summary.json.
+The initial scan captured112 alert instances. Deduplicate by plugin/path/parameter
+across ephemeral local ports; counts are observations, not unique vulnerabilities.
+
+Relevant observations: missing frame/CSP/nosniff headers, no explicit SameSite,
+no anti-CSRF tokens, and vendored jQuery1.11.2/Bootstrap3.3.4 advisory matches.
+Authentication/session/interactive-app identification is informational. Generic
+comment keywords were reviewed as ordinary source comments, not exposed secrets.
+No active XSS, CSRF, clickjacking or dependency exploit was attempted.
+See passive-findings.csv for every deduplicated observation and findings.csv for
+consolidated source-correlated findings with impact/severity/risk/correction.
+
+3. SECURITY CONTROL REVIEW
+controls-review.csv documents five controls, expected/actual results, source and
+evidence. RBAC passes for observed workflows; HttpOnly is present in raw headers.
+The server supplies neither Secure nor SameSite; Chrome reports implicit Lax.
+Secure=false is expected for this HTTP harness and is not an HTTPS exploit.
+Production must externalize session/reset secrets, explicitly configure cookies,
+verify HTTPS and narrowly trusted proxy behavior, and renew sessions at login.
+The known signing secret alone does not disclose another server-stored session ID.
+Password hashing uses salted scrypt with constant-time verification; old MD5
+credentials fail closed. SMTP is disabled locally and source forces verified TLS.
+31 existing isolated security-control unit cases pass. SMTP network behavior was
+not tested, and an SMTP option test does not make mail dependencies vulnerability-free.
+Reset token expiry, missing CSRF, legacy session renewal, headers and return-URL
+validation remain source-backed open concerns; no exploitation claim is made.
+
+4. DEPENDENCY SECURITY AUDIT
+Pinned Dependency-Check13.0.0 image:
+owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a
+Scans package-lock.json mounted read-only. Complete OWASP NVD feed mirror and
+fresh updates are retained; no --noupdate, dropped NVD years or local suppression.
+Successful exit, populated report, lock hash and absence of update/CVE processing
+errors are required. Prior successful/failed reports are preserved separately.
+New scanner output is in the dated dependency-check/ directory, with execution
+provenance, JSON, HTML, CSV and vendor references. Final counts come from its
+execution.json and assessment-summary.json; no historical run is relabelled fresh.
+
+The scanner warns about uninstalled optional platform modules and a small number
+of missing nested package metadata files. dependency-warnings.csv retains every
+warning; execution.log supplies the detail. A completed scan is not proof of
+complete installed-tree/platform coverage. Findings were also cross-referenced
+against the prior npm audit on this exact lockfile; that supplemental report is
+historical, not a fresh run. No absent metadata warning is counted as a clean
+package or silently removed from the assessment.
+
+checked-packages.csv lists every scanner dependency entry, package/version and
+lock occurrence. dependency-components.csv triages every flagged entry and traces
+actual locked instances back to direct runtime/development roots; a tool may be
+classified as a production dependency by this legacy package.json. The distinction
+is visible rather than hidden. dependency-advisories.csv retains every package/
+advisory association, severity, source, feature applicability, impact, risk,
+correction and vendor reference. CVE/GHSA aliases may represent the same issue.
+
+Prioritize HTTP/authentication, query/validation, date/CSV and rendering families,
+then mail when enabled, then install/test tooling. Handlebars' untrusted-template
+preconditions were not found in selected repository-defined views; mail is
+disabled and sendmail is not configured; Oracle-only ORM findings do not apply
+to assessed SQLite. These are bounded applicability decisions, not broad safety
+claims, suppressions or owner risk acceptance. Conditional risks stay visible.
+Upgrades require compatible family/API migration and the existing full gates.
+No automatic audit fix or source/dependency migration was performed in this review.
+
+5. COMPLETENESS / LIMITATIONS
+COMPLETED: routes/actions/data and two-role access matrix.
+COMPLETED: six automated normal-UI access checks with allowed and denied outcomes.
+COMPLETED: both workflow suites proxied; safe/passive/local scope, queue drain,
+           zero active/spider evidence and actual JSON/HTML reports.
+COMPLETED: at least two source/config-correlated control reviews (five supplied).
+COMPLETED: fresh Dependency-Check inventory and full
+           per-component/per-advisory triage with recommended corrections.
+COMPLETED: finding component/evidence/cause/severity/impact/risk/correction fields;
+           updated traceability, risk register, AI record and rerun instructions.
+FAILED TESTS: none in the completed26 proxied UI /31 isolated-control checks.
+FAILED/PARTIAL CONTROLS: explicit deployment session policy, secret isolation,
+           CSRF/header protections and dependency remediation remain open.
+PENDING REMEDIATION: resolve prioritized findings, test actual HTTPS/proxy/mail
+           deployment, rerun required gates after changes, obtain real owner
+           acceptance of residual risks and both students' independent validation.
+These pending corrections are distinct from completing this defensive assessment.
+
+Evidence integrity: manifest.json hashes assessed source, scripts, reports and
+derived CSVs. Reproduction: rerun.txt. Raw summaries record actual UTC timestamps;
+26-November date labels follow the supplied client date in Asia/Karachi.
+
+PRIMARY REFERENCES REVIEWED
+ZAP passive-only scope/API: https://www.zaproxy.org/docs/api/
+https://www.zaproxy.org/docs/desktop/addons/passive-scanner/api/
+Cookie/secret/proxy requirements: https://expressjs.com/en/resources/middleware/session/
+CSRF defense: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+Reset lifecycle: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+Passport advisory: https://github.com/advisories/GHSA-v923-w3x8-wh69
+Express redirect: https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc
+ORM advisory example: https://github.com/sequelize/sequelize/security/advisories/GHSA-wrh9-cjv3-2hpw
+Other exact advisory sources are retained in dependency-advisories.csv and raw reports.

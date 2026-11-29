@@ -1,0 +1,735 @@
+{
+  "recordedAt": "2026-11-24T10:49:47.657Z",
+  "timezone": "Asia/Karachi",
+  "sourceCommit": "8d7d875e2d3f6b67c676eda9fc3613dbede8f8b5",
+  "gitStatus": "",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "files": [
+    {
+      "file": "app.js",
+      "sha256": "e475240dd36c08ad47977a6b2b1cdff9af58d15e8942dc5d992d7945ba49ae3d"
+    },
+    {
+      "file": "config/app.json",
+      "sha256": "07ffeb555c33177cf0103efc60de583eea27f0321504d01981ef38e5252a8d2a"
+    },
+    {
+      "file": "config/db.json",
+      "sha256": "ed234f5e328f30c96f7a9aabb22b3eafa02638e9d1a603884da35a52fcec92cc"
+    },
+    {
+      "file": "config/localisation.json",
+      "sha256": "63c69a781123fddc07f5512955fc51f9021ebbd9eb07da044961154cc3c6193a"
+    },
+    {
+      "file": "lib/config.js",
+      "sha256": "2f7f4f2d9b0bd27c4f8bffa9c19c9488e815e05c9a0b50b016c58adf24ce1359"
+    },
+    {
+      "file": "lib/email.js",
+      "sha256": "6972687e5ec7d58a6970a866f242353d9229a88f502d79f7bd1010bf5e37fc83"
+    },
+    {
+      "file": "lib/error/index.js",
+      "sha256": "8816a8aac428f4569245dfa50f87a3c35c9e096327a86cc5dfe65376d5627ca7"
+    },
+    {
+      "file": "lib/middleware/ensure_user_is_admin.js",
+      "sha256": "ccb78e14dabfaac897daa254323d3005f2934b37f804b5c9a6298c64ef1ebaf3"
+    },
+    {
+      "file": "lib/middleware/flash_messages.js",
+      "sha256": "c1673e8be4e1421628ac92a40f80a52aa159e38c938b789d36f674bdb27a95a9"
+    },
+    {
+      "file": "lib/middleware/serialize_store_writes.js",
+      "sha256": "e766ba806bcbdce4bd4587a02afdc0c1eeecaec19c57dd69e331cce98a06fe76"
+    },
+    {
+      "file": "lib/middleware/session_aware_redirect.js",
+      "sha256": "593da0b43972e10fe75cff023715b99fb84eb611779ffb251c11ac89164d6446"
+    },
+    {
+      "file": "lib/middleware/withSession.js",
+      "sha256": "34fdbf9e723c2046c0404e5af141f14beaca3694f7e94d9da1099e8814573432"
+    },
+    {
+      "file": "lib/model/Report.js",
+      "sha256": "a45b168b3a4d031e92e5245c0fd0e98f2dcb14c3a3aed3e5d76d9091d4def37e"
+    },
+    {
+      "file": "lib/model/audit.js",
+      "sha256": "163899538102982b3da36b4585866d7c6c865438135fbd0fca488896fedaee46"
+    },
+    {
+      "file": "lib/model/auto_approval.js",
+      "sha256": "524c94c36dcb7390d9cc05a824c2b409bdd0160b28d297f0f044055a0ba83489"
+    },
+    {
+      "file": "lib/model/calculateCarryOverAllowance.js",
+      "sha256": "682bafcc69355f5213f8353d038a4fccaf3eb72a855b8d601fd07855e6962b20"
+    },
+    {
+      "file": "lib/model/calendar_month.js",
+      "sha256": "e02ad8919114735d20247a12e88f9125aff568dea999889b3ac13e582929019c"
+    },
+    {
+      "file": "lib/model/comment.js",
+      "sha256": "7e2a0cd02931fe5e591417e00c756db8d11636e8e737bb36428d264f308f5163"
+    },
+    {
+      "file": "lib/model/company/exporter/index.js",
+      "sha256": "fb94d6053db88ce9ace0e78cfc3e9000a4959cb76e4a6e67a753a5f0fd502112"
+    },
+    {
+      "file": "lib/model/company/exporter/summary.js",
+      "sha256": "43b47f678c7e8856a8dfb5fed62e1bdb4d54f7788710da734212846a598251e4"
+    },
+    {
+      "file": "lib/model/company/remover.js",
+      "sha256": "c05651ab708e9f92089c40a4031e83683a1a161c8d217a929cd3fffdf017be97"
+    },
+    {
+      "file": "lib/model/db/audit.js",
+      "sha256": "fde1bae19779d5b0e01b5e9f0e63041cf3eda338bad2f9de553e822273a1fd56"
+    },
+    {
+      "file": "lib/model/db/bank_holiday.js",
+      "sha256": "fc265a8effdfcd91119e96f389027847637edcd8b7848751285eebb7d5c9b55f"
+    },
+    {
+      "file": "lib/model/db/comment.js",
+      "sha256": "5a7f003b3a1f82b3879e37baa6e5f29aae4e77acc8e37cb5e2d24a996a58fe2c"
+    },
+    {
+      "file": "lib/model/db/company.js",
+      "sha256": "95b764d61b390889e73f0edcb455eccb3cfdfca04fed92c0b744851549496bab"
+    },
+    {
+      "file": "lib/model/db/department.js",
+      "sha256": "6a0c6ad88ced78e87fb89bf32be484637dbc6b4a13d30c66a4807bb7842bbc37"
+    },
+    {
+      "file": "lib/model/db/department_supervisor.js",
+      "sha256": "0215434c609f9496ad956040714912e011c58c9a34f0e71b7081a27a0f1d325e"
+    },
+    {
+      "file": "lib/model/db/email_audit.js",
+      "sha256": "bb10cf32c4367f86dd95250be993622dbd9dd7cc532d5930f74e96fd6ccefedb"
+    },
+    {
+      "file": "lib/model/db/index.js",
+      "sha256": "9195353942e89e55eb9fc561a53d141b185ca05a5095ea1467968095a2d81d46"
+    },
+    {
+      "file": "lib/model/db/leave.js",
+      "sha256": "29785829de3785370d4f265b7dcf16e292bc14b79521a4c8f0a6bfce74f40def"
+    },
+    {
+      "file": "lib/model/db/leave_type.js",
+      "sha256": "8db5e489056de9000cf11afa756ce6b3f065c8b398dce5bd8ad9492b2f3c3dc6"
+    },
+    {
+      "file": "lib/model/db/schedule.js",
+      "sha256": "6e8a63f225fbd7d800023bbd15f4b1caeb2a004350933cd454bfeccdf4e269ef"
+    },
+    {
+      "file": "lib/model/db/user.js",
+      "sha256": "a49703d2a3f5d96e7e21da44f6a81df11a35c19cefa869bcff1e86d93b5978b5"
+    },
+    {
+      "file": "lib/model/db/user_allowance_adjustment.js",
+      "sha256": "aec42fbb19c87169ba31ef775ec7943821d6eb0882fc038d99a7548f648c06e0"
+    },
+    {
+      "file": "lib/model/db/user_feed.js",
+      "sha256": "9e40a127f5e0378b84365a3c1cc59715c5698363bca93e7cd46cbf6866f40c1b"
+    },
+    {
+      "file": "lib/model/leave/index.js",
+      "sha256": "3d2a3fdec3ba96c5119fdc0ffefd483565dd55f7f2293656a976a11e5a8359c3"
+    },
+    {
+      "file": "lib/model/leave_collection.js",
+      "sha256": "44e90eff19dcd0f3a494a66f3dadc4fa36dd7d2e574dfab5b2a6bd56cff9e2fc"
+    },
+    {
+      "file": "lib/model/leave_day.js",
+      "sha256": "3325986a89a34e25a18317e11eb3c24ee0cf5e7831118f72c9f29fa37acdb2a4"
+    },
+    {
+      "file": "lib/model/leave_request_parameters.js",
+      "sha256": "a18184d4f61a92222faa433e7f9612452ee074c4a3e8ae690df5eb4beff0c9c9"
+    },
+    {
+      "file": "lib/model/mixin/user/absence_aware.js",
+      "sha256": "10d2a84ca2fb5296bd4c311bcd04f73593b8481ba4bd5ffb82e0d37b81abfdd1"
+    },
+    {
+      "file": "lib/model/mixin/user/company_aware.js",
+      "sha256": "bc4a195530391197e1a2d07200174c62e0457ef26b6162f0fbb56b16bd88f29c"
+    },
+    {
+      "file": "lib/model/team_view.js",
+      "sha256": "0d4b11b72dc03e67ae0b68ce24b6080360e36d9de21a19b4d9e028382aca2fe4"
+    },
+    {
+      "file": "lib/model/user_allowance.js",
+      "sha256": "0c7dc28ccf3659168c3793b81f4d0638d8c6bf8d4f7cc2a0e047c0ea3bb482c6"
+    },
+    {
+      "file": "lib/model/user_importer.js",
+      "sha256": "479cee7a93975ad7845706fc39326c84f2248b8afa7664920964a7d867fcd1c0"
+    },
+    {
+      "file": "lib/passport/getCompanyAdminByToken.js",
+      "sha256": "5bafc779a8783e358000b3b2d86dab7ec05ab5d4d7436dc8dc8aad70b2dd6545"
+    },
+    {
+      "file": "lib/passport/index.js",
+      "sha256": "8f95e961ecdd9f105467bc0d97eecfcc58f6127abdefc75e3272a5f139e216bc"
+    },
+    {
+      "file": "lib/route/api/index.js",
+      "sha256": "63856fb271b5fbcb3dca77dc2c4ee120590c492f667528b0b52c15e269151bec"
+    },
+    {
+      "file": "lib/route/audit.js",
+      "sha256": "68d428f36286e54dee211249440bf643107da9cfef229f2e9f4090c60cef757a"
+    },
+    {
+      "file": "lib/route/bankHolidays.js",
+      "sha256": "3a8c61590ee4104ee55f134297705f4c003da8eeda54141c44b51b98b7b32b0a"
+    },
+    {
+      "file": "lib/route/calendar.js",
+      "sha256": "de80e9678ab7576aa4354dff514b06a981eb6033a3cb31d338155b0a842a93b9"
+    },
+    {
+      "file": "lib/route/dashboard.js",
+      "sha256": "cd9c456b1759aadf558ba656fcad362fa7855218c0c924d51bf012fe53bbb7ac"
+    },
+    {
+      "file": "lib/route/departments.js",
+      "sha256": "54f8c11424d1248f27e3422861bf7e6ddd1516a74c51d1f94b74742e24f95c0f"
+    },
+    {
+      "file": "lib/route/feed.js",
+      "sha256": "ef902adbf4c9560a434e79ee69e5ee5e2045a036dab8006212c11b52f1aa71d5"
+    },
+    {
+      "file": "lib/route/integration_api.js",
+      "sha256": "7ae3798b43deedb5654d96209ee801d75671a45232190abc3afae6da5a5f3b8f"
+    },
+    {
+      "file": "lib/route/login.js",
+      "sha256": "e79a5cb16466d28c9f3392db813dc065fa3ec3d55c84c7ba4055b8ba87cdc3c2"
+    },
+    {
+      "file": "lib/route/reports.js",
+      "sha256": "b410638b1aaf8bcc438b06df216c84faedc96fed79e6bcb32e5e3bd2b754c273"
+    },
+    {
+      "file": "lib/route/requests.js",
+      "sha256": "46d2e30a6ac33c0f0e6666261ea7c4fd0c084cbbfbb82a493a840950acb4ea95"
+    },
+    {
+      "file": "lib/route/settings.js",
+      "sha256": "d25cb83d48ccd3157f40128b60e3fa0ce44a1eebe1d5e3ea01907ded47b909c2"
+    },
+    {
+      "file": "lib/route/users/index.js",
+      "sha256": "b7f312acdb7da222a0d64111358f7671da8303877c96f0e1bac73bf76a61715f"
+    },
+    {
+      "file": "lib/route/users/summary.js",
+      "sha256": "d06d7cbd7ec472849286e7199544383bf67cfc6f82b67c861610a5bbb207ee07"
+    },
+    {
+      "file": "lib/route/utils/pager.js",
+      "sha256": "e200e99f3eb2ad2b7a7791ef16aed995af9dcd46ee3dbad27af1bf871baaa51a"
+    },
+    {
+      "file": "lib/route/validator/leave_request.js",
+      "sha256": "54a899bff53f71465d04d3b51e5a2e09ef7491c8b2e6f1533bbde27e18879925"
+    },
+    {
+      "file": "lib/util/index.js",
+      "sha256": "e1f848011f32776ec89a36700f1fa8d848dd7d3301c2d6c72abce5cb0b4b3e5a"
+    },
+    {
+      "file": "lib/view/helpers.js",
+      "sha256": "8d45c2f3a0ac5472dc8fa02d95b5746132f61bd70cf12e641a054de6626e5be7"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "4d5d225b750aed4149df560749305b776a76f04aeadc61ed3e469123f05a821d"
+    },
+    {
+      "file": "package.json",
+      "sha256": "d43a0dcad2e3557c4fd6814bc74dad5f159dadd0c71a1d4802143e2576ecd227"
+    },
+    {
+      "file": "playwright.config.cjs",
+      "sha256": "1cfcc5c3ffb0b48050a898338809f69b5bf62792516fccb1f130504bcc697dd9"
+    },
+    {
+      "file": "scripts/sqe/__pycache__/finalize-records.cpython-314.pyc",
+      "sha256": "a5e85391b1eecfbbfc2b905571216a2c4053528788e37f74be1c83b77b4e36c5"
+    },
+    {
+      "file": "scripts/sqe/__pycache__/package.cpython-314.pyc",
+      "sha256": "3c25c848b7a7e472dca6c48642679daf41d3a158054293d70c4920c45149a943"
+    },
+    {
+      "file": "scripts/sqe/accessibility.mjs",
+      "sha256": "8f91ea3dead965283b759e684f7f39c4902e4ee1422692e92c68a18447b263c9"
+    },
+    {
+      "file": "scripts/sqe/analyse-mutants.mjs",
+      "sha256": "85a23b84597919d165f8416213617bc519bb204766f90e90dfa654861bc1479e"
+    },
+    {
+      "file": "scripts/sqe/custom-mutants.mjs",
+      "sha256": "85e50e919e7ce2edb92cc87daf6253ec9d9403d24a5533680437aaf050b6c521"
+    },
+    {
+      "file": "scripts/sqe/decisions.mjs",
+      "sha256": "5b3aa2814edb2374684c8e7e75e5b4f6e8ee1b934929cd12ec547e5bbf262637"
+    },
+    {
+      "file": "scripts/sqe/demonstrate-regeneration.mjs",
+      "sha256": "e157863c6875fe09481791fbfa7eaab9fb31cc613d5e43a42de91b1986620dc3"
+    },
+    {
+      "file": "scripts/sqe/dependency-check.mjs",
+      "sha256": "aed9c62e71fb739c3f8e014aa6429ca52dbf6d10a2a2709805480c6432ed7982"
+    },
+    {
+      "file": "scripts/sqe/equivalence-proofs.cjs",
+      "sha256": "d1f5bce7f9c52ba36fe001ae6f679c7fbfd769a2b9efd86b20ebf52176ce0b67"
+    },
+    {
+      "file": "scripts/sqe/finalize-records.py",
+      "sha256": "0845221ee2238dc9ca0b52e8c7fa231caa22eed287e2d8f6ab8d3b0674b45f09"
+    },
+    {
+      "file": "scripts/sqe/generate-api-data.mjs",
+      "sha256": "13eeac73204743ec682a98e029c4039c48174e852541d90c6606db07783af1fb"
+    },
+    {
+      "file": "scripts/sqe/inventory.mjs",
+      "sha256": "8681a5c646a51c11b60cfd82e554fe135a31901fb2e80be4b118d03033a2f3dd"
+    },
+    {
+      "file": "scripts/sqe/package.mjs",
+      "sha256": "f98c6417b14a516ab9d84d1ee406ee74518dd2a363652ca92d3b4485d9672d56"
+    },
+    {
+      "file": "scripts/sqe/package.py",
+      "sha256": "221fc017870536044730906ab80953ee57dffa086de4bc27c589d14d1c5adac0"
+    },
+    {
+      "file": "scripts/sqe/performance.mjs",
+      "sha256": "65ef6fdf24cdc44003db99592c93a1722334e3a65ef69ca4f27ae64111f86c3c"
+    },
+    {
+      "file": "scripts/sqe/provenance.mjs",
+      "sha256": "18dc3d9ad91a0beb8c1426c8455dc49392dc234bed42bdf6fbc58e72880217ed"
+    },
+    {
+      "file": "scripts/sqe/report.mjs",
+      "sha256": "8414430491982429a4f5eb947cb7387f698f4f6e2bed38db1d553ef08bb3c49d"
+    },
+    {
+      "file": "scripts/sqe/security.mjs",
+      "sha256": "74d485ce7c43cf59438862ef38f9764e852035933c6798a3b012de4d2ea81eb3"
+    },
+    {
+      "file": "scripts/sqe/sonar.mjs",
+      "sha256": "7bf8c5cc8f37b8097e03575edc25f94a9aa445356dece922d2998dfb56bd67ea"
+    },
+    {
+      "file": "scripts/sqe/verify-phase0.cjs",
+      "sha256": "69368d1a25b96332b4043884d8920e150c915426b74bd0523a746d065a7cd95b"
+    },
+    {
+      "file": "stryker.config.mjs",
+      "sha256": "c9b6f7fb5a608d063516316d7894020f35551b94783b5a4dffd0c498338e3837"
+    },
+    {
+      "file": "tests/team/api/contract.test.mjs",
+      "sha256": "133accfbe8993a0459a5e1610cfecfafdba9c5f666caadb1c384ada1db428d51"
+    },
+    {
+      "file": "tests/team/api/overlap-regression.test.mjs",
+      "sha256": "5e52d1d8b84a9602a15480960aa7ffe3ce52465ae93df8904ffe336570c63636"
+    },
+    {
+      "file": "tests/team/api/session-concurrency.test.mjs",
+      "sha256": "49d915a812cfa95a06b3703d1fda5ac844216f33b37818d4646267ec1815328a"
+    },
+    {
+      "file": "tests/team/api/workflows.test.mjs",
+      "sha256": "962f4fe6eb0bfdca9df2686f9198f0db5b2283e48cd8997147c2735617950cdf"
+    },
+    {
+      "file": "tests/team/e2e/security.spec.cjs",
+      "sha256": "d2ef4cee87e0c5eed547425267f993af089aada679f94cb666cb019c07e964d2"
+    },
+    {
+      "file": "tests/team/e2e/workflows.spec.cjs",
+      "sha256": "8ba17522b93341610af2376380eae1a4efee817d90261377d0df68617a6137ec"
+    },
+    {
+      "file": "tests/team/generated/api-cases.json",
+      "sha256": "e194b6e2fdbf04f7500a33eb85033a5cb16d596f826973629e4d5f037651c6eb"
+    },
+    {
+      "file": "tests/team/helpers/harness.cjs",
+      "sha256": "0c87884d265b21e3e25691c2546a8d5a95c81a5c5a0d30c43d35fdd242601384"
+    },
+    {
+      "file": "tests/team/recovery/persistence.test.mjs",
+      "sha256": "6f2fec38919d1f202565be08bd4e10f0c41a4f59630216ecfd07c502d4bb5245"
+    },
+    {
+      "file": "tests/team/unit/http-errors.test.mjs",
+      "sha256": "ece33c2d88edb228e6b7545624b03f5e9909f179438c60a02fe27dae91cb1033"
+    },
+    {
+      "file": "tests/team/unit/lifecycle.test.mjs",
+      "sha256": "c0b740a1708674897c8e4d984cdceb3aba49da701055813fcf2e7f086a05025c"
+    },
+    {
+      "file": "tests/team/unit/rules.test.mjs",
+      "sha256": "4494be8f09ea99057bd9e2e3b4ee3c60e051bb8aaeceec090ec6dfb66ac112ef"
+    },
+    {
+      "file": "tests/team/unit/session-store.test.mjs",
+      "sha256": "535118d4472253bd18a78a38baa3b34615846cbb7f89ad2cd422f51da297c5fc"
+    },
+    {
+      "file": "views/audit/emails.hbs",
+      "sha256": "9ecdd46d6917f40b65a21d838d5ff8e1062c111e503f792cb37fcfb78f4243ea"
+    },
+    {
+      "file": "views/bankHolidays.hbs",
+      "sha256": "a61888dee7fb439d544b4dba5186eacb69396b05c42c83e341a32ffbd676e4f3"
+    },
+    {
+      "file": "views/calendar.hbs",
+      "sha256": "faafb0850963a592b80e40a966cc7766ad777272e56fc5076ea797ec31effd54"
+    },
+    {
+      "file": "views/dashboard.hbs",
+      "sha256": "eda781a47daa8ae80c15e148cc9ebbf721d70e2ac1fc3dee76223fe76f46e373"
+    },
+    {
+      "file": "views/department/available_supervisors.hbs",
+      "sha256": "482ef2764b003d68bc4b7dfa4201a899d5fe1d57145d198e3cde6f502b42be85"
+    },
+    {
+      "file": "views/department_details.hbs",
+      "sha256": "1ccb014a399a952f19153c49636ea121966c7f32ee09082a21eb8ecf546e6a7d"
+    },
+    {
+      "file": "views/departments_bulk_update.hbs",
+      "sha256": "5fbc86625a1d24c543f271d886c97cc7dbbb0e1d7b32e9c038030cb2904da49d"
+    },
+    {
+      "file": "views/departments_overview.hbs",
+      "sha256": "7036fc7bb0e313f96300cdf2a4ad819ba1fe79651e2fc0f92f63ea5f41895fc9"
+    },
+    {
+      "file": "views/email/add_new_user.hbs",
+      "sha256": "2e6eb31a3d56810b3918d718ccef2b61a6d15b13dbe58bac5222acdfb647f57b"
+    },
+    {
+      "file": "views/email/confirm_registration.hbs",
+      "sha256": "e6f3c011e78906a18999c7c1af5e81ff31f4d971738de33e02c2682c5fa16896"
+    },
+    {
+      "file": "views/email/foobar.hbs",
+      "sha256": "bba3e4f77987f7cb27d15ba208ea42e4d7234384b5cdb657805ad64a28eb71e3"
+    },
+    {
+      "file": "views/email/forgot_password.hbs",
+      "sha256": "1c019e3293571647f49a7bd671e874892bf34b1ff82e928ac8b3236261104f07"
+    },
+    {
+      "file": "views/email/leave_request_cancel_to_requestor.hbs",
+      "sha256": "db5f3a4e3c45bcc4cb8985c11deb7dcc703b1507d75c7a84d6ba3e8f951a6722"
+    },
+    {
+      "file": "views/email/leave_request_cancel_to_supervisor.hbs",
+      "sha256": "cb04e4cf86f80074ad75c4726de7296c3605b133e365e7b36b9d039993034f2f"
+    },
+    {
+      "file": "views/email/leave_request_decision_to_requestor.hbs",
+      "sha256": "bfaf5eebf5341d439fa7ce188db411fb0d93570b307b33b1e60addaaa1104c8c"
+    },
+    {
+      "file": "views/email/leave_request_decision_to_supervisor.hbs",
+      "sha256": "f7fee9aefc554defd57ed27b8972367f57353936d30f0ea664170b80f4b7a218"
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_requestor.hbs",
+      "sha256": "da3b5d6209a565ac12f45bf4792222b26c0345ebf910e6f86f8ee947f6243d99"
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_requestor_autoapprove.hbs",
+      "sha256": "5c9e8404e6069cd5ace7150722a5f77e1519b59c71adceab311cb0bd2d5b65c6"
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_supervisor.hbs",
+      "sha256": "a6227bc8bd167b1681e94ef4b5c7ff174fe36df680b61744ad813a05261789f2"
+    },
+    {
+      "file": "views/email/leave_request_revoke_to_supervisor_autoapprove.hbs",
+      "sha256": "4285f025f74325f9718e88c1afa7d9cbc7d83632aeb07ddf3e0237507b1f41ce"
+    },
+    {
+      "file": "views/email/leave_request_to_requestor.hbs",
+      "sha256": "0f74282ba1d5c3bc0d4998b23cf6a4fb6ccc0058cd7d8ed30440853371e7a306"
+    },
+    {
+      "file": "views/email/leave_request_to_requestor_autoapprove.hbs",
+      "sha256": "f4932e805435200c0918f520cdf1a4c5c06a6200d3b283a5f2ceba8fe5212548"
+    },
+    {
+      "file": "views/email/leave_request_to_supervisor.hbs",
+      "sha256": "9a714ff48f3f4078d9584005e9f901f058d38e52c6629fa56765e24d63469e86"
+    },
+    {
+      "file": "views/email/leave_request_to_supervisor_autoapprove.hbs",
+      "sha256": "83b7a1abeecb4e96208e2cf0faacc10476490f65c2ef90c7e1ee1d34abe11525"
+    },
+    {
+      "file": "views/email/registration_complete.hbs",
+      "sha256": "b74a8c3ea52f19e28d7eb62fc63bfbe4b92d0302b1bea66a2fee84a687dbe574"
+    },
+    {
+      "file": "views/email/reset_password.hbs",
+      "sha256": "67b1be672aa07f687b5247a7a0155f9fd4587b78906659de75f517a776f99cbc"
+    },
+    {
+      "file": "views/email/wrapper.hbs",
+      "sha256": "aca268dd03328ff5131926af34bc4ae7c2475a9b955551152484dabc5eedb226"
+    },
+    {
+      "file": "views/error.hbs",
+      "sha256": "5a9b6a427af38c74d2f2ff79655feb2a804f0655a771336c0d9d926e5ae4a876"
+    },
+    {
+      "file": "views/feeds_list.hbs",
+      "sha256": "cca714457c37afc3e23cec60392fef572c26b7e8e05952348673ce2a8d13fb90"
+    },
+    {
+      "file": "views/forgot_password.hbs",
+      "sha256": "e233487a6927cf303d7c3796999cd4c1171132496b66aa68bfb87a4f8d8c6656"
+    },
+    {
+      "file": "views/general_settings.hbs",
+      "sha256": "9f901f16ff448ad5cacc3f5c916713d031d4839ac0c2c468f65f589255d76aa8"
+    },
+    {
+      "file": "views/index.hbs",
+      "sha256": "e5df2d9cb99ab71f553bbd38009448dafa333824a0345de5c0855e0df62fd686"
+    },
+    {
+      "file": "views/layouts/main.hbs",
+      "sha256": "dee6d3682dd0ffe501739d8a7d949410e3a7ec60a2b58b4c66da389c1f74861c"
+    },
+    {
+      "file": "views/leave/popup_leave_details.hbs",
+      "sha256": "60f381fb115bf3654c7604beb05a3634fd7a06f31fdfac83db7e96111f829011"
+    },
+    {
+      "file": "views/login.hbs",
+      "sha256": "a55b93ccdf9393f69eca8f5716b91fe8d2f58f4efef4c34ffbc8296e21f94daa"
+    },
+    {
+      "file": "views/not_found.hbs",
+      "sha256": "1198959e14491aedf19cb171e8168e192c3673c4d466ffbc0a96427e5ce8b264"
+    },
+    {
+      "file": "views/partials/add_new_bank_holiday_modal.hbs",
+      "sha256": "866a606232b292140e696dfbd917d1578b1502dfe7785e394c76f0d43d13cb52"
+    },
+    {
+      "file": "views/partials/add_new_department_modal.hbs",
+      "sha256": "bad5775dd767f0687df78b8dab57a21b4439146323547ddb193615dfffd8ae02"
+    },
+    {
+      "file": "views/partials/add_new_leave_type_modal.hbs",
+      "sha256": "e0a2fa436529f4200c7fe83a7c70818f502a11f686f210b29c8a0146f551cfb5"
+    },
+    {
+      "file": "views/partials/book_leave_modal.hbs",
+      "sha256": "0cf1744da0a4f0a47e891165fe09aa71394cb38dcf3fc6d21da5bd9f2483a056"
+    },
+    {
+      "file": "views/partials/calendar_cell.hbs",
+      "sha256": "0c1eeddfce4383907b115b2a45150dbc197edeaf788bf79d84811b235a9bf591"
+    },
+    {
+      "file": "views/partials/department_details/general.hbs",
+      "sha256": "b0a567150391bd89a75719fb2a0957babf35af229d8b3085d1fbd4314f577fe9"
+    },
+    {
+      "file": "views/partials/department_details/supervisers_modal.hbs",
+      "sha256": "f1275c0a7bf3433abc0489627f457a11110c9ae85a71ee0c5e4dad18d013df24"
+    },
+    {
+      "file": "views/partials/email/leave_comments.hbs",
+      "sha256": "790a8dbb10cb6a2f970d267b5cb1ec3e36d9c1f05b3712dd251529d512a0b2c2"
+    },
+    {
+      "file": "views/partials/email/link.hbs",
+      "sha256": "68f23a178d0f2bb4cf56c346b22c5c3db1d1f64055efe3e647921d98c74dc684"
+    },
+    {
+      "file": "views/partials/email/requester_allowance.hbs",
+      "sha256": "71096131af1589572852af2cc86e33872adf7a0164675b8d6b4a84de942a5ff0"
+    },
+    {
+      "file": "views/partials/footer.hbs",
+      "sha256": "fdb7cf30d04cc6bb0b959784f95584b0e8bf306462577dac10b9c053abc4f583"
+    },
+    {
+      "file": "views/partials/header.hbs",
+      "sha256": "e0792ea7bf0c84357301a99ba60d27d2f502e8b2503936a1b96aa1da154cf291"
+    },
+    {
+      "file": "views/partials/leave_dates.hbs",
+      "sha256": "c304aa7860b58e156fe13f54b2f3011d60d116a89bb4f46e36356a078ba6f1d8"
+    },
+    {
+      "file": "views/partials/leave_request_detail.hbs",
+      "sha256": "01bd1eece8841cb3f5fcd6a28646b5c71a6faa15fcb0133807cccaa2ae26a2c1"
+    },
+    {
+      "file": "views/partials/options_for_color_picker.hbs",
+      "sha256": "2aef0ca669bd44edc3af895543a307adcf9c4aaaf020d50a503505bc6bcc12e5"
+    },
+    {
+      "file": "views/partials/pager.hbs",
+      "sha256": "fbdead7c570f42200db68ce59250a396259d3dbd72750dca2b1c193fa38399a1"
+    },
+    {
+      "file": "views/partials/remove_company_modal.hbs",
+      "sha256": "98aea7774b2bac7e642df6ac8d5e986f72c8ae056d8a3e35299fb5ce80a0ed69"
+    },
+    {
+      "file": "views/partials/reports/date_range_pretty.hbs",
+      "sha256": "d5eb4311e82846087baffbb2382662db45adda185653fc1ae70222a56d9e9e43"
+    },
+    {
+      "file": "views/partials/schedule_widget.hbs",
+      "sha256": "38c49f5f41b92708b03086475e5018636826c107f8c721722151dfba7af51db1"
+    },
+    {
+      "file": "views/partials/show_flash_messages.hbs",
+      "sha256": "15ed754d309ff2092f5d2587484c9069fc68b16c1c5becf5813b65a5e65c4d32"
+    },
+    {
+      "file": "views/partials/team_view_url_parameters.hbs",
+      "sha256": "0601093fa758b1799e9bfde830309fc3e3246318c91d7b91fb82ba8a5c841fd0"
+    },
+    {
+      "file": "views/partials/user_details/absences.hbs",
+      "sha256": "743db2cbc48ee6c4d410e93c1d9289254ea7db2a448f869a44c7d7c1ece0764f"
+    },
+    {
+      "file": "views/partials/user_details/allowance_breakdown.hbs",
+      "sha256": "a3149737d8bf12e2aed132af6b2710dfb10744ea6d1c5ff67107b4cde4b01f86"
+    },
+    {
+      "file": "views/partials/user_details/breadcrumb.hbs",
+      "sha256": "ac99a8c528dd72b8ea1daccb67870ad3fbc49e3ff316aa171667d4de888a3812"
+    },
+    {
+      "file": "views/partials/user_details/calendar.hbs",
+      "sha256": "905d7a32d20a1277f5f2b2ad70604b1d05c8821ffc530f289c344196c4123514"
+    },
+    {
+      "file": "views/partials/user_details/general.hbs",
+      "sha256": "6cba307cc8b18d9ce742a0ab78a13ec1f383c863affc4be5970a278261dd507c"
+    },
+    {
+      "file": "views/partials/user_details/schedule.hbs",
+      "sha256": "f2444cddd072b9664512d15eb39f08ac3b19d9a01ea8845c727797dbcf0e264e"
+    },
+    {
+      "file": "views/partials/user_requests.hbs",
+      "sha256": "9a7f87b5b924fd6398f9366ce5f02adc3981a28ff8b68cd268176ac00b78aa44"
+    },
+    {
+      "file": "views/partials/user_requests_grouped.hbs",
+      "sha256": "b39c6fc32a2dcf09da2a80efeb0e8e8bd16e1bae9a7fdb9ed40e76883c84a093"
+    },
+    {
+      "file": "views/register.hbs",
+      "sha256": "80126d7c028628085b3692792e300a0337e1aca4d236abc834596d04ed3d58e4"
+    },
+    {
+      "file": "views/report/allowancebytime.hbs",
+      "sha256": "8d4aed5de24efa6d9a91747bb12c3ef5783eb6d99853e63592b636e2ffa4df1f"
+    },
+    {
+      "file": "views/report/index.hbs",
+      "sha256": "4c27a506e01ca42caa70df2c6011e13595ae2171d7537166f612185b021f6efe"
+    },
+    {
+      "file": "views/report/leaves.hbs",
+      "sha256": "e9f5948973b5440772f9e87941ead3a008bda48dc600387d3fa6f96e24e61950"
+    },
+    {
+      "file": "views/requests.hbs",
+      "sha256": "2b3a197fc2ce70c6311bab8127d9bd72a611b9c700991325092ac8d12b032233"
+    },
+    {
+      "file": "views/reset_password.hbs",
+      "sha256": "cefa5ea8003f815c1c0ccff8ed0647e7196222bad16382b285af4c57c57b3bae"
+    },
+    {
+      "file": "views/settings_company_authentication.hbs",
+      "sha256": "0ac18782a3dc4a517a02475a91745475e85b42589f8b68ed570cdf6e82791d7c"
+    },
+    {
+      "file": "views/settings_company_integration_api.hbs",
+      "sha256": "5498253914ec32c2d2799cb30f7ae64ef8b075e264111929ba8bbaef2df219da"
+    },
+    {
+      "file": "views/team_view.hbs",
+      "sha256": "1421b947ece1111ca55a685ba12db187752b52e153cbfd6438b0fa990dfc5909"
+    },
+    {
+      "file": "views/user/popup_user_details.hbs",
+      "sha256": "59089ca480117dedddb72c239250188c4ab08dcf4aac9128267a8801abd600c3"
+    },
+    {
+      "file": "views/user_add.hbs",
+      "sha256": "f6297bd73d4b12362bf71d166183c72c84631058cc533c5fd806f4083229e567"
+    },
+    {
+      "file": "views/user_details.hbs",
+      "sha256": "ebb46e353a98bbaf0064a3a8918c8c96f9fe4064b665adb1d3d16844c123b17f"
+    },
+    {
+      "file": "views/users.hbs",
+      "sha256": "d45245fd1dcad854239ac04ee2a94c479dc27f9a1e8bb696db77b53e5053fdc2"
+    },
+    {
+      "file": "views/users_import.hbs",
+      "sha256": "0c4443e9d8473e187d615ba8e02212314cfe96d3ffbff193dfd31edeec3a0f30"
+    },
+    {
+      "file": "vitest.config.mjs",
+      "sha256": "238e6bf173b65df6ff93b30281a1652dd6c8b7e21b80e58e7fbf6071e3cf2ee6"
+    }
+  ]
+}

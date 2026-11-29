@@ -1,0 +1,63 @@
+{
+  "image": "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1265U",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 34029125632
+  },
+  "fixture": {
+    "additionalEmployees": 25,
+    "historicalLeaves": 100,
+    "pendingLeaves": 10,
+    "thinkTimeSeconds": 0.2
+  },
+  "results": [
+    {
+      "id": "vu1-run1",
+      "vus": 1,
+      "repeat": 1,
+      "startedAt": "2026-11-24T10:31:01.481Z",
+      "endedAt": "2026-11-24T10:32:07.647Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 53.26997595,
+      "requestsPerSecond": 4.066666666666666,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu1-run2",
+      "vus": 1,
+      "repeat": 2,
+      "startedAt": "2026-11-24T10:32:08.423Z",
+      "endedAt": "2026-11-24T10:33:14.606Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 51.93183875,
+      "requestsPerSecond": 4.1,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu5-run1",
+      "vus": 5,
+      "repeat": 1,
+      "startedAt": "2026-11-24T10:33:15.397Z",
+      "endedAt": "2026-11-24T10:34:21.743Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 102.49185299999999,
+      "requestsPerSecond": 17.65,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    }
+  ]
+}

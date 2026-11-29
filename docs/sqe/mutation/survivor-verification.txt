@@ -1,0 +1,56 @@
+MUTATION SURVIVOR VERIFICATION - 29 NOVEMBER 2026
+
+RESULT: PASS within the unchanged configured mutation population and declared
+model/dependency contract. This is not a proof that the application has no bugs.
+
+Fresh standard run: 219 mutants; 214 killed;
+5 survived; raw score 97.72%. Threshold remains 90%.
+Of the previous 11 final survivors, 6 are now
+killed. Every remaining survivor has an explicit contextual equivalence argument.
+No mutant was removed, ignored, marked killed manually or excluded to raise score.
+No production source was changed. No timeout or uncovered result is treated as
+a proven kill. All raw Stryker statuses remain in standard/mutation.json.
+
+ASSERTIONS STRENGTHENED
+- Missing mandatory field: assert the diagnosed field and constructor message.
+- Invalid cancellation: assert the specific non-pending diagnostic and unchanged row.
+- Forbidden direct transition: assert the source-state error and unchanged approver.
+- Leave-type overrun: assert the user-visible type name, correction text and exact
+  excess amount, as well as zero persisted leave records.
+- Preserve a non-default approver on cancellation when no new approver is supplied.
+Tests: rules.test.mjs, lifecycle.test.mjs and mutation-regressions.test.mjs.
+
+REMAINING CONTEXTUAL EQUIVALENTS
+1. Omitted approver: Sequelize omits undefined update properties; original and
+   mutant preserve the same recorded approver. Twelve real SQLite comparisons
+   cover undefined, null and distinct supervisor identities.
+2. Three empty-year-format mutants (at lines 633, 664 and 670): for valid years
+   0001..9999, both formatted values yield the
+   same year through the actual Moment YYYY parser used by get_deducted_days.
+   29997 date checks and direct production-consumer checks for 2026/2027
+   corroborate the source argument, including existing and requested leave.
+3. >0 changed to >=0: numeric zero is already rejected by the preceding truthiness
+   guard; positive and negative numbers produce the same result. Numeric storage
+   is verified against the production model. String zero is outside this claim.
+These arguments depend on the installed ORM/parser and declared data types; they
+are not universal equivalence proofs for arbitrary objects or future code.
+
+EVIDENCE
+final-survivor-review.csv: all 11 former final survivors, current statuses,
+actual killing-test names or the contextual proof reference.
+all-mutant-dispositions.csv: every mutant's actual final disposition.
+survivor-equivalence-proofs.json: executed checks and limitations.
+source-integrity.json and provenance.json: source/test/config hashes and versions.
+standard/mutation.json and index.html: raw current Stryker reports.
+previous-*.json and previous-survivor-analysis.csv: preserved earlier evidence.
+The original >=15-survivor requirement uses the 33 initial survivor analyses;
+the number remaining after improvements need not still be at least 15.
+
+REPRODUCTION
+Run npm run test:mutation with the current tests and unchanged stryker.config.mjs.
+Run node scripts/sqe/prove-survivors.cjs <a-new-output-directory> for the supporting
+equivalence checks. Preserve original raw reports rather than overwrite frozen
+evidence. scripts/sqe/finalize-mutation-audit.mjs checks the archived before/after
+population and refuses any unexplained survivor.
+Custom mutation results are separate and are not newly rerun by this standard audit.
+This does not make the hosted CI gate or release decision green.

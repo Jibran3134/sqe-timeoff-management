@@ -50,8 +50,11 @@ async function main() {
     });
     const base = 'http://127.0.0.1:' + server.address().port;
     for (const email of emails) {
+      const loginPage=await fetch(base+'/login');
+      const initialCookie=loginPage.headers.getSetCookie().map(cookie=>cookie.split(';')[0]).join('; ');
+      const token=/name="_csrf" value="([^"]+)"/.exec(await loginPage.text())[1];
       const response = await fetch(base + '/login', {
-        method: 'POST', body: new URLSearchParams({username: email, password}), redirect: 'manual'
+        method: 'POST',headers:{cookie:initialCookie}, body: new URLSearchParams({username: email, password,_csrf:token}), redirect: 'manual'
       });
       assert.equal(response.status, 302, email + ' login');
       assert.equal(response.headers.get('location'), '/');

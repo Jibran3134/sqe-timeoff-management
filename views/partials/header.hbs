@@ -35,7 +35,7 @@
         <li>
           {{#if logged_user }}
             <li class="dropdown" id="header-notification-dropdown">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-label="Notifications">
                 <span class="fa fa-bell-o"></span>
                 <span class="label label-info notification-badge hidden"></span>
               </a>
@@ -45,7 +45,7 @@
             </li>
             {{#if logged_user.admin }}
             <li class="dropdown hidden-xs">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><span class="fa fa-gears"></span> <span class="caret"></span></a>
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-label="Administration"><span class="fa fa-gears"></span> <span class="caret"></span></a>
               <ul class="dropdown-menu" role="menu">
                 <li><a href="/settings/general/">General</a></li>
                 <li role="separator" class="divider"></li>

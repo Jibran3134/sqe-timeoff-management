@@ -1,0 +1,27 @@
+CI EVIDENCE INTERPRETATION
+
+Team repository must be specified explicitly: GitHub CLI can otherwise choose
+the upstream remote. All records in this folder use Jibran3134's team repository.
+
+8b42ad5: all team tests and all 24 Chromium cases passed on Linux. Its functional
+job failed the subsequent accessibility gate because axe scanned the translucent
+modal during opening. Source a02aa00 waits for Bootstrap's final focus event;
+the complete local authenticated Lighthouse/full-axe rerun then passed. The
+reporting-build job snapshot is an actual capture, not a claim of CI completion.
+
+linux-load-8b42ad5: four real passing Linux workloads; independent series from
+the qualified local 8d7d875 series. Do not pool/average across these environments.
+linux-mutation-8b42ad5: standard mutation plus custom operator/control job PASS.
+
+Earlier custom copies omitted the new OpenAPI fixture, and the Linux k6 user
+could not write the host-mounted summary. Those harness defects were fixed and
+the successful retest artifacts retained. They are not extra MIS product defects.
+browser-date-before preserves the actual wrong end-date submission; corrected
+helper asserts both dates and all 24 cases pass locally and in the Linux retest.
+
+Two superseded duplicate runs 45508861183/45508850126 were canceled after saving
+their completed test/load/mutation outcomes. Remaining jobs were waiting on NVD
+data; cancellation is not a passing security result. The corrected reporting
+build is assessed by its own PR run. Unit coverage and Sonar gates remain FAIL.
+Main protection and PR BLOCKED are actual captured API responses. No merge or
+branch-rule bypass occurred. Pending/running jobs are never counted as passes.

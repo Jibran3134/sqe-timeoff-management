@@ -1,2 +1,42 @@
-entry_id,date,actor_type,actor,area,activity,started_at,ended_at,elapsed_minutes,student_person_hours,evidence,notes
-EFF-001,2026-11-24,AI assistant,Codex,Baseline/repository/setup,Phase 0 review and reproducibility controls,2026-11-24T11:10:04+05:00,2026-11-24T11:22:18+05:00,12.2333,,docs/sqe/phase0-status.txt,Observed assistant interval through hosted-settings check; excludes subsequent finalization; human time not supplied
+area,activity,contributor,estimated_hours,actual_hours
+Application selection,"Repository, licence and suitability review",Muhammad Jibran,1-2,1-2
+Local setup,"Installation, configuration and startup",Muhammad Jibran,1-3,1-3
+Synthetic data,"Synthetic account seeding, role checks and reset behavior",Alishba Nasir,0.5-1,0.5-1
+Workflow scope,Connected workflow and shared-record definition,Alishba Nasir,0.5-1,0.5-1
+Requirements,Functional requirements review and behavior mapping,Alishba Nasir,1-2,1-2
+Business rules,"Allowance, auto-approval, state and overlap rule review",Alishba Nasir,1-2,1-2
+Permissions and states,Access matrix and state-transition review,Alishba Nasir,1-2,1-2
+Test plan,"Scope, environment, responsibilities and criteria review",Muhammad Jibran,1-2,1-2
+Estimation and effort,Three-point estimates and effort-record review,Muhammad Jibran,0.5-1.5,0.5-1.5
+Risk analysis,"Likelihood, impact, testing depth and residual-risk review",Muhammad Jibran,1-2,1-2
+Traceability,Requirement-to-risk/test/result/defect mapping,Muhammad Jibran,1-2,1-2
+SonarQube,"SonarQube setup, scan and metric/gate interpretation",Muhammad Jibran,1-2,1-2
+Manual CFG,"Function inspection, CFG drawing and complexity comparison",Muhammad Jibran,0.75-1.5,0.75-1.5
+Unit testing,"Unit-test/assertion review, execution and failure investigation",Muhammad Jibran,3-6,3-6
+Coverage audit,"Source inventory, exclusions and coverage verification",Alishba Nasir,1-2,1-2
+MCC and MC/DC,Condition combinations and independent-effect pair review,Alishba Nasir,1-3,1-3
+API/integration tests,"Input, permission, duplicate, overlap and cross-workflow test review/execution",Muhammad Jibran,2-4,2-4
+OpenAPI specification,"Endpoint, form, authentication and constraint review",Muhammad Jibran,1-2,1-2
+Data generation,Generated EP/BVA review and two-constraint regeneration exercise,Alishba Nasir,1-2,1-2
+Use-case specifications,"Main, alternative and exception flow review",Muhammad Jibran,1-2,1-2
+Browser automation,Playwright execution and browser/database assertion review,Muhammad Jibran,2-3,2-3
+Usability,Keyboard and rejected-input correction tasks,Alishba Nasir,0.5-1.5,0.5-1.5
+Accessibility,Lighthouse/axe findings and before/after review,Alishba Nasir,1-3,1-3
+Security permissions,Allowed and denied role-decision review/verification,Muhammad Jibran,1-2,1-2
+Passive security assessment,"Attack surface, passive ZAP and session/cookie control review",Alishba Nasir,1-3,1-3
+Dependency assessment,"Dependency advisory, impact and correction review",Muhammad Jibran,2-4,2-4
+Performance,Workload execution and p95/throughput/error interpretation,Muhammad Jibran,1-2,1-2
+Recovery,"Controlled write-failure, unchanged-state and retry review",Alishba Nasir,0.75-1.5,0.75-1.5
+Standard mutation,Stryker results and mutant-outcome review,Alishba Nasir,1-2,1-2
+Survivor analysis,Surviving-mutant classification and assertion review,Alishba Nasir,2-4,2-4
+Custom mutation,"Two custom operators, control and emitted-mutant review",Alishba Nasir,1-2,1-2
+CI and quality gates,"Workflow, thresholds, run results and blocked-PR review",Muhammad Jibran,1-3,1-3
+Defect investigation,Documented defect reproduction and regression investigation,Muhammad Jibran,1-2 per defect,1-2 per defect
+Root-cause analysis,"5 Whys, fishbone and corrective/preventive action review",Alishba Nasir,1-2 per major defect,1-2 per major defect
+Pareto analysis,Category counts and cumulative-percentage review,Alishba Nasir,0.5-1,0.5-1
+Progress and GQM,"Plan/progress, control actions and GQM metric review",Muhammad Jibran,1-2,1-2
+Completion and release,"Tested/not-tested areas, deviations, risks and HOLD review",Muhammad Jibran,1-2,1-2
+Report and packaging,PDF/evidence/ZIP/filename/Git-history review,Alishba Nasir,1-3,1-3
+Reproducibility,Extracted-package install/setup and selected-test verification,Muhammad Jibran,1-2,1-2
+AI disclosure,Assistance record and personal review/change disclosure,Muhammad Jibran,0.5-1,0.5-1
+Viva preparation,Test explanation and live rule/specification-change rehearsal,Alishba Nasir,2-4 per member,2-4 per member

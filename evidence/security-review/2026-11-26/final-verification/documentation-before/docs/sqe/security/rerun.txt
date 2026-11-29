@@ -1,0 +1,81 @@
+SECTION4 REPRODUCTION - POWERSHELL, FROM APPLICATION REPOSITORY ROOT
+
+Prerequisites: project npm ci installation, Node24.19.0/npm11.17.0, Python3,
+local Chrome or installed Playwright Chromium, running Docker Desktop, cached
+pinned scanner images or permission to download them, and network access only
+for public vulnerability metadata. There is no production target variable.
+The app harness starts itself on ephemeral local ports with a temporary SQLite
+database and designated @team.test accounts. No existing demo database is reset.
+
+Keep the assessed evidence intact. Choose a NEW output folder for each rerun:
+
+  $securityRunDir = 'evidence/security-review/2026-11-26-rerun-1'
+  if (Test-Path -LiteralPath $securityRunDir) { throw 'Choose a new evidence folder' }
+  New-Item -ItemType Directory -Path $securityRunDir | Out-Null
+  $zapContainerName = 'sqe-section4-zap-rerun-1'
+
+Start a dedicated passive-only proxy. The port is bound to loopback; the open
+API applies only to this disposable local assessment container. Use an unused
+port if8092 is occupied; change SQE_ZAP_PROXY consistently.
+
+  docker run --detach --name $zapContainerName --publish 127.0.0.1:8092:8080 --add-host host.docker.internal:host-gateway ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config 'api.addrs.addr.name=.*' -config api.addrs.addr.regex=true -config autoupdate.checkOnStart=false
+  $env:SQE_ZAP_PROXY = 'http://127.0.0.1:8092'
+  $env:SQE_SECURITY_OUTPUT = "$securityRunDir/passive"
+  $env:SQE_SKIP_SUPPLEMENTAL_NPM_AUDIT = '1'
+  node scripts/sqe/security.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Passive assessment failed; preserve actual logs' }
+
+The runner sets safe mode and local context before tests, runs the20 existing
+normal workflow cases plus six UI access cases, drains the passive queue and
+requires all workflow URLs, HTML report and empty active/spider scan lists.
+Only source/API configuration/view calls and normal form interactions are used.
+External font traffic is outside the passive scope. JSON and HTML are actual ZAP
+reports. Supplemental npm audit is intentionally skipped; Dependency-Check below
+is the required dependency audit. This does not disable any Dependency-Check gate.
+
+Existing isolated security-control regressions:
+
+  node node_modules/vitest/vitest.mjs run tests/team/unit/user-model.test.mjs tests/team/unit/email-notifications.test.mjs tests/team/unit/validation-session.test.mjs --outputFile.json="$securityRunDir/control-unit-results.json"
+  if ($LASTEXITCODE -ne 0) { throw 'Control regressions failed' }
+
+Fresh strict Dependency-Check (may take several minutes for NVD maintenance):
+
+  $env:SQE_DEPENDENCY_OUTPUT = "$securityRunDir/dependency-check"
+  node scripts/sqe/dependency-check.mjs
+  if ($LASTEXITCODE -ne 0) { throw 'Dependency assessment failed; do not promote stale reports' }
+
+It mounts source read-only, updates the complete NVD mirror, scans the lockfile
+with the pinned13.0.0 image and saves all report formats and execution metadata.
+Do not run two scans against the same H2 database directory concurrently.
+For an empty cache, a full bootstrap can be substantially slower. Keep errors
+as blockers rather than using --noupdate or claiming an old report is fresh.
+
+Derive review indexes only after the measured gates pass:
+
+  python scripts/sqe/review-security.py --evidence-dir $securityRunDir
+
+This indexes all checked packages and flagged advisory associations, applies
+documented source/feature policies, writes docs/sqe/security/*.csv and creates
+assessment-summary.json plus manifest.json in the chosen evidence folder.
+It asserts six passing UI access records,26 proxied cases,31-or-more passing
+control unit cases, local safe scope, no active/spider scans, a drained passive
+queue and a completed exact-lockfile dependency report. It fails on missing
+evidence rather than manufacturing results. Review counts and changed vendor
+advisories manually when rerunning later; policies are an initial assessment,
+not automatic risk acceptance. Derived doc indexes will point to the new run;
+the original dated raw evidence stays intact.
+
+Stop only the assessment container you created:
+
+  docker stop $zapContainerName
+  Remove-Item Env:SQE_ZAP_PROXY,Env:SQE_SECURITY_OUTPUT,Env:SQE_SKIP_SUPPLEMENTAL_NPM_AUDIT,Env:SQE_DEPENDENCY_OUTPUT -ErrorAction SilentlyContinue
+
+A quick UI-only rerun can use the same new output folder without a proxy:
+  $env:SQE_SECURITY_OUTPUT = "$securityRunDir/ui-only"
+  $env:SQE_PLAYWRIGHT_JSON_OUTPUT = "$securityRunDir/ui-only/playwright-results.json"
+  node node_modules/playwright/cli.js test tests/team/e2e/defensive-security.spec.cjs --project=chromium
+This verifies six normal permission cases but does not replace a proxied run.
+
+No merge, deployment, production scanner or external-target test is implied.
+Students must independently rerun and explain the records; open findings require
+corrections/retests or explicit authorized residual-risk decisions.

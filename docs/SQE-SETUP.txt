@@ -1,3 +1,12 @@
+SESSION CONFIGURATION UPDATE -26 NOVEMBER2026
+Local development generates process-local random session signing material.
+Production requires SESSION_SECRET with at least32 bytes of random entropy;
+SESSION_PREVIOUS_SECRETS supports rotation. HttpOnly/SameSite=Lax are explicit;
+Secure is enabled in production. Configure TRUST_PROXY_CIDRS only for known TLS
+proxy networks. See docs/sqe/security/remediation-2026-11-26.txt. No real deployment
+secret is included in this repository. Restart invalidates unconfigured local
+sessions; persistent multi-process deployments must share configured keys.
+
 SQE PROJECT: LOCAL DEVELOPMENT
 
 Scope: Leave requests and supervisor approval/rejection.

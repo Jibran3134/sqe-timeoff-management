@@ -1,0 +1,14 @@
+DEF-004: Employees cannot see rejected requests in their history
+Severity: Major. Priority: P2. Risk: R06/R08. Requirements: FR09/FR12.
+Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.
+Action: employee submits; authorized supervisor rejects; employee opens /requests/.
+Expected: the employee can see the supervisor's decision. The request template
+already has a Rejected display.
+Observed: persisted status is 3, but the employee page has no rejected record.
+Evidence: evidence/functional/before/baseline-tests.json API-FLOW reject failure.
+Root cause: the history route loads only active records, so rejected requests are left out.
+Correction: show the employee's full request history, including final states. Label
+canceled and pending-revocation states correctly; calculate allowance from active
+states only.
+Prevention: browser and workflow tests check that the same rejected record ID appears.
+Status at capture: reproducible; fix not yet applied.

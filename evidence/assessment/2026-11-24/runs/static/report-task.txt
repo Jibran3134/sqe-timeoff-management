@@ -1,0 +1,6 @@
+projectKey=sqe-timeoff-management
+serverUrl=http://127.0.0.1:9000
+serverVersion=26.11.0.134175
+dashboardUrl=http://127.0.0.1:9000/dashboard?id=sqe-timeoff-management
+ceTaskId=d07735c1-1f1d-4c9c-b633-1df6f2fdf622
+ceTaskUrl=http://127.0.0.1:9000/api/ce/task?id=d07735c1-1f1d-4c9c-b633-1df6f2fdf622

@@ -1,0 +1,28 @@
+INDIVIDUAL VALIDATION — MUST BE PERFORMED BY THE STUDENTS
+
+1. Each member identifies their own actual commits, owned area and AI-assisted
+   work they personally reviewed/changed. No fabricated second-member activity.
+2. Rerun a chosen unit/API/browser test; explain precondition, stimulus, oracle,
+   rejection postcondition and why a status-only check is insufficient.
+3. Explain allowance from active records, half-day boundaries, index-vs-user-ID,
+   five-state lifecycle and approved revocation stored as rejected.
+4. Show updated CFG.png: N=5/E=5/P=1 gives M=2, matching Sonar
+   complexity=2/functions=1. Explain short-circuit OR. See static-analysis.txt.
+   Explain full MCC and independent MC/DC pairs, including infeasible combinations.
+5. Change annual allowance and type limit in OpenAPI exercise; predict generated
+   below/at/above data and acceptance; install fixture policy, regenerate, rerun.
+6. Predict failure of a business-rule change before modifying it; show the
+   regression and relevant mutation/coverage/Sonar/required gate without bypasses.
+7. Explain two custom operators and one surviving equivalent vs killable mutant;
+   show actual original/rerun reports and contextual equivalence proof.
+8. Explain two defect RCAs, Pareto's small sample, severity vs priority, lifecycle,
+   risk scores/residual risk, PERT estimate vs actual and GQM denominators.
+9. Show keyboard/correction task and authenticated axe/Lighthouse before/after;
+   explain user impact and deduplication, not merely tool scores.
+10. Show ZAP safe/passive mode and actual traffic, four access decisions, cookie
+    flags without values, dependency versions, the completed local NVD scan and the separate hosted H2 ownership failure.
+11. Explain all four k6 runs, steady window, p95/RPS/unexpected failure definitions,
+    isolated identical fixture/build, and recovery's persisted no-duplicate oracle.
+12. Defend the HOLD decision and every remaining risk/submission gap; do not
+    claim 100% coverage or a green full PR when actual evidence contradicts it.
+13. Validate final roll-number/section names, public GitHub link and .git in ZIP.

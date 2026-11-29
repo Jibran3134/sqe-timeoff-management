@@ -1,4 +1,4 @@
-impact_backslash_likelihood,1,2,3,4,5
+serious-impact(rows)/likelihood(columns),1,2,3,4,5
 5 (highest),1x5=5,2x5=10,3x5=15,4x5=20 R01 R03 R07 R11,5x5=25
 4,1x4=4,2x4=8,3x4=12 R06 R10 R13,4x4=16 R04 R05,5x4=20 R02 R12
 3,1x3=3,2x3=6,3x3=9 R08 R09,4x3=12,5x3=15

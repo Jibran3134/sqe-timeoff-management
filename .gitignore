@@ -9,3 +9,15 @@ node_modules/
 *.sqlite-wal
 *.sqlite-shm
 evidence/phase0/runs/
+.sqe/
+.stryker-tmp/
+coverage/
+/playwright-report/
+test-results/
+dist/
+.scannerwork/
+evidence/runs/
+tests/team/generated/
+/evidence-baseline-*.log
+/evidence-postfix-tests.log
+__pycache__/

@@ -1,4 +1,4 @@
-UPSTREAM AND LOCAL SETUP BASELINE
+UPSTREAM AND LOCAL SETUP
 
 Upstream URL: https://github.com/timeoff-management/timeoff-management-application
 Exact original SHA: 5b1c1be08038e606bdd6ac5337c937847af1aa11
@@ -8,12 +8,12 @@ LICENSE SHA256: 9f8365c72944ef0dd9c6b3abceb107903104bc924a7e4ffd58e7f22cf07642b3
 Local setup SHA: e5ab04bec4b4553cdd2db024e1d0f684041f8891
 Phase 0 branch: sqe/phase-0-baseline
 
-Source of truth is this application's Git repository, not the enclosing workspace.
-Upstream history remains an ancestor; it has not been replaced or flattened.
+This application's Git repository is the source of truth, not the enclosing
+workspace. The upstream history remains in Git; it was not replaced or flattened.
 The setup commit changes dependencies, demo database selection, setup helpers,
-verification, ignore rules and documentation. It does not fix leave business rules.
-Historical assessment used a separate runtime adapter; current setup uses direct
-sqlite3 installation. Do not conflate historical and new results.
+verification, ignore rules and documentation. It does not change leave business
+rules. Historical assessment used a separate runtime adapter; the current setup
+installs sqlite3 directly. Keep historical and current results separate.
 
 REPRODUCE LOCAL SETUP
   Node 24.19.0 and npm 11.17.0; development environment (NODE_ENV unset/development).
@@ -45,8 +45,8 @@ HISTORY CHECKS
   git merge-base --is-ancestor 5b1c1be08038e606bdd6ac5337c937847af1aa11 HEAD
   git log --oneline --decorate
   git diff 5b1c1be08038e606bdd6ac5337c937847af1aa11..HEAD -- lib/ t/ LICENSE
-The last command should show no business-source/upstream-test/licence changes at
-Phase 0. Later intentional changes must be documented in their own defect PRs.
+At Phase 0, the last command should show no changes to business source, upstream
+tests or the licence. Document later intentional changes in their defect PRs.
 
-Before packaging, include .git and the preservation tag in the ZIP and verify
-actual history. A source-only download does not satisfy the Git-history requirement.
+Before packaging, include .git and the preservation tag in the ZIP, then verify
+the history. A source-only download does not meet the Git-history requirement.

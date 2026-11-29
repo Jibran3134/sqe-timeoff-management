@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-11-26T19:07:17.376780+00:00",
+  "testedRuntimeFiles": 220,
+  "applicationConfigurationViewsTestsUnchanged": true,
+  "documentedReportOnlyDelta": [
+    "Only report generator date text changed; verified by actual final report rendering"
+  ],
+  "comparisonPassed": true
+}

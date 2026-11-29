@@ -1,0 +1,167 @@
+name: SQE quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  functional:
+    name: All team tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run data:generate
+      - run: npm run test:team
+      - run: npm run test:e2e
+      - run: npm run test:accessibility
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-evidence
+          path: |
+            evidence/runs/
+            playwright-report/
+            test-results/
+  coverage:
+    name: Full server coverage 100 percent
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: coverage-evidence, path: coverage/}
+  mutation:
+    name: Mutation 90 percent and custom operators
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:mutation
+      - run: npm run test:custom-mutants
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mutation-evidence, path: evidence/runs/mutation/}
+  sonar:
+    name: SonarQube quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: coverage
+    if: always()
+    services:
+      sonar:
+        image: sonarqube@sha256:7b2296713a92b8ea0dd7a083a25faadc59376c9a1e6daf2744a89711c54ea1ba
+        ports: ['9000:9000']
+        env:
+          SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: {name: coverage-evidence, path: coverage}
+      - name: Scan isolated Sonar service and require its quality gate
+        env:
+          SONAR_HOST_URL: http://127.0.0.1:9000
+        run: node scripts/sqe/sonar.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: sonar-evidence, path: evidence/runs/static/}
+  quality-gate:
+    name: Required SQE gate
+    if: always()
+    needs: [functional, coverage, mutation, sonar, security, performance, https]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every assessment check to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: node -e 'const r=JSON.parse(process.env.RESULTS); if(Object.values(r).some(v=>v.result!=="success")) process.exit(1)'
+  security:
+    name: Passive security and dependency assessment
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start a dedicated safe-assessment proxy
+        run: docker run --detach --name sqe-zap-ci --publish 127.0.0.1:8091:8080 --add-host host.docker.internal:host-gateway ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.disablekey=true -config 'api.addrs.addr.name=.*' -config api.addrs.addr.regex=true
+      - run: npm run scan:security
+        env: {SQE_ZAP_PROXY: 'http://127.0.0.1:8091'}
+      - name: Restore NVD database (scanner still refreshes before assessment)
+        uses: actions/cache@v4
+        with:
+          path: .sqe/dependency-check13-mirror-data
+          key: dependency-check13-mirror-0e8f69ad-${{ github.run_id }}
+          restore-keys: dependency-check13-mirror-0e8f69ad-
+      - name: Bootstrap a cold cache from the complete validated NVD database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f .sqe/dependency-check13-mirror-data/odc.mv.db ]; then
+            gh release download sqe-nvd-cache-2026-11-25 --repo "$GITHUB_REPOSITORY" --pattern dependency-check13-nvd-2026-11-25.tar.gz --dir .sqe
+            echo 'c7c3b85bba1627a83554b894f14c566db37ff7f3eae30eac68628792efe4594d  .sqe/dependency-check13-nvd-2026-11-25.tar.gz' | sha256sum --check
+            mkdir -p .sqe/dependency-check13-mirror-data
+            tar -xzf .sqe/dependency-check13-nvd-2026-11-25.tar.gz -C .sqe/dependency-check13-mirror-data
+          fi
+      - run: npm run scan:dependencies
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: security-evidence, path: evidence/runs/security/}
+  performance:
+    name: Four workloads and recovery evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - run: npm run test:performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: performance-evidence, path: evidence/runs/performance/}
+  https:
+    name: Production HTTPS and proxy verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24.19.0, cache: npm}
+      - run: npm install --global npm@11.17.0
+      - run: npm ci
+      - name: Generate isolated assessment certificate
+        run: |
+          mkdir -p .sqe/tls
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout .sqe/tls/key.pem -out .sqe/tls/cert.pem -days 2 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'
+      - run: node scripts/sqe/verify-https.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: https-evidence, path: evidence/runs/https/}

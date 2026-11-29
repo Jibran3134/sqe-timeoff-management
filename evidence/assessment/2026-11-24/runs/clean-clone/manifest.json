@@ -1,0 +1,160 @@
+{
+  "runId": "2026-11-24T11-14-03-595Z",
+  "startedAt": "2026-11-24T11:14:03.596Z",
+  "timezone": "Asia/Karachi",
+  "purpose": "Phase 0 setup verification; not assignment functional-test credit",
+  "environment": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "architecture": "x64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-1265U",
+    "logicalCpus": 12,
+    "totalMemoryBytes": 34029125632
+  },
+  "steps": [
+    {
+      "name": "versions",
+      "command": "npm --version",
+      "startedAt": "2026-11-24T11:14:03.917Z",
+      "endedAt": "2026-11-24T11:14:04.283Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "versions.log"
+    },
+    {
+      "name": "install",
+      "command": "npm ci --offline=false --no-audit --no-fund",
+      "startedAt": "2026-11-24T11:14:04.285Z",
+      "endedAt": "2026-11-24T11:15:08.303Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "install.log"
+    },
+    {
+      "name": "seed-first",
+      "command": "npm run db:seed",
+      "startedAt": "2026-11-24T11:15:08.304Z",
+      "endedAt": "2026-11-24T11:15:11.212Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "seed-first.log"
+    },
+    {
+      "name": "seed-repeat",
+      "command": "npm run db:seed",
+      "startedAt": "2026-11-24T11:15:11.213Z",
+      "endedAt": "2026-11-24T11:15:14.139Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "seed-repeat.log"
+    },
+    {
+      "name": "setup",
+      "command": "npm run test:setup",
+      "startedAt": "2026-11-24T11:15:14.139Z",
+      "endedAt": "2026-11-24T11:15:21.433Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "setup.log"
+    },
+    {
+      "name": "upstream-units",
+      "command": "npm run test:upstream",
+      "startedAt": "2026-11-24T11:15:21.433Z",
+      "endedAt": "2026-11-24T11:15:25.689Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "upstream-units.log"
+    },
+    {
+      "name": "sass",
+      "command": "node node_modules/sass/sass.js --no-source-map scss/main.scss <run>/style-check.css",
+      "exitCode": 0,
+      "log": "sass.log"
+    },
+    {
+      "name": "startup",
+      "command": "node bin/wwww (exact npm start entrypoint)",
+      "startedAt": "2026-11-24T11:15:26.230Z",
+      "endedAt": "2026-11-24T11:15:29.191Z",
+      "port": 64483,
+      "passed": true,
+      "shutdown": "Owned child terminated after HTTP assertions",
+      "termination": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "log": "startup.log"
+    },
+    {
+      "name": "reset-after-startup",
+      "command": "npm run db:reset",
+      "startedAt": "2026-11-24T11:15:29.191Z",
+      "endedAt": "2026-11-24T11:15:33.705Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "reset-after-startup.log"
+    },
+    {
+      "name": "seed-after-reset",
+      "command": "npm run db:seed",
+      "startedAt": "2026-11-24T11:15:33.705Z",
+      "endedAt": "2026-11-24T11:15:36.412Z",
+      "exitCode": 0,
+      "signal": null,
+      "log": "seed-after-reset.log"
+    }
+  ],
+  "sourceCommit": "afc3aa87dc2f5b974310b0550f68c549774465ec",
+  "initialGitStatus": "",
+  "finalGitStatus": "",
+  "status": "PASS",
+  "endedAt": "2026-11-24T11:15:36.523Z",
+  "files": [
+    {
+      "file": "install.log",
+      "sha256": "73eae87053e54bb5117018bc104040d10783fd510bd9bfac850fe4f148b78db2"
+    },
+    {
+      "file": "reset-after-startup.log",
+      "sha256": "46c05155c07dd6ec1ce0ff4e92d70ff37ff2ceb24a70f2e644f4725e0cb00ce2"
+    },
+    {
+      "file": "sass.log",
+      "sha256": "3cadabec897fd961a14ae0f164fbcc2d872da835fd7c259079ac6fab44594c72"
+    },
+    {
+      "file": "seed-after-reset.log",
+      "sha256": "663f04f3b5acbbefac41aefc9f80ad54e4f1e20ca85bc661f4b324a180eb5951"
+    },
+    {
+      "file": "seed-first.log",
+      "sha256": "973e369da7c0f47773b2b07c380a02c51e5e50934de843f8ae418e6c8a9dcf2d"
+    },
+    {
+      "file": "seed-repeat.log",
+      "sha256": "663f04f3b5acbbefac41aefc9f80ad54e4f1e20ca85bc661f4b324a180eb5951"
+    },
+    {
+      "file": "setup.log",
+      "sha256": "dda58d892baaae92ee8458e7abe98911bf4826e14c000414ed71349d6219f4d8"
+    },
+    {
+      "file": "startup.log",
+      "sha256": "7519359846619f3163ab5072f53cbcfebf40e1fe8dd16896a00a450bd07758d0"
+    },
+    {
+      "file": "style-check.css",
+      "sha256": "0a6ad29b514fec21324b6b3b2c6cebbd6960067fa0718310d0cbc627ddde41dc"
+    },
+    {
+      "file": "upstream-units.log",
+      "sha256": "eda663a0cce2ca56fb3beba075b084f9766ec74f457a11125656c420f513ace8"
+    },
+    {
+      "file": "versions.log",
+      "sha256": "702c3890673ca155ba3fd382d6556a5765410e8b4ddfc4774723890447218b35"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+CURRENT SOURCE / FINAL SUBMISSION
+Use submission-rerun.txt for the latest post-remediation source. It qualifies
+all 30 browser cases through safe ZAP and prepares the official group filenames.
+The older 26-November Section 4 verifier targets its original pre-remediation
+snapshot; do not use its no-source-change assertion against intentional fixes.
+Raw historical evidence is preserved. Current risk disposition: security/remediation.csv.
+
+SQE AUTOMATION RUNBOOK
+Pinned runtime: Node 24.19.0, npm 11.17.0. Run from the application repository.
+Read completion-report.txt and technical-blockers-2026-11-25.txt for current
+results and unresolved requirements. Legacy MD5 users must request password reset;
+SMTP must use an implicit TLS endpoint with a valid certificate (normally465).
+
+  npm ci
+  npm run inventory
+  npm run data:generate
+  npm run test:team
+  npm run test:coverage
+  npm run test:coverage:aggregate
+  npm run test:e2e
+  npm run data:demonstrate
+  npm run test:mutation
+  npm run test:custom-mutants
+
+test:team regenerates and uses saved OpenAPI data. test:coverage runs unit tests
+only and checks full-server coverage; aggregate also includes API, integration
+and recovery tests. Both keep the 100% statement/branch threshold and fail when
+coverage is short; they do not report an incomplete result as a pass. Upstream
+npm run test:upstream checks compatibility only. API/recovery and Playwright tests
+use their own temporary SQLite files, never the interactive demo database. Tests
+clear native CommonJS model/Passport caches between spec files so a reused worker
+does not retain a closed database.
+
+Browser: locally uses installed Chrome; Linux CI installs Playwright Chromium.
+Set PLAYWRIGHT_CHROMIUM_EXECUTABLE if an explicit browser path is required.
+Playwright reports go to playwright-report/, test-results/ and evidence/runs/.
+
+ACCESSIBILITY
+  npm run test:accessibility -- before
+  [apply a documented screen correction]
+  npm run test:accessibility -- after
+Run before and after against the correct source versions; rerunning "before" on
+already-fixed code does not recreate the original baseline. Preserved genuine
+before data is included in the final evidence snapshot. Scripts authenticate,
+run full axe and Lighthouse accessibility/best-practices/SEO on key screens,
+and check that Lighthouse did not silently scan login. An improved modal can
+pass while other screens still contain lower-priority findings.
+
+LOCAL SERVICES (Docker engine required)
+  docker compose -f compose.sqe.yml up -d
+  npm run scan:sonar
+  npm run scan:security
+  docker compose -f compose.sqe.yml stop
+Fresh clones create a separate Sonar service. Local service credentials are
+generated into ignored .sqe/sonar-auth.json; never commit/copy that file. A token
+from a different server cannot be reused after replacing its data. The original
+execution used owned containers sqe-sonarqube and sqe-zap; do not run another
+compose stack on their occupied ports. Images are digest-pinned.
+ZAP is localhost-only, mode safe, passive enabled; active scan/spider is never
+called. Its API client uses Host: zap across the port mapping. Browser workflow
+traffic is proxied to the synthetic host; cookies are not exported with values.
+
+DEPENDENCY CHECK
+  npm run scan:dependencies
+It runs the pinned OWASP Dependency-Check image against package-lock.json and
+uses ignored .sqe/dependency-check13-mirror-data and the complete OWASP-maintained
+NVD JSON2.0 feed mirror. No API key is required. CI restores its database cache
+and bootstraps a missing database from the checksum-pinned complete snapshot
+listed in nvd-cache-bootstrap.json. Updates remain enabled; 90 minutes is the
+maximum scan timeout rather than a replacement for successful qualification. A signal,
+refresh/CVE processing error, absent JSON report or empty inventory fails the
+check. Never treat stale cached data after a failed update as a qualified scan.
+The npm audit JSON in the security evidence is supplemental and its advisory
+entry counts are not independently verified exploit counts.
+
+PERFORMANCE — ISOLATE THE MACHINE
+Stop scanners/mutation/browser jobs before measuring. Run:
+  npm run test:performance
+The script records four separate k6 OSS runs: 1 VU twice and 5 VUs twice, each
+5s warm-up +60s steady state, fixed seed and think time. It asynchronously starts
+k6 so the application's event loop keeps serving. Each VU has its own session;
+only real authenticated queue responses count as successes. Do not adjust the
+500ms/<1% targets after seeing a failed run. Raw output and per-run metrics remain.
+
+RECORDS / REPORT / PACKAGE
+  node scripts/sqe/equivalence-proofs.cjs
+  python scripts/sqe/finalize-records.py
+  npm run report
+  npm run package:sqe
+Reports/packages are DRAFT/HOLD until mandatory gaps and group identifiers are
+resolved. The ZIP includes .git, licence, source and collected evidence, excluding
+credentials, caches, node_modules and SQLite files. Preserve the exact application
+source SHA/hash manifest; later report commits do not retroactively rewrite a run.
+Do not publish/merge/deploy by bypassing the required gate.
+
+SECTION 4 DEFENSIVE ASSESSMENT - 26 NOVEMBER CURRENT RECORD
+See security/section4-assessment.txt for the completed/failed/pending checklist
+and security/rerun.txt for exact PowerShell commands with new output directories.
+Six normal UI role cases supplement the four historical endpoint checks. The 26
+selected workflow/UI cases passed through locally scoped safe/passive-only ZAP;
+31 existing security-control unit cases passed. Dependency-Check 13 completed
+with 1078 dependency entries and 58 flagged entries; 212 advisory associations
+were reviewed. Actual HTML/JSON reports and a checksum
+manifest are under evidence/security-review/2026-11-26/. Derived indexes:
+  python scripts/sqe/review-security.py
+This command validates/indexes measured evidence; it does not rerun the scanners.
+No production code/library changes, external-target tests, active scans or exploit
+claims are implied. Open controls and dependency corrections retain HOLD.
+
+VIVA
+Every member must review, rerun and explain their own work. Generated documents,
+AI assistance and another member's commits do not prove individual contribution.
+Follow viva-checklist.txt and preserve all prompts.
+EVIDENCE AND DRAFT DELIVERABLES (24 NOVEMBER IMPLEMENTATION)
+25-November update: npm run test:coverage now PASSES at 100 percent for statements,
+branches, functions and lines across all 64 server files (407 unit tests).
+Its post-check verifies every source file is present and fully covered; no scope
+exclusions or threshold reduction. See coverage-qualification-2026-11-25.txt.
+Full regression: 556 team tests, 24 browser cases and 61 upstream units pass.
+The following 24-November totals are historical, preserved for comparison:
+Local final checks: 245 team tests (including 96 unit tests), 24 browser cases,
+five custom mutants killed with passing control, selected-source standard mutation
+94.98 percent, four qualifying load runs and before-write recovery pass.
+Required full-server unit gate still FAILS: 30.31 percent statements / 15.59
+percent branches. Sonar quality gate fails; NVD Dependency-Check blocked. HOLD.
+
+node scripts/sqe/validate-evidence.mjs validates live local artifact consistency.
+python scripts/sqe/finalize-records.py derives findings and uncovered-file records.
+npm run report generates the PDF/HTML and measured assessment summary under dist/.
+It uses new local reports when present and the preserved assessment snapshot when
+absent. The snapshot is historical evidence; regeneration does not rerun scanners.
+Python 3 and Playwright Chromium/local Chrome are required for report generation.
+python scripts/sqe/collect-evidence.py freezes actual local artifacts ONCE into
+evidence/assessment/2026-11-24 and refuses to overwrite an existing snapshot.
+Commit that snapshot and all source before npm run package:sqe. Packaging includes
+tracked source/evidence and .git; it excludes credentials/cache/live SQLite files.
+ZIP CRC checks and PDF/ZIP SHA256SUMS.txt are produced. Official section/roll-number
+filenames remain pending. Do not merge around the required quality gate.
+

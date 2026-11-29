@@ -1,0 +1,30 @@
+Complete the SQE assessment tooling and fix verified leave-management defects
+
+25 November coverage qualification:407 unit tests pass with100 percent statements,
+branches, functions and lines across all64 server files. The existing100/100
+threshold and full include list are unchanged. GitHub's Linux coverage job also
+passes for source416374667d2985d0394cdf87f8580220704a7825:
+https://github.com/Jibran3134/sqe-timeoff-management/actions/runs/45566459022/job/139042351164
+
+Full regression:556 team tests,24 browser cases and61 upstream unit tests pass.
+Standard mutation94.98 percent and all five custom mutants killed after a passing
+control. Coverage-driven fixes contain authentication/reset/schedule/update error
+paths and safe calendar metadata fallbacks. Detailed behavior, test design and
+unreachable-code rationale:docs/sqe/coverage-qualification-2026-11-25.txt.
+Coverage is now qualified; overall release remains HOLD for outstanding static,
+security/NVD and submission/individual-validation requirements. No gate bypass.
+
+The team baseline independently reproduces four defects: forbidden revocation
+transitions, invalid employee-index fallback, missed enclosing overlaps, and
+invisible rejected decisions. The initial commit intentionally retains the real
+failing tests; subsequent commits implement fixes and retain raw before/after data.
+
+Scope: leave submission and supervisor decisions, plus lifecycle/permission
+support. Team tests are separate from upstream t/. Full server statement/branch
+coverage remains a 100% requirement and the standard mutation target remains 90%.
+Red qualification gates are not bypassed or reported as complete.
+
+Linked issues: #1, #2, #3, #4, #6. Risks: R01–R13. Requirements: FR01–FR12, BR01–BR04.
+Evidence and current completion status are maintained in docs/sqe/ and evidence/.
+Authorship: implementation assisted by Codex; human validation, actual student
+effort and second-member contributions must be recorded honestly in the AI log.

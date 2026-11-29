@@ -1,0 +1,10 @@
+/* Contrast and keyboard corrections verified with full axe and Lighthouse scans. */
+a, .main-row_header { color: #245b85; }
+.navbar-default .navbar-brand, .navbar-default .navbar-nav > li > a { color: #555; }
+.text-muted { color: #666; }
+.btn-success, .btn-success:hover, .btn-success:focus { background-color: #237536; border-color: #1b612b; color: #fff; }
+.btn-info, .btn-info:hover, .btn-info:focus, .label-info { background-color: #17637a; border-color: #124e61; color: #fff; }
+.btn-warning, .btn-warning:hover, .btn-warning:focus { background-color: #865d11; border-color: #6e4c0d; color: #fff; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #174e7a; outline-offset: 2px;
+}

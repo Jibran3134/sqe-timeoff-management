@@ -5,7 +5,7 @@ var test             = require('selenium-webdriver/testing'),
     By               = require('selenium-webdriver').By,
     expect           = require('chai').expect,
     _                = require('underscore'),
-    Promise          = require("bluebird"),
+    Bluebird          = require("bluebird"),
     until            = require('selenium-webdriver').until,
     register_new_user_func = require('../t/lib/register_new_user'),
     login_user_func        = require('../t/lib/login_with_user'),
@@ -78,14 +78,14 @@ describe('Collect remaining days for employees', function(){
       driver
         .findElements(By.css('tr[data-vpp-user-row]'))
 
-        .then(els => Promise.map(els, el => {
+        .then(els => Bluebird.map(els, el => {
           let user_id;
 
           return el.getAttribute('data-vpp-user-row')
-            .then(u_id => Promise.resolve( user_id = u_id ))
+            .then(u_id => Bluebird.resolve( user_id = u_id ))
             .then(() => el.findElement(By.css('td.vpp-days-remaining')))
             .then(el => el.getText())
-            .then(days => Promise.resolve( report[ user_id ] = days ));
+            .then(days => Bluebird.resolve( report[ user_id ] = days ));
         }, { concurrency : 0 }))
 
         .then(() => done())

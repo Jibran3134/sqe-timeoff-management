@@ -14,16 +14,25 @@ is claimed. All 22 historical/current evidence file hashes survived Git checkout
 PENDING: registration evidence, student identities/section/deadline, accepted
 ownership and human review. Required CI/branch gates await later tooling phases.
 
-GQM SNAPSHOT
-  Requirements: 12 candidate FRs in roadmap; final source-backed basis pending.
-  Requirement execution/PASS coverage: N/A for qualification; no team requirement
-  suite is baselined/executed yet. Setup/upstream checks are not substituted.
-  Validated new-baseline product defects: none triaged yet; one historical
-  canceled/revoke candidate awaits reproduction. No new GitHub issue exists.
-  Defect density: N/A, source KLOC scope and qualification testing not established.
-  Reopen rate: N/A, no defects submitted for retest (zero denominator).
-  Unit statement/branch coverage and mutation: not measured.
-  Estimated total: 215.7 hours +25% reserve ~=270 hours; actual student hours unknown.
+GQM - SIMPLE PROGRESS MEASURES
+GQM means Goal, Question, Metric. It is a way to check progress by setting a
+goal, asking a question about it, and recording a number or result.
+
+Goal: Track project and testing progress honestly.
+
+- Requirements: The roadmap lists 12 possible requirements. The final list,
+  checked against the source code, is not ready yet.
+- Requirement test results: Not measured yet. The team's requirement tests have
+  not been set up and run. Setup checks and old project tests do not count.
+- Confirmed defects: No new defects have been checked and confirmed yet. One old
+  report about revoking canceled leave still needs to be reproduced. No new
+  GitHub issue has been filed.
+- Defects per 1,000 lines of code: Not measured yet because the code scope and
+  full testing are not set.
+- Reopened defects: Not measured yet because no defect has been sent for retesting.
+- Code coverage and mutation score: Not measured yet.
+- Time estimate: 215.7 hours, plus a 25% reserve (about 270 hours total).
+  Actual student work hours are not known.
 
 CONTROL ACTIONS
   R13: team-owned private origin is configured; preserve disabled upstream push.

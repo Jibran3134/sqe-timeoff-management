@@ -1,0 +1,78 @@
+{
+  "adaptation": "SQLite 5.1.7 injected; original app source unchanged; isolated synthetic database",
+  "results": [
+    {
+      "name": "Browser login and calendar render for employee and supervisor",
+      "status": "PASS",
+      "observed": "Both authenticated calendars rendered"
+    },
+    {
+      "name": "Allowance rejection leaves persistent records unchanged",
+      "status": "PASS",
+      "observed": "Over-limit booking rejected; no new leave row"
+    },
+    {
+      "name": "Browser employee submits leave; persistent pending record created",
+      "status": "PASS",
+      "observed": {
+        "leaveId": 1,
+        "status": 1
+      }
+    },
+    {
+      "name": "Repeated overlapping booking creates no duplicate",
+      "status": "FAIL",
+      "observed": "Expected values to be strictly equal:\n\n2 !== 1\n"
+    },
+    {
+      "name": "Employee denied supervisor approval; state unchanged",
+      "status": "PASS",
+      "observed": "Still pending after employee attempted approval"
+    },
+    {
+      "name": "Supervisor browser approval changes the same persisted record",
+      "status": "FAIL",
+      "observed": "page.waitForNavigation: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "Employee browser reads supervisor decision",
+      "status": "FAIL",
+      "observed": "The input did not match the regular expression /Approved/. Input:\n\n'2026-11-22  2026-11-22\\tHoliday\\t0\\tTest Supervisor\\t\\n' +\n  ' Cancel\\n' +\n  '\\tSynthetic assessment\\t\\n' +\n  'Pending'\n"
+    },
+    {
+      "name": "Repeated supervisor approval preserves state and row count",
+      "status": "PASS",
+      "observed": "Approved; no duplicate"
+    },
+    {
+      "name": "Unknown leave type rejected without writing a row",
+      "status": "PASS",
+      "observed": "No new row"
+    },
+    {
+      "name": "Employee denied company settings; supervisor allowed",
+      "status": "PASS",
+      "observed": {
+        "employee": "http://127.0.0.1:3107/calendar/",
+        "supervisor": 200
+      }
+    },
+    {
+      "name": "Canceled leave cannot be revoked (invalid state transition)",
+      "status": "FAIL",
+      "observed": "Second leave exists"
+    },
+    {
+      "name": "Session cookie observation on local HTTP",
+      "status": "OBSERVATION",
+      "observed": [
+        {
+          "name": "connect.sid",
+          "httpOnly": true,
+          "secure": false,
+          "sameSite": "Lax"
+        }
+      ]
+    }
+  ]
+}

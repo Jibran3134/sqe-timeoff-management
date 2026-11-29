@@ -1,0 +1,150 @@
+USE CASES - SIMPLE VERSION
+
+These tests use fake users and fake leave records. The test data is reset before
+each flow. Work was divided equally between the team members on 28 November 2026.
+Each person's own review of the work is still pending.
+
+Each use case has one main flow, two alternatives, and two error cases.
+
+
+UC01 - REQUEST LEAVE
+Main owner: Muhammad Jibran
+This is workflow A: an employee asks for leave.
+
+Before the test:
+- An employee is logged in.
+- The company, date, leave type, and rules allow the request to be tested.
+
+Main flow:
+The employee opens New absence, enters the dates, leave type, day parts, and
+comment, then submits with Enter. The test checks keyboard focus while using Tab.
+The system shows confirmation and saves one pending request for the right person.
+
+Alternative 1:
+The employee chooses Sick Leave, which does not use vacation allowance. The
+request is saved as Sick Leave, and vacation allowance is unchanged.
+
+Alternative 2:
+The employee has automatic approval turned on. The request is saved as approved,
+not pending.
+
+Error case 1:
+The employee has only half a day left but asks for a full day. The system shows
+an error and saves nothing. The employee changes the request to a morning
+half-day, and it is accepted.
+
+Error case 2:
+The requested dates overlap existing leave. The system shows an error and does
+not change the existing request.
+
+After the test:
+A successful request creates exactly one record with the correct person and
+status. A failed request does not create an unwanted record.
+
+
+UC02 - MANAGE YOUR OWN REQUEST
+Main owner: Muhammad Jibran
+This supports workflow A: an employee manages a request they created.
+
+Before the test:
+The employee is logged in and can see their request.
+
+Main flow:
+The employee cancels a pending request. The system shows the cancellation and
+changes the same record to status 5.
+
+Alternative 1:
+The employee revokes an approved request. The same record changes to status 4,
+which needs a supervisor's decision.
+
+Alternative 2:
+The employee revokes an automatically approved request. The system immediately
+saves status 3 (rejected/revoked).
+
+Error case 1:
+The employee opens a pending request. Another person approves it before the
+employee cancels it. The old Cancel action shows an error, and the request stays
+approved (status 2).
+
+Error case 2:
+The employee opens an approved request. Another action cancels it before the
+employee revokes it. The old Revoke action shows an error, and the request stays
+canceled (status 5).
+
+After the test:
+The same record remains. A completed request must not be reopened.
+
+
+UC03 - APPROVE A REQUEST
+Main owner: Muhammad Jibran
+This is workflow B: a supervisor decides on an employee's request.
+
+Before the test:
+An authorized supervisor is logged in and can see a pending request assigned to
+them. The supervisor is not an administrator.
+
+Main flow:
+The supervisor opens the request list and approves a request. The system shows
+confirmation, changes the same record to status 2, and saves the supervisor's
+name. The employee can then see Approved for that request.
+
+Alternative 1:
+The supervisor approves a request to revoke leave. The record changes to status
+3 (approved revocation), and the employee can see the result.
+
+Alternative 2:
+A second supervisor reads the request details in the pop-up and approves the
+selected request. Another request in the list stays pending.
+
+Error case 1:
+The request is canceled after the supervisor opens the list. The old Approve
+action is rejected, and the request stays canceled (status 5).
+
+Error case 2:
+The supervisor's login expires after opening the list. Submitting sends them to
+the login page, and the request stays pending.
+
+After the test:
+Only the selected request changes. An invalid action or expired login does not
+change its status.
+
+
+UC04 - REJECT A REQUEST
+Main owner: Muhammad Jibran
+This is workflow B: a supervisor rejects an employee's request.
+
+Before the test:
+An authorized supervisor is logged in and can see a pending request assigned to
+them.
+
+Main flow:
+The supervisor rejects the request. The system shows confirmation, changes the
+same record to status 3, and shows Rejected in the employee's request history.
+
+Alternative 1:
+The supervisor rejects a request to revoke approved leave. The leave stays
+approved (status 2), and the employee sees Approved.
+
+Alternative 2:
+The supervisor reads the details and rejects one selected request from a list of
+pending requests. Other requests stay unchanged.
+
+Error case 1:
+The request is approved after the supervisor opens the list. The old Reject
+action is rejected, and the request stays approved (status 2).
+
+Error case 2:
+The supervisor's login expires after opening the list. Submitting sends them to
+the login page, and the request stays pending (status 1).
+
+After the test:
+The same record remains, and the employee sees the saved decision.
+
+
+TEST FILES
+The four use cases are tested in tests/team/e2e/workflows.spec.cjs. Their case
+IDs are UCxx-M, UCxx-A1, UCxx-A2, UCxx-E1, and UCxx-E2.
+
+Four extra SEC-ROLE Playwright tests check which supervisor roles can and cannot
+approve or reject requests. These are separate permission tests, not extra
+alternative flows in the four use cases.

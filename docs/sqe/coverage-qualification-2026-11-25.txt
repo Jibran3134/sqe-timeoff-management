@@ -1,0 +1,74 @@
+FULL SERVER UNIT COVERAGE QUALIFICATION - 25 NOVEMBER 2026
+
+Requested target: 100 percent unit statement and branch coverage. The include
+patterns remain lib/**/*.js, app.js and bin/**/*.js; exclude remains empty.
+The conservative inventory remains 64 source files. API/recovery/browser tests
+were NOT moved into the unit directory to inflate this measurement.
+
+Measured local unit result: 407 passing tests in 27 test files. Statements
+3553/3553, branches 1222/1222, functions 1085/1085 and lines 3429/3429: all100%.
+Run npm run test:coverage. The existing Vitest thresholds remain100/100; its new
+post-check independently enumerates all source files and requires every file's
+statement/branch/function/line covered count to equal its total. Hashes and exact
+source commit are recorded in coverage/unit/qualification.json.
+
+TEST DESIGN
+Team tests load the ORIGINAL CommonJS source and temporarily replace selected
+dependencies with controlled test collaborators. Tests do not generate or replace
+production source, edit coverage counters, or exclude uncovered files or lines.
+An isolated ORM fixture captures the real model definitions and runs their business
+methods; tests check query conditions and saved fields. Separate integration checks
+use real SQLite/API behavior, browsers and preserved upstream regressions. SMTP,
+LDAP, Selenium and other external services are simulated in memory. Tests do not
+send real email, browse search engines or delete real accounts.
+
+Coverage includes calendar merging/rendering, proration/accrual/allowance limits,
+all leave states and day parts, workflow controllers, account lifecycle/reset,
+primary/secondary supervisors, imports/exports, reports, feeds, authorization,
+session storage, bootstrap, middleware and the conservatively included CLI files.
+Success, rejection and dependency-error outcomes are asserted, not just invoked.
+
+MAPPING CORRECTION
+Vite's default module runner transformed the native CommonJS source used by
+require(). Diagnostics then reported uncovered exports, return statements and
+false branches even though tests had checked the outcomes. Vitest's documented
+native mode (experimental.viteModuleRunner=false) fixes this mismatch. The V8
+provider, source inventory and required thresholds are unchanged. Tests then
+covered both real remaining branches, and the full gate passed.
+Reference: https://vitest.dev/guide/common-errors.html
+Native runner: https://vitest.dev/config/experimental#experimental-vitemodulerunner
+Focused diagnostic reports are NOT qualification runs. Only the complete unit
+command plus its scope/count verification supplies the final qualification.
+
+BEHAVIOR FIXES EXPOSED BY EDGE TESTS
+- LDAP initialization/company lookup/session preparation errors now complete the
+  login callback; LDAP connections are no longer closed before authentication.
+- Registration's callback receives next; invalid reset tokens stop the password
+  chain, and reset failures produce one bounded error/redirect.
+- User-edit persistence is returned into the promise chain so failures reach
+  the controller error handler.
+- Schedule failures before loading a schedule no longer dereference undefined.
+- Unknown holiday IDs redirect once without claiming a successful deletion;
+  holiday import domain errors use the actually imported error helper.
+- Calendars missing leave-type metadata use fallback names/colors safely.
+- Invalid leave dates produce the intended domain error instead of an accidental
+  tagged-template TypeError; invalid error arguments format the Joi error itself.
+
+REDUNDANT AND UNREACHABLE CODE REVIEW
+No ignored branch annotations or waiver were used. Removed code consisted of:
+unused private schedule half-day constants; a constant-true search-script guard;
+an already-validated calendar args check; a map-entry condition in an else where
+the entry necessarily exists; an always-array filter fallback; an always-array
+department-ID fallback; an always-absent initial audit date-filter check; repeated
+args guards after args was already dereferenced; redundant end-date truthiness
+after the opposite short-circuit condition; an unreachable summary response;
+and a generic notification fallback never called by the sole pending-request
+notification factory. Year-group sorting uses a direct descending comparator.
+Business behavior is retained except the explicit defects listed above.
+
+LIMITS
+100 percent execution coverage does not prove exhaustive inputs, correctness or
+security. Selected-source mutation, browser/API regression and real CI results
+are recorded separately. Earlier 24-November snapshots remain immutable history.
+Other project security/static/submission requirements still require qualification;
+this coverage achievement alone is not an overall release approval.

@@ -1,0 +1,11 @@
+﻿{
+    "purpose":  "Isolated Linux filesystem ownership mechanism; not a hosted CI run",
+    "image":  "owasp/dependency-check@sha256:0e8f69ad5b00d62000937f4e57189812343f6903d9c83ee712012d51542a020a",
+    "directoryOwner":  "1001:1001",
+    "directoryMode":  "0755",
+    "defaultImageUidExitCode":  1,
+    "matchingOwnerUidExitCode":  0,
+    "passed":  true,
+    "privateSourceMounted":  false,
+    "applicationDatabaseMounted":  false
+}

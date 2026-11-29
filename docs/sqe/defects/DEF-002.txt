@@ -1,0 +1,16 @@
+DEF-002: Invalid employee index books leave for the acting user
+Severity: Major. Priority: P2. Risk: R06. Requirements: FR02/FR03.
+Baseline: 96a921b plus the uncommitted team test harness; production source unchanged.
+Action: authenticated supervisor submits a valid leave form with user=99999.
+Generated cases also test a negative index and an out-of-range employee index.
+Expected: if selection is omitted, use the supervisor; reject an invalid supplied
+selection without saving a Leave. This is an explicit data-integrity assumption.
+Observed: one Leave is saved for the acting user rather than rejecting selection.
+Evidence: evidence/functional/before/baseline-tests.json API-USER/API-GEN failures.
+Root cause: users[index] || req.user treats an omitted selection and an invalid
+selection as the same case.
+Correction: if an index is supplied, require a nonnegative integer that matches a
+user managed by the actor. Keep self-booking when the field is omitted.
+Prevention: generated index boundary tests and a regression that checks saved count
+and user linkage.
+Status at capture: reproducible; fix not yet applied.

@@ -1,0 +1,25 @@
+rule,case,A,B,C,D,expected,feasibility,test
+BR02,AUTO-00,false,false,N/A,N/A,false,executable,UNIT-AUTO;API-AUTO
+BR02,AUTO-01,false,true,N/A,N/A,true,executable,UNIT-AUTO;API-AUTO
+BR02,AUTO-10,true,false,N/A,N/A,true,executable,UNIT-AUTO;API-AUTO
+BR02,AUTO-11,true,true,N/A,N/A,true,executable,UNIT-AUTO;API-AUTO
+BR04,FIT-0000,false,false,false,false,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0001,false,false,false,true,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0010,false,false,true,false,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0011,false,false,true,true,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0100,false,true,false,false,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0101,false,true,false,true,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0110,false,true,true,false,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-0111,false,true,true,true,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1000,true,false,false,false,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1001,true,false,false,true,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1010,true,false,true,false,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1011,true,false,true,true,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1100,true,true,false,false,false,infeasible: part equality is constrained by enum 1/2/3,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1101,true,true,false,true,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1110,true,true,true,false,false,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR04,FIT-1111,true,true,true,true,true,executable with real day parts,UNIT-OVERLAP;UNIT-MCC-OVERLAP
+BR03,AUTH-00,false,false,N/A,N/A,false,executable,API-AUTH;API-STATE;SEC-ROLE
+BR03,AUTH-01,false,true,N/A,N/A,false,executable,API-AUTH;API-STATE;SEC-ROLE
+BR03,AUTH-10,true,false,N/A,N/A,false,executable,API-AUTH;API-STATE;SEC-ROLE
+BR03,AUTH-11,true,true,N/A,N/A,true,executable,API-AUTH;API-STATE;SEC-ROLE

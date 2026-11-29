@@ -1,0 +1,16 @@
+{
+  "role": "supervisor",
+  "action": "approve employee leave",
+  "expected": "allow",
+  "observedState": 2,
+  "recordId": 1,
+  "passed": true,
+  "cookies": [
+    {
+      "name": "connect.sid",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ]
+}

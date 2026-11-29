@@ -1,0 +1,121 @@
+FINALIZATION STATUS - 29 NOVEMBER 2026
+This section supersedes the older dated verification summaries below.
+Current security implementation adds CSRF, reset expiry/single use, password-bound
+sessions, Passport 0.7 async logout, stricter CSP, HSTS and compatible dependency
+updates. Production application source has changed since the mutation snapshot.
+Unit verification after these changes: 446 cases across 68 server files; all
+statements, branches, functions and executable lines covered. Migrations excluded.
+All 30 browser flows passed; production-mode TLS/proxy verification passed.
+The all-team preliminary run found one incorrect redirect-location assertion;
+the isolated corrected reset/session suite now passes. A fresh complete hosted
+run is required; local results do not substitute for that run.
+Sonar caught a new CSRF path-normalization regex issue; source corrected and
+coverage/Sonar requalification is running before the protected upload.
+
+Final hosted results, public visibility, issue states and artifact measurements
+are recorded in evidence/qualification/2026-11-29-finalization/github.json and
+summary.json when available, and in the regenerated group PDF. These files are
+actual run outputs; absence means qualification is still pending.
+Release remains HOLD for unresolved legacy dependency risks and unprovided
+academic registration/date evidence. No individual rerun/second-member commit is
+invented. Both members reviewed their work according to Jibran's confirmation.
+Original area estimates are reconciled against user-reported retrospective
+ranges; five defects and two major RCAs are included as confirmed by the user.
+
+HISTORICAL VERIFICATION RECORDS FOLLOW
+
+LATEST MUTATION AND UNIT VERIFICATION - 29 NOVEMBER 2026
+Fresh Stryker run: 219 mutants, 214 killed, 5 survived, raw score 97.72%.
+Of the 11 former final survivors, 6 are now killed; all 5 remaining survivors
+have explicit contextual-equivalence explanations and supporting checks.
+They are one undefined-approver update, three year-format substitutions and
+one redundant numeric-zero comparison. These claims are limited to the declared
+valid data model and installed dependencies, not arbitrary inputs or future code.
+No unexplained survivors, no uncovered mutants and no timeout-based kills.
+Mutation population, source and 90% threshold were not reduced or changed.
+Original 33-survivor analysis: 31 now killed, 2 contextually equivalent.
+Current runtime unit tests: 436/436; all 66 files retain 100% statements,
+branches, functions and lines. Migrations remain excluded from coverage.
+Current statements 3619/3619, branches 1261/1261, functions 1099/1099,
+lines 3486/3486. Production application source was not changed.
+Evidence: evidence/qualification/2026-11-29-mutation/summary.json,
+standard/mutation.json, final-survivor-review.csv, original-survivors-retest.csv,
+survivor-equivalence-proofs.json and coverage-qualification.json in that folder.
+Readable proof: docs/sqe/mutation/survivor-verification.txt.
+Custom mutation, full combined suite, browser, Sonar, security/load and hosted
+CI were not rerun by this standard-mutation verification. Their earlier results
+remain dated evidence. Full hosted integration/release HOLD is unchanged.
+
+FINAL SUBMISSION STATUS
+Updated: 29 November 2026 (Asia/Karachi)
+Muhammad Jibran (24i-3134), Alishba Nasir (24i-3176), Section C.
+
+OVERALL STATUS: HOLD - CURRENT DOCUMENTS, OLDER PACKAGED ARTIFACTS
+This is a reconciliation of saved results and user-reported contributions.
+Fresh standard mutation and unit coverage ran on 29 November, as recorded above.
+Other scanners and hosted status were not rerun by that verification.
+
+LATEST LOCAL CHECKS - 28 NOVEMBER
+- Runtime unit tests: 429/429 pass; 66 files.
+- Statements 3619/3619; branches 1261/1261; functions 1099/1099;
+  lines 3486/3486: all 100%.
+- Both extensionless startup files are included in Vitest.
+- Database migrations are excluded by user instruction; their 37 supplementary
+  tests are separate from runtime unit coverage.
+- Sonar quality gate OK; coverage/branch coverage 100%; bugs/vulnerabilities/
+  code smells 0; technical debt 0 minutes; duplication 1.1%.
+- Sonar recognizes 64 files: 8413 non-comment source lines, 3522 executable lines
+  and 1251 conditions. It does not recognize the extensionless startup files.
+- Two exported Sonar issue records are CLOSED/FIXED, not outstanding findings.
+- Current runtime source hashes match the saved coverage qualification.
+Evidence: evidence/runs/sonar-gate-20261128-185104/summary.json
+Runtime audit: evidence/qualification/2026-11-28-runtime/summary.json.
+
+PRESERVED ASSESSMENT - 26 NOVEMBER, NOT RERUN
+574 team tests (424 units within that older total), 30 browser checks,
+passive ZAP (218 raw alerts/67 grouped observations), strict dependency audit
+(1078 entries/58 flagged package-version pairs), recovery and four passing load
+runs. Standard mutation 94.98% is a measured report reused after source matching;
+custom control passed and all five mutants were killed. No new full combined-suite, browser, security or load total is claimed.
+The fresh 29 November standard-mutation result is recorded above.
+
+CFG AND DOCUMENT UPDATES
+Current diagram: docs/sqe/CFG.png. Five nodes, five edges, P=1 gives M=2,
+matching Sonar complexity=2 for the one-function auto_approval.js file.
+Documentation, viva checklist and future report generation reference this PNG.
+Demo account passwords repaired; personal-absence wording clarified and a
+Requests link added. Disposable extracted copies/caches were cleaned up.
+
+CURRENT CONTRIBUTIONS AND EFFORT
+Jibran: 22 reported activities, including 8/9/10. Alishba: 19.
+See student-contributions.csv. These replace the earlier 19/22 activity split.
+The prior 50/50 responsibility plan is separate from actual hours/authorship.
+Simplified effort.csv has area/activity/contributor/estimated_hours/actual_hours.
+Actual activity effort matches the expected ranges according to the user;
+values are retrospective ranges, not exact timed sessions. No invented timestamps.
+Original per-area three-point estimates remain; their actual-area comparison
+is not finished by copying unrelated activity ranges. AI disclosure is retained.
+Independent student review, genuine commits and viva readiness still need validation.
+
+STILL PENDING
+- Fresh successful full hosted aggregate CI and protected integration of local changes.
+- Verified fix-PR status and real issue closure. Last recorded PR #5 retained
+  failed hosted checks; no live recheck or new hosted success is claimed here.
+- Security risk corrections/disposition, including CSRF/reset expiry/CSP,
+  vendored/legacy dependencies and actual HTTPS/proxy deployment verification.
+- Registration/deadline evidence and remaining student/submission validation.
+- Complete original area-level estimate-versus-actual reconciliation.
+- Public repository link requirement: last recorded private; not reverified here.
+- Regenerate and verify the final PDF and ZIP from the current working state.
+
+PACKAGED FILES ARE NOT YET UPDATED
+Existing dist/Project_24i-3134_24i-3176_C.pdf and .zip date from 27 November.
+They do not include all later coverage, CFG, ownership, effort and report changes.
+Regenerate with the intended current evidence, keep .git in the ZIP, preserve
+licence/baseline and required AI records, then verify extraction and hashes.
+The current docs/report-generator changes alone do not update either package.
+
+NEXT STEPS
+Use completion-report.txt for tested/not-tested scope, deviations, release
+criteria and every residual risk. Complete the outstanding checks and records,
+then rebuild and verify the submission. Keep HOLD until mandatory gaps are closed.

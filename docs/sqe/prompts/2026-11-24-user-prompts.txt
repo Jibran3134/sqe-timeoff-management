@@ -29,6 +29,20 @@ SUBSEQUENT ASSISTANT ASSUMPTION (NO USER APPROVAL FABRICATED)
 GitHub CLI is authenticated as `Jibran3134`, and I found no existing SQE/TimeOff repository in the account’s repository list. I’ll use `sqe-timeoff-management` for a private team repository, preserve the upstream history there, and leave public visibility for a later submission step.
 
 LIMITATIONS
+SUBSEQUENT USER REQUEST
+Implement all phases at once
+
+SUBSEQUENT ACCESS CLARIFICATION
+GitHub rejected the workflow push because the authenticated token lacks the
+workflow scope. The user was asked to refresh that scope locally.
+USER ANSWER: authorized
+
+SUBSEQUENT PENDING CLARIFICATION
+OWASP Dependency-Check cannot use NVD without valid API data. A local NVD_API_KEY
+was requested through the environment; no secret was requested in chat. No reply
+was available when this implementation record was finalized.
+
+LIMITATIONS (continued)
 The exact prompt that originally requested the 22 November assessment is not
 available in this conversation segment. It has not been invented or backdated.
 The implementation/setup outputs and automated evidence must be reviewed by the

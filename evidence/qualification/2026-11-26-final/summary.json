@@ -1,0 +1,144 @@
+{
+  "clientDate": "2026-11-26",
+  "recordedAt": "2026-11-26T18:48:17.007088+00:00",
+  "sourceBaseCommit": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+  "workingTreeStatus": "M docs/SQE-SETUP.txt\n M docs/sqe/RUNBOOK.txt\n M docs/sqe/completion-report.txt\n M docs/sqe/repository-policy.txt\n M docs/sqe/risk-register.csv\n M docs/sqe/security/access-verification.csv\n M docs/sqe/security/controls-review.csv\n M docs/sqe/security/remediation-2026-11-26.txt\n M docs/sqe/security/remediation.csv\n M docs/sqe/viva-checklist.txt\n M scripts/sqe/report.mjs\n M scripts/sqe/security.mjs\n?? docs/sqe/defects/implementation-pr-ready.txt\n?? docs/sqe/final-submission-status.txt\n?? docs/sqe/publication-pending.txt\n?? docs/sqe/submission-rerun.txt\n?? docs/sqe/weekly/2026-11-26-completion.txt\n?? evidence/qualification/2026-11-26-final/\n?? evidence/qualification/2026-11-26/manifest.json\n?? evidence/qualification/2026-11-26/runs/\n?? evidence/qualification/2026-11-26/summary.json\n?? evidence/qualification/2026-11-26/unit-coverage/\n?? scripts/sqe/finalize-qualification.py\n?? scripts/sqe/prepare-submission.py",
+  "serverFiles": 64,
+  "unitPassed": 424,
+  "unitCoverage": {
+    "lines": {
+      "total": 3467,
+      "covered": 3467,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3599,
+      "covered": 3599,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1093,
+      "covered": 1093,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1251,
+      "covered": 1251,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "teamPassed": 574,
+  "browserPassed": 30,
+  "proxiedTotalPassed": 30,
+  "proxiedUiPassed": 26,
+  "normalUiAccessPassed": 6,
+  "upstreamUnitPassed": 61,
+  "passiveAlerts": 218,
+  "activeScans": 0,
+  "spiders": 0,
+  "dependencyStatus": "COMPLETED",
+  "checkedDependencies": 1078,
+  "flaggedDependencies": 58,
+  "sonarGate": "OK",
+  "mutationScore": 94.9771689497717,
+  "standardMutationProvenance": "Earlier measured report reused only after verifying all mutated source text is unchanged",
+  "unchangedMutatedSources": [
+    "lib/model/auto_approval.js",
+    "lib/model/db/leave.js",
+    "lib/model/leave_day.js",
+    "lib/model/leave_request_parameters.js",
+    "lib/model/mixin/user/absence_aware.js"
+  ],
+  "customControl": "PASS",
+  "customKilled": 5,
+  "recoveryPassed": true,
+  "performance": [
+    {
+      "id": "vu1-run1",
+      "vus": 1,
+      "repeat": 1,
+      "sourceCommit": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-26T18-42-27-764Z\\vu1-run1",
+      "startedAt": "2026-11-26T18:42:35.024Z",
+      "endedAt": "2026-11-26T18:43:40.700Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 45.18414015,
+      "requestsPerSecond": 4.233333333333333,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu1-run2",
+      "vus": 1,
+      "repeat": 2,
+      "sourceCommit": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-26T18-42-27-764Z\\vu1-run2",
+      "startedAt": "2026-11-26T18:43:45.760Z",
+      "endedAt": "2026-11-26T18:44:51.331Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 40.92413589999999,
+      "requestsPerSecond": 4.25,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu5-run1",
+      "vus": 5,
+      "repeat": 1,
+      "sourceCommit": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-26T18-42-27-764Z\\vu5-run1",
+      "startedAt": "2026-11-26T18:44:56.964Z",
+      "endedAt": "2026-11-26T18:46:02.723Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 82.6753209,
+      "requestsPerSecond": 20.583333333333332,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "id": "vu5-run2",
+      "vus": 5,
+      "repeat": 2,
+      "sourceCommit": "847289ee6f7b7478b8c4c21ec6d25e268ea8d171",
+      "rawDirectory": "evidence\\runs\\performance\\series-2026-11-26T18-42-27-764Z\\vu5-run2",
+      "startedAt": "2026-11-26T18:46:08.367Z",
+      "endedAt": "2026-11-26T18:47:14.142Z",
+      "durationSeconds": 65,
+      "warmupSeconds": 5,
+      "steadySeconds": 60,
+      "p95Milliseconds": 62.49173184999999,
+      "requestsPerSecond": 20.9,
+      "unexpectedFailurePercent": 0,
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "bookingSeriousCritical": 0,
+  "releaseDecision": "HOLD",
+  "hostedStatus": "Previous security/aggregate checks failed; UID/GID correction is local and has NOT been uploaded or hosted-qualified",
+  "remaining": [
+    "Explicit authorization for private source/evidence upload and repository publication",
+    "Protected hosted CI/merge and real issue closure",
+    "Registration/deadline/student effort and individual ownership validation",
+    "Disclosed CSRF/reset-expiry/CSP/vendored-library and dependency migrations; no acceptance invented"
+  ]
+}
