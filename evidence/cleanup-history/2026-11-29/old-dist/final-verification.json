@@ -1,0 +1,14 @@
+{
+  "verifiedAt": "2026-11-26T19:11:33.802177+00:00",
+  "localCheckpoint": "728eb85f9b2a08253ad13e305193dc6d39ecefd7",
+  "zipCrcPassed": true,
+  "packagedGitHeadMatches": true,
+  "runtimePayloadFilesVerified": 220,
+  "matchesCleanTestedPayloadWithDocumentedReportDateDelta": true,
+  "pdfPages": 70,
+  "finalPageContainsHold": true,
+  "qualificationManifestEntriesVerified": 395,
+  "pdfSha256": "4a0807f93c18bfcedffe1c74ef9feb50e4194100db2cb36ac82c1cec95123e4c",
+  "zipSha256": "be72d4626bb87ce6ce32a4592d784d3f01b74f0b06a66e609bc8a422f651710c",
+  "hostedPublicationPerformed": false
+}

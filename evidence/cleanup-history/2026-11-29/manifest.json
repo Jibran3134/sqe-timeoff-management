@@ -1,0 +1,41 @@
+﻿{
+    "files":  [
+                  {
+                      "source":  "dist/final-verification.json",
+                      "destination":  "evidence/cleanup-history/2026-11-29/old-dist/final-verification.json",
+                      "sha256":  "8653e02ef569b2459846f0c83317e59bbe4e9d92fddcb3e48175fab89d29a1e7",
+                      "bytes":  599,
+                      "reason":  "Historical 26/27-November verification; not the current delivery metadata"
+                  },
+                  {
+                      "source":  "dist/package-verification.json",
+                      "destination":  "evidence/cleanup-history/2026-11-29/old-dist/package-verification.json",
+                      "sha256":  "2d882badd9b324957fa43a84f334569966a462e6d59504f3ec665571cc151536",
+                      "bytes":  361,
+                      "reason":  "Historical package verification; retain original evidence away from current dist"
+                  },
+                  {
+                      "source":  "dist/release-decision.pdf",
+                      "destination":  "evidence/cleanup-history/2026-11-29/old-dist/release-decision.pdf",
+                      "sha256":  "872108dbe9ba0a6dfb77e9733aef3e7bf0f0e1884fe8c4d2b43a070306b86c99",
+                      "bytes":  105161,
+                      "reason":  "Superseded standalone decision supplement; current main PDF contains final decision"
+                  },
+                  {
+                      "source":  "evidence-postfix-tests.log",
+                      "destination":  "evidence/cleanup-history/2026-11-29/root-logs/evidence-postfix-tests.log",
+                      "sha256":  "657fff760dbe9711d4d19643837e8abf6476f61418aa7b7f414bdf554dd89dbd",
+                      "bytes":  1451544,
+                      "reason":  "Unique original raw post-fix log preserved unchanged"
+                  },
+                  {
+                      "source":  ".sqe/hosted-current/functional-evidence/playwright-report/index.html",
+                      "destination":  "evidence/cleanup-history/2026-11-29/hosted-current/playwright-report/index.html",
+                      "sha256":  "33fcf900b1e61a7d3f0f837b3eb0db939533bf33478fe649b76c2383a06e5c90",
+                      "bytes":  625298,
+                      "reason":  "Only unique HTML browser report in downloaded artifact cache; its other artifacts match preserved qualification files"
+                  }
+              ],
+    "recordedAt":  "2026-11-29T18:40:36.4377946Z",
+    "kind":  "File preservation during cleanup; not a new test run"
+}
